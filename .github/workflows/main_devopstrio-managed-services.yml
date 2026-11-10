@@ -30,11 +30,11 @@ jobs:
       - name: Build Next.js application
         run: npm run build
 
-      - name: Deploy to Azure Web App (Direct deployment to avoid artifact quota)
+      - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'devopstrio-managed-services'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE || secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 || secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 }}
