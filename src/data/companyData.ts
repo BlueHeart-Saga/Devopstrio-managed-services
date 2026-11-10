@@ -1,0 +1,132 @@
+import { GlobalOffice } from "@/types";
+
+export const companyData = {
+  name: "Devopstrio",
+  legalName: "Devopstrio Ltd",
+  tagline: "Technology Managed. Business Empowered.",
+  heroHeadline: "We Manage Your Technology. You Focus on Growth.",
+  heroSubheadline:
+    "From core IT support and cloud operations to DevOps, cybersecurity and enterprise technology management, Devopstrio delivers proactive managed services and expert technical support that keep your business secure, reliable and ready to scale.",
+  description:
+    "Devopstrio is a premier global Managed Services Provider (MSP) and technology operations partner. We deliver 24/7 IT management, multi-cloud operations, DevOps automation, and managed cybersecurity for ambitious SMEs and enterprise organizations worldwide.",
+  website: "https://msp.devopstrio.co.uk",
+  corporateWebsite: "https://devopstrio.co.uk",
+  phone: "+44 20 7946 0192",
+  phoneDisplay: "+44 (0) 20 7946 0192",
+  whatsapp: "+44 7471 482903",
+  whatsappUrl: "https://wa.me/447471482903",
+  email: "info@devopstrioglobal.com",
+  supportEmail: "support@devopstrio.co.uk",
+  socials: {
+    linkedin: "https://www.linkedin.com/company/devopstrioglobal",
+    github: "https://github.com/Devopstrio",
+    twitter: "https://twitter.com/devopstrio",
+  },
+  stats: [
+    { value: "99.99%", label: "Platform Uptime SLA" },
+    { value: "< 15m", label: "P1 Incident Response" },
+    { value: "24/7/365", label: "Follow-the-Sun Operations" },
+    { value: "40%+", label: "Avg. Cloud Cost Reduction" },
+  ],
+  slas: [
+    {
+      priority: "P1 - Critical Outage",
+      targetResponse: "< 15 Minutes",
+      targetResolution: "< 2 Hours",
+      coverage: "24/7/365 Dedicated SRE Pod",
+      description: "Complete service outage or severe business-halting incident affecting core production operations.",
+    },
+    {
+      priority: "P2 - High Urgency",
+      targetResponse: "< 1 Hour",
+      targetResolution: "< 4 Hours",
+      coverage: "24/7/365 On-Call Engineers",
+      description: "Significant degradation of system performance or loss of essential business workflow with workaround.",
+    },
+    {
+      priority: "P3 - Standard Request",
+      targetResponse: "< 4 Hours",
+      targetResolution: "Same Business Day",
+      coverage: "Standard Operations Hours",
+      description: "User provisioning, configuration changes, scheduled maintenance, and standard technical inquiries.",
+    },
+    {
+      priority: "P4 - Low / Informational",
+      targetResponse: "< 8 Hours",
+      targetResolution: "Scheduled Release Window",
+      coverage: "Standard Operations Hours",
+      description: "Advisory queries, minor cosmetic requests, and forward planning assessments.",
+    },
+  ],
+  offices: [
+    {
+      city: "London",
+      role: "Head Office",
+      address: "128 City Road, London, EC1V 2NX",
+      country: "United Kingdom",
+      phone: "+44 20 7946 0192",
+      email: "info@devopstrioglobal.com",
+      mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5272749,-0.0913978,646m/data=!3m2!1e3!4b1!4m6!3m5!1s0x48761de53ed821b3:0x76b8b1beb8ae8846!8m2!3d51.5272749!4d-0.0888229!16s%2Fg%2F11xl88t9lx",
+      isHeadquarters: true,
+    },
+    {
+      city: "London",
+      role: "Support & Field Office",
+      address: "167-169 Great Portland Street, 5th Floor, London, W1W 5PF",
+      country: "United Kingdom",
+      phone: "+44 20 7946 0192",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=167-169+Great+Portland+Street,+London,+W1W+5PF",
+    },
+    {
+      city: "Tennessee",
+      role: "Americas Operations",
+      address: "522 Aventura Dr, Mt Juliet, Tennessee 37122",
+      country: "United States",
+      phone: "+1 615 555 0198",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=522+Aventura+Dr,+Mt+Juliet,+Tennessee+37122+United+States",
+    },
+    {
+      city: "Bengaluru",
+      role: "Corporate Cloud Center",
+      address: "Embassy Golf Links Business Park, Bengaluru, Karnataka 560071",
+      country: "India",
+      phone: "+91 80 4000 0192",
+      mapUrl: "https://maps.app.goo.gl/vdAe8XAb242GweER9",
+    },
+    {
+      city: "Chennai",
+      role: "Global 24/7 Operations Center",
+      address: "Ground Floor, Primus Building, Door No. SP-7A, Guindy Industrial Estate, SIDCO, Chennai 600032",
+      country: "India",
+      phone: "+91 44 4000 0192",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Primus+Building+Guindy+Industrial+Estate+Chennai+600032",
+    },
+  ] as GlobalOffice[],
+  certifications: [
+    {
+      name: "Cyber Essentials UK",
+      badge: "Verified Certification",
+      description: "UK National Cyber Security Centre accredited framework ensuring defense against 80%+ of common cyber attacks.",
+    },
+    {
+      name: "ISO/IEC 27001 Aligned",
+      badge: "Information Security",
+      description: "Strict controls governing client data confidentiality, operational integrity, and disaster recovery procedures.",
+    },
+    {
+      name: "Microsoft Solutions Partner",
+      badge: "Azure & Modern Work",
+      description: "Accredited cloud engineers specializing in Azure infrastructure and Microsoft 365 enterprise security.",
+    },
+    {
+      name: "AWS Certified Partner",
+      badge: "Cloud Architecture",
+      description: "Specialized AWS DevOps and cloud infrastructure engineers delivering Well-Architected solutions.",
+    },
+    {
+      name: "Google Cloud Partner",
+      badge: "Kubernetes & Cloud Ops",
+      description: "GCP certified practitioners driving containerized scalability and big-data engineering.",
+    },
+  ],
+};
