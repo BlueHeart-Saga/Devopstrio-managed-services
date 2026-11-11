@@ -37,4 +37,4 @@ jobs:
           app-name: 'devopstrio-managed-services'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE || secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 }}
