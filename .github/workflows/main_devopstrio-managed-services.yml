@@ -30,6 +30,22 @@ jobs:
       - name: Build Next.js application
         run: npm run build
 
+      - name: Resolve publish profile
+        id: resolve-profile
+        env:
+          P1: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+          P2: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 }}
+        run: |
+          if [ -n "$P1" ]; then
+            echo "profile<<EOF" >> "$GITHUB_OUTPUT"
+            echo "$P1" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
+          else
+            echo "profile<<EOF" >> "$GITHUB_OUTPUT"
+            echo "$P2" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
@@ -37,4 +53,4 @@ jobs:
           app-name: 'devopstrio-managed-services'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE || secrets.AZUREAPPSERVICE_PUBLISHPROFILE_E2E81A698229412880789830280E4A23 }}
+          publish-profile: ${{ steps.resolve-profile.outputs.profile }}
