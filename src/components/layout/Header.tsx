@@ -8,12 +8,7 @@ import {
   Menu, 
   X, 
   PhoneCall, 
-  ArrowRight,
-  Shield,
-  LifeBuoy,
-  Briefcase,
-  Building2,
-  Clock
+  ArrowRight
 } from "lucide-react";
 import { MegaMenu } from "./MegaMenu";
 import { consultingLinks, supportLinks, industryLinks, solutionsBySizeLinks } from "@/data/navigation";
@@ -538,3 +533,5 @@ export const Header: React.FC = () => {
     </>
   );
 };
+
+export default Header;

@@ -20,14 +20,24 @@ interface MegaMenuProps {
   onClose: () => void;
 }
 
-const groupIcons: Record<string, React.ReactNode> = {
-  "IT Management": <MonitorCheck className="w-4 h-4 text-brand-red" />,
-  "Cloud & Platforms": <Cloud className="w-4 h-4 text-brand-red" />,
-  "Cybersecurity": <ShieldCheck className="w-4 h-4 text-brand-red" />,
-  "DevOps & SRE": <Terminal className="w-4 h-4 text-brand-red" />,
-  "Infrastructure & Continuity": <Server className="w-4 h-4 text-brand-red" />,
-  "AI & Automation Ops": <Cpu className="w-4 h-4 text-brand-red" />,
-};
+function getGroupIcon(title: string) {
+  switch (title) {
+    case "IT Management":
+      return <MonitorCheck className="w-4 h-4 text-brand-red" />;
+    case "Cloud & Platforms":
+      return <Cloud className="w-4 h-4 text-brand-red" />;
+    case "Cybersecurity":
+      return <ShieldCheck className="w-4 h-4 text-brand-red" />;
+    case "DevOps & SRE":
+      return <Terminal className="w-4 h-4 text-brand-red" />;
+    case "Infrastructure & Continuity":
+      return <Server className="w-4 h-4 text-brand-red" />;
+    case "AI & Automation Ops":
+      return <Cpu className="w-4 h-4 text-brand-red" />;
+    default:
+      return <Sparkles className="w-4 h-4 text-brand-red" />;
+  }
+}
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -65,7 +75,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
             <div key={group.title} className="flex flex-col space-y-3">
               <div className="pb-2 border-b border-border-subtle/40">
                 <div className="flex items-center gap-2 mb-1">
-                  {groupIcons[group.title] || <Sparkles className="w-4 h-4 text-brand-red" />}
+                  {getGroupIcon(group.title)}
                   <h4 className="text-xs font-bold uppercase tracking-wider text-white">
                     {group.title}
                   </h4>
@@ -161,3 +171,5 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
     </div>
   );
 };
+
+export default MegaMenu;
