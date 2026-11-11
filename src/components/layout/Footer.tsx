@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
 
-export const Footer: React.FC = () => {
+export default function Footer() {
   return (
     <footer className="bg-black text-zinc-400 text-sm">
       {/* Top Global Delivery Centers Grid */}
@@ -251,6 +251,6 @@ export const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
+}
 
-export default Footer;
+export { Footer };

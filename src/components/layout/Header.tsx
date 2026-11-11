@@ -11,16 +11,17 @@ import {
   ArrowRight
 } from "lucide-react";
 import { MegaMenu } from "./MegaMenu";
+import MegaMenuComponent from "./MegaMenu";
 import { consultingLinks, supportLinks, industryLinks, solutionsBySizeLinks } from "@/data/navigation";
 import { companyData } from "@/data/companyData";
 
-export const Header: React.FC = () => {
+export default function Header() {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const navRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -532,6 +533,6 @@ export const Header: React.FC = () => {
       )}
     </>
   );
-};
+}
 
-export default Header;
+export { Header };

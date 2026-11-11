@@ -39,7 +39,7 @@ function getGroupIcon(title: string) {
   }
 }
 
-export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
+export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
   if (!isOpen) return null;
 
   return (
@@ -165,6 +165,6 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
       </div>
     </div>
   );
-};
+}
 
-export default MegaMenu;
+export { MegaMenu };
