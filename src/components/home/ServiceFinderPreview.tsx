@@ -109,27 +109,23 @@ export const ServiceFinderPreview: React.FC = () => {
   const recommendations = getRecommendations();
 
   return (
-    <section className="py-20 bg-[#0c0c10] border-y border-border-subtle relative overflow-hidden">
+    <section className="py-20 bg-black relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red text-xs font-semibold mb-3">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              Interactive Qualification Engine
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Find Your Ideal Managed Service Package
             </h2>
-            <p className="text-sm text-text-secondary mt-2 max-w-xl">
-              Answer 3 quick criteria below to see your customized managed technology architecture and service tier recommendations instantly.
+            <p className="text-base text-zinc-400 mt-2 max-w-xl font-normal">
+              Answer 3 quick criteria below to see your customized managed technology architecture and service tier recommendations.
             </p>
           </div>
 
           <Link
             href="/service-finder"
-            className="self-start lg:self-auto text-xs font-semibold px-5 py-2.5 rounded-xl bg-card hover:bg-card-surface border border-border-subtle text-white flex items-center gap-2 transition-colors"
+            className="self-start lg:self-auto text-sm font-semibold px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white flex items-center gap-2 transition-colors"
           >
-            Launch Full 5-Step Service Finder
+            Launch Full Service Finder
             <ArrowRight className="w-4 h-4 text-brand-red" />
           </Link>
         </div>
@@ -137,27 +133,25 @@ export const ServiceFinderPreview: React.FC = () => {
         {/* Interactive Matrix */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls (7 Cols) */}
-          <div className="lg:col-span-7 space-y-6 bg-card p-6 sm:p-8 rounded-2xl border border-border-subtle">
+          <div className="lg:col-span-7 space-y-6 bg-zinc-900/40 p-6 sm:p-8 rounded-2xl">
             {/* Step 1: Challenge */}
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-white block mb-3">
+              <label className="text-sm font-semibold text-white block mb-3">
                 1. What is your primary technology challenge?
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {challenges.map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => setChallenge(c.id)}
-                    className={`p-3 rounded-xl border text-left text-xs font-medium flex items-center gap-2.5 transition-all ${
+                    className={`p-3.5 rounded-xl text-left text-sm font-semibold flex items-center gap-3 transition-all ${
                       challenge === c.id
-                        ? "bg-brand-red/15 border-brand-red text-white shadow-sm"
-                        : "bg-card-surface border-border-subtle text-text-secondary hover:text-white hover:border-border-strong"
+                        ? "bg-brand-red text-white shadow-sm"
+                        : "bg-zinc-800/50 text-zinc-300 hover:text-white hover:bg-zinc-800"
                     }`}
                   >
-                    <div className={challenge === c.id ? "text-brand-red" : "text-text-muted"}>
-                      {c.icon}
-                    </div>
+                    <div>{c.icon}</div>
                     <span>{c.label}</span>
                   </button>
                 ))}
@@ -166,19 +160,19 @@ export const ServiceFinderPreview: React.FC = () => {
 
             {/* Step 2: Company Size */}
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-white block mb-3">
+              <label className="text-sm font-semibold text-white block mb-3">
                 2. What is your company size?
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {sizes.map((s) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => setSize(s.id)}
-                    className={`p-2.5 rounded-xl border text-center text-xs font-medium transition-all ${
+                    className={`p-3 rounded-xl text-center text-sm font-semibold transition-all ${
                       size === s.id
-                        ? "bg-brand-red/15 border-brand-red text-white shadow-sm"
-                        : "bg-card-surface border-border-subtle text-text-secondary hover:text-white"
+                        ? "bg-brand-red text-white shadow-sm"
+                        : "bg-zinc-800/50 text-zinc-300 hover:text-white hover:bg-zinc-800"
                     }`}
                   >
                     {s.label}
@@ -189,23 +183,23 @@ export const ServiceFinderPreview: React.FC = () => {
 
             {/* Step 3: Technology Stack */}
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-white block mb-3">
+              <label className="text-sm font-semibold text-white block mb-3">
                 3. What is your primary cloud or platform?
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {technologies.map((t) => (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => setTech(t.id)}
-                    className={`p-2.5 rounded-xl border text-left text-xs font-medium transition-all flex items-center justify-between ${
+                    className={`p-3 rounded-xl text-left text-sm font-semibold transition-all flex items-center justify-between ${
                       tech === t.id
-                        ? "bg-brand-red/15 border-brand-red text-white shadow-sm"
-                        : "bg-card-surface border-border-subtle text-text-secondary hover:text-white"
+                        ? "bg-brand-red text-white shadow-sm"
+                        : "bg-zinc-800/50 text-zinc-300 hover:text-white hover:bg-zinc-800"
                     }`}
                   >
                     <span>{t.label}</span>
-                    {tech === t.id && <Check className="w-3.5 h-3.5 text-brand-red" />}
+                    {tech === t.id && <Check className="w-4 h-4 text-white" />}
                   </button>
                 ))}
               </div>
@@ -213,13 +207,10 @@ export const ServiceFinderPreview: React.FC = () => {
           </div>
 
           {/* Real-time Recommendations Box (5 Cols) */}
-          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[#14141a] border border-brand-red/30 shadow-2xl relative">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-border-subtle">
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-zinc-900/60 shadow-2xl relative">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-800">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-red">
-                  Recommended Package
-                </span>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="text-xl font-semibold text-white">
                   Tailored Operations Solution
                 </h3>
               </div>
@@ -230,9 +221,9 @@ export const ServiceFinderPreview: React.FC = () => {
                   setSize("sme");
                   setTech("azure");
                 }}
-                className="text-[11px] text-text-muted hover:text-white flex items-center gap-1 transition-colors"
+                className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition-colors font-medium"
               >
-                <RotateCcw className="w-3 h-3" /> Reset
+                <RotateCcw className="w-3.5 h-3.5" /> Reset
               </button>
             </div>
 
@@ -240,39 +231,39 @@ export const ServiceFinderPreview: React.FC = () => {
               {recommendations.map((rec, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-card border border-border-subtle hover:border-brand-red/50 transition-colors"
+                  className="p-5 rounded-xl bg-zinc-800/40 hover:bg-zinc-800/70 transition-colors"
                 >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <h4 className="text-sm font-bold text-white">{rec.title}</h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded font-semibold bg-brand-red/15 text-brand-red border border-brand-red/30">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="text-base font-semibold text-white">{rec.title}</h4>
+                    <span className="text-xs px-2.5 py-0.5 rounded font-semibold bg-brand-red/15 text-brand-red">
                       {rec.tag}
                     </span>
                   </div>
-                  <p className="text-xs text-text-secondary leading-relaxed mb-3">
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-3 font-normal">
                     {rec.desc}
                   </p>
                   <Link
                     href={rec.href}
-                    className="text-xs font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1"
+                    className="text-sm font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1"
                   >
-                    View Service Details <ArrowRight className="w-3 h-3" />
+                    View Details <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ))}
             </div>
 
-            <div className="p-4 rounded-xl bg-card-surface/70 border border-border-subtle/80 space-y-3">
-              <div className="flex items-center justify-between text-xs text-white">
-                <span>Estimated Support SLA:</span>
-                <strong className="text-brand-red">P1 &lt; 15 Minutes (24/7)</strong>
+            <div className="p-4 rounded-xl bg-zinc-800/30 space-y-3">
+              <div className="flex items-center justify-between text-sm text-white">
+                <span className="text-zinc-400">Guaranteed SLA:</span>
+                <strong className="text-brand-red font-semibold">Critical P1 &lt; 15 Minutes</strong>
               </div>
-              <div className="flex items-center justify-between text-xs text-white">
-                <span>Onboarding Timeline:</span>
-                <strong className="text-white">7 to 14 Days Typical</strong>
+              <div className="flex items-center justify-between text-sm text-white">
+                <span className="text-zinc-400">Onboarding Timeline:</span>
+                <strong className="text-white font-semibold">7 to 14 Days</strong>
               </div>
               <Link
                 href="/request-consultation"
-                className="w-full py-3 px-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold text-center block shadow-red-glow transition-all"
+                className="w-full py-3.5 px-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold text-center block shadow-red-glow transition-all"
               >
                 Schedule Free Solution Review
               </Link>

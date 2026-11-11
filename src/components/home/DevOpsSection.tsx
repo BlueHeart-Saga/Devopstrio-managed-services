@@ -42,17 +42,14 @@ export const DevOpsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Platform Engineering & Reliability
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Managed DevOps, Kubernetes & Site Reliability Engineering
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
-            Accelerate your software engineering lifecycle. Devopstrio handles your underlying deployment pipelines, container clusters, and infrastructure automation so your developers can focus on building great products.
+          <p className="text-base text-zinc-400 mt-3 font-normal">
+            Automated deployment pipelines, resilient container clusters, and infrastructure automation.
           </p>
         </div>
 
@@ -60,23 +57,23 @@ export const DevOpsSection: React.FC = () => {
           {devopsPillars.map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/50 transition-all flex flex-col justify-between glow-hover group"
+              className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col justify-between group"
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-brand-red/10 border border-brand-red/20 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-sm font-bold text-white mb-2 group-hover:text-brand-red transition-colors">
+                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-red transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-xs text-text-secondary leading-relaxed mb-6">
+                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border-subtle/70">
-                <p className="text-2xl font-extrabold text-white">{item.metric}</p>
-                <p className="text-[11px] text-text-muted">{item.metricLabel}</p>
+              <div className="pt-4 border-t border-zinc-850">
+                <p className="text-2xl font-bold text-white">{item.metric}</p>
+                <p className="text-xs font-semibold text-zinc-400 mt-0.5">{item.metricLabel}</p>
               </div>
             </div>
           ))}
@@ -85,7 +82,7 @@ export const DevOpsSection: React.FC = () => {
         <div className="text-center">
           <Link
             href="/managed-services/managed-devops"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold shadow-red-glow transition-all"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold shadow-red-glow transition-all"
           >
             Explore Managed DevOps Services
             <ArrowRight className="w-4 h-4" />

@@ -15,17 +15,14 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage() {
   return (
-    <div className="bg-[#09090b] min-h-screen py-16 md:py-24">
+    <div className="bg-black min-h-screen py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Verified Customer Outcomes
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Client Success Stories & Case Studies
           </h1>
-          <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+          <p className="text-base text-zinc-300 leading-relaxed">
             Real-world challenges solved with disciplined cloud engineering, proactive managed IT, and 24/7 SRE operations.
           </p>
         </div>
@@ -35,15 +32,15 @@ export default function CaseStudiesPage() {
           {caseStudiesData.map((cs) => (
             <div
               key={cs.id}
-              className="p-8 sm:p-10 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/40 transition-all glow-hover space-y-8"
+              className="p-8 sm:p-10 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all space-y-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border-subtle">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-800/50">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-red/10 border border-brand-red/25 text-brand-red">
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-red/10 text-brand-red">
                       {cs.clientIndustry}
                     </span>
-                    <span className="text-xs text-text-muted">
+                    <span className="text-xs font-medium text-zinc-400">
                       {cs.companySize}
                     </span>
                   </div>
@@ -54,28 +51,28 @@ export default function CaseStudiesPage() {
 
                 <Link
                   href="/request-consultation"
-                  className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold transition-all shadow-red-glow shrink-0"
+                  className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold transition-all shrink-0"
                 >
                   Request Similar Results
                 </Link>
               </div>
 
               {/* Two Column Problem vs Solution */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs sm:text-sm">
-                <div className="p-6 rounded-xl bg-[#140b0d] border border-brand-red/20 space-y-2">
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider text-brand-red">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div className="p-6 rounded-xl bg-zinc-900/70 space-y-2">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-red">
                     The Challenge
                   </h3>
-                  <p className="text-text-secondary leading-relaxed">
+                  <p className="text-zinc-300 leading-relaxed font-normal">
                     {cs.challenge}
                   </p>
                 </div>
 
-                <div className="p-6 rounded-xl bg-card-surface border border-border-subtle space-y-2">
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider text-white">
+                <div className="p-6 rounded-xl bg-zinc-900/70 space-y-2">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
                     The Devopstrio Solution
                   </h3>
-                  <p className="text-text-secondary leading-relaxed">
+                  <p className="text-zinc-300 leading-relaxed font-normal">
                     {cs.solution}
                   </p>
                 </div>
@@ -83,19 +80,19 @@ export default function CaseStudiesPage() {
 
               {/* Verified Metrics Strip */}
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-text-muted block mb-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-3">
                   Verified Operational Results:
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {cs.results.map((res, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-card-surface border border-border-subtle text-center"
+                      className="p-5 rounded-xl bg-zinc-900/80 text-center"
                     >
-                      <p className="text-2xl sm:text-3xl font-extrabold text-brand-red">
+                      <p className="text-2xl sm:text-3xl font-bold text-brand-red">
                         {res.metric}
                       </p>
-                      <p className="text-[11px] text-text-muted mt-1">
+                      <p className="text-xs font-semibold text-zinc-300 mt-1">
                         {res.label}
                       </p>
                     </div>
@@ -105,13 +102,13 @@ export default function CaseStudiesPage() {
 
               {/* Testimonial Quote */}
               {cs.quote && (
-                <div className="p-6 rounded-xl bg-card-surface/50 border-l-2 border-brand-red space-y-2">
-                  <p className="text-xs sm:text-sm text-text-secondary italic leading-relaxed">
+                <div className="p-6 rounded-xl bg-zinc-900/60 border-l-2 border-brand-red space-y-2">
+                  <p className="text-sm text-zinc-300 italic leading-relaxed font-normal">
                     &quot;{cs.quote.text}&quot;
                   </p>
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-sm font-semibold text-white">
                     — {cs.quote.author},{" "}
-                    <span className="text-text-muted font-normal">
+                    <span className="text-zinc-400 font-normal">
                       {cs.quote.role}
                     </span>
                   </p>
@@ -125,7 +122,7 @@ export default function CaseStudiesPage() {
         <div className="text-center pt-8">
           <Link
             href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold shadow-red-glow transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold transition-all"
           >
             Schedule Consultation with Our Architects
             <ArrowRight className="w-4 h-4" />

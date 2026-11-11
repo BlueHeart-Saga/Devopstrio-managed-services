@@ -5,24 +5,21 @@ import { ShieldAlert, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const SLABlock: React.FC = () => {
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-              Contractually Guaranteed Metrics
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Transparent Service Level Agreements (SLAs)
             </h2>
-            <p className="text-sm text-text-secondary mt-2 max-w-xl">
-              We hold ourselves accountable with contractually backed financial penalties if we ever fail to meet our response or resolution time targets.
+            <p className="text-base text-zinc-400 mt-2 max-w-xl font-normal">
+              Contractually backed response and resolution targets with financial penalty guarantees.
             </p>
           </div>
 
           <Link
             href="/service-level-agreements"
-            className="self-start lg:self-auto text-xs font-bold text-brand-red hover:text-brand-red-hover flex items-center gap-1.5 transition-colors"
+            className="self-start lg:self-auto text-sm font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1.5 transition-colors"
           >
             Read Complete SLA Policy
             <ArrowRight className="w-4 h-4" />
@@ -33,41 +30,39 @@ export const SLABlock: React.FC = () => {
           {companyData.slas.map((sla, idx) => (
             <div
               key={idx}
-              className={`p-6 rounded-2xl bg-card border transition-all flex flex-col justify-between glow-hover ${
-                idx === 0
-                  ? "border-brand-red/60 shadow-red-glow/50 bg-gradient-to-b from-[#180d0e] to-card"
-                  : "border-border-subtle hover:border-brand-red/40"
+              className={`p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col justify-between group ${
+                idx === 0 ? "bg-zinc-900/60" : ""
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded ${
-                    idx === 0 ? "bg-brand-red text-white" : "bg-card-surface text-text-secondary border border-border-subtle"
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded ${
+                    idx === 0 ? "bg-brand-red text-white" : "bg-zinc-800 text-zinc-300"
                   }`}>
                     {sla.priority.split(" - ")[0]}
                   </span>
-                  <span className="text-[10px] text-text-muted">{sla.coverage}</span>
+                  <span className="text-xs text-zinc-400 font-medium">{sla.coverage}</span>
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-2">
+                <h3 className="text-lg font-semibold text-white mb-2">
                   {sla.priority.split(" - ")[1]}
                 </h3>
 
-                <p className="text-xs text-text-secondary leading-relaxed mb-6">
+                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
                   {sla.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border-subtle/70 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-text-muted">Target Response:</span>
-                  <strong className={idx === 0 ? "text-brand-red text-sm" : "text-white"}>
+              <div className="pt-4 border-t border-zinc-850 space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-zinc-400">Target Response:</span>
+                  <strong className={idx === 0 ? "text-brand-red font-semibold text-base" : "text-white font-semibold"}>
                     {sla.targetResponse}
                   </strong>
                 </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-text-muted">Target Resolution:</span>
-                  <strong className="text-white">{sla.targetResolution}</strong>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-zinc-400">Target Resolution:</span>
+                  <strong className="text-white font-semibold">{sla.targetResolution}</strong>
                 </div>
               </div>
             </div>

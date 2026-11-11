@@ -43,31 +43,28 @@ export const WhyDevopstrio: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            The Devopstrio Advantage
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Why Modern Businesses Choose Devopstrio
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
-            We bridge the gap between traditional IT helpdesks and elite cloud engineering consultancies, delivering enterprise operations at an accessible, predictable cost.
+          <p className="text-base text-zinc-400 mt-3 font-normal">
+            Enterprise operations, elite cloud engineering, and guaranteed response at predictable costs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reasons.map((r, i) => (
             <div
               key={i}
-              className="p-8 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/40 transition-all glow-hover"
+              className="p-8 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all"
             >
-              <div className="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/20 flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center mb-6">
                 {r.icon}
               </div>
-              <h3 className="text-base font-bold text-white mb-2">{r.title}</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">{r.desc}</p>
+              <h3 className="text-xl font-semibold text-white mb-2">{r.title}</h3>
+              <p className="text-sm text-zinc-400 font-normal leading-relaxed">{r.desc}</p>
             </div>
           ))}
         </div>

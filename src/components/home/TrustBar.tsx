@@ -14,22 +14,22 @@ export const TrustBar: React.FC = () => {
   ];
 
   return (
-    <section className="py-10 border-y border-border-subtle bg-[#0c0c0f]">
+    <section className="py-12 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold text-text-muted uppercase tracking-widest mb-6">
+        <p className="text-center text-sm font-semibold text-zinc-400 mb-6">
           Enterprise Technology Ecosystem & Certified Operations
         </p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-center">
           {ecosystem.map((tech) => (
             <div
               key={tech.name}
-              className="p-3 rounded-xl bg-card border border-border-subtle/70 text-center hover:border-brand-red/30 transition-colors"
+              className="p-3.5 rounded-xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-colors text-center"
             >
-              <p className="text-xs font-bold text-white tracking-wide truncate">
+              <p className="text-sm font-semibold text-white truncate">
                 {tech.name}
               </p>
-              <p className="text-[10px] text-text-muted truncate mt-0.5">
+              <p className="text-xs text-zinc-400 truncate mt-0.5 font-medium">
                 {tech.role}
               </p>
             </div>

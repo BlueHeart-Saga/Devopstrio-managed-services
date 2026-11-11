@@ -45,32 +45,32 @@ export const Header: React.FC = () => {
   return (
     <>
       {/* Top Notification / Emergency Support Banner */}
-      <div className="bg-[#050507] border-b border-border-subtle/80 text-[11px] text-text-secondary py-1.5 px-4 z-50 relative">
+      <div className="bg-black text-xs text-zinc-400 py-2 px-4 z-50 relative">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-white font-medium">
+            <span className="flex items-center gap-1.5 text-white font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Global 24/7 SRE & Helpdesk Active
+              Global 24/7 Operations Active
             </span>
-            <span className="hidden md:inline text-text-muted">|</span>
-            <span className="hidden md:inline text-text-secondary">
-              P1 Incident SLA: <strong className="text-white">&lt;15 Minutes</strong>
+            <span className="hidden md:inline text-zinc-600">|</span>
+            <span className="hidden md:inline text-zinc-400 font-medium">
+              Critical P1 Incident Response: <strong className="text-white font-semibold">&lt;15 Minutes</strong>
             </span>
           </div>
           <div className="flex items-center gap-4">
             <a 
               href={`tel:${companyData.phone}`}
-              className="flex items-center gap-1.5 text-text-secondary hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-zinc-300 hover:text-white font-medium transition-colors"
             >
-              <PhoneCall className="w-3 h-3 text-brand-red" />
+              <PhoneCall className="w-3.5 h-3.5 text-brand-red" />
               <span>{companyData.phoneDisplay}</span>
             </a>
-            <span className="text-text-muted">|</span>
+            <span className="text-zinc-600">|</span>
             <Link 
               href="/request-it-assessment"
               className="text-brand-red hover:text-brand-red-hover font-semibold transition-colors flex items-center gap-1"
             >
-              Free IT Assessment <ArrowRight className="w-3 h-3" />
+              Free Assessment <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -81,8 +81,8 @@ export const Header: React.FC = () => {
         ref={navRef}
         className={`sticky top-0 w-full z-40 transition-all duration-300 ${
           isScrolled 
-            ? "bg-[#09090b]/90 backdrop-blur-md border-b border-border-subtle shadow-xl py-3" 
-            : "bg-[#09090b] border-b border-border-subtle/50 py-4"
+            ? "bg-black/95 backdrop-blur-md shadow-2xl py-3" 
+            : "bg-black py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -106,8 +106,8 @@ export const Header: React.FC = () => {
                   className="object-contain opacity-70"
                 />
               </div>
-              <div className="pl-2 border-l border-border-subtle hidden lg:block">
-                <span className="text-[10px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-brand-red/10 text-brand-red border border-brand-red/25">
+              <div className="pl-2 hidden lg:block">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-brand-red/15 text-brand-red">
                   MSP
                 </span>
               </div>
@@ -126,14 +126,14 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
-                  className={`px-3 py-2 text-xs font-semibold rounded-md flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
                     isMegaMenuOpen 
-                      ? "text-brand-red bg-card-surface" 
-                      : "text-text-primary hover:text-brand-red hover:bg-card-surface/50"
+                      ? "text-brand-red bg-zinc-900" 
+                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
                   }`}
                 >
                   Managed Services
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMegaMenuOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMegaMenuOpen ? "rotate-180" : ""}`} />
                 </button>
               </div>
 
@@ -148,30 +148,30 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`px-3 py-2 text-xs font-semibold rounded-md flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
                     activeDropdown === "consulting"
-                      ? "text-brand-red bg-card-surface"
-                      : "text-text-primary hover:text-brand-red hover:bg-card-surface/50"
+                      ? "text-brand-red bg-zinc-900"
+                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
                   }`}
                 >
                   Consulting
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "consulting" ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "consulting" ? "rotate-180" : ""}`} />
                 </button>
 
                 {activeDropdown === "consulting" && (
-                  <div className="absolute top-full left-0 w-80 bg-[#111114] border border-border-subtle rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
                     <div className="space-y-1">
                       {consultingLinks.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
                           onClick={() => setActiveDropdown(null)}
-                          className="block p-2.5 rounded-lg hover:bg-card-surface transition-colors group"
+                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
                         >
-                          <p className="text-xs font-medium text-white group-hover:text-brand-red transition-colors">
+                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-text-secondary line-clamp-1 mt-0.5">
+                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
                             {item.description}
                           </p>
                         </Link>
@@ -192,30 +192,30 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`px-3 py-2 text-xs font-semibold rounded-md flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
                     activeDropdown === "support"
-                      ? "text-brand-red bg-card-surface"
-                      : "text-text-primary hover:text-brand-red hover:bg-card-surface/50"
+                      ? "text-brand-red bg-zinc-900"
+                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
                   }`}
                 >
                   Support
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "support" ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "support" ? "rotate-180" : ""}`} />
                 </button>
 
                 {activeDropdown === "support" && (
-                  <div className="absolute top-full left-0 w-80 bg-[#111114] border border-border-subtle rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
                     <div className="space-y-1">
                       {supportLinks.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
                           onClick={() => setActiveDropdown(null)}
-                          className="block p-2.5 rounded-lg hover:bg-card-surface transition-colors group"
+                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
                         >
-                          <p className="text-xs font-medium text-white group-hover:text-brand-red transition-colors">
+                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-text-secondary line-clamp-1 mt-0.5">
+                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
                             {item.description}
                           </p>
                         </Link>
@@ -236,30 +236,30 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`px-3 py-2 text-xs font-semibold rounded-md flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
                     activeDropdown === "industries"
-                      ? "text-brand-red bg-card-surface"
-                      : "text-text-primary hover:text-brand-red hover:bg-card-surface/50"
+                      ? "text-brand-red bg-zinc-900"
+                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
                   }`}
                 >
                   Industries
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "industries" ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "industries" ? "rotate-180" : ""}`} />
                 </button>
 
                 {activeDropdown === "industries" && (
-                  <div className="absolute top-full left-0 w-80 bg-[#111114] border border-border-subtle rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
                     <div className="space-y-1">
                       {industryLinks.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
                           onClick={() => setActiveDropdown(null)}
-                          className="block p-2.5 rounded-lg hover:bg-card-surface transition-colors group"
+                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
                         >
-                          <p className="text-xs font-medium text-white group-hover:text-brand-red transition-colors">
+                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-text-secondary line-clamp-1 mt-0.5">
+                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
                             {item.desc}
                           </p>
                         </Link>
@@ -280,30 +280,30 @@ export const Header: React.FC = () => {
               >
                 <button
                   type="button"
-                  className={`px-3 py-2 text-xs font-semibold rounded-md flex items-center gap-1 transition-colors ${
+                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
                     activeDropdown === "solutions"
-                      ? "text-brand-red bg-card-surface"
-                      : "text-text-primary hover:text-brand-red hover:bg-card-surface/50"
+                      ? "text-brand-red bg-zinc-900"
+                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
                   }`}
                 >
                   By Business Size
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "solutions" ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "solutions" ? "rotate-180" : ""}`} />
                 </button>
 
                 {activeDropdown === "solutions" && (
-                  <div className="absolute top-full left-0 w-80 bg-[#111114] border border-border-subtle rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
                     <div className="space-y-1">
                       {solutionsBySizeLinks.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
                           onClick={() => setActiveDropdown(null)}
-                          className="block p-2.5 rounded-lg hover:bg-card-surface transition-colors group"
+                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
                         >
-                          <p className="text-xs font-medium text-white group-hover:text-brand-red transition-colors">
+                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
                             {item.name}
                           </p>
-                          <p className="text-[11px] text-text-secondary line-clamp-1 mt-0.5">
+                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
                             {item.desc}
                           </p>
                         </Link>
@@ -316,31 +316,31 @@ export const Header: React.FC = () => {
               {/* Direct Links */}
               <Link
                 href="/how-we-work"
-                className="px-3 py-2 text-xs font-semibold text-text-primary hover:text-brand-red hover:bg-card-surface/50 rounded-md transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
               >
                 How We Work
               </Link>
               <Link
                 href="/service-level-agreements"
-                className="px-3 py-2 text-xs font-semibold text-text-primary hover:text-brand-red hover:bg-card-surface/50 rounded-md transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
               >
                 SLAs
               </Link>
               <Link
                 href="/case-studies"
-                className="px-3 py-2 text-xs font-semibold text-text-primary hover:text-brand-red hover:bg-card-surface/50 rounded-md transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
               >
                 Case Studies
               </Link>
               <Link
                 href="/about"
-                className="px-3 py-2 text-xs font-semibold text-text-primary hover:text-brand-red hover:bg-card-surface/50 rounded-md transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
               >
                 About
               </Link>
               <Link
                 href="/contact"
-                className="px-3 py-2 text-xs font-semibold text-text-primary hover:text-brand-red hover:bg-card-surface/50 rounded-md transition-colors"
+                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
               >
                 Contact
               </Link>
@@ -350,16 +350,16 @@ export const Header: React.FC = () => {
             <div className="hidden sm:flex items-center gap-3">
               <Link
                 href="/service-finder"
-                className="text-xs font-semibold px-3 py-2 rounded-lg text-text-secondary hover:text-white hover:bg-card-surface border border-border-subtle transition-all"
+                className="text-sm font-semibold px-4 py-2.5 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
               >
                 Service Finder
               </Link>
               <Link
                 href="/request-consultation"
-                className="text-xs font-semibold px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-red-hover text-white shadow-red-glow transition-all duration-200 flex items-center gap-1.5"
+                className="text-sm font-semibold px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white shadow-red-glow transition-all duration-200 flex items-center gap-2"
               >
                 Talk to an Expert
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 

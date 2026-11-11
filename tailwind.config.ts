@@ -11,13 +11,13 @@ const config: Config = {
     extend: {
       colors: {
         canvas: {
-          DEFAULT: "#09090B",
-          deep: "#030303",
+          DEFAULT: "#000000",
+          deep: "#000000",
         },
         card: {
-          DEFAULT: "#111114",
-          surface: "#19191E",
-          elevated: "#222228",
+          DEFAULT: "#0c0c0f",
+          surface: "#121216",
+          elevated: "#18181e",
         },
         brand: {
           red: "#E32636",
@@ -27,9 +27,9 @@ const config: Config = {
           "red-glow": "rgba(227, 38, 54, 0.15)",
         },
         border: {
-          subtle: "#29292F",
-          strong: "#3F3F46",
-          accent: "rgba(227, 38, 54, 0.35)",
+          subtle: "transparent",
+          strong: "#1c1c20",
+          accent: "rgba(227, 38, 54, 0.25)",
         },
         text: {
           primary: "#FFFFFF",

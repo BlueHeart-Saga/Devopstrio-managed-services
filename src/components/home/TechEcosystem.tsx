@@ -33,16 +33,13 @@ export const TechEcosystem: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Production-Grade Tooling
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Supported Technology Ecosystem
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
+          <p className="text-base text-zinc-400 mt-3 font-normal">
             We operate and support modern open-standard technologies and leading enterprise cloud vendor ecosystems.
           </p>
         </div>
@@ -51,16 +48,16 @@ export const TechEcosystem: React.FC = () => {
           {categories.map((cat) => (
             <div
               key={cat.category}
-              className="p-6 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/40 transition-all glow-hover"
+              className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all"
             >
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4 pb-2 border-b border-border-subtle">
+              <h3 className="text-sm font-semibold text-white mb-4">
                 {cat.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {cat.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="px-2.5 py-1 rounded-lg bg-card-surface border border-border-subtle/80 text-xs text-text-secondary hover:text-white hover:border-brand-red/30 transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-800/50 text-sm font-medium text-zinc-300 hover:text-white transition-colors"
                   >
                     {tool}
                   </span>

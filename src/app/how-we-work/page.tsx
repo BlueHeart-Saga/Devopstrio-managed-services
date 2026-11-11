@@ -66,30 +66,27 @@ export default function HowWeWorkPage() {
   ];
 
   return (
-    <div className="bg-[#09090b] min-h-screen py-16 md:py-24">
+    <div className="bg-black min-h-screen py-16 md:py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Structured Engineering Methodology
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
             How We Work
           </h1>
-          <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+          <p className="text-base text-zinc-300 leading-relaxed">
             Transitioning your technology operations should be seamless and stress-free. Our proven 7-stage framework ensures zero disruption to your daily business operations.
           </p>
         </div>
 
         {/* Steps List */}
-        <div className="space-y-8">
-          {steps.map((s, idx) => (
+        <div className="space-y-6">
+          {steps.map((s) => (
             <div
               key={s.num}
-              className="p-8 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/40 transition-all flex flex-col md:flex-row gap-6 glow-hover"
+              className="p-8 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col md:flex-row gap-6"
             >
               <div className="shrink-0">
-                <span className="text-4xl font-black text-brand-red font-mono block">
+                <span className="text-4xl font-bold text-brand-red font-mono block">
                   {s.num}
                 </span>
               </div>
@@ -97,24 +94,24 @@ export default function HowWeWorkPage() {
               <div className="space-y-4 flex-1">
                 <div>
                   <h2 className="text-xl font-bold text-white">{s.name}</h2>
-                  <p className="text-xs font-semibold text-brand-red/90 mt-0.5">{s.subtitle}</p>
+                  <p className="text-sm font-semibold text-brand-red/90 mt-0.5">{s.subtitle}</p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
                   {s.desc}
                 </p>
 
                 <div className="pt-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted block mb-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-2">
                     Key Deliverables:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {s.deliverables.map((d, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-lg bg-card-surface border border-border-subtle text-xs text-text-primary flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 rounded-lg bg-zinc-800 text-sm font-semibold text-zinc-200 flex items-center gap-2"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-brand-red" />
+                        <CheckCircle2 className="w-4 h-4 text-brand-red" />
                         {d}
                       </span>
                     ))}
@@ -126,16 +123,16 @@ export default function HowWeWorkPage() {
         </div>
 
         {/* Final CTA */}
-        <div className="p-10 rounded-2xl bg-gradient-to-r from-card to-card-surface border border-border-subtle text-center space-y-6">
-          <h3 className="text-2xl font-bold text-white">
+        <div className="p-10 rounded-2xl bg-zinc-900/40 text-center space-y-6">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white">
             Ready to Start Stage 01: Discovery?
           </h3>
-          <p className="text-xs sm:text-sm text-text-secondary max-w-xl mx-auto">
+          <p className="text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
             Schedule an introductory discovery call with a senior Devopstrio architect to evaluate your technical requirements and timeline.
           </p>
           <Link
             href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-xs font-bold shadow-red-glow transition-all"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold transition-all"
           >
             Book Discovery Session <ArrowRight className="w-4 h-4" />
           </Link>

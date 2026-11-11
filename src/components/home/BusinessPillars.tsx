@@ -64,49 +64,46 @@ export const BusinessPillars: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Our Business Model
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
-            Three Interlocking Pillars of Technology Excellence
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Three Pillars of Technology Excellence
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
-            Whether you need complete outsourced technology operations, strategic architecture consulting, or responsive round-the-clock helpdesk support, Devopstrio provides a tailored engagement model.
+          <p className="text-base text-zinc-400 mt-3 font-normal">
+            Outsourced technology operations, strategic architecture consulting, and responsive 24/7 technical support.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {pillars.map((pillar) => (
             <div
               key={pillar.id}
-              className="p-8 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/50 transition-all flex flex-col justify-between glow-hover group relative"
+              className="p-8 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/25 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {pillar.icon}
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-card-surface border border-border-subtle text-text-secondary">
+                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">
                     {pillar.badge}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-white group-hover:text-brand-red transition-colors mb-2">
+                <h3 className="text-2xl font-semibold text-white group-hover:text-brand-red transition-colors mb-2">
                   {pillar.title}
                 </h3>
-                <p className="text-xs font-medium text-brand-red/90 mb-4">
+                <p className="text-sm font-semibold text-brand-red mb-4">
                   {pillar.tagline}
                 </p>
-                <p className="text-xs text-text-secondary leading-relaxed mb-6">
+                <p className="text-sm text-zinc-400 leading-relaxed mb-6 font-normal">
                   {pillar.description}
                 </p>
 
-                <div className="space-y-2.5 pt-4 border-t border-border-subtle/70 mb-8">
+                <div className="space-y-3 pt-4 border-t border-zinc-800/80 mb-8">
                   {pillar.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-text-primary">
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-300 font-medium">
                       <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
@@ -116,7 +113,7 @@ export const BusinessPillars: React.FC = () => {
 
               <Link
                 href={pillar.ctaLink}
-                className="w-full py-3 px-4 rounded-xl bg-card-surface hover:bg-brand-red hover:text-white border border-border-subtle hover:border-transparent text-xs font-bold text-center text-white transition-all duration-200 flex items-center justify-center gap-2 group-hover:shadow-red-glow"
+                className="w-full py-3.5 px-4 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm font-semibold text-center text-white transition-all duration-200 flex items-center justify-center gap-2 group-hover:shadow-red-glow"
               >
                 {pillar.ctaText}
                 <ArrowRight className="w-4 h-4" />

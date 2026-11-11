@@ -73,17 +73,14 @@ export const IndustryGrid: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#0c0c10] border-t border-border-subtle relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Industry Focus
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Specialized Technology Operations by Industry
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
-            Industry regulations and security mandates require sector-specific engineering. Devopstrio builds and maintains compliance-aligned managed infrastructures tailored to your vertical.
+          <p className="text-base text-zinc-400 mt-3 font-normal">
+            Compliance-aligned managed infrastructures tailored to your vertical.
           </p>
         </div>
 
@@ -92,28 +89,28 @@ export const IndustryGrid: React.FC = () => {
             <Link
               key={ind.name}
               href={ind.href}
-              className="p-6 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/50 transition-all flex flex-col justify-between glow-hover group"
+              className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-red/10 border border-brand-red/20 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {ind.icon}
                   </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-card-surface border border-border-subtle text-brand-red">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-brand-red">
                     {ind.badge}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white group-hover:text-brand-red transition-colors mb-2">
+                <h3 className="text-lg font-semibold text-white group-hover:text-brand-red transition-colors mb-2">
                   {ind.name}
                 </h3>
-                <p className="text-xs text-text-secondary leading-relaxed">
+                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
                   {ind.desc}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-border-subtle/50 flex items-center justify-between text-xs font-semibold text-text-muted group-hover:text-brand-red transition-colors">
+              <div className="mt-6 pt-3 border-t border-zinc-850 flex items-center justify-between text-sm font-semibold text-zinc-400 group-hover:text-brand-red transition-colors">
                 <span>Explore Solutions</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
           ))}

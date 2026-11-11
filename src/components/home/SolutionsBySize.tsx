@@ -70,17 +70,14 @@ export const SolutionsBySize: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-[#09090b] relative">
+    <section className="py-20 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-red">
-            Tailored Engagement Models
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Managed Technology Built for Your Business Size
           </h2>
-          <p className="text-sm sm:text-base text-text-secondary mt-3">
-            Every stage of business growth has distinct operational demands. Devopstrio structures right-sized managed services that scale effortlessly with you.
+          <p className="text-base text-zinc-400 mt-3 font-normal">
+            Right-sized managed services that scale effortlessly with each stage of growth.
           </p>
         </div>
 
@@ -88,29 +85,29 @@ export const SolutionsBySize: React.FC = () => {
           {journeys.map((j) => (
             <div
               key={j.size}
-              className="p-6 rounded-2xl bg-card border border-border-subtle hover:border-brand-red/50 transition-all flex flex-col justify-between glow-hover group"
+              className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-red/10 border border-brand-red/20 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {j.icon}
                   </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-card-surface border border-border-subtle text-text-secondary">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-300">
                     {j.idealFor}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white group-hover:text-brand-red transition-colors mb-1">
+                <h3 className="text-xl font-semibold text-white group-hover:text-brand-red transition-colors mb-1">
                   {j.size}
                 </h3>
-                <p className="text-xs text-text-secondary mb-4 leading-relaxed">
+                <p className="text-sm text-zinc-400 mb-4 leading-relaxed font-normal">
                   {j.tagline}
                 </p>
 
-                <div className="space-y-2 mb-6 pt-3 border-t border-border-subtle/70">
+                <div className="space-y-3 mb-6 pt-3 border-t border-zinc-850">
                   {j.points.map((pt, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-text-primary">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-red shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-300 font-medium">
+                      <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </div>
                   ))}
@@ -119,10 +116,10 @@ export const SolutionsBySize: React.FC = () => {
 
               <Link
                 href={j.href}
-                className="w-full py-2.5 px-3 rounded-xl bg-card-surface hover:bg-brand-red hover:text-white border border-border-subtle text-xs font-bold text-center text-white transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-3 px-3 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm font-semibold text-center text-white transition-all flex items-center justify-center gap-2"
               >
                 {j.cta}
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           ))}

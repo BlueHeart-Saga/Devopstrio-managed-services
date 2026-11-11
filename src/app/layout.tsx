@@ -114,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="overflow-x-clip w-full min-h-screen relative bg-[#09090b] text-white antialiased flex flex-col selection:bg-brand-red selection:text-white">
+      <body className="overflow-x-clip w-full min-h-screen relative bg-black text-white antialiased flex flex-col selection:bg-brand-red selection:text-white">
         <Header />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
