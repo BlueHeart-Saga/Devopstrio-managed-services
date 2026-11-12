@@ -155,65 +155,53 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
           </div>
 
           {/* 3 Columns Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 flex-1">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
             {/* Col 1 */}
-            <div className="flex flex-col gap-1">
-              {itAiServices.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={onClose}
-                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
-                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
-                      {item.name}
-                    </span>
-                  </Link>
-                );
-              })}
+            <div className="flex flex-col gap-1.5">
+              {itAiServices.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={onClose}
+                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                >
+                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
+                    {item.name}
+                  </span>
+                </Link>
+              ))}
             </div>
 
             {/* Col 2 */}
-            <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-              {cloudInfraServices.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={onClose}
-                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
-                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
-                      {item.name}
-                    </span>
-                  </Link>
-                );
-              })}
+            <div className="flex flex-col gap-1.5">
+              {cloudInfraServices.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={onClose}
+                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                >
+                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
+                    {item.name}
+                  </span>
+                </Link>
+              ))}
             </div>
 
             {/* Col 3 */}
-            <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-              {securityDevOpsServices.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={onClose}
-                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
-                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
-                      {item.name}
-                    </span>
-                  </Link>
-                );
-              })}
+            <div className="flex flex-col gap-1.5">
+              {securityDevOpsServices.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={onClose}
+                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                >
+                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
+                    {item.name}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -224,25 +212,9 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
             <Link
               href="/case-studies"
               onClick={onClose}
-              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
+              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base text-zinc-300"
             >
               <span>Events</span>
-            </Link>
-            <span className="text-zinc-800">|</span>
-            <Link
-              href="/service-finder"
-              onClick={onClose}
-              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
-            >
-              <span>Service Finder</span>
-            </Link>
-            <span className="text-zinc-800">|</span>
-            <Link
-              href="/service-level-agreements"
-              onClick={onClose}
-              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
-            >
-              <span>&lt;15 Min P1 SLA</span>
             </Link>
             <span className="text-zinc-800">|</span>
             <div className="flex items-center gap-2.5">

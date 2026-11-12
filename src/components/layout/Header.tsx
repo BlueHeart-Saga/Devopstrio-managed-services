@@ -122,7 +122,6 @@ const industriesCol2 = [
 const industriesCol3 = [
   { name: "Retail & E-Commerce", href: "/case-studies", icon: ShoppingBag },
   { name: "Media & Entertainment", href: "/case-studies", icon: Film },
-  { name: "Software & Technology", href: "/case-studies", icon: Code2 },
 ];
 
 const solutionsCol1 = [
@@ -225,32 +224,16 @@ export default function Header() {
     setMobileExpandedSection((prev) => (prev === section ? null : section));
   };
 
-  // Shared Mega Dropdown Footer matching the reference screenshot
+  // Shared Mega Dropdown Footer matching the reference screenshot exactly
   const renderDropdownFooter = () => (
     <div className="col-span-full border-t border-zinc-900/60 pt-4 mt-2 flex flex-row justify-between items-center">
       <div className="flex items-center gap-4 text-base font-semibold text-zinc-300">
         <Link
           href="/case-studies"
           onClick={() => setActiveMenu(null)}
-          className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
+          className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base text-zinc-300"
         >
           <span>Events</span>
-        </Link>
-        <span className="text-zinc-800">|</span>
-        <Link
-          href="/service-finder"
-          onClick={() => setActiveMenu(null)}
-          className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
-        >
-          <span>Service Finder</span>
-        </Link>
-        <span className="text-zinc-800">|</span>
-        <Link
-          href="/service-level-agreements"
-          onClick={() => setActiveMenu(null)}
-          className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
-        >
-          <span>&lt;15 Min P1 SLA</span>
         </Link>
         <span className="text-zinc-800">|</span>
         <div className="flex items-center gap-2.5">
@@ -356,14 +339,9 @@ export default function Header() {
                 priority
               />
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
-                Devopstrio
-              </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-red/15 text-brand-red border border-brand-red/30 tracking-wider">
-                MSP
-              </span>
-            </div>
+            <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
+              Devopstrio
+            </span>
           </Link>
 
           {/* Desktop Navigation Links with Improved Text Size & Semibold Typography */}
@@ -452,71 +430,59 @@ export default function Header() {
                       </Link>
                     </div>
 
-                    {/* Right Industries List Grid (3 Columns) */}
+                    {/* Right Industries List Grid (3 Columns matching screenshot) */}
                     <div className="flex flex-col justify-between min-h-[350px] pl-2">
-                      <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
+                      <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         TARGET SECTORS
                       </span>
                       
-                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 flex-1">
+                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
                         {/* Column 1 */}
-                        <div className="flex flex-col gap-1">
-                          {industriesCol1.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {industriesCol1.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
                         {/* Column 2 */}
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {industriesCol2.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {industriesCol2.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
                         {/* Column 3 */}
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {industriesCol3.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {industriesCol3.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -589,66 +555,54 @@ export default function Header() {
 
                     {/* Right Columns */}
                     <div className="flex flex-col justify-between min-h-[350px] pl-2">
-                      <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
+                      <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         CONSULTING PRACTICES
                       </span>
                       
-                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 flex-1">
-                        <div className="flex flex-col gap-1">
-                          {consultingCol1.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
+                        <div className="flex flex-col gap-2">
+                          {consultingCol1.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {consultingCol2.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {consultingCol2.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {consultingCol3.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {consultingCol3.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -720,66 +674,54 @@ export default function Header() {
 
                     {/* Right Columns */}
                     <div className="flex flex-col justify-between min-h-[350px] pl-2">
-                      <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
+                      <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         TECHNICAL SUPPORT OPERATIONS
                       </span>
                       
-                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 flex-1">
-                        <div className="flex flex-col gap-1">
-                          {supportCol1.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
+                        <div className="flex flex-col gap-2">
+                          {supportCol1.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {supportCol2.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {supportCol2.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {supportCol3.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {supportCol3.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -851,66 +793,54 @@ export default function Header() {
 
                     {/* Right Columns */}
                     <div className="flex flex-col justify-between min-h-[350px] pl-2">
-                      <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
+                      <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         SOLUTIONS BY BUSINESS SIZE
                       </span>
                       
-                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 flex-1">
-                        <div className="flex flex-col gap-1">
-                          {solutionsCol1.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                      <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
+                        <div className="flex flex-col gap-2">
+                          {solutionsCol1.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {solutionsCol2.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {solutionsCol2.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
 
-                        <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
-                          {solutionsCol3.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setActiveMenu(null)}
-                                className="group/ind flex items-center gap-2.5 py-2 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
-                              >
-                                <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/ind:scale-110" />
-                                <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-400 transition-colors leading-snug truncate">
-                                  {item.name}
-                                </span>
-                              </Link>
-                            );
-                          })}
+                        <div className="flex flex-col gap-2">
+                          {solutionsCol3.map((item) => (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setActiveMenu(null)}
+                              className="group/ind block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
+                            >
+                              <span className="block text-base xl:text-lg font-semibold text-white group-hover/ind:text-rose-500 transition-colors leading-snug">
+                                {item.name}
+                              </span>
+                            </Link>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -924,15 +854,15 @@ export default function Header() {
 
           </nav>
 
-          {/* Right CTA Action: Rounded Pill with Rose Accent / Glow */}
+          {/* Right CTA Action: Rounded Pill with Rose Accent / Glow matching screenshot */}
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
               href="/contact"
               onMouseEnter={() => setActiveMenu(null)}
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-rose-600/70 bg-black/60 hover:bg-rose-600/20 text-white text-sm sm:text-base font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.3)] hover:shadow-[0_0_25px_rgba(244,63,94,0.55)] flex items-center gap-1.5 group whitespace-nowrap"
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-rose-900/70 hover:border-rose-500 bg-black/60 hover:bg-rose-600/15 text-white text-sm sm:text-base font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.2)] hover:shadow-[0_0_25px_rgba(244,63,94,0.45)] flex items-center gap-1.5 group whitespace-nowrap"
             >
               <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 text-rose-500" />
+              <ChevronDown size={14} className="text-rose-500 transition-transform duration-200 group-hover:translate-y-0.5" />
             </Link>
 
             {/* Mobile Menu Toggle Button */}
