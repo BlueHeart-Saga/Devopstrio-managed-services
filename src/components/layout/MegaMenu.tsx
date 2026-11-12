@@ -97,48 +97,13 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
 
   return (
     <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-      <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+      <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
         
         {/* Gloss reflection line */}
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800 to-transparent pointer-events-none" />
 
-        {/* Left Callout Box */}
-        <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-          <img
-            src="/webp/assets/wavebg/navbar/servicesdrop.webp"
-            alt="Enterprise Services"
-            className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-          <div className="relative z-10">
-            <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-              Powering Managed <br /><span className="text-red-500">Operations</span>
-            </h4>
-            <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-
-            <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-              <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
-                Deploying certified cloud-native operations, 24/7 SOC defense, and high-performance engineering worldwide.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/managed-services"
-            onClick={onClose}
-            className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors group/cta"
-          >
-            <span>EXPLORE ALL SERVICES</span>
-            <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-              &rarr;
-            </span>
-          </Link>
-        </div>
-
-        {/* Right Content Area: 3 Columns of Services */}
-        <div className="flex flex-col justify-between min-h-[350px] pl-2">
+        {/* Left Content Area: 3 Columns of Services */}
+        <div className="flex flex-col justify-between min-h-[350px] pr-2">
           {/* Header */}
           <div className="pb-2.5 mb-2 border-b border-zinc-800/80 flex items-center justify-between">
             <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase font-sans">
@@ -204,6 +169,41 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Right Callout Box (Services Interactive Graphic) */}
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+          <img
+            src="/webp/assets/wavebg/navbar/servicesdrop.webp"
+            alt="Enterprise Services"
+            className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
+
+          <div className="relative z-10">
+            <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+              Powering Managed <br /><span className="text-red-500">Operations</span>
+            </h4>
+            <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
+
+            <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+              <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                Deploying certified cloud-native operations, 24/7 SOC defense, and high-performance engineering worldwide.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/managed-services"
+            onClick={onClose}
+            className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors group/cta"
+          >
+            <span>EXPLORE ALL SERVICES</span>
+            <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+              &rarr;
+            </span>
+          </Link>
         </div>
 
         {/* Mega Menu Footer (Matching Reference Screenshot) */}

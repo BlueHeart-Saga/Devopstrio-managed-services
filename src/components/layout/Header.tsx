@@ -390,48 +390,13 @@ export default function Header() {
 
               {activeMenu === "industries" && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
                     
                     {/* Top gloss reflection line */}
                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-900 to-transparent pointer-events-none" />
 
-                    {/* Left Callout Box (Industries Interactive Graphic) */}
-                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-                      <img
-                        src="/webp/assets/wavebg/navbar/industriesdrop.webp"
-                        alt="Compliance First"
-                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-                      <div className="relative z-10">
-                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-                          Compliance <span className="text-red-500">First</span> <br />Solutions
-                        </h4>
-                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-                        
-                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
-                            Deploying regulatory-safe software runtimes and enterprise digital platforms across international sectors.
-                          </p>
-                        </div>
-                      </div>
-
-                      <Link
-                        href="/case-studies"
-                        onClick={() => setActiveMenu(null)}
-                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
-                      >
-                        <span>EXPLORE ALL DOMAINS</span>
-                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-                          &rarr;
-                        </span>
-                      </Link>
-                    </div>
-
-                    {/* Right Industries List Grid (3 Columns matching screenshot) */}
-                    <div className="flex flex-col justify-between min-h-[350px] pl-2">
+                    {/* Left Industries List Grid (3 Columns) */}
+                    <div className="flex flex-col justify-between min-h-[350px] pr-2">
                       <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         TARGET SECTORS
                       </span>
@@ -487,6 +452,41 @@ export default function Header() {
                       </div>
                     </div>
 
+                    {/* Right Callout Box (Industries Interactive Graphic) */}
+                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+                      <img
+                        src="/webp/assets/wavebg/navbar/industriesdrop.webp"
+                        alt="Compliance First"
+                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
+
+                      <div className="relative z-10">
+                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+                          Compliance <span className="text-red-500">First</span> <br />Solutions
+                        </h4>
+                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
+                        
+                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                            Deploying regulatory-safe software runtimes and enterprise digital platforms across international sectors.
+                          </p>
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/case-studies"
+                        onClick={() => setActiveMenu(null)}
+                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
+                      >
+                        <span>EXPLORE ALL DOMAINS</span>
+                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
+
                     {/* Shared Dropdown Footer */}
                     {renderDropdownFooter()}
 
@@ -515,46 +515,11 @@ export default function Header() {
 
               {activeMenu === "consulting" && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-900 to-transparent pointer-events-none" />
 
-                    {/* Left Callout Card */}
-                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-                      <img
-                        src="/webp/assets/wavebg/navbar/insightsdrop.webp"
-                        alt="Enterprise Advisory"
-                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-                      <div className="relative z-10">
-                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-                          Strategic <span className="text-red-500">Advisory</span> <br />Services
-                        </h4>
-                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-                        
-                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
-                            Multi-cloud architecture, DevOps modernization roadmaps, and cybersecurity risk governance.
-                          </p>
-                        </div>
-                      </div>
-
-                      <Link
-                        href="/request-consultation"
-                        onClick={() => setActiveMenu(null)}
-                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
-                      >
-                        <span>EXPLORE ALL ADVISORY</span>
-                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-                          &rarr;
-                        </span>
-                      </Link>
-                    </div>
-
-                    {/* Right Columns */}
-                    <div className="flex flex-col justify-between min-h-[350px] pl-2">
+                    {/* Left Columns (Consulting Practices) */}
+                    <div className="flex flex-col justify-between min-h-[350px] pr-2">
                       <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         CONSULTING PRACTICES
                       </span>
@@ -607,6 +572,41 @@ export default function Header() {
                       </div>
                     </div>
 
+                    {/* Right Callout Card (Advisory Interactive Graphic) */}
+                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+                      <img
+                        src="/webp/assets/wavebg/navbar/insightsdrop.webp"
+                        alt="Enterprise Advisory"
+                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
+
+                      <div className="relative z-10">
+                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+                          Strategic <span className="text-red-500">Advisory</span> <br />Services
+                        </h4>
+                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
+                        
+                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                            Multi-cloud architecture, DevOps modernization roadmaps, and cybersecurity risk governance.
+                          </p>
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/request-consultation"
+                        onClick={() => setActiveMenu(null)}
+                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
+                      >
+                        <span>EXPLORE ALL ADVISORY</span>
+                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
+
                     {renderDropdownFooter()}
 
                   </div>
@@ -634,46 +634,11 @@ export default function Header() {
 
               {activeMenu === "support" && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-900 to-transparent pointer-events-none" />
 
-                    {/* Left Callout Card */}
-                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-                      <img
-                        src="/webp/assets/wavebg/navbar/aboutdrop.webp"
-                        alt="Mission Critical Support"
-                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-                      <div className="relative z-10">
-                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-                          Mission Critical <br /><span className="text-red-500">Support</span> Tiers
-                        </h4>
-                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-                        
-                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
-                            Round-the-clock proactive monitoring, sub-15 minute P1 emergency response, and global desk triage.
-                          </p>
-                        </div>
-                      </div>
-
-                      <Link
-                        href="/managed-services/it-support-services"
-                        onClick={() => setActiveMenu(null)}
-                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
-                      >
-                        <span>EXPLORE ALL TIERS</span>
-                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-                          &rarr;
-                        </span>
-                      </Link>
-                    </div>
-
-                    {/* Right Columns */}
-                    <div className="flex flex-col justify-between min-h-[350px] pl-2">
+                    {/* Left Columns (Support Operations) */}
+                    <div className="flex flex-col justify-between min-h-[350px] pr-2">
                       <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         TECHNICAL SUPPORT OPERATIONS
                       </span>
@@ -726,6 +691,41 @@ export default function Header() {
                       </div>
                     </div>
 
+                    {/* Right Callout Card (Support Tiers Interactive Graphic) */}
+                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+                      <img
+                        src="/webp/assets/wavebg/navbar/aboutdrop.webp"
+                        alt="Mission Critical Support"
+                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
+
+                      <div className="relative z-10">
+                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+                          Mission Critical <br /><span className="text-red-500">Support</span> Tiers
+                        </h4>
+                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
+                        
+                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                            Round-the-clock proactive monitoring, sub-15 minute P1 emergency response, and global desk triage.
+                          </p>
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/managed-services/it-support-services"
+                        onClick={() => setActiveMenu(null)}
+                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
+                      >
+                        <span>EXPLORE ALL TIERS</span>
+                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
+
                     {renderDropdownFooter()}
 
                   </div>
@@ -753,46 +753,11 @@ export default function Header() {
 
               {activeMenu === "solutions" && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+                  <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
                     <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-900 to-transparent pointer-events-none" />
 
-                    {/* Left Callout Card */}
-                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-                      <img
-                        src="/webp/assets/wavebg/navbar/ecosystemdrop.webp"
-                        alt="Scale Solutions"
-                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-                      <div className="relative z-10">
-                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-                          Tailored for <br /><span className="text-red-500">Your</span> Scale
-                        </h4>
-                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-                        
-                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
-                            Right-sized technology management blueprints engineered for every stage of corporate growth.
-                          </p>
-                        </div>
-                      </div>
-
-                      <Link
-                        href="/service-finder"
-                        onClick={() => setActiveMenu(null)}
-                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
-                      >
-                        <span>EXPLORE ALL SOLUTIONS</span>
-                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-                          &rarr;
-                        </span>
-                      </Link>
-                    </div>
-
-                    {/* Right Columns */}
-                    <div className="flex flex-col justify-between min-h-[350px] pl-2">
+                    {/* Left Columns */}
+                    <div className="flex flex-col justify-between min-h-[350px] pr-2">
                       <span className="text-lg font-bold tracking-wider text-rose-500 uppercase block mb-4 font-sans">
                         SOLUTIONS BY BUSINESS SIZE
                       </span>
@@ -843,6 +808,41 @@ export default function Header() {
                           ))}
                         </div>
                       </div>
+                    </div>
+
+                    {/* Right Callout Card */}
+                    <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+                      <img
+                        src="/webp/assets/wavebg/navbar/ecosystemdrop.webp"
+                        alt="Scale Solutions"
+                        className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
+
+                      <div className="relative z-10">
+                        <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+                          Tailored for <br /><span className="text-red-500">Your</span> Scale
+                        </h4>
+                        <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
+                        
+                        <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+                          <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                            Right-sized technology management blueprints engineered for every stage of corporate growth.
+                          </p>
+                        </div>
+                      </div>
+
+                      <Link
+                        href="/service-finder"
+                        onClick={() => setActiveMenu(null)}
+                        className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors mt-6 group/cta"
+                      >
+                        <span>EXPLORE ALL SOLUTIONS</span>
+                        <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+                          &rarr;
+                        </span>
+                      </Link>
                     </div>
 
                     {renderDropdownFooter()}
