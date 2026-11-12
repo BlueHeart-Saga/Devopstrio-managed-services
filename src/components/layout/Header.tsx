@@ -922,37 +922,12 @@ export default function Header() {
               )}
             </div>
 
-            {/* Direct Links with Prominent Semibold Typography */}
-            <Link
-              href="/how-we-work"
-              onMouseEnter={() => setActiveMenu(null)}
-              className="px-2.5 xl:px-3 py-1.5 text-base xl:text-[17px] 2xl:text-[18px] font-semibold text-white hover:text-rose-500 transition-colors"
-            >
-              How We Work
-            </Link>
-
-            <Link
-              href="/service-level-agreements"
-              onMouseEnter={() => setActiveMenu(null)}
-              className="px-2.5 xl:px-3 py-1.5 text-base xl:text-[17px] 2xl:text-[18px] font-semibold text-white hover:text-rose-500 transition-colors"
-            >
-              SLAs
-            </Link>
-
-            <Link
-              href="/about"
-              onMouseEnter={() => setActiveMenu(null)}
-              className="px-2.5 xl:px-3 py-1.5 text-base xl:text-[17px] 2xl:text-[18px] font-semibold text-white hover:text-rose-500 transition-colors"
-            >
-              About
-            </Link>
-
           </nav>
 
           {/* Right CTA Action: Rounded Pill with Rose Accent / Glow */}
           <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/request-consultation"
+              href="/contact"
               onMouseEnter={() => setActiveMenu(null)}
               className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-rose-600/70 bg-black/60 hover:bg-rose-600/20 text-white text-sm sm:text-base font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(244,63,94,0.3)] hover:shadow-[0_0_25px_rgba(244,63,94,0.55)] flex items-center gap-1.5 group whitespace-nowrap"
             >

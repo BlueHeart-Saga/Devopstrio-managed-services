@@ -47,10 +47,10 @@ export const HeroSection: React.FC = () => {
             </Link>
 
             <Link
-              href="/request-consultation"
+              href="/contact"
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2"
             >
-              Talk to an Expert
+              Contact Us
               <ChevronRight className="w-4 h-4 text-zinc-400" />
             </Link>
 
