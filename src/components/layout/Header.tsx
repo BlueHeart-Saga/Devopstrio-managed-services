@@ -310,17 +310,17 @@ export default function Header() {
       {/* Floating Capsule Header */}
       <div
         ref={navRef}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 sm:px-4 py-2 sm:py-3.5 pointer-events-none"
+        className="fixed inset-x-0 top-3 sm:top-5 lg:top-6 z-50 flex justify-center px-2.5 sm:px-4 pointer-events-none"
       >
         <header
           className={`w-full max-w-7xl relative rounded-full border transition-all duration-300 ${
             isVisible
               ? "translate-y-0 opacity-100 pointer-events-auto"
-              : "-translate-y-24 opacity-0 pointer-events-none"
+              : "-translate-y-36 opacity-0 pointer-events-none"
           } ${
             scrolled
               ? "border-zinc-800 bg-[#070709]/95 backdrop-blur-xl shadow-[0_20px_45px_rgba(0,0,0,0.75)] py-2.5 sm:py-3 px-4 sm:px-8"
-              : "border-zinc-800/60 bg-[#070709]/80 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.5)] py-2.5 sm:py-3.5 px-4 sm:px-8"
+              : "border-zinc-800/60 bg-[#070709]/75 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.5)] py-2.5 sm:py-3.5 px-4 sm:px-8"
           } text-white flex items-center justify-between`}
         >
           {/* Logo near brand name write Devopstrio and use this logo image and brand name */}
@@ -880,7 +880,7 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-[64px] sm:top-[74px] z-40 bg-[#070709]/98 backdrop-blur-2xl flex flex-col p-5 sm:p-7 border-t border-zinc-800 pointer-events-auto animate-fadeIn overflow-y-auto">
+        <div className="lg:hidden fixed inset-0 top-[72px] sm:top-[84px] z-40 bg-[#070709]/98 backdrop-blur-2xl flex flex-col p-5 sm:p-7 border-t border-zinc-800 pointer-events-auto animate-fadeIn overflow-y-auto">
           <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-10">
             
             {/* Quick Action Tiles */}
