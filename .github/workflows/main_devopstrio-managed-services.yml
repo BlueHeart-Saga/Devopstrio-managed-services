@@ -69,17 +69,40 @@ jobs:
               print('Restart trigger result:', e)
           "
 
-      - name: Wait and verify live site
+      - name: Fetch Azure App Service Docker Logs
+        if: always()
+        env:
+          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
         run: |
-          echo "Waiting for Azure Web App container to warm up..."
-          for i in {1..12}; do
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://msp.devopstrio.co.uk || echo "000")
-            echo "Attempt $i: HTTP $STATUS"
-            if [ "$STATUS" = "200" ]; then
-              echo "App is healthy and responding with 200 OK!"
-              curl -s -I https://msp.devopstrio.co.uk | head -n 10
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "App did not return 200 within 120s"
+          python3 -c "
+          import xml.etree.ElementTree as ET, urllib.request, base64, json, os
+          xml_str = os.environ.get('PROFILE', '')
+          if not xml_str:
+              print('No publish profile secret found')
+              exit(0)
+          root = ET.fromstring(xml_str)
+          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
+          user = prof.attrib['userName']
+          pwd = prof.attrib['userPWD']
+          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
+          
+          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/vfs/LogFiles/'
+          req = urllib.request.Request(url)
+          req.add_header('Authorization', f'Basic {auth}')
+          try:
+              with urllib.request.urlopen(req) as r:
+                  files = json.loads(r.read())
+                  docker_logs = [f for f in files if 'docker' in f['name'].lower()]
+                  print('Docker log files:', [f['name'] for f in docker_logs])
+                  if docker_logs:
+                      latest = sorted(docker_logs, key=lambda x: x['mtime'])[-1]
+                      print('Reading latest log:', latest['name'])
+                      log_req = urllib.request.Request(latest['href'])
+                      log_req.add_header('Authorization', f'Basic {auth}')
+                      with urllib.request.urlopen(log_req) as lr:
+                          content = lr.read().decode('utf-8', errors='ignore')
+                          print('--- DOCKER LOG TAIL (LAST 60 LINES) ---')
+                          print('\n'.join(content.splitlines()[-60:]))
+          except Exception as e:
+              print('Error fetching logs:', e)
+          "
