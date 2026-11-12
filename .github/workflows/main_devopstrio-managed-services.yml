@@ -49,7 +49,7 @@ jobs:
           PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
         run: |
           python3 -c "
-          import xml.etree.ElementTree as ET, urllib.request, base64, os
+          import xml.etree.ElementTree as ET, urllib.request, base64, os, time
           xml_str = os.environ.get('PROFILE', '')
           if not xml_str:
               print('No publish profile secret found')
@@ -58,13 +58,14 @@ jobs:
           prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
           user = prof.attrib['userName']
           pwd = prof.attrib['userPWD']
-          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/restart'
-          req = urllib.request.Request(url, data=b'', method='POST')
+          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/vfs/site/config/restartTrigger.txt'
+          req = urllib.request.Request(url, data=str(time.time()).encode(), method='PUT')
           auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
           req.add_header('Authorization', f'Basic {auth}')
+          req.add_header('If-Match', '*')
           try:
               with urllib.request.urlopen(req, timeout=30) as r:
-                  print('Kudu App restart triggered successfully, status:', r.status)
+                  print('Kudu restart trigger updated successfully, status:', r.status)
           except Exception as e:
               print('Restart trigger result:', e)
           "
