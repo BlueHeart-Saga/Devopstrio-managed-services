@@ -49,7 +49,7 @@ jobs:
           PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
         run: |
           python3 -c "
-          import xml.etree.ElementTree as ET, urllib.request, base64, os, time
+          import xml.etree.ElementTree as ET, urllib.request, base64, json, os, time
           xml_str = os.environ.get('PROFILE', '')
           if not xml_str:
               print('No publish profile secret found')
@@ -80,14 +80,46 @@ jobs:
           except Exception as e:
               print('Error checking server.js:', e)
 
-          # True Linux container restart endpoint
+          # True Linux container restart via killing existing node process
           try:
-              req_restart = urllib.request.Request(f'{base_kudu}/api/restart', data=b'', method='POST')
-              req_restart.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_restart, timeout=30) as r:
-                  print('Kudu POST /api/restart status:', r.status)
+              req_proc = urllib.request.Request(f'{base_kudu}/api/processes')
+              req_proc.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_proc, timeout=15) as r:
+                  procs = json.loads(r.read())
+                  print('Active processes:', [(p.get('id'), p.get('name')) for p in procs])
+                  for p in procs:
+                      p_name = p.get('name', '').lower()
+                      p_id = p.get('id')
+                      if 'node' in p_name or 'next' in p_name:
+                          try:
+                              del_req = urllib.request.Request(f'{base_kudu}/api/processes/{p_id}', method='DELETE')
+                              del_req.add_header('Authorization', f'Basic {auth}')
+                              with urllib.request.urlopen(del_req, timeout=15) as dr:
+                                  print(f'Killed process {p_id} ({p_name}):', dr.status)
+                          except Exception as ke:
+                              print(f'Error killing {p_id}:', ke)
           except Exception as e:
-              print('Error invoking /api/restart:', e)
+              print('Error querying processes:', e)
+
+          try:
+              del_zero = urllib.request.Request(f'{base_kudu}/api/processes/0', method='DELETE')
+              del_zero.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(del_zero, timeout=15) as dz:
+                  print('Killed process 0:', dz.status)
+          except Exception as e:
+              print('Error killing process 0:', e)
+
+          print('Waiting 20 seconds for container restart and warm-up...')
+          time.sleep(20)
+
+          try:
+              probe_url = f'https://devopstrio-managed-services-a7gtcxf0ameneneb.southindia-01.azurewebsites.net/?warmup={time.time()}'
+              req_site = urllib.request.Request(probe_url)
+              with urllib.request.urlopen(req_site, timeout=30) as sr:
+                  html = sr.read().decode('utf-8', errors='ignore')
+                  print('Direct site status:', sr.status, 'Length:', len(html), 'Has tech-logos:', 'tech-logos' in html, 'Has animate-marquee:', 'animate-marquee' in html)
+          except Exception as se:
+              print('Direct site probe result:', se)
           "
 
       - name: Fetch Azure App Service Docker Logs
