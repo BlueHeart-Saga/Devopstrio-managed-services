@@ -28,7 +28,9 @@ jobs:
         run: npm ci
 
       - name: Build Next.js application
-        run: npm run build
+        run: |
+          npm run build
+          echo "Generated BUILD_ID is $(cat .next/BUILD_ID)"
 
       - name: Prepare deployment package
         run: |
@@ -39,7 +41,6 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'devopstrio-managed-services'
-          slot-name: 'Production'
           package: deploy.zip
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
 
@@ -57,16 +58,36 @@ jobs:
           prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
           user = prof.attrib['userName']
           pwd = prof.attrib['userPWD']
-          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/vfs/site/config/restartTrigger.txt'
-          req = urllib.request.Request(url, data=str(time.time()).encode(), method='PUT')
           auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
-          req.add_header('Authorization', f'Basic {auth}')
-          req.add_header('If-Match', '*')
+
+          base_kudu = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net'
+
+          # Check BUILD_ID on site/wwwroot
           try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  print('Kudu restart trigger updated successfully, status:', r.status)
+              req_build = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/.next/BUILD_ID')
+              req_build.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_build, timeout=15) as r:
+                  print('Azure site/wwwroot/.next/BUILD_ID:', r.read().decode().strip())
           except Exception as e:
-              print('Restart trigger result:', e)
+              print('Error reading Azure BUILD_ID:', e)
+
+          # Check server.js exists
+          try:
+              req_srv = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/server.js')
+              req_srv.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_srv, timeout=15) as r:
+                  print('Azure site/wwwroot/server.js status:', r.status)
+          except Exception as e:
+              print('Error checking server.js:', e)
+
+          # True Linux container restart endpoint
+          try:
+              req_restart = urllib.request.Request(f'{base_kudu}/api/restart', data=b'', method='POST')
+              req_restart.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_restart, timeout=30) as r:
+                  print('Kudu POST /api/restart status:', r.status)
+          except Exception as e:
+              print('Error invoking /api/restart:', e)
           "
 
       - name: Fetch Azure App Service Docker Logs
