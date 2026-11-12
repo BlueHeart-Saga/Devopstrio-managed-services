@@ -55,7 +55,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#030303] text-zinc-400 pt-24 sm:pt-28 pb-8 relative font-sans mt-24 sm:mt-32 overflow-hidden">
+    <footer className="w-full bg-[#030303] text-zinc-300 pt-24 sm:pt-28 pb-8 relative font-sans mt-24 sm:mt-32 overflow-hidden">
       {/* Premium Dual-Line Top Glow Border */}
       <div className="absolute top-0 inset-x-0 flex flex-col items-center z-10 pointer-events-none">
         <div className="relative w-full flex justify-center opacity-90">
@@ -81,7 +81,7 @@ export default function Footer() {
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight leading-tight">
               Stay Ahead with Proactive IT & Cloud Intelligence
             </h3>
-            <p className="text-zinc-400 text-xs sm:text-sm font-normal max-w-lg mx-auto md:mx-0 leading-relaxed">
+            <p className="text-zinc-300 text-xs sm:text-sm font-semibold max-w-lg mx-auto md:mx-0 leading-relaxed">
               Receive weekly executive briefings on multi-cloud resilience, cybersecurity zero-day threats, and FinOps benchmarks.
             </p>
           </div>
@@ -99,7 +99,7 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your corporate work email"
-                  className="flex-grow bg-transparent px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white focus:outline-none placeholder:text-zinc-500 min-w-0"
+                  className="flex-grow bg-transparent px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white focus:outline-none placeholder:text-zinc-400 min-w-0"
                 />
                 <button
                   type="submit"
@@ -139,7 +139,7 @@ export default function Footer() {
                 <span className="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-none">
                   Devopstrio
                 </span>
-                <span className="text-xs font-semibold text-zinc-400 self-start -mt-0.5" title="Registered Trademark">
+                <span className="text-xs font-semibold text-zinc-300 self-start -mt-0.5" title="Registered Trademark">
                   ®
                 </span>
               </div>
@@ -234,7 +234,7 @@ export default function Footer() {
                 Follow-the-Sun Operations Centers
               </h5>
             </div>
-            <p className="text-xs text-zinc-400 max-w-md">
+            <p className="text-xs text-zinc-300 max-w-md">
               Engineers stationed across the UK, USA, and India to guarantee under 15-minute response times worldwide.
             </p>
           </div>
@@ -260,7 +260,7 @@ export default function Footer() {
                   <p className="text-[11px] font-semibold text-brand-red mb-1">
                     {office.role}
                   </p>
-                  <p className="text-xs text-zinc-400 leading-snug line-clamp-2">
+                  <p className="text-xs text-zinc-300 leading-snug line-clamp-2">
                     {office.address}
                   </p>
                 </div>
@@ -268,7 +268,7 @@ export default function Footer() {
                   href={office.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors mt-3"
+                  className="inline-flex items-center gap-1 text-[11px] text-zinc-300 hover:text-white transition-colors mt-3"
                 >
                   <span>View Map</span>
                   <ArrowUpRight className="w-3 h-3 text-brand-red" />
@@ -279,7 +279,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Legal, Socials, & Copyright Strip */}
-        <div className="border-t border-zinc-900 pt-8 mt-2 flex flex-col md:flex-row items-center justify-between gap-6 w-full text-xs text-zinc-500">
+        <div className="border-t border-zinc-900 pt-8 mt-2 flex flex-col md:flex-row items-center justify-between gap-6 w-full text-xs text-zinc-400">
           
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-2 font-medium">
@@ -302,7 +302,7 @@ export default function Footer() {
               href={companyData.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
+              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-300 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
               title="LinkedIn"
             >
               <LinkedInIcon className="w-4 h-4" />
@@ -311,7 +311,7 @@ export default function Footer() {
               href="https://www.facebook.com/profile.php?id=61579126233218"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
+              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-300 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
               title="Facebook"
             >
               <FacebookIcon className="w-4 h-4" />
@@ -320,7 +320,7 @@ export default function Footer() {
               href="https://www.instagram.com/devopstrio_offcl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
+              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-300 hover:text-white hover:border-brand-red/50 hover:shadow-[0_0_15px_rgba(227,38,54,0.3)] transition-all duration-300"
               title="Instagram"
             >
               <InstagramIcon className="w-4 h-4" />
@@ -329,7 +329,7 @@ export default function Footer() {
               href={companyData.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all duration-300"
+              className="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-950 flex items-center justify-center text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all duration-300"
               title="WhatsApp"
             >
               <WhatsappIcon className="w-4 h-4" />
@@ -340,7 +340,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="text-center pt-6 mt-4 border-t border-zinc-900/60">
-          <p className="text-xs text-zinc-500 font-medium">
+          <p className="text-xs text-zinc-400 font-medium">
             Copyright © {new Date().getFullYear()} {companyData.legalName}. All rights reserved. Registered in England & Wales (No. 14782390).
           </p>
           <p className="text-[11px] text-zinc-600 mt-1">

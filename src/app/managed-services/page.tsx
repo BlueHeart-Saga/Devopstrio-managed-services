@@ -31,7 +31,7 @@ export default function ManagedServicesHubPage() {
           <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
             Complete Managed Services Portfolio
           </h1>
-          <p className="text-base text-zinc-400 leading-relaxed font-normal">
+          <p className="text-base text-zinc-300 leading-relaxed font-semibold">
             Comprehensive suite of managed technology operations designed to keep your business secure, resilient, and optimized for scale.
           </p>
 
@@ -66,7 +66,7 @@ export default function ManagedServicesHubPage() {
                     <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                     {cat.name}
                   </h2>
-                  <p className="text-sm text-zinc-400 mt-1 font-normal">{cat.tagline}</p>
+                  <p className="text-sm text-zinc-300 mt-1 font-semibold">{cat.tagline}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -92,7 +92,7 @@ export default function ManagedServicesHubPage() {
                           {service.title}
                         </h3>
 
-                        <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6 line-clamp-2">
+                        <p className="text-sm text-zinc-300 font-semibold leading-relaxed mb-6 line-clamp-2">
                           {service.shortDescription}
                         </p>
                       </div>

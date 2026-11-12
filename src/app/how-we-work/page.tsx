@@ -97,12 +97,12 @@ export default function HowWeWorkPage() {
                   <p className="text-sm font-semibold text-brand-red/90 mt-0.5">{s.subtitle}</p>
                 </div>
 
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
                   {s.desc}
                 </p>
 
                 <div className="pt-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block mb-2">
                     Key Deliverables:
                   </span>
                   <div className="flex flex-wrap gap-2">

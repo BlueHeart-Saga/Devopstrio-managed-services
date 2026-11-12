@@ -76,7 +76,7 @@ export const SolutionsBySize: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Managed Technology Built for Your Business Size
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Right-sized managed services that scale effortlessly with each stage of growth.
           </p>
         </div>
@@ -92,22 +92,22 @@ export const SolutionsBySize: React.FC = () => {
                   <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {j.icon}
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-300">
+                  <span className="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-200">
                     {j.idealFor}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-semibold text-white group-hover:text-brand-red transition-colors mb-1">
+                <h3 className="text-xl font-bold text-white group-hover:text-brand-red transition-colors mb-1">
                   {j.size}
                 </h3>
-                <p className="text-sm text-zinc-400 mb-4 leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-zinc-300 mb-4 leading-relaxed font-semibold">
                   {j.tagline}
                 </p>
 
                 <div className="space-y-3 mb-6 pt-3 border-t border-zinc-850">
                   {j.points.map((pt, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-300 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-200 font-semibold">
+                      <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-1" />
                       <span>{pt}</span>
                     </div>
                   ))}
@@ -116,7 +116,7 @@ export const SolutionsBySize: React.FC = () => {
 
               <Link
                 href={j.href}
-                className="w-full py-3 px-3 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm font-semibold text-center text-white transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 px-3 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm sm:text-base font-semibold text-center text-white transition-all flex items-center justify-center gap-2"
               >
                 {j.cta}
                 <ArrowRight className="w-4 h-4" />

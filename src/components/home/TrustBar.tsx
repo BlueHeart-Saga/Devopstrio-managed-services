@@ -65,7 +65,7 @@ export const TrustBar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Label */}
         <div className="text-center mb-6 sm:mb-8">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
+          <p className="text-sm font-bold uppercase tracking-wider text-zinc-300">
             Enterprise Technology Ecosystem & Certified Operations
           </p>
         </div>
@@ -90,10 +90,10 @@ export const TrustBar: React.FC = () => {
                 </div>
               </div>
               <div className="w-full pt-2 border-t border-white/[0.04]">
-                <p className="text-xs sm:text-sm font-semibold text-white truncate w-full group-hover:text-zinc-100 transition-colors">
+                <p className="text-sm font-bold text-white truncate w-full group-hover:text-zinc-100 transition-colors">
                   {tech.name}
                 </p>
-                <p className="text-[11px] text-zinc-400 truncate w-full mt-0.5 font-medium">
+                <p className="text-xs font-semibold text-zinc-300 truncate w-full mt-1">
                   {tech.role}
                 </p>
               </div>
@@ -103,7 +103,7 @@ export const TrustBar: React.FC = () => {
 
         {/* Extended Ecosystem Infinite Logo Marquee */}
         <div className="mt-8 pt-6 border-t border-white/[0.06]">
-          <p className="text-center text-[11px] font-medium tracking-wide uppercase text-zinc-400 mb-4">
+          <p className="text-center text-xs sm:text-sm font-bold tracking-wider uppercase text-zinc-300 mb-4">
             Operational Stack, Cloud Governance & Security Partners
           </p>
           <div className="relative w-full overflow-hidden">
@@ -116,7 +116,7 @@ export const TrustBar: React.FC = () => {
               {extendedEcosystem.concat(extendedEcosystem).map((item, idx) => (
                 <div
                   key={`${item.name}-${idx}`}
-                  className="flex items-center gap-2.5 shrink-0 opacity-70 hover:opacity-100 transition-opacity duration-200 cursor-default"
+                  className="flex items-center gap-2.5 shrink-0 opacity-80 hover:opacity-100 transition-opacity duration-200 cursor-default"
                 >
                   <div className="h-6 sm:h-7 flex items-center justify-center">
                     <Image
@@ -128,7 +128,7 @@ export const TrustBar: React.FC = () => {
                       unoptimized
                     />
                   </div>
-                  <span className="text-xs font-medium text-zinc-400 whitespace-nowrap">
+                  <span className="text-sm font-semibold text-zinc-200 whitespace-nowrap">
                     {item.name}
                   </span>
                 </div>

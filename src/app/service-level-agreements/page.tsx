@@ -40,22 +40,22 @@ export default function SLAPage() {
                 }`}>
                   {sla.priority}
                 </span>
-                <span className="text-sm font-semibold text-zinc-400">{sla.coverage}</span>
+                <span className="text-sm font-semibold text-zinc-300">{sla.coverage}</span>
               </div>
 
-              <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+              <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
                 {sla.description}
               </p>
 
               <div className="p-5 rounded-xl bg-zinc-900/60 grid grid-cols-2 gap-4">
                 <div>
-                  <span className="text-xs font-semibold text-zinc-400 block mb-1">Target Response Time:</span>
+                  <span className="text-xs font-semibold text-zinc-300 block mb-1">Target Response Time:</span>
                   <strong className={`text-base font-bold ${idx === 0 ? "text-brand-red" : "text-white"}`}>
                     {sla.targetResponse}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-zinc-400 block mb-1">Target Resolution Time:</span>
+                  <span className="text-xs font-semibold text-zinc-300 block mb-1">Target Resolution Time:</span>
                   <strong className="text-base font-bold text-white">
                     {sla.targetResolution}
                   </strong>
@@ -78,7 +78,7 @@ export default function SLAPage() {
             </div>
           </div>
 
-          <p className="text-base text-zinc-300 font-normal leading-relaxed">
+          <p className="text-base text-zinc-300 font-semibold leading-relaxed">
             For critical production systems covered under our Enterprise SRE and Managed Cloud tiers, Devopstrio commits to an uptime availability target of 99.99% across any calendar month (excluding scheduled maintenance communicated at least 5 business days in advance).
           </p>
 

@@ -49,7 +49,7 @@ export const WhyDevopstrio: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Why Modern Businesses Choose Devopstrio
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Enterprise operations, elite cloud engineering, and guaranteed response at predictable costs.
           </p>
         </div>
@@ -63,8 +63,8 @@ export const WhyDevopstrio: React.FC = () => {
               <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center mb-6">
                 {r.icon}
               </div>
-              <h3 className="text-xl font-semibold text-white mb-2">{r.title}</h3>
-              <p className="text-sm text-zinc-400 font-normal leading-relaxed">{r.desc}</p>
+              <h3 className="text-xl font-bold text-white mb-2">{r.title}</h3>
+              <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed">{r.desc}</p>
             </div>
           ))}
         </div>

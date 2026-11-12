@@ -39,7 +39,7 @@ export const TechEcosystem: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Supported Technology Ecosystem
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             We operate and support modern open-standard technologies and leading enterprise cloud vendor ecosystems.
           </p>
         </div>
@@ -50,14 +50,14 @@ export const TechEcosystem: React.FC = () => {
               key={cat.category}
               className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all"
             >
-              <h3 className="text-sm font-semibold text-white mb-4">
+              <h3 className="text-base font-bold text-white mb-4">
                 {cat.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {cat.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="px-3 py-1.5 rounded-lg bg-zinc-800/50 text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-800/60 text-sm font-semibold text-zinc-200 hover:text-white transition-colors"
                   >
                     {tool}
                   </span>

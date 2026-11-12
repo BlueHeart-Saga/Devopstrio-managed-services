@@ -48,7 +48,7 @@ export const DevOpsSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Managed DevOps, Kubernetes & Site Reliability Engineering
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Automated deployment pipelines, resilient container clusters, and infrastructure automation.
           </p>
         </div>
@@ -63,17 +63,17 @@ export const DevOpsSection: React.FC = () => {
                 <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-red transition-colors">
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand-red transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed mb-6">
                   {item.desc}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-zinc-850">
                 <p className="text-2xl font-bold text-white">{item.metric}</p>
-                <p className="text-xs font-semibold text-zinc-400 mt-0.5">{item.metricLabel}</p>
+                <p className="text-xs sm:text-sm font-semibold text-zinc-300 mt-0.5">{item.metricLabel}</p>
               </div>
             </div>
           ))}
@@ -82,7 +82,7 @@ export const DevOpsSection: React.FC = () => {
         <div className="text-center">
           <Link
             href="/managed-services/managed-devops"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold shadow-red-glow transition-all"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold shadow-red-glow transition-all"
           >
             Explore Managed DevOps Services
             <ArrowRight className="w-4 h-4" />

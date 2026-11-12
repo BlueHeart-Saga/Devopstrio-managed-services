@@ -14,7 +14,7 @@ export const FinalCTA: React.FC = () => {
           Let&apos;s Make Your Technology Work Better.
         </h2>
 
-        <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed font-normal">
+        <p className="text-base sm:text-xl text-zinc-200 max-w-2xl mx-auto leading-relaxed font-semibold">
           Book a strategy consultation with our senior architects or request a zero-obligation technical health audit today.
         </p>
 
@@ -37,7 +37,7 @@ export const FinalCTA: React.FC = () => {
         </div>
 
         {/* Direct Contact Links */}
-        <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400 max-w-lg mx-auto">
+        <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-sm sm:text-base font-semibold text-zinc-300 max-w-lg mx-auto">
           <a
             href={`tel:${companyData.phone}`}
             className="flex items-center gap-2 hover:text-white transition-colors"

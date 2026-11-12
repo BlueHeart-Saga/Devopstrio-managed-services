@@ -98,7 +98,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       />
 
       {/* 1. Breadcrumbs */}
-      <div className="bg-black py-3 text-xs text-zinc-400">
+      <div className="bg-black py-3 text-xs text-zinc-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
@@ -116,7 +116,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               {service.heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed font-semibold">
               {service.heroSubheadline}
             </p>
 
@@ -192,13 +192,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-semibold">
                 {service.devopstrioSolution}
               </p>
 
               <div className="p-5 rounded-xl bg-zinc-800/40 space-y-2">
                 <p className="text-sm font-semibold text-white">Why This Outperforms Break-Fix Providers:</p>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
                   Rather than reacting after downtime damages your business, we configure automated self-healing, continuous monitoring telemetry, and proactive patch engineering.
                 </p>
               </div>
@@ -214,7 +214,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Scope of Managed Services
             </h2>
-            <p className="text-base text-zinc-400 mt-3 font-normal">
+            <p className="text-base text-zinc-300 mt-3 font-semibold">
               Clear, transparent operational responsibilities handled continuously under your service level agreement.
             </p>
           </div>
@@ -229,7 +229,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   0{idx + 1}
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">{scope.title}</h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">{scope.description}</p>
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{scope.description}</p>
               </div>
             ))}
           </div>
@@ -255,7 +255,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   {benefit.metric}
                 </p>
                 <h3 className="text-base font-semibold text-white mb-2">{benefit.label}</h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">{benefit.description}</p>
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{benefit.description}</p>
               </div>
             ))}
           </div>
@@ -265,7 +265,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* 6. Technologies & Platforms */}
       <section className="py-16 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-6">
+          <p className="text-sm font-semibold uppercase tracking-wider text-zinc-300 mb-6">
             Technologies & Platforms Integrated
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
@@ -297,7 +297,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <HelpCircle className="w-5 h-5 text-brand-red shrink-0" />
                   {faq.question}
                 </h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed pl-8">
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed pl-8">
                   {faq.answer}
                 </p>
               </div>
@@ -329,7 +329,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <h3 className="text-lg font-semibold text-white group-hover:text-brand-red transition-colors mb-2">
                     {rel.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 font-normal line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-zinc-300 font-semibold line-clamp-3 leading-relaxed">
                     {rel.shortDescription}
                   </p>
                 </div>

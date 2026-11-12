@@ -106,18 +106,31 @@ jobs:
           except Exception as e:
               print('Error checking processes:', e)
 
-          # Clear Next.js cache and ensure processes are terminated via /api/command
+          # Clear Next.js cache and ensure processes are terminated cleanly
+          for cmd in ['rm -rf /home/site/wwwroot/.next/cache', 'killall node']:
+              try:
+                  cmd_req = urllib.request.Request(
+                      f'{base_kudu}/api/command',
+                      data=json.dumps({'command': cmd, 'dir': '/home/site/wwwroot'}).encode('utf-8'),
+                      headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
+                      method='POST'
+                  )
+                  with urllib.request.urlopen(cmd_req, timeout=15) as cr:
+                      print(f'Kudu command [{cmd}] output:', cr.read().decode('utf-8'))
+              except Exception as ce:
+                  print(f'Kudu command [{cmd}] result/error:', ce)
+
+          # Trigger Kudu restart if available
           try:
-              cmd_req = urllib.request.Request(
-                  f'{base_kudu}/api/command',
-                  data=json.dumps({'command': 'rm -rf /home/site/wwwroot/.next/cache; killall node || true; ps aux', 'dir': '/home/site/wwwroot'}).encode('utf-8'),
-                  headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
+              restart_req = urllib.request.Request(
+                  f'{base_kudu}/api/restart',
+                  headers={'Authorization': f'Basic {auth}'},
                   method='POST'
               )
-              with urllib.request.urlopen(cmd_req, timeout=20) as cr:
-                  print('Kudu /api/command output:', cr.read().decode('utf-8'))
-          except Exception as ce:
-              print('Kudu /api/command error:', ce)
+              with urllib.request.urlopen(restart_req, timeout=15) as rr:
+                  print('Kudu /api/restart status:', rr.status)
+          except Exception as re:
+              print('Kudu /api/restart note:', re)
 
           print('Waiting 25 seconds for container restart and warm-up...')
           time.sleep(25)

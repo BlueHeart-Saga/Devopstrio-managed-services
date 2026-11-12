@@ -34,7 +34,7 @@ export default function AboutPage() {
               Business Empowered.
             </span>
           </h1>
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-semibold">
             Headquartered at 128 City Road in London, Devopstrio is a principal-led global Managed Services Provider (MSP) and cloud engineering firm. We bridge the gap between traditional IT helpdesks and elite cloud architecture consultancies.
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Global Operations Centers
             </h2>
-            <p className="text-sm text-zinc-400 mt-2 font-normal">
+            <p className="text-sm text-zinc-300 mt-2 font-semibold">
               Our follow-the-sun operational footprint guarantees round-the-clock proactive monitoring and sub-15 minute emergency incident triage.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
                     )}
                   </div>
                   <p className="text-xs font-semibold text-brand-red mb-2">{office.role}</p>
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-4 whitespace-pre-line font-normal">
+                  <p className="text-sm text-zinc-300 leading-relaxed mb-4 whitespace-pre-line font-semibold">
                     {office.address}
                   </p>
                 </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
                   href={office.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
+                  className="text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1 transition-colors"
                 >
                   View Location <ExternalLink className="w-3.5 h-3.5 text-brand-red" />
                 </a>
@@ -101,7 +101,7 @@ export default function AboutPage() {
                 <Cpu className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-semibold text-white">1. Principal Technical Leadership</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed font-normal">
+              <p className="text-sm text-zinc-300 leading-relaxed font-semibold">
                 We do not outsource our talent or employ gatekeeper junior triage scripts. Every client engagement is steered by senior cloud architects and certified DevOps engineers.
               </p>
             </div>
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-semibold text-white">2. Complete Client Sovereignty</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed font-normal">
+              <p className="text-sm text-zinc-300 leading-relaxed font-semibold">
                 Zero proprietary lock-in. You retain 100% root ownership of your cloud subscriptions, code repositories, and systems. We connect through open, standard tools.
               </p>
             </div>
@@ -121,7 +121,7 @@ export default function AboutPage() {
                 <Clock className="w-5 h-5" />
               </div>
               <h3 className="text-xl font-semibold text-white">3. Contractually Guaranteed SLAs</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed font-normal">
+              <p className="text-sm text-zinc-300 leading-relaxed font-semibold">
                 We stand behind our commitments. Under 15-minute response times for critical production outages, financial credits, and transparent monthly performance reporting.
               </p>
             </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
           <h3 className="text-2xl font-bold text-white">
             Ready to Partner with Devopstrio?
           </h3>
-          <p className="text-base text-zinc-400 max-w-md mx-auto font-normal">
+          <p className="text-base text-zinc-300 max-w-md mx-auto font-semibold">
             Contact our London head office or schedule a consultation with our technology architects today.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

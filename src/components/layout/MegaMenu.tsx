@@ -188,7 +188,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
             <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
 
             <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-              <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm text-zinc-300 font-semibold leading-relaxed pt-1">
                 Deploying certified cloud-native operations, 24/7 SOC defense, and high-performance engineering worldwide.
               </p>
             </div>
@@ -221,7 +221,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
               <span className="text-zinc-300 text-sm sm:text-base font-semibold">Chat now:</span>
               <a
                 href={`mailto:${companyData.email}`}
-                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
+                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
                 title="Email Us"
               >
                 <Mail className="w-5 h-5" />
@@ -230,7 +230,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                 href={companyData.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-emerald-400 transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
+                className="text-zinc-300 hover:text-emerald-400 transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
                 title="WhatsApp"
               >
                 <WhatsappIcon className="w-5 h-5" />
@@ -247,7 +247,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                 href={companyData.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
                 title="LinkedIn"
               >
                 <LinkedInIcon className="w-5 h-5" />
@@ -256,7 +256,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                 href="https://www.facebook.com/profile.php?id=61579126233218"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
                 title="Facebook"
               >
                 <FacebookIcon className="w-5 h-5" />
@@ -265,7 +265,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                 href="https://www.instagram.com/devopstrio_offcl/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
                 title="Instagram"
               >
                 <InstagramIcon className="w-5 h-5" />

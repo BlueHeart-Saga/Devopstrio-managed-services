@@ -18,7 +18,7 @@ export const FAQSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Everything you need to know about partnering with Devopstrio as your global Managed Services Provider.
           </p>
         </div>
@@ -35,7 +35,7 @@ export const FAQSection: React.FC = () => {
                 className="w-full p-6 text-left flex items-center justify-between gap-4 transition-colors"
                 aria-expanded={openIndex === idx}
               >
-                <span className="text-base sm:text-lg font-semibold text-white flex items-center gap-3">
+                <span className="text-base sm:text-lg font-bold text-white flex items-center gap-3">
                   <HelpCircle className="w-5 h-5 text-brand-red shrink-0" />
                   {faq.question}
                 </span>
@@ -47,7 +47,7 @@ export const FAQSection: React.FC = () => {
               </button>
 
               {openIndex === idx && (
-                <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-zinc-300 leading-relaxed border-t border-zinc-850 animate-in fade-in duration-150 font-normal">
+                <div className="px-6 pb-6 pt-1 text-base text-zinc-200 leading-relaxed border-t border-zinc-850 animate-in fade-in duration-150 font-semibold">
                   {faq.answer}
                 </div>
               )}

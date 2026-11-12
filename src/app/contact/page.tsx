@@ -68,12 +68,12 @@ export default function ContactPage() {
 
                 <p className="text-sm font-semibold text-brand-red mb-2">{office.role}</p>
 
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-4 whitespace-pre-line">
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed mb-4 whitespace-pre-line">
                   {office.address}
                 </p>
 
                 {office.phone && (
-                  <p className="text-sm text-zinc-400 font-normal mb-1 flex items-center gap-2">
+                  <p className="text-sm text-zinc-300 font-semibold mb-1 flex items-center gap-2">
                     <Phone className="w-4 h-4 text-brand-red" />
                     <span>{office.phone}</span>
                   </p>
@@ -109,7 +109,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-white mb-0.5">Telephone</h4>
-                  <p className="text-sm text-zinc-400 mb-1 font-normal">Direct inquiries & support line</p>
+                  <p className="text-sm text-zinc-300 mb-1 font-semibold">Direct inquiries & support line</p>
                   <a href={`tel:${companyData.phone}`} className="text-brand-red font-semibold text-base hover:underline">
                     {companyData.phoneDisplay}
                   </a>
@@ -122,7 +122,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-white mb-0.5">Email</h4>
-                  <p className="text-sm text-zinc-400 mb-1 font-normal">Managed services & partnerships</p>
+                  <p className="text-sm text-zinc-300 mb-1 font-semibold">Managed services & partnerships</p>
                   <a href={`mailto:${companyData.email}`} className="text-brand-red font-semibold text-base hover:underline">
                     {companyData.email}
                   </a>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-white mb-0.5">WhatsApp Business</h4>
-                  <p className="text-sm text-zinc-400 mb-1 font-normal">Rapid message dispatch</p>
+                  <p className="text-sm text-zinc-300 mb-1 font-semibold">Rapid message dispatch</p>
                   <a href={companyData.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-semibold text-base hover:underline">
                     {companyData.whatsapp}
                   </a>
@@ -150,7 +150,7 @@ export default function ContactPage() {
               <div className="text-center py-10 space-y-4">
                 <CheckCircle2 className="w-12 h-12 text-brand-red mx-auto" />
                 <h3 className="text-xl font-bold text-white">Message Dispatched</h3>
-                <p className="text-sm text-zinc-300 max-w-sm mx-auto font-normal">
+                <p className="text-sm text-zinc-300 max-w-sm mx-auto font-semibold">
                   Thank you, <strong className="text-white">{formData.name}</strong>. An engineer will follow up shortly.
                 </p>
               </div>
@@ -170,7 +170,7 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your Name"
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                     />
                   </div>
                   <div>
@@ -182,7 +182,7 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="name@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                     />
                   </div>
                 </div>
@@ -196,7 +196,7 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="How can Devopstrio assist your technology operations?"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                   />
                 </div>
 

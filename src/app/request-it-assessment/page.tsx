@@ -58,7 +58,7 @@ export default function RequestITAssessmentPage() {
               <Lock className="w-6 h-6" />
             </div>
             <h3 className="text-base font-semibold text-white">Vulnerability & Risk Audit</h3>
-            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+            <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
               External perimeter scan checking for exposed open ports, unpatched software CVEs, and compliance gaps.
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function RequestITAssessmentPage() {
               <TrendingDown className="w-6 h-6" />
             </div>
             <h3 className="text-base font-semibold text-white">FinOps Cloud Cost Review</h3>
-            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+            <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
               Identify oversized virtual machines, forgotten snapshots, and idle cloud compute to pinpoint 20-40% savings.
             </p>
           </div>
@@ -78,7 +78,7 @@ export default function RequestITAssessmentPage() {
               <Server className="w-6 h-6" />
             </div>
             <h3 className="text-base font-semibold text-white">Disaster Recovery Readiness</h3>
-            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+            <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
               Validate your backup immutability, RTO/RPO metrics, and recovery viability against modern ransomware tactics.
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function RequestITAssessmentPage() {
                 <h3 className="text-2xl font-bold text-white">
                   Assessment Intake Questionnaire
                 </h3>
-                <p className="text-sm text-zinc-300 mt-1 font-normal">
+                <p className="text-sm text-zinc-300 mt-1 font-semibold">
                   Provide high-level details about your current technology estate to help us prepare your assessment scope.
                 </p>
               </div>
@@ -129,7 +129,7 @@ export default function RequestITAssessmentPage() {
                     value={formData.fullName}
                     onChange={handleChange}
                     placeholder="e.g. Sarah Jenkins"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                   />
                 </div>
 
@@ -144,7 +144,7 @@ export default function RequestITAssessmentPage() {
                     value={formData.workEmail}
                     onChange={handleChange}
                     placeholder="sarah@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                   />
                 </div>
               </div>
@@ -161,7 +161,7 @@ export default function RequestITAssessmentPage() {
                     value={formData.companyName}
                     onChange={handleChange}
                     placeholder="Company Name"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                   />
                 </div>
 
@@ -175,7 +175,7 @@ export default function RequestITAssessmentPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+44 20 7000 0000"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                   />
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function RequestITAssessmentPage() {
                   value={formData.details}
                   onChange={handleChange}
                   placeholder="Describe your current IT provider arrangement, current pain points, and what you hope to achieve from this assessment."
-                  className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                 />
               </div>
 

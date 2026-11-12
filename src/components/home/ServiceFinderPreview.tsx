@@ -116,7 +116,7 @@ export const ServiceFinderPreview: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Find Your Ideal Managed Service Package
             </h2>
-            <p className="text-base text-zinc-400 mt-2 max-w-xl font-normal">
+            <p className="text-base sm:text-lg text-zinc-300 mt-2 max-w-xl font-semibold leading-relaxed">
               Answer 3 quick criteria below to see your customized managed technology architecture and service tier recommendations.
             </p>
           </div>
@@ -221,7 +221,7 @@ export const ServiceFinderPreview: React.FC = () => {
                   setSize("sme");
                   setTech("azure");
                 }}
-                className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition-colors font-medium"
+                className="text-xs sm:text-sm text-zinc-300 hover:text-white flex items-center gap-1 transition-colors font-semibold"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset
               </button>
@@ -234,12 +234,12 @@ export const ServiceFinderPreview: React.FC = () => {
                   className="p-5 rounded-xl bg-zinc-800/40 hover:bg-zinc-800/70 transition-colors"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-base font-semibold text-white">{rec.title}</h4>
+                    <h4 className="text-base sm:text-lg font-bold text-white">{rec.title}</h4>
                     <span className="text-xs px-2.5 py-0.5 rounded font-semibold bg-brand-red/15 text-brand-red">
                       {rec.tag}
                     </span>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-3 font-normal">
+                  <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-3 font-semibold">
                     {rec.desc}
                   </p>
                   <Link
@@ -253,13 +253,13 @@ export const ServiceFinderPreview: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-xl bg-zinc-800/30 space-y-3">
-              <div className="flex items-center justify-between text-sm text-white">
-                <span className="text-zinc-400">Guaranteed SLA:</span>
-                <strong className="text-brand-red font-semibold">Critical P1 &lt; 15 Minutes</strong>
+              <div className="flex items-center justify-between text-sm sm:text-base text-white font-semibold">
+                <span className="text-zinc-300 font-semibold">Guaranteed SLA:</span>
+                <strong className="text-brand-red font-bold">Critical P1 &lt; 15 Minutes</strong>
               </div>
-              <div className="flex items-center justify-between text-sm text-white">
-                <span className="text-zinc-400">Onboarding Timeline:</span>
-                <strong className="text-white font-semibold">7 to 14 Days</strong>
+              <div className="flex items-center justify-between text-sm sm:text-base text-white font-semibold">
+                <span className="text-zinc-300 font-semibold">Onboarding Timeline:</span>
+                <strong className="text-white font-bold">7 to 14 Days</strong>
               </div>
               <Link
                 href="/request-consultation"

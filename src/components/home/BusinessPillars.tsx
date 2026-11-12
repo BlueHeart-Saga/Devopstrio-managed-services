@@ -70,7 +70,7 @@ export const BusinessPillars: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Three Pillars of Technology Excellence
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Outsourced technology operations, strategic architecture consulting, and responsive 24/7 technical support.
           </p>
         </div>
@@ -86,25 +86,25 @@ export const BusinessPillars: React.FC = () => {
                   <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {pillar.icon}
                   </div>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">
+                  <span className="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-zinc-800 text-zinc-200">
                     {pillar.badge}
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-semibold text-white group-hover:text-brand-red transition-colors mb-2">
+                <h3 className="text-2xl font-bold text-white group-hover:text-brand-red transition-colors mb-2">
                   {pillar.title}
                 </h3>
-                <p className="text-sm font-semibold text-brand-red mb-4">
+                <p className="text-sm sm:text-base font-semibold text-brand-red mb-4">
                   {pillar.tagline}
                 </p>
-                <p className="text-sm text-zinc-400 leading-relaxed mb-6 font-normal">
+                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mb-6 font-semibold">
                   {pillar.description}
                 </p>
 
                 <div className="space-y-3 pt-4 border-t border-zinc-800/80 mb-8">
                   {pillar.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-sm text-zinc-300 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-200 font-semibold">
+                      <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0 mt-1" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -113,7 +113,7 @@ export const BusinessPillars: React.FC = () => {
 
               <Link
                 href={pillar.ctaLink}
-                className="w-full py-3.5 px-4 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm font-semibold text-center text-white transition-all duration-200 flex items-center justify-center gap-2 group-hover:shadow-red-glow"
+                className="w-full py-3.5 px-4 rounded-xl bg-zinc-900 hover:bg-brand-red text-sm sm:text-base font-semibold text-center text-white transition-all duration-200 flex items-center justify-center gap-2 group-hover:shadow-red-glow"
               >
                 {pillar.ctaText}
                 <ArrowRight className="w-4 h-4" />

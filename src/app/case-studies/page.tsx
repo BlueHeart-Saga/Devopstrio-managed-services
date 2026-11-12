@@ -40,7 +40,7 @@ export default function CaseStudiesPage() {
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-red/10 text-brand-red">
                       {cs.clientIndustry}
                     </span>
-                    <span className="text-xs font-medium text-zinc-400">
+                    <span className="text-xs font-medium text-zinc-300">
                       {cs.companySize}
                     </span>
                   </div>
@@ -63,7 +63,7 @@ export default function CaseStudiesPage() {
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-red">
                     The Challenge
                   </h3>
-                  <p className="text-zinc-300 leading-relaxed font-normal">
+                  <p className="text-zinc-300 leading-relaxed font-semibold">
                     {cs.challenge}
                   </p>
                 </div>
@@ -72,7 +72,7 @@ export default function CaseStudiesPage() {
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
                     The Devopstrio Solution
                   </h3>
-                  <p className="text-zinc-300 leading-relaxed font-normal">
+                  <p className="text-zinc-300 leading-relaxed font-semibold">
                     {cs.solution}
                   </p>
                 </div>
@@ -80,7 +80,7 @@ export default function CaseStudiesPage() {
 
               {/* Verified Metrics Strip */}
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block mb-3">
                   Verified Operational Results:
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -103,12 +103,12 @@ export default function CaseStudiesPage() {
               {/* Testimonial Quote */}
               {cs.quote && (
                 <div className="p-6 rounded-xl bg-zinc-900/60 border-l-2 border-brand-red space-y-2">
-                  <p className="text-sm text-zinc-300 italic leading-relaxed font-normal">
+                  <p className="text-sm text-zinc-300 italic leading-relaxed font-semibold">
                     &quot;{cs.quote.text}&quot;
                   </p>
                   <p className="text-sm font-semibold text-white">
                     — {cs.quote.author},{" "}
-                    <span className="text-zinc-400 font-normal">
+                    <span className="text-zinc-300 font-semibold">
                       {cs.quote.role}
                     </span>
                   </p>

@@ -17,6 +17,9 @@ import { TechEcosystem } from "@/components/home/TechEcosystem";
 import { FAQSection } from "@/components/home/FAQSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full">

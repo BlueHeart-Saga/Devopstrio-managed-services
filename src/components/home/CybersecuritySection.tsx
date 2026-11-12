@@ -48,8 +48,8 @@ export const CybersecuritySection: React.FC = () => {
                 <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center mb-4">
                   {sec.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{sec.title}</h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">{sec.desc}</p>
+                <h3 className="text-lg font-bold text-white mb-2">{sec.title}</h3>
+                <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed">{sec.desc}</p>
               </div>
             ))}
           </div>
@@ -60,20 +60,20 @@ export const CybersecuritySection: React.FC = () => {
               24/7 Managed Cybersecurity & SOC Operations
             </h2>
 
-            <p className="text-base text-zinc-400 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-semibold">
               Layered Zero-Trust defenses, round-the-clock threat hunting, and rapid incident containment.
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>UK Cyber Essentials & ISO 27001 Compliance Alignment</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Sub-15 Minute Emergency Threat Containment Guarantee</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Certified CrowdStrike, SentinelOne & Microsoft Defender Analysts</span>
               </div>
@@ -82,7 +82,7 @@ export const CybersecuritySection: React.FC = () => {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/managed-services/managed-cybersecurity"
-                className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold transition-all flex items-center gap-2 shadow-red-glow"
+                className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold transition-all flex items-center gap-2 shadow-red-glow"
               >
                 Explore Managed Security
                 <ArrowRight className="w-4 h-4" />
@@ -90,7 +90,7 @@ export const CybersecuritySection: React.FC = () => {
 
               <Link
                 href="/managed-services/cyber-essentials-certification"
-                className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-all"
+                className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm sm:text-base font-semibold transition-all"
               >
                 Cyber Essentials Support
               </Link>

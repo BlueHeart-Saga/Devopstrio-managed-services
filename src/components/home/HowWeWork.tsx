@@ -48,7 +48,7 @@ export const HowWeWork: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             How We Work: From Discovery to 24/7 Operations
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Structured delivery methodology ensuring a seamless, non-disruptive transition.
           </p>
         </div>
@@ -64,8 +64,8 @@ export const HowWeWork: React.FC = () => {
                 <span className="text-2xl font-bold text-brand-red font-mono block mb-3 group-hover:text-brand-red transition-colors">
                   {s.num}
                 </span>
-                <h3 className="text-base font-semibold text-white mb-2">{s.name}</h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">{s.desc}</p>
+                <h3 className="text-base font-bold text-white mb-2">{s.name}</h3>
+                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{s.desc}</p>
               </div>
             </div>
           ))}

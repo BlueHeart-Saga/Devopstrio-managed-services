@@ -189,7 +189,7 @@ export default function ServiceFinderPage() {
                 >
                   <div className="mb-3">{c.icon}</div>
                   <h3 className="text-base font-semibold text-white mb-1">{c.title}</h3>
-                  <p className="text-sm text-zinc-400 font-normal leading-relaxed">{c.desc}</p>
+                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{c.desc}</p>
                 </button>
               ))}
             </div>
@@ -227,7 +227,7 @@ export default function ServiceFinderPage() {
                   }`}
                 >
                   <h3 className="text-base font-semibold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-zinc-400 font-normal leading-relaxed">{s.desc}</p>
+                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{s.desc}</p>
                 </button>
               ))}
             </div>
@@ -272,7 +272,7 @@ export default function ServiceFinderPage() {
                   }`}
                 >
                   <h3 className="text-base font-semibold text-white mb-1">{t.title}</h3>
-                  <p className="text-sm text-zinc-400 font-normal leading-relaxed">{t.desc}</p>
+                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{t.desc}</p>
                 </button>
               ))}
             </div>
@@ -317,7 +317,7 @@ export default function ServiceFinderPage() {
                   }`}
                 >
                   <h3 className="text-base font-semibold text-white mb-1">{e.title}</h3>
-                  <p className="text-sm text-zinc-400 font-normal leading-relaxed">{e.desc}</p>
+                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{e.desc}</p>
                 </button>
               ))}
             </div>
@@ -354,7 +354,7 @@ export default function ServiceFinderPage() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-sm font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                className="text-sm font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" /> Start Over
               </button>
@@ -371,7 +371,7 @@ export default function ServiceFinderPage() {
                       {r.badge}
                     </span>
                     <h3 className="text-lg font-semibold text-white mb-2">{r.title}</h3>
-                    <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">{r.desc}</p>
+                    <p className="text-sm text-zinc-300 font-semibold leading-relaxed mb-6">{r.desc}</p>
                   </div>
 
                   <Link
@@ -389,15 +389,15 @@ export default function ServiceFinderPage() {
               <h4 className="text-base font-semibold text-white">Your Service Level Architecture</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                 <div>
-                  <p className="text-zinc-400">Target Response SLA:</p>
+                  <p className="text-zinc-300">Target Response SLA:</p>
                   <p className="font-semibold text-brand-red mt-1">P1 &lt; 15 Minutes (24/7)</p>
                 </div>
                 <div>
-                  <p className="text-zinc-400">Uptime Availability:</p>
+                  <p className="text-zinc-300">Uptime Availability:</p>
                   <p className="font-semibold text-white mt-1">99.99% Contractual SLA</p>
                 </div>
                 <div>
-                  <p className="text-zinc-400">Onboarding Window:</p>
+                  <p className="text-zinc-300">Onboarding Window:</p>
                   <p className="font-semibold text-white mt-1">1 to 2 Weeks Zero-Disruption</p>
                 </div>
               </div>

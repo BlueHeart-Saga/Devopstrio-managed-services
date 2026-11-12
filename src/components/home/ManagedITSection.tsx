@@ -49,21 +49,21 @@ export const ManagedITSection: React.FC = () => {
               Enterprise Managed IT Services Without Complexity
             </h2>
 
-            <p className="text-base text-zinc-400 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-semibold">
               Eliminate daily technical headaches and empower your team. We standardize your hardware fleet, secure every endpoint, and provide an always-on helpdesk.
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-brand-red" />
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Dedicated London-based Account Manager & vCIO Roadmap</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-brand-red" />
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Direct Escalation to Tier 2 & Tier 3 Certified Engineers</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-brand-red" />
+              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-200 font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Transparent Live Service Dashboard & SLA Metrics</span>
               </div>
             </div>
@@ -71,7 +71,7 @@ export const ManagedITSection: React.FC = () => {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href="/managed-services/managed-it-services"
-                className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold transition-all flex items-center gap-2 shadow-red-glow"
+                className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold transition-all flex items-center gap-2 shadow-red-glow"
               >
                 Explore Managed IT Services
                 <ArrowRight className="w-4 h-4" />
@@ -79,7 +79,7 @@ export const ManagedITSection: React.FC = () => {
 
               <Link
                 href="/managed-services/it-support-services"
-                className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-all"
+                className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm sm:text-base font-semibold transition-all"
               >
                 View IT Support Tiers
               </Link>
@@ -98,8 +98,8 @@ export const ManagedITSection: React.FC = () => {
                 <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center mb-4">
                   {cap.icon}
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{cap.title}</h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">{cap.desc}</p>
+                <h3 className="text-lg font-bold text-white mb-2">{cap.title}</h3>
+                <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed">{cap.desc}</p>
               </div>
             ))}
           </div>

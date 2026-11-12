@@ -58,7 +58,7 @@ export default function RequestConsultationPage() {
                 <Clock className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white block text-sm font-semibold mb-1">Rapid 2-Hour Discovery Response</strong>
-                  <span className="text-sm text-zinc-400 font-normal leading-relaxed">Your consultation request is routed directly to a senior lead engineer, not an outsourced telemarketing pool.</span>
+                  <span className="text-sm text-zinc-300 font-semibold leading-relaxed">Your consultation request is routed directly to a senior lead engineer, not an outsourced telemarketing pool.</span>
                 </div>
               </div>
 
@@ -66,7 +66,7 @@ export default function RequestConsultationPage() {
                 <ShieldCheck className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white block text-sm font-semibold mb-1">Strict Confidentiality & Mutual NDA</strong>
-                  <span className="text-sm text-zinc-400 font-normal leading-relaxed">All architecture diagrams, configurations, and internal discussions are held in strict commercial confidence.</span>
+                  <span className="text-sm text-zinc-300 font-semibold leading-relaxed">All architecture diagrams, configurations, and internal discussions are held in strict commercial confidence.</span>
                 </div>
               </div>
 
@@ -74,7 +74,7 @@ export default function RequestConsultationPage() {
                 <CheckCircle2 className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-white block text-sm font-semibold mb-1">Zero Sales Pressure</strong>
-                  <span className="text-sm text-zinc-400 font-normal leading-relaxed">We focus on technical problem-solving, architectural clarity, and transparent pricing.</span>
+                  <span className="text-sm text-zinc-300 font-semibold leading-relaxed">We focus on technical problem-solving, architectural clarity, and transparent pricing.</span>
                 </div>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function RequestConsultationPage() {
                 <Mail className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Email: <strong>{companyData.email}</strong></span>
               </div>
-              <div className="flex items-center gap-3 text-zinc-400">
+              <div className="flex items-center gap-3 text-zinc-300">
                 <MapPin className="w-4 h-4 text-brand-red shrink-0" />
                 <span>Head Office: 128 City Road, London, EC1V 2NX</span>
               </div>
@@ -140,7 +140,7 @@ export default function RequestConsultationPage() {
                         value={formData.fullName}
                         onChange={handleChange}
                         placeholder="e.g. David Harrison"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                       />
                     </div>
 
@@ -155,7 +155,7 @@ export default function RequestConsultationPage() {
                         value={formData.workEmail}
                         onChange={handleChange}
                         placeholder="david@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                       />
                     </div>
                   </div>
@@ -172,7 +172,7 @@ export default function RequestConsultationPage() {
                         value={formData.companyName}
                         onChange={handleChange}
                         placeholder="Company Ltd"
-                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                        className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                       />
                     </div>
 
@@ -246,7 +246,7 @@ export default function RequestConsultationPage() {
                       value={formData.requirements}
                       onChange={handleChange}
                       placeholder="e.g. We are experiencing high AWS monthly spend, need 24/7 incident response, and want to achieve Cyber Essentials certification."
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-brand-red focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 text-white text-sm placeholder:text-zinc-400 focus:ring-2 focus:ring-brand-red focus:outline-none"
                     />
                   </div>
 
@@ -258,7 +258,7 @@ export default function RequestConsultationPage() {
                     Submit Consultation Request
                   </button>
 
-                  <p className="text-xs text-zinc-400 text-center pt-2">
+                  <p className="text-xs text-zinc-300 text-center pt-2">
                     Protected by Devopstrio Privacy Policy. Your information is never sold or shared with third parties.
                   </p>
                 </form>

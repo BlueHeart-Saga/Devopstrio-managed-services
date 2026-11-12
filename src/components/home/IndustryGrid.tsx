@@ -79,7 +79,7 @@ export const IndustryGrid: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
             Specialized Technology Operations by Industry
           </h2>
-          <p className="text-base text-zinc-400 mt-3 font-normal">
+          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-semibold leading-relaxed">
             Compliance-aligned managed infrastructures tailored to your vertical.
           </p>
         </div>
@@ -96,19 +96,19 @@ export const IndustryGrid: React.FC = () => {
                   <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center">
                     {ind.icon}
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-brand-red">
+                  <span className="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded bg-zinc-800 text-brand-red">
                     {ind.badge}
                   </span>
                 </div>
-                <h3 className="text-lg font-semibold text-white group-hover:text-brand-red transition-colors mb-2">
+                <h3 className="text-lg font-bold text-white group-hover:text-brand-red transition-colors mb-2">
                   {ind.name}
                 </h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed">
                   {ind.desc}
                 </p>
               </div>
 
-              <div className="mt-6 pt-3 border-t border-zinc-850 flex items-center justify-between text-sm font-semibold text-zinc-400 group-hover:text-brand-red transition-colors">
+              <div className="mt-6 pt-3 border-t border-zinc-850 flex items-center justify-between text-sm sm:text-base font-semibold text-zinc-300 group-hover:text-brand-red transition-colors">
                 <span>Explore Solutions</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </div>

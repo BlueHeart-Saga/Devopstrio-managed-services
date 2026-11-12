@@ -12,14 +12,14 @@ export const SLABlock: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Transparent Service Level Agreements (SLAs)
             </h2>
-            <p className="text-base text-zinc-400 mt-2 max-w-xl font-normal">
+            <p className="text-base sm:text-lg text-zinc-300 mt-2 max-w-xl font-semibold leading-relaxed">
               Contractually backed response and resolution targets with financial penalty guarantees.
             </p>
           </div>
 
           <Link
             href="/service-level-agreements"
-            className="self-start lg:self-auto text-sm font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1.5 transition-colors"
+            className="self-start lg:self-auto text-sm sm:text-base font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1.5 transition-colors"
           >
             Read Complete SLA Policy
             <ArrowRight className="w-4 h-4" />
@@ -36,33 +36,33 @@ export const SLABlock: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded ${
-                    idx === 0 ? "bg-brand-red text-white" : "bg-zinc-800 text-zinc-300"
+                  <span className={`text-xs sm:text-sm font-semibold px-2.5 py-1 rounded ${
+                    idx === 0 ? "bg-brand-red text-white" : "bg-zinc-800 text-zinc-200"
                   }`}>
                     {sla.priority.split(" - ")[0]}
                   </span>
-                  <span className="text-xs text-zinc-400 font-medium">{sla.coverage}</span>
+                  <span className="text-xs sm:text-sm text-zinc-300 font-semibold">{sla.coverage}</span>
                 </div>
 
-                <h3 className="text-lg font-semibold text-white mb-2">
+                <h3 className="text-lg font-bold text-white mb-2">
                   {sla.priority.split(" - ")[1]}
                 </h3>
 
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-zinc-300 font-semibold leading-relaxed mb-6">
                   {sla.description}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-zinc-850 space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-zinc-400">Target Response:</span>
-                  <strong className={idx === 0 ? "text-brand-red font-semibold text-base" : "text-white font-semibold"}>
+                <div className="flex items-center justify-between text-sm sm:text-base">
+                  <span className="text-zinc-300 font-semibold">Target Response:</span>
+                  <strong className={idx === 0 ? "text-brand-red font-bold text-base" : "text-white font-bold"}>
                     {sla.targetResponse}
                   </strong>
                 </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-zinc-400">Target Resolution:</span>
-                  <strong className="text-white font-semibold">{sla.targetResolution}</strong>
+                <div className="flex items-center justify-between text-sm sm:text-base">
+                  <span className="text-zinc-300 font-semibold">Target Resolution:</span>
+                  <strong className="text-white font-bold">{sla.targetResolution}</strong>
                 </div>
               </div>
             </div>
