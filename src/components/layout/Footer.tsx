@@ -166,7 +166,7 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
               <li><Link href="/managed-services/managed-it-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Managed IT Services</Link></li>
-              <li><Link href="/managed-services/it-helpdesk-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">IT Support Helpdesk</Link></li>
+              <li><Link href="/managed-services/it-support-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">IT Support Helpdesk</Link></li>
               <li><Link href="/managed-services/outsourced-it-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Outsourced IT Support</Link></li>
               <li><Link href="/managed-services/managed-cloud" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Multi-Cloud Operations</Link></li>
               <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Managed Cybersecurity</Link></li>
@@ -180,12 +180,12 @@ export default function Footer() {
               Consulting
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
-              <li><Link href="/consulting/cloud-strategy-architecture" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Cloud Architecture Strategy</Link></li>
-              <li><Link href="/consulting/it-infrastructure-assessment" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Infrastructure Health Audit</Link></li>
-              <li><Link href="/consulting/devops-transformation" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">DevOps Modernization</Link></li>
-              <li><Link href="/consulting/cybersecurity-audit" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Cybersecurity Risk Audit</Link></li>
-              <li><Link href="/consulting/cloud-cost-optimization" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">FinOps Cost Optimization</Link></li>
-              <li><Link href="/consulting/it-strategy-advisory" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Executive vCIO Advisory</Link></li>
+              <li><Link href="/managed-services/managed-cloud" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Cloud Architecture Strategy</Link></li>
+              <li><Link href="/request-it-assessment" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Infrastructure Health Audit</Link></li>
+              <li><Link href="/managed-services/managed-devops" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">DevOps Modernization</Link></li>
+              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Cybersecurity Risk Audit</Link></li>
+              <li><Link href="/managed-services/managed-finops" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">FinOps Cost Optimization</Link></li>
+              <li><Link href="/request-consultation" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Executive vCIO Advisory</Link></li>
             </ul>
           </div>
 
@@ -195,11 +195,11 @@ export default function Footer() {
               Support Ops
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
-              <li><Link href="/technical-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Tier 1-4 Support Desk</Link></li>
-              <li><Link href="/technical-support/remote-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">24/7 Remote Desk Support</Link></li>
-              <li><Link href="/technical-support/onsite-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Onsite UK Engineering</Link></li>
-              <li><Link href="/technical-support/incident-management" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Incident Outage Triage</Link></li>
-              <li><Link href="/technical-support/maintenance-patching" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Automated Fleet Patching</Link></li>
+              <li><Link href="/managed-services/it-support-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Tier 1-4 Support Desk</Link></li>
+              <li><Link href="/managed-services/it-support-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">24/7 Remote Desk Support</Link></li>
+              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Onsite UK Engineering</Link></li>
+              <li><Link href="/service-level-agreements" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Incident Outage Triage</Link></li>
+              <li><Link href="/managed-services/server-management" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Automated Fleet Patching</Link></li>
               <li><Link href="/managed-services/backup-disaster-recovery" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Disaster Recovery (DR)</Link></li>
             </ul>
           </div>
@@ -210,12 +210,12 @@ export default function Footer() {
               Industries
             </h4>
             <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
-              <li><Link href="/industries/financial-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Banking & Finance</Link></li>
-              <li><Link href="/industries/healthcare" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Healthcare & Life Sciences</Link></li>
-              <li><Link href="/industries/retail-ecommerce" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Retail & E-Commerce</Link></li>
-              <li><Link href="/industries/manufacturing" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Manufacturing & Logistics</Link></li>
-              <li><Link href="/industries/professional-services" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Professional & Legal</Link></li>
-              <li><Link href="/industries/technology-software" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Software & SaaS</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Banking & Finance</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Healthcare & Life Sciences</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Retail & E-Commerce</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Manufacturing & Logistics</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Professional & Legal</Link></li>
+              <li><Link href="/case-studies" className="hover:text-brand-red hover:translate-x-1 inline-block transition-all">Software & SaaS</Link></li>
             </ul>
           </div>
 

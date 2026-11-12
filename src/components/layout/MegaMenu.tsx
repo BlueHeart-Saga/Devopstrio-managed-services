@@ -48,10 +48,11 @@ const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
-interface MegaMenuProps {
-  isOpen?: boolean;
-  onClose: () => void;
-}
+const WhatsappIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path fillRule="evenodd" clipRule="evenodd" d="M18.403 5.638A8.955 8.955 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.2 4.488L3 21l4.704-1.233a8.941 8.941 0 0 0 4.348 1.127h.004c4.947 0 8.975-4.027 8.977-8.977 0-2.398-.934-4.653-2.63-6.279zM12.057 19.387h-.003a7.465 7.465 0 0 1-3.803-1.042l-.272-.162-2.828.741.754-2.757-.178-.283a7.457 7.457 0 0 1-1.142-3.907c.002-4.12 3.352-7.47 7.474-7.47 1.996 0 3.872.778 5.281 2.188a7.433 7.433 0 0 1 2.184 5.285c-.002 4.122-3.353 7.473-7.468 7.473zm4.097-5.596c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.113-.15.224-.58.73-.711.879-.131.15-.262.169-.487.056-.225-.113-.949-.349-1.808-1.115-.668-.596-1.12-1.33-1.251-1.555-.131-.225-.014-.347.098-.459.1-.1.225-.262.337-.393.113-.131.15-.225.225-.375.075-.15.038-.281-.019-.393-.056-.113-.504-1.217-.691-1.667-.182-.437-.367-.378-.504-.385l-.43-.008c-.15 0-.393.056-.599.281-.206.225-.786.768-.786 1.873 0 1.104.804 2.171.916 2.321.112.15 1.582 2.416 3.834 3.387.536.231.954.369 1.279.473.539.172 1.03.148 1.418.09.432-.065 1.327-.543 1.514-1.068.187-.525.187-.974.131-1.068-.056-.094-.206-.15-.431-.263z" />
+  </svg>
+);
 
 export interface ServiceLinkItem {
   name: string;
@@ -62,7 +63,7 @@ export interface ServiceLinkItem {
 export const itAiServices: ServiceLinkItem[] = [
   { name: "Managed IT Services", href: "/managed-services/managed-it-services", icon: MonitorCheck },
   { name: "IT Support Helpdesk", href: "/managed-services/it-support-services", icon: Headphones },
-  { name: "Outsourced IT Operations", href: "/managed-services/outsourced-it-support", icon: Users },
+  { name: "Outsourced IT Support", href: "/managed-services/outsourced-it-support", icon: Users },
   { name: "Device Lifecycle Management", href: "/managed-services/device-lifecycle-management", icon: Laptop },
   { name: "Managed AI Operations", href: "/managed-services/managed-ai-operations", icon: Cpu },
   { name: "Site Reliability Engineering", href: "/managed-services/sre-observability", icon: Sparkles },
@@ -78,7 +79,7 @@ export const cloudInfraServices: ServiceLinkItem[] = [
 ];
 
 export const securityDevOpsServices: ServiceLinkItem[] = [
-  { name: "Managed Cybersecurity Operations", href: "/managed-services/managed-cybersecurity", icon: ShieldCheck },
+  { name: "Managed Cybersecurity", href: "/managed-services/managed-cybersecurity", icon: ShieldCheck },
   { name: "Detection Incident Response", href: "/managed-services/managed-detection-response", icon: ShieldAlert },
   { name: "Cyber Essentials Certification", href: "/managed-services/cyber-essentials-certification", icon: CheckCircle2 },
   { name: "Vulnerability Threat Management", href: "/managed-services/vulnerability-management", icon: Lock },
@@ -86,244 +87,221 @@ export const securityDevOpsServices: ServiceLinkItem[] = [
   { name: "Kubernetes Cluster SRE", href: "/managed-services/kubernetes-management", icon: Workflow },
 ];
 
+interface MegaMenuProps {
+  isOpen?: boolean;
+  onClose: () => void;
+}
+
 export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3.5 w-[1220px] max-w-[95vw] pointer-events-auto z-50">
-      <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-3xl p-6 sm:p-7 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] relative text-left">
-        {/* Top Gloss Reflection Line */}
-        <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
+    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
+      <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[220px_1fr] xl:grid-cols-[280px_1fr] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
+        
+        {/* Gloss reflection line */}
+        <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800 to-transparent pointer-events-none" />
 
-        {/* Inner Content Grid: Left Callout Card + Right 3 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-x-8 gap-y-4">
-          
-          {/* Left Callout Box */}
-          <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-5 sm:p-6 flex flex-col justify-between h-[390px] group bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:border-brand-red/50">
-            {/* Ambient Radial Red Glow */}
-            <div className="absolute -top-12 -right-12 w-36 h-36 bg-brand-red/15 rounded-full blur-2xl pointer-events-none" />
+        {/* Left Callout Box */}
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
+          <img
+            src="/webp/assets/wavebg/navbar/servicesdrop.webp"
+            alt="Enterprise Services"
+            className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
 
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border border-brand-red/30 bg-brand-red/10 text-brand-red mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-red animate-pulse" />
-                Managed Technology Suite
-              </div>
+          <div className="relative z-10">
+            <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
+              Powering Managed <br /><span className="text-red-500">Operations</span>
+            </h4>
+            <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
 
-              <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans">
-                Powering Managed <span className="text-brand-red">Operations</span>
-              </h4>
-
-              <div className="w-10 h-[3px] bg-brand-red rounded-full my-3" />
-
-              <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                Enterprise workplace IT, certified multi-cloud management, 24/7 SOC threat containment, and SRE reliability engineering.
+            <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
+              <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed pt-1">
+                Deploying certified cloud-native operations, 24/7 SOC defense, and high-performance engineering worldwide.
               </p>
-
-              <div className="mt-4 pt-3 border-t border-zinc-800/80 space-y-1.5 text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>24/7 Global Follow-the-Sun</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>Sub-15 Minute P1 Response</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span>ISO 27001 & Cyber Essentials</span>
-                </div>
-              </div>
             </div>
+          </div>
 
+          <Link
+            href="/managed-services"
+            onClick={onClose}
+            className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors group/cta"
+          >
+            <span>EXPLORE ALL SERVICES</span>
+            <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
+              &rarr;
+            </span>
+          </Link>
+        </div>
+
+        {/* Right Content Area: 3 Columns of Services */}
+        <div className="flex flex-col justify-between min-h-[350px] pl-2">
+          {/* Header */}
+          <div className="pb-2.5 mb-2 border-b border-zinc-800/80 flex items-center justify-between">
+            <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase font-sans">
+              CORE MANAGED SERVICES
+            </span>
             <Link
               href="/managed-services"
               onClick={onClose}
-              className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-red transition-colors group/cta"
+              className="text-sm font-semibold text-rose-500 hover:text-rose-400 transition-colors flex items-center gap-1"
             >
-              <span>EXPLORE ALL SERVICES</span>
-              <ArrowRight className="w-4 h-4 text-brand-red group-hover/cta:translate-x-1 transition-transform" />
+              <span>View All Services</span>
+              <ArrowUpRight size={14} />
             </Link>
           </div>
 
-          {/* Right Area: Header Bar + 3 Columns of 6 Items Each */}
-          <div className="flex flex-col justify-between h-[390px]">
-            {/* Header Bar */}
-            <div className="pb-3 border-b border-zinc-800/80 flex items-center justify-between">
-              <span className="text-xs sm:text-sm font-bold tracking-wider text-brand-red uppercase font-sans">
-                ENTERPRISE MANAGED SERVICES CATALOG
-              </span>
-              <Link
-                href="/managed-services"
-                onClick={onClose}
-                className="text-xs sm:text-sm font-semibold text-zinc-300 hover:text-brand-red transition-colors flex items-center gap-1"
+          {/* 3 Columns Grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 flex-1">
+            {/* Col 1 */}
+            <div className="flex flex-col gap-1">
+              {itAiServices.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onClose}
+                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
+                  >
+                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
+                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
+                      {item.name}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Col 2 */}
+            <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
+              {cloudInfraServices.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onClose}
+                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
+                  >
+                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
+                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
+                      {item.name}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Col 3 */}
+            <div className="flex flex-col gap-1 border-l border-zinc-900/80 pl-4">
+              {securityDevOpsServices.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onClose}
+                    className="group/item flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/50 transition-colors"
+                  >
+                    <Icon className="w-4 h-4 text-rose-500 shrink-0 transition-transform duration-200 group-hover/item:scale-110" />
+                    <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-400 transition-colors leading-snug truncate">
+                      {item.name}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Mega Menu Footer (Matching Reference Screenshot) */}
+        <div className="col-span-full border-t border-zinc-900/60 pt-4 mt-2 flex flex-row justify-between items-center">
+          <div className="flex items-center gap-4 text-base font-semibold text-zinc-300">
+            <Link
+              href="/case-studies"
+              onClick={onClose}
+              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
+            >
+              <span>Events</span>
+            </Link>
+            <span className="text-zinc-800">|</span>
+            <Link
+              href="/service-finder"
+              onClick={onClose}
+              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
+            >
+              <span>Service Finder</span>
+            </Link>
+            <span className="text-zinc-800">|</span>
+            <Link
+              href="/service-level-agreements"
+              onClick={onClose}
+              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base"
+            >
+              <span>&lt;15 Min P1 SLA</span>
+            </Link>
+            <span className="text-zinc-800">|</span>
+            <div className="flex items-center gap-2.5">
+              <span className="text-zinc-300 text-sm sm:text-base font-semibold">Chat now:</span>
+              <a
+                href={`mailto:${companyData.email}`}
+                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
+                title="Email Us"
               >
-                <span>View Full Catalog</span>
-                <ArrowUpRight size={14} />
-              </Link>
+                <Mail className="w-5 h-5" />
+              </a>
+              <a
+                href={companyData.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-400 hover:text-emerald-400 transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
+                title="WhatsApp"
+              >
+                <WhatsappIcon className="w-5 h-5" />
+              </a>
             </div>
-
-            {/* 3 Columns Grid: Each exactly 6 items with icons and exact 3-word length */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 py-2">
-              
-              {/* Column 1: IT & AI Operations */}
-              <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
-                  IT & AI Operations
-                </span>
-                {itAiServices.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={onClose}
-                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
-                    >
-                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
-                        {item.name}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              {/* Column 2: Cloud & Infrastructure */}
-              <div className="flex flex-col gap-1.5 md:border-l md:border-zinc-800/70 md:pl-6">
-                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
-                  Cloud & Infrastructure
-                </span>
-                {cloudInfraServices.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={onClose}
-                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
-                    >
-                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
-                        {item.name}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              {/* Column 3: Security & DevOps */}
-              <div className="flex flex-col gap-1.5 md:border-l md:border-zinc-800/70 md:pl-6">
-                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
-                  Security & Reliability
-                </span>
-                {securityDevOpsServices.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={onClose}
-                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
-                    >
-                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
-                        {item.name}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-            </div>
-
-            {/* Mega Menu Footer Strip */}
-            <div className="border-t border-zinc-800/80 pt-3 flex flex-col sm:flex-row justify-between items-center gap-3">
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-semibold text-zinc-300">
-                <Link
-                  href="/service-finder"
-                  onClick={onClose}
-                  className="hover:text-brand-red transition-colors flex items-center gap-1.5"
-                >
-                  <Sliders className="w-3.5 h-3.5 text-brand-red" />
-                  <span>Service Finder</span>
-                </Link>
-                <span className="text-zinc-800">|</span>
-                <Link
-                  href="/service-level-agreements"
-                  onClick={onClose}
-                  className="hover:text-brand-red transition-colors flex items-center gap-1.5"
-                >
-                  <Clock className="w-3.5 h-3.5 text-brand-red" />
-                  <span>Guaranteed SLAs</span>
-                </Link>
-                <span className="text-zinc-800">|</span>
-                <Link
-                  href="/request-it-assessment"
-                  onClick={onClose}
-                  className="text-brand-red hover:text-brand-red-hover transition-colors flex items-center gap-1.5"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-brand-red" />
-                  <span>Free Assessment</span>
-                </Link>
-                <span className="text-zinc-800">|</span>
-                <div className="flex items-center gap-2">
-                  <span className="text-zinc-400 font-normal">Direct:</span>
-                  <a
-                    href={`mailto:${companyData.email}`}
-                    className="text-zinc-400 hover:text-white transition-colors"
-                    title="Email"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={companyData.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-emerald-400 transition-colors"
-                    title="WhatsApp"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-semibold tracking-wider uppercase text-zinc-400">Connect</span>
-                <div className="flex items-center gap-2.5 border-l border-zinc-800/80 pl-3">
-                  <a
-                    href={companyData.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-white transition-colors"
-                    title="LinkedIn"
-                  >
-                    <LinkedInIcon className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61579126233218"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-white transition-colors"
-                    title="Facebook"
-                  >
-                    <FacebookIcon className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/devopstrio_offcl/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-white transition-colors"
-                    title="Instagram"
-                  >
-                    <InstagramIcon className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
           </div>
 
+          <div className="flex items-center gap-4">
+            <span className="text-sm sm:text-base font-semibold tracking-wider uppercase text-zinc-300">
+              CONNECT WITH US
+            </span>
+            <div className="flex items-center gap-4 border-l border-zinc-800/80 pl-4">
+              <a
+                href={companyData.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                title="LinkedIn"
+              >
+                <LinkedInIcon className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61579126233218"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                title="Facebook"
+              >
+                <FacebookIcon className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/devopstrio_offcl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
+                title="Instagram"
+              >
+                <InstagramIcon className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   );
