@@ -664,8 +664,8 @@ export const DotGrid: React.FC<DotGridProps> = ({
   }, [baseColor, activeColor, swell, stretch, glow, shape, fade, opacity, paused, proximity, mouseInteraction]);
 
   return (
-    <div className={`dot-grid ${className}`.trim()} style={style}>
-      <canvas ref={canvasRef} className="dot-grid__canvas" />
+    <div className={`dot-grid relative w-full h-full overflow-hidden ${className}`.trim()} style={style}>
+      <canvas ref={canvasRef} className="dot-grid__canvas absolute inset-0 block w-full h-full pointer-events-none" />
     </div>
   );
 };

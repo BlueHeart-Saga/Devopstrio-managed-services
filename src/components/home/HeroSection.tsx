@@ -13,13 +13,13 @@ export const HeroSection: React.FC = () => {
       {/* Interactive DotGrid Background from React Bits covering all the way to top & behind navbar */}
       <div className="absolute inset-0 w-full h-full">
         <DotGrid
-          baseColor="#27272a"
+          baseColor="#3f3f46"
           activeColor="#ffffff"
           shape="circle"
-          dotSize={2.5}
-          gap={20}
-          proximity={140}
-          strength={1}
+          dotSize={3}
+          gap={22}
+          proximity={150}
+          strength={1.2}
           bounce={0.6}
           tension={0.4}
           returnDuration={0.8}
@@ -27,9 +27,9 @@ export const HeroSection: React.FC = () => {
           shockStrength={5}
           swell={0.8}
           stretch={0.4}
-          glow={0.5}
+          glow={0.6}
           fade={0}
-          opacity={0.9}
+          opacity={0.95}
           intro={true}
           mouseInteraction={true}
           clickShock={true}

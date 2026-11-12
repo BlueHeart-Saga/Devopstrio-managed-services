@@ -30,11 +30,46 @@ jobs:
       - name: Build Next.js application
         run: npm run build
 
+      - name: Prepare deployment package
+        run: |
+          npm prune --production
+          zip -r -q deploy.zip .next public package.json package-lock.json next.config.ts node_modules
+
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'devopstrio-managed-services'
           slot-name: 'Production'
-          package: .
+          package: deploy.zip
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+
+      - name: Restart Azure Web App
+        env:
+          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+        run: |
+          python3 -c "
+          import xml.etree.ElementTree as ET, urllib.request, base64, os
+          xml_str = os.environ.get('PROFILE', '')
+          if not xml_str:
+              print('No publish profile secret found')
+              exit(0)
+          root = ET.fromstring(xml_str)
+          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
+          user = prof.attrib['userName']
+          pwd = prof.attrib['userPWD']
+          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/restart'
+          req = urllib.request.Request(url, data=b'', method='POST')
+          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
+          req.add_header('Authorization', f'Basic {auth}')
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print('Kudu App restart triggered successfully, status:', r.status)
+          except Exception as e:
+              print('Restart trigger result:', e)
+          "
+
+      - name: Verify live site
+        run: |
+          sleep 10
+          curl -s -I https://msp.devopstrio.co.uk | head -n 10
