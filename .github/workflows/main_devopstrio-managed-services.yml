@@ -73,29 +73,44 @@ jobs:
           except Exception as e:
               print('Error reading environment:', e)
 
-          # Check BUILD_ID on site/wwwroot
+          # Check index.html on site/wwwroot
           try:
-              req_build = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/.next/BUILD_ID')
-              req_build.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_build, timeout=15) as r:
-                  print('Azure site/wwwroot/.next/BUILD_ID:', r.read().decode().strip())
+              req_html = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/.next/server/app/index.html')
+              req_html.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_html, timeout=15) as r:
+                  html_disk = r.read().decode('utf-8', errors='ignore')
+                  print('Azure disk index.html length:', len(html_disk), 'Has tech-logos:', 'tech-logos' in html_disk, 'Has AWS.svg:', 'AWS.svg' in html_disk)
           except Exception as e:
-              print('Error reading Azure BUILD_ID:', e)
+              print('Error reading Azure disk index.html:', e)
 
-          # Check server.js exists
+          # Check and kill processes via Kudu /api/processes
           try:
-              req_srv = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/server.js')
-              req_srv.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_srv, timeout=15) as r:
-                  print('Azure site/wwwroot/server.js status:', r.status)
+              req_proc = urllib.request.Request(f'{base_kudu}/api/processes')
+              req_proc.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_proc, timeout=15) as pr:
+                  procs = json.loads(pr.read())
+                  print('Running processes on Azure:', [(p.get('id'), p.get('name'), p.get('command_line')) for p in procs])
+                  for p in procs:
+                      p_name = (p.get('name') or '').lower()
+                      p_cmd = (p.get('command_line') or '').lower()
+                      if 'node' in p_name or 'node' in p_cmd or 'next' in p_name:
+                          pid = p.get('id')
+                          print(f'Terminating process {pid} ({p_name})...')
+                          del_req = urllib.request.Request(f'{base_kudu}/api/processes/{pid}', method='DELETE')
+                          del_req.add_header('Authorization', f'Basic {auth}')
+                          try:
+                              with urllib.request.urlopen(del_req, timeout=10) as dr:
+                                  print(f'Process {pid} delete status:', dr.status)
+                          except Exception as de:
+                              print(f'Failed to delete process {pid}:', de)
           except Exception as e:
-              print('Error checking server.js:', e)
+              print('Error checking processes:', e)
 
-          # Execute command via Kudu API to terminate old node processes
+          # Clear Next.js cache and ensure processes are terminated via /api/command
           try:
               cmd_req = urllib.request.Request(
                   f'{base_kudu}/api/command',
-                  data=json.dumps({'command': 'pkill -9 -f node; sleep 1; ps aux', 'dir': '/home/site/wwwroot'}).encode('utf-8'),
+                  data=json.dumps({'command': 'rm -rf /home/site/wwwroot/.next/cache; killall node || true; ps aux', 'dir': '/home/site/wwwroot'}).encode('utf-8'),
                   headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
                   method='POST'
               )
@@ -104,8 +119,8 @@ jobs:
           except Exception as ce:
               print('Kudu /api/command error:', ce)
 
-          print('Waiting 20 seconds for container restart and warm-up...')
-          time.sleep(20)
+          print('Waiting 25 seconds for container restart and warm-up...')
+          time.sleep(25)
 
           try:
               probe_url = f'https://devopstrio-managed-services-a7gtcxf0ameneneb.southindia-01.azurewebsites.net/?warmup={time.time()}'
