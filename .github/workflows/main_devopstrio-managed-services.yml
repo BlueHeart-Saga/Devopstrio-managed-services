@@ -43,6 +43,7 @@ jobs:
           app-name: 'devopstrio-managed-services'
           package: deploy.zip
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+          startup-command: 'node server.js'
 
       - name: Restart Azure Web App
         env:
@@ -80,34 +81,18 @@ jobs:
           except Exception as e:
               print('Error checking server.js:', e)
 
-          # True Linux container restart via killing existing node process
+          # Execute command via Kudu API to terminate old node processes
           try:
-              req_proc = urllib.request.Request(f'{base_kudu}/api/processes')
-              req_proc.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_proc, timeout=15) as r:
-                  procs = json.loads(r.read())
-                  print('Active processes:', [(p.get('id'), p.get('name')) for p in procs])
-                  for p in procs:
-                      p_name = p.get('name', '').lower()
-                      p_id = p.get('id')
-                      if 'node' in p_name or 'next' in p_name:
-                          try:
-                              del_req = urllib.request.Request(f'{base_kudu}/api/processes/{p_id}', method='DELETE')
-                              del_req.add_header('Authorization', f'Basic {auth}')
-                              with urllib.request.urlopen(del_req, timeout=15) as dr:
-                                  print(f'Killed process {p_id} ({p_name}):', dr.status)
-                          except Exception as ke:
-                              print(f'Error killing {p_id}:', ke)
-          except Exception as e:
-              print('Error querying processes:', e)
-
-          try:
-              del_zero = urllib.request.Request(f'{base_kudu}/api/processes/0', method='DELETE')
-              del_zero.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(del_zero, timeout=15) as dz:
-                  print('Killed process 0:', dz.status)
-          except Exception as e:
-              print('Error killing process 0:', e)
+              cmd_req = urllib.request.Request(
+                  f'{base_kudu}/api/command',
+                  data=json.dumps({'command': 'pkill -9 -f node; sleep 1; ps aux', 'dir': '/home/site/wwwroot'}).encode('utf-8'),
+                  headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
+                  method='POST'
+              )
+              with urllib.request.urlopen(cmd_req, timeout=20) as cr:
+                  print('Kudu /api/command output:', cr.read().decode('utf-8'))
+          except Exception as ce:
+              print('Kudu /api/command error:', ce)
 
           print('Waiting 20 seconds for container restart and warm-up...')
           time.sleep(20)
