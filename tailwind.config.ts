@@ -51,6 +51,15 @@ const config: Config = {
         "red-glow": "0 0 25px -5px rgba(227, 38, 54, 0.3)",
         "red-glow-lg": "0 0 40px -5px rgba(227, 38, 54, 0.45)",
       },
+      keyframes: {
+        fadeIn: {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        fadeIn: "fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+      },
     },
   },
   plugins: [],

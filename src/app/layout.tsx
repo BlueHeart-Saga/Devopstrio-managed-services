@@ -116,7 +116,7 @@ export default function RootLayout({
       </head>
       <body className="overflow-x-clip w-full min-h-screen relative bg-black text-white antialiased flex flex-col selection:bg-brand-red selection:text-white">
         <Header />
-        <main className="flex-1 w-full">{children}</main>
+        <main className="flex-1 w-full pt-20 sm:pt-24">{children}</main>
         <Footer />
       </body>
     </html>

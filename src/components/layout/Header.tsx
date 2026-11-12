@@ -3,313 +3,727 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { 
   ChevronDown, 
   Menu, 
   X, 
-  PhoneCall, 
-  ArrowRight
+  ArrowRight,
+  PhoneCall,
+  Sliders,
+  ShieldCheck,
+  Clock,
+  Mail,
+  Phone
 } from "lucide-react";
-import { MegaMenu } from "./MegaMenu";
-import MegaMenuComponent from "./MegaMenu";
-import { consultingLinks, supportLinks, industryLinks, solutionsBySizeLinks } from "@/data/navigation";
+import MegaMenu from "./MegaMenu";
+import { 
+  consultingLinks, 
+  supportLinks, 
+  industryLinks, 
+  solutionsBySizeLinks,
+  managedServicesMegaMenu
+} from "@/data/navigation";
 import { companyData } from "@/data/companyData";
 
+const LinkedInIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
+const FacebookIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 5.848 5.848 0 0 0-.742-.018c-1.384 0-1.884.582-1.884 1.986v1.989h3.766l-.587 3.667h-3.179v7.98H9.101z" />
+  </svg>
+);
+
+const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path fillRule="evenodd" clipRule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+  </svg>
+);
+
 export default function Header() {
-  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>(null);
 
-  const navRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
 
+  // Close menus on route navigation
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    setIsVisible(true);
+    setMobileOpen(false);
+    setActiveMenu(null);
+    setMobileExpandedSection(null);
+  }, [pathname]);
 
-  // Close menus when clicking outside
+  // Click outside listener
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setIsMegaMenuOpen(false);
-        setActiveDropdown(null);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActiveMenu(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Prevent scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  // Dynamic RAF scroll listener (hide on scroll down past 100px, show on scroll up)
+  useEffect(() => {
+    let ticking = false;
+    let rafId: number | null = null;
+
+    const performScroll = () => {
+      const currentScrollY = window.scrollY;
+      const nextScrolled = currentScrollY > 20;
+      setScrolled((prev) => (prev !== nextScrolled ? nextScrolled : prev));
+
+      let nextVisible = true;
+      if (currentScrollY > 100) {
+        nextVisible = currentScrollY <= lastScrollY.current;
+      } else {
+        nextVisible = true;
+      }
+
+      setIsVisible((prev) => (prev !== nextVisible ? nextVisible : prev));
+      lastScrollY.current = currentScrollY;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(() => {
+          performScroll();
+          ticking = false;
+        });
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const toggleMobileSection = (section: string) => {
+    setMobileExpandedSection((prev) => (prev === section ? null : section));
+  };
+
   return (
     <>
-      {/* Top Notification / Emergency Support Banner */}
-      <div className="bg-black text-xs text-zinc-400 py-2 px-4 z-50 relative">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-white font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Global 24/7 Operations Active
-            </span>
-            <span className="hidden md:inline text-zinc-600">|</span>
-            <span className="hidden md:inline text-zinc-400 font-medium">
-              Critical P1 Incident Response: <strong className="text-white font-semibold">&lt;15 Minutes</strong>
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a 
-              href={`tel:${companyData.phone}`}
-              className="flex items-center gap-1.5 text-zinc-300 hover:text-white font-medium transition-colors"
+      {/* Blurred Backdrop Dimmer Overlay when any dropdown or mobile menu is active */}
+      <div
+        onClick={() => {
+          setActiveMenu(null);
+          setMobileOpen(false);
+        }}
+        className={`fixed inset-0 z-40 bg-black/65 backdrop-blur-md transition-all duration-300 ${
+          activeMenu || mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Floating Capsule Header Container */}
+      <div
+        ref={navRef}
+        className="fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 sm:px-4 py-2 sm:py-3.5 pointer-events-none"
+      >
+        <header
+          className={`w-full max-w-7xl relative rounded-full border transition-all duration-300 ${
+            isVisible
+              ? "translate-y-0 opacity-100 pointer-events-auto"
+              : "-translate-y-24 opacity-0 pointer-events-none"
+          } ${
+            scrolled
+              ? "border-zinc-800 bg-[#070709]/95 backdrop-blur-xl shadow-[0_20px_45px_rgba(0,0,0,0.75)] py-2 sm:py-2.5 px-3.5 sm:px-6"
+              : "border-zinc-800/60 bg-[#070709]/80 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.5)] py-2 sm:py-3 px-3.5 sm:px-6"
+          } text-white flex items-center justify-between`}
+        >
+          {/* Brand Logo & MSP Pill */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 group shrink-0"
+            onMouseEnter={() => setActiveMenu(null)}
+          >
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9">
+              <Image
+                src="/logo/logo.webp"
+                alt="Devopstrio logo"
+                fill
+                className="transition-transform duration-300 group-hover:scale-105 object-contain"
+                priority
+              />
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-white font-sans">
+                Devopstrio
+              </span>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-red/15 text-brand-red border border-brand-red/30 tracking-wider">
+                MSP
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1 2xl:gap-2">
+            
+            {/* Managed Services (Triggers Executive Centered MegaMenu) */}
+            <div onMouseEnter={() => setActiveMenu("services")}>
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold tracking-wide transition-colors rounded-full ${
+                  activeMenu === "services"
+                    ? "text-brand-red bg-zinc-900/60"
+                    : "text-zinc-200 hover:text-white hover:bg-zinc-800/40"
+                }`}
+              >
+                <span>Managed Services</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    activeMenu === "services" ? "rotate-180 text-brand-red" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "services" && (
+                <MegaMenu onClose={() => setActiveMenu(null)} />
+              )}
+            </div>
+
+            {/* Consulting Dropdown */}
+            <div onMouseEnter={() => setActiveMenu("consulting")}>
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "consulting" ? null : "consulting")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold tracking-wide transition-colors rounded-full ${
+                  activeMenu === "consulting"
+                    ? "text-brand-red bg-zinc-900/60"
+                    : "text-zinc-200 hover:text-white hover:bg-zinc-800/40"
+                }`}
+              >
+                <span>Consulting</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    activeMenu === "consulting" ? "rotate-180 text-brand-red" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "consulting" && (
+                <div className="absolute top-full mt-3.5 w-96 -translate-x-12 pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
+                    {/* Top gloss line */}
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                    
+                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+                        Technology Consulting
+                      </span>
+                      <Link
+                        href="/consulting"
+                        onClick={() => setActiveMenu(null)}
+                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                      >
+                        All Consulting <ArrowRight size={12} />
+                      </Link>
+                    </div>
+
+                    {consultingLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setActiveMenu(null)}
+                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                      >
+                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
+                          <span>{item.name}</span>
+                          <ArrowRight
+                            size={13}
+                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
+                          />
+                        </p>
+                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
+                          {item.description}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Support Dropdown */}
+            <div onMouseEnter={() => setActiveMenu("support")}>
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "support" ? null : "support")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold tracking-wide transition-colors rounded-full ${
+                  activeMenu === "support"
+                    ? "text-brand-red bg-zinc-900/60"
+                    : "text-zinc-200 hover:text-white hover:bg-zinc-800/40"
+                }`}
+              >
+                <span>Support</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    activeMenu === "support" ? "rotate-180 text-brand-red" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "support" && (
+                <div className="absolute top-full mt-3.5 w-96 -translate-x-16 pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                    
+                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+                        Technical Support Ops
+                      </span>
+                      <Link
+                        href="/technical-support"
+                        onClick={() => setActiveMenu(null)}
+                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                      >
+                        All Tiers <ArrowRight size={12} />
+                      </Link>
+                    </div>
+
+                    {supportLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setActiveMenu(null)}
+                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                      >
+                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
+                          <span>{item.name}</span>
+                          <ArrowRight
+                            size={13}
+                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
+                          />
+                        </p>
+                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
+                          {item.description}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Industries Dropdown */}
+            <div onMouseEnter={() => setActiveMenu("industries")}>
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold tracking-wide transition-colors rounded-full ${
+                  activeMenu === "industries"
+                    ? "text-brand-red bg-zinc-900/60"
+                    : "text-zinc-200 hover:text-white hover:bg-zinc-800/40"
+                }`}
+              >
+                <span>Industries</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    activeMenu === "industries" ? "rotate-180 text-brand-red" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "industries" && (
+                <div className="absolute top-full mt-3.5 w-96 -translate-x-20 pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                    
+                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+                        Sector Solutions
+                      </span>
+                      <Link
+                        href="/industries"
+                        onClick={() => setActiveMenu(null)}
+                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                      >
+                        All Sectors <ArrowRight size={12} />
+                      </Link>
+                    </div>
+
+                    {industryLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setActiveMenu(null)}
+                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                      >
+                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
+                          <span>{item.name}</span>
+                          <ArrowRight
+                            size={13}
+                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
+                          />
+                        </p>
+                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
+                          {item.desc}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Solutions By Size Dropdown */}
+            <div onMouseEnter={() => setActiveMenu("solutions")}>
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold tracking-wide transition-colors rounded-full ${
+                  activeMenu === "solutions"
+                    ? "text-brand-red bg-zinc-900/60"
+                    : "text-zinc-200 hover:text-white hover:bg-zinc-800/40"
+                }`}
+              >
+                <span>By Size</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    activeMenu === "solutions" ? "rotate-180 text-brand-red" : ""
+                  }`}
+                />
+              </button>
+
+              {activeMenu === "solutions" && (
+                <div className="absolute top-full mt-3.5 w-80 -translate-x-20 pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                    
+                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+                        Tailored for Your Growth
+                      </span>
+                    </div>
+
+                    {solutionsBySizeLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setActiveMenu(null)}
+                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                      >
+                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
+                          <span>{item.name}</span>
+                          <ArrowRight
+                            size={13}
+                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
+                          />
+                        </p>
+                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
+                          {item.desc}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Direct Links */}
+            <Link
+              href="/how-we-work"
+              onMouseEnter={() => setActiveMenu(null)}
+              className="px-3 py-1.5 text-sm font-semibold text-zinc-200 hover:text-white hover:bg-zinc-800/40 rounded-full transition-colors"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-brand-red" />
-              <span>{companyData.phoneDisplay}</span>
-            </a>
-            <span className="text-zinc-600">|</span>
-            <Link 
-              href="/request-it-assessment"
-              className="text-brand-red hover:text-brand-red-hover font-semibold transition-colors flex items-center gap-1"
-            >
-              Free Assessment <ArrowRight className="w-3.5 h-3.5" />
+              How We Work
             </Link>
+
+            <Link
+              href="/service-level-agreements"
+              onMouseEnter={() => setActiveMenu(null)}
+              className="px-3 py-1.5 text-sm font-semibold text-zinc-200 hover:text-white hover:bg-zinc-800/40 rounded-full transition-colors"
+            >
+              SLAs
+            </Link>
+
+            <Link
+              href="/about"
+              onMouseEnter={() => setActiveMenu(null)}
+              className="px-3 py-1.5 text-sm font-semibold text-zinc-200 hover:text-white hover:bg-zinc-800/40 rounded-full transition-colors"
+            >
+              About
+            </Link>
+
+          </nav>
+
+          {/* Right CTAs */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Service Finder Button (Desktop) */}
+            <Link
+              href="/service-finder"
+              onMouseEnter={() => setActiveMenu(null)}
+              className="hidden 2xl:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-zinc-800 hover:border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all"
+            >
+              <Sliders size={13} className="text-brand-red" />
+              <span>Service Finder</span>
+            </Link>
+
+            {/* Talk to an Expert / Consultation Pill CTA */}
+            <Link
+              href="/request-consultation"
+              onMouseEnter={() => setActiveMenu(null)}
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-gradient-to-r from-brand-red via-brand-red to-red-600 hover:from-brand-red-hover hover:to-brand-red text-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-[0_0_20px_rgba(227,38,54,0.35)] hover:shadow-[0_0_30px_rgba(227,38,54,0.55)] flex items-center gap-1.5 group whitespace-nowrap"
+            >
+              <span>Talk to an Expert</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="xl:hidden p-2 text-zinc-300 hover:text-white hover:bg-zinc-800/60 rounded-full transition-colors"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-        </div>
+        </header>
       </div>
 
-      {/* Main Sticky Header */}
-      <header
-        ref={navRef}
-        className={`sticky top-0 w-full z-40 transition-all duration-300 ${
-          isScrolled 
-            ? "bg-black/95 backdrop-blur-md shadow-2xl py-3" 
-            : "bg-black py-4"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 group shrink-0">
-              <div className="relative h-8 w-36">
-                <Image
-                  src="/logo/logo.webp"
-                  alt="Devopstrio"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <div className="relative h-3 w-3 hidden sm:block">
-                <Image
-                  src="/logo/registered-trademark-white.png"
-                  alt="Registered Trademark"
-                  fill
-                  className="object-contain opacity-70"
-                />
-              </div>
-              <div className="pl-2 hidden lg:block">
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-brand-red/15 text-brand-red">
-                  MSP
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center gap-1 lg:gap-2">
-              {/* Managed Services with MegaMenu */}
-              <div
-                className="relative"
-                onMouseEnter={() => {
-                  setIsMegaMenuOpen(true);
-                  setActiveDropdown(null);
-                }}
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="xl:hidden fixed inset-0 top-[64px] sm:top-[74px] z-40 bg-[#070709]/98 backdrop-blur-2xl flex flex-col p-5 sm:p-7 border-t border-zinc-800 pointer-events-auto animate-fadeIn overflow-y-auto">
+          <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-10">
+            
+            {/* Quick Action Tiles */}
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              <Link
+                href="/service-finder"
+                onClick={() => setMobileOpen(false)}
+                className="p-3 text-center text-xs font-semibold rounded-xl bg-zinc-900 border border-zinc-800 text-white flex items-center justify-center gap-1.5 hover:border-zinc-700 transition-colors"
               >
+                <Sliders size={13} className="text-brand-red" />
+                <span>Service Finder</span>
+              </Link>
+              <Link
+                href="/request-it-assessment"
+                onClick={() => setMobileOpen(false)}
+                className="p-3 text-center text-xs font-semibold rounded-xl bg-brand-red/15 border border-brand-red/30 text-brand-red flex items-center justify-center gap-1.5 hover:bg-brand-red/20 transition-colors"
+              >
+                <ShieldCheck size={13} />
+                <span>Free Assessment</span>
+              </Link>
+            </div>
+
+            {/* Accordion List */}
+            <div className="flex flex-col gap-1 border-t border-zinc-800/80 pt-3">
+              
+              {/* Managed Services Collapsible */}
+              <div className="border-b border-zinc-800/70 pb-2">
                 <button
                   type="button"
-                  onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
-                    isMegaMenuOpen 
-                      ? "text-brand-red bg-zinc-900" 
-                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
-                  }`}
+                  onClick={() => toggleMobileSection("services")}
+                  className="w-full flex items-center justify-between py-2 text-sm font-bold text-white uppercase tracking-wider"
                 >
-                  Managed Services
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMegaMenuOpen ? "rotate-180" : ""}`} />
+                  <span className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-red" />
+                    Managed Services
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "services" ? "rotate-180 text-brand-red" : "text-zinc-500"
+                    }`}
+                  />
                 </button>
-              </div>
-
-              {/* Consulting Dropdown */}
-              <div 
-                className="relative"
-                onMouseEnter={() => {
-                  setActiveDropdown("consulting");
-                  setIsMegaMenuOpen(false);
-                }}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <button
-                  type="button"
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
-                    activeDropdown === "consulting"
-                      ? "text-brand-red bg-zinc-900"
-                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
-                  }`}
-                >
-                  Consulting
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "consulting" ? "rotate-180" : ""}`} />
-                </button>
-
-                {activeDropdown === "consulting" && (
-                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="space-y-1">
-                      {consultingLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
-                        >
-                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
-                            {item.name}
-                          </p>
-                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
-                            {item.description}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
+                {mobileExpandedSection === "services" && (
+                  <div className="pl-3.5 py-2 space-y-2.5 border-l border-zinc-800 text-xs">
+                    <Link
+                      href="/managed-services"
+                      onClick={() => setMobileOpen(false)}
+                      className="block font-semibold text-brand-red hover:underline"
+                    >
+                      All Managed Services &rarr;
+                    </Link>
+                    {managedServicesMegaMenu.flatMap((g) => g.items).map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-zinc-300 hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Technical Support Dropdown */}
-              <div 
-                className="relative"
-                onMouseEnter={() => {
-                  setActiveDropdown("support");
-                  setIsMegaMenuOpen(false);
-                }}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
+              {/* Consulting Collapsible */}
+              <div className="border-b border-zinc-800/70 pb-2">
                 <button
                   type="button"
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
-                    activeDropdown === "support"
-                      ? "text-brand-red bg-zinc-900"
-                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
-                  }`}
+                  onClick={() => toggleMobileSection("consulting")}
+                  className="w-full flex items-center justify-between py-2 text-sm font-bold text-white uppercase tracking-wider"
                 >
-                  Support
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "support" ? "rotate-180" : ""}`} />
+                  <span>Technology Consulting</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "consulting" ? "rotate-180 text-brand-red" : "text-zinc-500"
+                    }`}
+                  />
                 </button>
-
-                {activeDropdown === "support" && (
-                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="space-y-1">
-                      {supportLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
-                        >
-                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
-                            {item.name}
-                          </p>
-                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
-                            {item.description}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
+                {mobileExpandedSection === "consulting" && (
+                  <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
+                    <Link
+                      href="/consulting"
+                      onClick={() => setMobileOpen(false)}
+                      className="block font-semibold text-brand-red hover:underline"
+                    >
+                      Consulting Overview &rarr;
+                    </Link>
+                    {consultingLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-zinc-300 hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Industries Dropdown */}
-              <div 
-                className="relative"
-                onMouseEnter={() => {
-                  setActiveDropdown("industries");
-                  setIsMegaMenuOpen(false);
-                }}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
+              {/* Technical Support Collapsible */}
+              <div className="border-b border-zinc-800/70 pb-2">
                 <button
                   type="button"
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
-                    activeDropdown === "industries"
-                      ? "text-brand-red bg-zinc-900"
-                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
-                  }`}
+                  onClick={() => toggleMobileSection("support")}
+                  className="w-full flex items-center justify-between py-2 text-sm font-bold text-white uppercase tracking-wider"
                 >
-                  Industries
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "industries" ? "rotate-180" : ""}`} />
+                  <span>Technical Support</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "support" ? "rotate-180 text-brand-red" : "text-zinc-500"
+                    }`}
+                  />
                 </button>
-
-                {activeDropdown === "industries" && (
-                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="space-y-1">
-                      {industryLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
-                        >
-                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
-                            {item.name}
-                          </p>
-                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
-                            {item.desc}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
+                {mobileExpandedSection === "support" && (
+                  <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
+                    <Link
+                      href="/technical-support"
+                      onClick={() => setMobileOpen(false)}
+                      className="block font-semibold text-brand-red hover:underline"
+                    >
+                      Technical Support Overview &rarr;
+                    </Link>
+                    {supportLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-zinc-300 hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Solutions by Business Size */}
-              <div 
-                className="relative"
-                onMouseEnter={() => {
-                  setActiveDropdown("solutions");
-                  setIsMegaMenuOpen(false);
-                }}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
+              {/* Industries Collapsible */}
+              <div className="border-b border-zinc-800/70 pb-2">
                 <button
                   type="button"
-                  className={`px-3 py-2 text-sm font-semibold rounded-lg flex items-center gap-1 transition-colors ${
-                    activeDropdown === "solutions"
-                      ? "text-brand-red bg-zinc-900"
-                      : "text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60"
-                  }`}
+                  onClick={() => toggleMobileSection("industries")}
+                  className="w-full flex items-center justify-between py-2 text-sm font-bold text-white uppercase tracking-wider"
                 >
-                  By Business Size
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === "solutions" ? "rotate-180" : ""}`} />
+                  <span>Industries</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "industries" ? "rotate-180 text-brand-red" : "text-zinc-500"
+                    }`}
+                  />
                 </button>
+                {mobileExpandedSection === "industries" && (
+                  <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
+                    <Link
+                      href="/industries"
+                      onClick={() => setMobileOpen(false)}
+                      className="block font-semibold text-brand-red hover:underline"
+                    >
+                      All Industry Sectors &rarr;
+                    </Link>
+                    {industryLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-zinc-300 hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-                {activeDropdown === "solutions" && (
-                  <div className="absolute top-full left-0 w-80 bg-zinc-950 rounded-xl p-3 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="space-y-1">
-                      {solutionsBySizeLinks.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="block p-3 rounded-lg hover:bg-zinc-900 transition-colors group"
-                        >
-                          <p className="text-sm font-semibold text-white group-hover:text-brand-red transition-colors">
-                            {item.name}
-                          </p>
-                          <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">
-                            {item.desc}
-                          </p>
-                        </Link>
-                      ))}
-                    </div>
+              {/* By Business Size Collapsible */}
+              <div className="border-b border-zinc-800/70 pb-2">
+                <button
+                  type="button"
+                  onClick={() => toggleMobileSection("solutions")}
+                  className="w-full flex items-center justify-between py-2 text-sm font-bold text-white uppercase tracking-wider"
+                >
+                  <span>Solutions By Size</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "solutions" ? "rotate-180 text-brand-red" : "text-zinc-500"
+                    }`}
+                  />
+                </button>
+                {mobileExpandedSection === "solutions" && (
+                  <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
+                    {solutionsBySizeLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-zinc-300 hover:text-white"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
@@ -317,217 +731,105 @@ export default function Header() {
               {/* Direct Links */}
               <Link
                 href="/how-we-work"
-                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-sm font-semibold text-zinc-200 hover:text-brand-red border-b border-zinc-800/70"
               >
                 How We Work
               </Link>
+
               <Link
                 href="/service-level-agreements"
-                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-sm font-semibold text-zinc-200 hover:text-brand-red border-b border-zinc-800/70"
               >
-                SLAs
+                Service Level Agreements (SLAs)
               </Link>
+
               <Link
                 href="/case-studies"
-                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-sm font-semibold text-zinc-200 hover:text-brand-red border-b border-zinc-800/70"
               >
                 Case Studies
               </Link>
+
               <Link
                 href="/about"
-                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-sm font-semibold text-zinc-200 hover:text-brand-red border-b border-zinc-800/70"
               >
-                About
+                About Devopstrio
               </Link>
+
               <Link
                 href="/contact"
-                className="px-3 py-2 text-sm font-semibold text-zinc-200 hover:text-brand-red hover:bg-zinc-900/60 rounded-lg transition-colors"
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-sm font-semibold text-zinc-200 hover:text-brand-red"
               >
-                Contact
+                Contact & Global Offices
               </Link>
-            </nav>
 
-            {/* Right CTAs */}
-            <div className="hidden sm:flex items-center gap-3">
-              <Link
-                href="/service-finder"
-                className="text-sm font-semibold px-4 py-2.5 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all"
-              >
-                Service Finder
-              </Link>
-              <Link
-                href="/request-consultation"
-                className="text-sm font-semibold px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white shadow-red-glow transition-all duration-200 flex items-center gap-2"
-              >
-                Talk to an Expert
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Mobile Menu Toggle Button */}
-            <div className="flex xl:hidden items-center gap-2">
-              <Link
-                href="/request-consultation"
-                className="text-[11px] font-semibold px-3 py-1.5 rounded-md bg-brand-red text-white sm:hidden"
-              >
-                Consult
-              </Link>
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-text-secondary hover:text-white hover:bg-card-surface rounded-lg transition-colors"
-                aria-label="Toggle Navigation"
-              >
-                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* MegaMenu Component */}
-        <MegaMenu 
-          isOpen={isMegaMenuOpen} 
-          onClose={() => setIsMegaMenuOpen(false)} 
-        />
-      </header>
-
-      {/* Mobile Drawer Navigation */}
-      {isMobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 top-[88px] z-50 bg-[#09090b]/98 backdrop-blur-2xl border-t border-border-subtle overflow-y-auto p-6 animate-in slide-in-from-top-4">
-          <div className="space-y-6 max-w-lg mx-auto">
-            {/* Quick Actions */}
-            <div className="grid grid-cols-2 gap-3">
-              <Link
-                href="/service-finder"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-3 text-center text-xs font-semibold rounded-lg bg-card-surface border border-border-subtle text-white"
-              >
-                Service Finder
-              </Link>
-              <Link
-                href="/request-it-assessment"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-3 text-center text-xs font-semibold rounded-lg bg-brand-red/15 border border-brand-red/30 text-brand-red"
-              >
-                Free Assessment
-              </Link>
-            </div>
-
-            {/* Links list */}
-            <div className="space-y-3 pt-2">
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/managed-services"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Managed Services
-                  <ArrowRight className="w-4 h-4 text-brand-red" />
-                </Link>
-                <div className="mt-2 pl-3 space-y-2 border-l border-border-subtle text-xs text-text-secondary">
-                  <Link href="/managed-services/managed-it-services" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">Managed IT Services</Link>
-                  <Link href="/managed-services/azure-managed-services" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">Azure Managed Services</Link>
-                  <Link href="/managed-services/aws-managed-services" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">AWS Managed Services</Link>
-                  <Link href="/managed-services/managed-devops" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">Managed DevOps & SRE</Link>
-                  <Link href="/managed-services/managed-cybersecurity" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">Managed Cybersecurity</Link>
-                  <Link href="/managed-services/backup-disaster-recovery" onClick={() => setIsMobileMenuOpen(false)} className="block hover:text-white">Backup & Disaster Recovery</Link>
-                </div>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/consulting"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Technology Consulting
-                  <ArrowRight className="w-4 h-4 text-brand-red" />
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/technical-support"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Technical Support
-                  <ArrowRight className="w-4 h-4 text-brand-red" />
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/industries"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Industries
-                  <ArrowRight className="w-4 h-4 text-brand-red" />
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/how-we-work"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  How We Work
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/service-level-agreements"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Service Level Agreements (SLAs)
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/case-studies"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Case Studies
-                </Link>
-              </div>
-
-              <div className="border-b border-border-subtle pb-3">
-                <Link
-                  href="/about"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  About Devopstrio
-                </Link>
-              </div>
-
-              <div>
-                <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-base font-bold text-white hover:text-brand-red flex items-center justify-between"
-                >
-                  Contact & Global Offices
-                </Link>
-              </div>
             </div>
 
             {/* Mobile CTA Button */}
-            <div className="pt-4">
+            <div className="pt-2">
               <Link
                 href="/request-consultation"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full py-3 px-4 rounded-xl bg-brand-red text-white text-center font-bold text-sm block shadow-red-glow"
+                onClick={() => setMobileOpen(false)}
+                className="w-full py-3.5 px-4 rounded-full bg-gradient-to-r from-brand-red via-brand-red to-red-600 text-white text-center font-bold text-sm block shadow-red-glow"
               >
                 Schedule Consultation
               </Link>
             </div>
+
+            {/* Mobile Contact & Social Footer */}
+            <div className="mt-4 pt-4 border-t border-zinc-800/80 flex flex-col items-center gap-3">
+              <div className="flex items-center gap-4 text-xs text-zinc-400">
+                <a
+                  href={`tel:${companyData.phone}`}
+                  className="flex items-center gap-1.5 hover:text-white transition-colors"
+                >
+                  <PhoneCall size={13} className="text-brand-red" />
+                  <span>{companyData.phoneDisplay}</span>
+                </a>
+                <span>|</span>
+                <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  24/7 Operations Active
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3 pt-1">
+                <a
+                  href={companyData.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 transition-colors"
+                  title="LinkedIn"
+                >
+                  <LinkedInIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61579126233218"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 transition-colors"
+                  title="Facebook"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.instagram.com/devopstrio_offcl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white hover:border-brand-red/50 transition-colors"
+                  title="Instagram"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
           </div>
         </div>
       )}
