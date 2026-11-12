@@ -43,7 +43,6 @@ jobs:
           app-name: 'devopstrio-managed-services'
           package: deploy.zip
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
-          startup-command: 'node server.js'
 
       - name: Restart Azure Web App
         env:
@@ -62,6 +61,17 @@ jobs:
           auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
 
           base_kudu = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net'
+
+          # Check environment and settings
+          try:
+              req_env = urllib.request.Request(f'{base_kudu}/api/environment')
+              req_env.add_header('Authorization', f'Basic {auth}')
+              with urllib.request.urlopen(req_env, timeout=15) as er:
+                  env_data = json.loads(er.read())
+                  print('System info:', env_data.get('system_info'))
+                  print('App settings:', {k: v for k, v in env_data.get('app_settings', {}).items() if 'secret' not in k.lower() and 'pwd' not in k.lower() and 'key' not in k.lower()})
+          except Exception as e:
+              print('Error reading environment:', e)
 
           # Check BUILD_ID on site/wwwroot
           try:
