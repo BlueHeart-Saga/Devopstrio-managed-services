@@ -48,11 +48,9 @@ export const HeroSection: React.FC = () => {
       {/* Hero Headline Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none py-20">
         <div className="text-center max-w-5xl mx-auto">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.12] drop-shadow-[0_8px_30px_rgba(0,0,0,0.95)]">
-            We Manage Your Technology.{" "}
-            <span className="bg-gradient-to-r from-white via-zinc-100 to-rose-500 bg-clip-text text-transparent">
-              You Focus on Growth.
-            </span>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-white tracking-tight leading-[1.18] drop-shadow-[0_8px_30px_rgba(0,0,0,0.95)]">
+            We Manage Your Technology. <br className="hidden sm:inline" />
+            You Focus on Growth.
           </h1>
         </div>
       </div>
