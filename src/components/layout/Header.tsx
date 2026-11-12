@@ -9,21 +9,35 @@ import {
   Menu, 
   X, 
   ArrowRight,
+  ArrowUpRight,
   PhoneCall,
   Sliders,
   ShieldCheck,
   Clock,
-  Mail,
-  Phone
+  Cloud,
+  Server,
+  Terminal,
+  Coins,
+  Briefcase,
+  Layers,
+  Headphones,
+  Wrench,
+  AlertTriangle,
+  RefreshCw,
+  LifeBuoy,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Factory,
+  Scale,
+  Code2,
+  Zap,
+  Building2,
+  TrendingUp,
+  Globe,
+  MonitorCheck
 } from "lucide-react";
-import MegaMenu from "./MegaMenu";
-import { 
-  consultingLinks, 
-  supportLinks, 
-  industryLinks, 
-  solutionsBySizeLinks,
-  managedServicesMegaMenu
-} from "@/data/navigation";
+import MegaMenu, { itAiServices, cloudInfraServices, securityDevOpsServices } from "./MegaMenu";
 import { companyData } from "@/data/companyData";
 
 const LinkedInIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
@@ -44,6 +58,43 @@ const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
+// Standardized 6 items for each dropdown with exact 3-word length & premium icons
+const consultingMenuItems = [
+  { name: "Cloud Architecture Strategy", href: "/managed-services/managed-cloud", icon: Cloud },
+  { name: "Infrastructure Health Audit", href: "/request-it-assessment", icon: Server },
+  { name: "DevOps Modernization Roadmap", href: "/managed-services/managed-devops", icon: Terminal },
+  { name: "Cybersecurity Risk Assessment", href: "/managed-services/managed-cybersecurity", icon: ShieldCheck },
+  { name: "FinOps Cost Optimization", href: "/managed-services/managed-finops", icon: Coins },
+  { name: "Executive vCIO Advisory", href: "/request-consultation", icon: Briefcase },
+];
+
+const supportMenuItems = [
+  { name: "Technical Support Tiers", href: "/managed-services/it-support-services", icon: Layers },
+  { name: "Remote Helpdesk Support", href: "/managed-services/it-support-services", icon: Headphones },
+  { name: "Onsite Engineering Support", href: "/managed-services/outsourced-it-support", icon: Wrench },
+  { name: "Incident Outage Triage", href: "/service-level-agreements", icon: AlertTriangle },
+  { name: "Automated System Patching", href: "/managed-services/server-management", icon: RefreshCw },
+  { name: "Disaster Recovery Support", href: "/managed-services/backup-disaster-recovery", icon: LifeBuoy },
+];
+
+const industryMenuItems = [
+  { name: "Banking Financial Services", href: "/case-studies", icon: Landmark },
+  { name: "Healthcare Life Sciences", href: "/case-studies", icon: HeartPulse },
+  { name: "Retail Ecommerce Platforms", href: "/case-studies", icon: ShoppingBag },
+  { name: "Manufacturing Logistics Networks", href: "/case-studies", icon: Factory },
+  { name: "Professional Legal Services", href: "/case-studies", icon: Scale },
+  { name: "Software Technology Platforms", href: "/case-studies", icon: Code2 },
+];
+
+const solutionsBySizeMenuItems = [
+  { name: "Early Stage Startups", href: "/service-finder", icon: Zap },
+  { name: "Small Medium Enterprises", href: "/service-finder", icon: Building2 },
+  { name: "Mid Market Scale", href: "/service-finder", icon: TrendingUp },
+  { name: "Global Enterprise Operations", href: "/service-finder", icon: Globe },
+  { name: "Interactive Service Finder", href: "/service-finder", icon: Sliders },
+  { name: "Guaranteed Uptime SLAs", href: "/service-level-agreements", icon: Clock },
+];
+
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -55,7 +106,7 @@ export default function Header() {
   const navRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
 
-  // Close menus on route navigation
+  // Close menus on route change
   useEffect(() => {
     setIsVisible(true);
     setMobileOpen(false);
@@ -63,7 +114,7 @@ export default function Header() {
     setMobileExpandedSection(null);
   }, [pathname]);
 
-  // Click outside listener
+  // Click outside to close dropdowns
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -74,7 +125,7 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Prevent scroll when mobile menu is open
+  // Lock scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -130,7 +181,7 @@ export default function Header() {
 
   return (
     <>
-      {/* Blurred Backdrop Dimmer Overlay when any dropdown or mobile menu is active */}
+      {/* Blurred Backdrop Overlay */}
       <div
         onClick={() => {
           setActiveMenu(null);
@@ -141,7 +192,7 @@ export default function Header() {
         }`}
       />
 
-      {/* Floating Capsule Header Container */}
+      {/* Floating Capsule Header */}
       <div
         ref={navRef}
         className="fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 sm:px-4 py-2 sm:py-3.5 pointer-events-none"
@@ -157,23 +208,24 @@ export default function Header() {
               : "border-zinc-800/60 bg-[#070709]/80 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.5)] py-2 sm:py-3 px-3.5 sm:px-6"
           } text-white flex items-center justify-between`}
         >
-          {/* Brand Logo & MSP Pill */}
+          {/* Logo near brand name write Devopstrio and use this logo image and brand name */}
           <Link
             href="/"
-            className="flex items-center gap-2 group shrink-0"
+            className="flex items-center gap-2.5 group shrink-0"
             onMouseEnter={() => setActiveMenu(null)}
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio logo"
-                fill
-                className="transition-transform duration-300 group-hover:scale-105 object-contain"
+                width={36}
+                height={36}
+                className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
                 priority
               />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-white font-sans">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
                 Devopstrio
               </span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-red/15 text-brand-red border border-brand-red/30 tracking-wider">
@@ -185,7 +237,7 @@ export default function Header() {
           {/* Desktop Navigation Links */}
           <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1 2xl:gap-2">
             
-            {/* Managed Services (Triggers Executive Centered MegaMenu) */}
+            {/* Managed Services Dropdown (MegaMenu) */}
             <div onMouseEnter={() => setActiveMenu("services")}>
               <button
                 type="button"
@@ -210,8 +262,8 @@ export default function Header() {
               )}
             </div>
 
-            {/* Consulting Dropdown */}
-            <div onMouseEnter={() => setActiveMenu("consulting")}>
+            {/* Consulting Dropdown (Uniform dimensions: w-[420px] h-[390px]) */}
+            <div className="relative" onMouseEnter={() => setActiveMenu("consulting")}>
               <button
                 type="button"
                 onClick={() => setActiveMenu(activeMenu === "consulting" ? null : "consulting")}
@@ -231,50 +283,70 @@ export default function Header() {
               </button>
 
               {activeMenu === "consulting" && (
-                <div className="absolute top-full mt-3.5 w-96 -translate-x-12 pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
-                    {/* Top gloss line */}
-                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                <div className="absolute top-full mt-3.5 left-1/2 -translate-x-1/2 w-[420px] pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-3xl p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col justify-between h-[390px]">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
                     
-                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
+                    {/* Header */}
+                    <div className="px-2 pb-2.5 border-b border-zinc-800/80 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red font-sans">
                         Technology Consulting
                       </span>
                       <Link
-                        href="/consulting"
+                        href="/request-consultation"
                         onClick={() => setActiveMenu(null)}
-                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                        className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
                       >
-                        All Consulting <ArrowRight size={12} />
+                        <span>All Advisory</span>
+                        <ArrowUpRight size={13} />
                       </Link>
                     </div>
 
-                    {consultingLinks.map((item) => (
+                    {/* Uniform 6 Items with Icons */}
+                    <div className="flex flex-col gap-1 py-1">
+                      {consultingMenuItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setActiveMenu(null)}
+                            className="group flex items-center justify-between py-2 px-3 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5 truncate">
+                              <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                              <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                                {item.name}
+                              </span>
+                            </div>
+                            <ArrowRight
+                              size={13}
+                              className="text-brand-red opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 ml-2"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Standardized Dropdown Footer */}
+                    <div className="border-t border-zinc-800/80 pt-2.5 px-2 flex items-center justify-between text-xs">
+                      <span className="text-zinc-400 font-medium">Need executive guidance?</span>
                       <Link
-                        key={item.name}
-                        href={item.href}
+                        href="/request-consultation"
                         onClick={() => setActiveMenu(null)}
-                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                        className="text-brand-red hover:text-brand-red-hover font-semibold flex items-center gap-1 transition-colors"
                       >
-                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
-                          <span>{item.name}</span>
-                          <ArrowRight
-                            size={13}
-                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
-                          />
-                        </p>
-                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
-                          {item.description}
-                        </p>
+                        <span>Book Consultation</span>
+                        <ArrowRight size={12} />
                       </Link>
-                    ))}
+                    </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Support Dropdown */}
-            <div onMouseEnter={() => setActiveMenu("support")}>
+            {/* Support Dropdown (Uniform dimensions: w-[420px] h-[390px]) */}
+            <div className="relative" onMouseEnter={() => setActiveMenu("support")}>
               <button
                 type="button"
                 onClick={() => setActiveMenu(activeMenu === "support" ? null : "support")}
@@ -294,49 +366,69 @@ export default function Header() {
               </button>
 
               {activeMenu === "support" && (
-                <div className="absolute top-full mt-3.5 w-96 -translate-x-16 pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
-                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                <div className="absolute top-full mt-3.5 left-1/2 -translate-x-1/2 w-[420px] pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-3xl p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col justify-between h-[390px]">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
                     
-                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
-                        Technical Support Ops
+                    {/* Header */}
+                    <div className="px-2 pb-2.5 border-b border-zinc-800/80 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red font-sans">
+                        Technical Support Operations
                       </span>
                       <Link
-                        href="/technical-support"
+                        href="/managed-services/it-support-services"
                         onClick={() => setActiveMenu(null)}
-                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                        className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
                       >
-                        All Tiers <ArrowRight size={12} />
+                        <span>All Tiers</span>
+                        <ArrowUpRight size={13} />
                       </Link>
                     </div>
 
-                    {supportLinks.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setActiveMenu(null)}
-                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                    {/* Uniform 6 Items with Icons */}
+                    <div className="flex flex-col gap-1 py-1">
+                      {supportMenuItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setActiveMenu(null)}
+                            className="group flex items-center justify-between py-2 px-3 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5 truncate">
+                              <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                              <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                                {item.name}
+                              </span>
+                            </div>
+                            <ArrowRight
+                              size={13}
+                              className="text-brand-red opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 ml-2"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Standardized Dropdown Footer */}
+                    <div className="border-t border-zinc-800/80 pt-2.5 px-2 flex items-center justify-between text-xs">
+                      <span className="text-zinc-400 font-medium">Critical P1 incident?</span>
+                      <a
+                        href={`tel:${companyData.phone}`}
+                        className="text-brand-red hover:text-brand-red-hover font-semibold flex items-center gap-1 transition-colors"
                       >
-                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
-                          <span>{item.name}</span>
-                          <ArrowRight
-                            size={13}
-                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
-                          />
-                        </p>
-                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
-                          {item.description}
-                        </p>
-                      </Link>
-                    ))}
+                        <span>Call 24/7 Desk</span>
+                        <ArrowRight size={12} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Industries Dropdown */}
-            <div onMouseEnter={() => setActiveMenu("industries")}>
+            {/* Industries Dropdown (Uniform dimensions: w-[420px] h-[390px]) */}
+            <div className="relative" onMouseEnter={() => setActiveMenu("industries")}>
               <button
                 type="button"
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
@@ -356,49 +448,70 @@ export default function Header() {
               </button>
 
               {activeMenu === "industries" && (
-                <div className="absolute top-full mt-3.5 w-96 -translate-x-20 pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
-                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                <div className="absolute top-full mt-3.5 left-1/2 -translate-x-1/2 w-[420px] pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-3xl p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col justify-between h-[390px]">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
                     
-                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
-                        Sector Solutions
+                    {/* Header */}
+                    <div className="px-2 pb-2.5 border-b border-zinc-800/80 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red font-sans">
+                        Target Industry Sectors
                       </span>
                       <Link
-                        href="/industries"
+                        href="/case-studies"
                         onClick={() => setActiveMenu(null)}
-                        className="text-xs text-zinc-400 hover:text-brand-red flex items-center gap-1"
+                        className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
                       >
-                        All Sectors <ArrowRight size={12} />
+                        <span>All Sectors</span>
+                        <ArrowUpRight size={13} />
                       </Link>
                     </div>
 
-                    {industryLinks.map((item) => (
+                    {/* Uniform 6 Items with Icons */}
+                    <div className="flex flex-col gap-1 py-1">
+                      {industryMenuItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setActiveMenu(null)}
+                            className="group flex items-center justify-between py-2 px-3 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5 truncate">
+                              <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                              <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                                {item.name}
+                              </span>
+                            </div>
+                            <ArrowRight
+                              size={13}
+                              className="text-brand-red opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 ml-2"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Standardized Dropdown Footer */}
+                    <div className="border-t border-zinc-800/80 pt-2.5 px-2 flex items-center justify-between text-xs">
+                      <span className="text-zinc-400 font-medium">Compliance-driven IT?</span>
                       <Link
-                        key={item.name}
-                        href={item.href}
+                        href="/case-studies"
                         onClick={() => setActiveMenu(null)}
-                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                        className="text-brand-red hover:text-brand-red-hover font-semibold flex items-center gap-1 transition-colors"
                       >
-                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
-                          <span>{item.name}</span>
-                          <ArrowRight
-                            size={13}
-                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
-                          />
-                        </p>
-                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
-                          {item.desc}
-                        </p>
+                        <span>View Case Studies</span>
+                        <ArrowRight size={12} />
                       </Link>
-                    ))}
+                    </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Solutions By Size Dropdown */}
-            <div onMouseEnter={() => setActiveMenu("solutions")}>
+            {/* By Size Dropdown (Uniform dimensions: w-[420px] h-[390px]) */}
+            <div className="relative" onMouseEnter={() => setActiveMenu("solutions")}>
               <button
                 type="button"
                 onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
@@ -418,35 +531,63 @@ export default function Header() {
               </button>
 
               {activeMenu === "solutions" && (
-                <div className="absolute top-full mt-3.5 w-80 -translate-x-20 pointer-events-auto z-50">
-                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-2xl p-3.5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col gap-1">
-                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/50 to-transparent pointer-events-none" />
+                <div className="absolute top-full mt-3.5 left-1/2 -translate-x-1/2 w-[420px] pointer-events-auto z-50">
+                  <div className="animate-fadeIn bg-[#070709] border border-zinc-800/80 rounded-3xl p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.95)] relative overflow-hidden flex flex-col justify-between h-[390px]">
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
                     
-                    <div className="px-3 pt-2 pb-1 border-b border-zinc-800/80 mb-1 flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
-                        Tailored for Your Growth
+                    {/* Header */}
+                    <div className="px-2 pb-2.5 border-b border-zinc-800/80 flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-red font-sans">
+                        Solutions by Business Size
                       </span>
+                      <Link
+                        href="/service-finder"
+                        onClick={() => setActiveMenu(null)}
+                        className="text-xs font-medium text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
+                      >
+                        <span>Stack Qualifier</span>
+                        <ArrowUpRight size={13} />
+                      </Link>
                     </div>
 
-                    {solutionsBySizeLinks.map((item) => (
+                    {/* Uniform 6 Items with Icons */}
+                    <div className="flex flex-col gap-1 py-1">
+                      {solutionsBySizeMenuItems.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setActiveMenu(null)}
+                            className="group flex items-center justify-between py-2 px-3 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5 truncate">
+                              <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                              <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                                {item.name}
+                              </span>
+                            </div>
+                            <ArrowRight
+                              size={13}
+                              className="text-brand-red opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0 ml-2"
+                            />
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Standardized Dropdown Footer */}
+                    <div className="border-t border-zinc-800/80 pt-2.5 px-2 flex items-center justify-between text-xs">
+                      <span className="text-zinc-400 font-medium">Evaluate monthly pricing?</span>
                       <Link
-                        key={item.name}
-                        href={item.href}
+                        href="/service-finder"
                         onClick={() => setActiveMenu(null)}
-                        className="group p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors block text-left"
+                        className="text-brand-red hover:text-brand-red-hover font-semibold flex items-center gap-1 transition-colors"
                       >
-                        <p className="text-sm font-semibold text-zinc-200 group-hover:text-brand-red transition-colors flex items-center justify-between">
-                          <span>{item.name}</span>
-                          <ArrowRight
-                            size={13}
-                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 text-brand-red transition-all"
-                          />
-                        </p>
-                        <p className="text-xs text-zinc-400 mt-0.5 line-clamp-1">
-                          {item.desc}
-                        </p>
+                        <span>Calculate Cost</span>
+                        <ArrowRight size={12} />
                       </Link>
-                    ))}
+                    </div>
                   </div>
                 </div>
               )}
@@ -561,15 +702,15 @@ export default function Header() {
                   />
                 </button>
                 {mobileExpandedSection === "services" && (
-                  <div className="pl-3.5 py-2 space-y-2.5 border-l border-zinc-800 text-xs">
+                  <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
                     <Link
                       href="/managed-services"
                       onClick={() => setMobileOpen(false)}
-                      className="block font-semibold text-brand-red hover:underline"
+                      className="block font-semibold text-brand-red hover:underline mb-1"
                     >
                       All Managed Services &rarr;
                     </Link>
-                    {managedServicesMegaMenu.flatMap((g) => g.items).map((item) => (
+                    {[...itAiServices, ...cloudInfraServices, ...securityDevOpsServices].map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
@@ -601,13 +742,13 @@ export default function Header() {
                 {mobileExpandedSection === "consulting" && (
                   <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
                     <Link
-                      href="/consulting"
+                      href="/request-consultation"
                       onClick={() => setMobileOpen(false)}
-                      className="block font-semibold text-brand-red hover:underline"
+                      className="block font-semibold text-brand-red hover:underline mb-1"
                     >
                       Consulting Overview &rarr;
                     </Link>
-                    {consultingLinks.map((item) => (
+                    {consultingMenuItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
@@ -639,13 +780,13 @@ export default function Header() {
                 {mobileExpandedSection === "support" && (
                   <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
                     <Link
-                      href="/technical-support"
+                      href="/managed-services/it-support-services"
                       onClick={() => setMobileOpen(false)}
-                      className="block font-semibold text-brand-red hover:underline"
+                      className="block font-semibold text-brand-red hover:underline mb-1"
                     >
-                      Technical Support Overview &rarr;
+                      Support Overview &rarr;
                     </Link>
-                    {supportLinks.map((item) => (
+                    {supportMenuItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
@@ -677,13 +818,13 @@ export default function Header() {
                 {mobileExpandedSection === "industries" && (
                   <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
                     <Link
-                      href="/industries"
+                      href="/case-studies"
                       onClick={() => setMobileOpen(false)}
-                      className="block font-semibold text-brand-red hover:underline"
+                      className="block font-semibold text-brand-red hover:underline mb-1"
                     >
                       All Industry Sectors &rarr;
                     </Link>
-                    {industryLinks.map((item) => (
+                    {industryMenuItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
@@ -714,7 +855,7 @@ export default function Header() {
                 </button>
                 {mobileExpandedSection === "solutions" && (
                   <div className="pl-3.5 py-2 space-y-2 border-l border-zinc-800 text-xs">
-                    {solutionsBySizeLinks.map((item) => (
+                    {solutionsBySizeMenuItems.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}

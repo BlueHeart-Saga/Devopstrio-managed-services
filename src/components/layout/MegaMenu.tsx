@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { managedServicesMegaMenu, MegaMenuGroup } from "@/data/navigation";
 import { companyData } from "@/data/companyData";
 import { 
   ArrowRight, 
@@ -17,7 +16,18 @@ import {
   MonitorCheck,
   Clock,
   Mail,
-  Phone
+  Phone,
+  Headphones,
+  Users,
+  Laptop,
+  Layers,
+  Boxes,
+  Globe,
+  Coins,
+  ShieldAlert,
+  CheckCircle2,
+  Lock,
+  Workflow
 } from "lucide-react";
 
 const LinkedInIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
@@ -38,79 +48,46 @@ const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
-const WhatsappIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path fillRule="evenodd" clipRule="evenodd" d="M18.403 5.638A8.955 8.955 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.2 4.488L3 21l4.704-1.233a8.941 8.941 0 0 0 4.348 1.127h.004c4.947 0 8.975-4.027 8.977-8.977 0-2.398-.934-4.653-2.63-6.279zM12.057 19.387h-.003a7.465 7.465 0 0 1-3.803-1.042l-.272-.162-2.828.741.754-2.757-.178-.283a7.457 7.457 0 0 1-1.142-3.907c.002-4.12 3.352-7.47 7.474-7.47 1.996 0 3.872.778 5.281 2.188a7.433 7.433 0 0 1 2.184 5.285c-.002 4.122-3.353 7.473-7.468 7.473zm4.097-5.596c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.113-.15.224-.58.73-.711.879-.131.15-.262.169-.487.056-.225-.113-.949-.349-1.808-1.115-.668-.596-1.12-1.33-1.251-1.555-.131-.225-.014-.347.098-.459.1-.1.225-.262.337-.393.113-.131.15-.225.225-.375.075-.15.038-.281-.019-.393-.056-.113-.504-1.217-.691-1.667-.182-.437-.367-.378-.504-.385l-.43-.008c-.15 0-.393.056-.599.281-.206.225-.786.768-.786 1.873 0 1.104.804 2.171.916 2.321.112.15 1.582 2.416 3.834 3.387.536.231.954.369 1.279.473.539.172 1.03.148 1.418.09.432-.065 1.327-.543 1.514-1.068.187-.525.187-.974.131-1.068-.056-.094-.206-.15-.431-.263z" />
-  </svg>
-);
-
 interface MegaMenuProps {
   isOpen?: boolean;
   onClose: () => void;
 }
 
-function getGroupIcon(title: string) {
-  switch (title) {
-    case "IT Management":
-      return <MonitorCheck className="w-4 h-4 text-brand-red shrink-0" />;
-    case "Cloud & Platforms":
-      return <Cloud className="w-4 h-4 text-brand-red shrink-0" />;
-    case "Cybersecurity":
-      return <ShieldCheck className="w-4 h-4 text-brand-red shrink-0" />;
-    case "DevOps & SRE":
-      return <Terminal className="w-4 h-4 text-brand-red shrink-0" />;
-    case "Infrastructure & Continuity":
-      return <Server className="w-4 h-4 text-brand-red shrink-0" />;
-    case "AI & Automation Ops":
-      return <Cpu className="w-4 h-4 text-brand-red shrink-0" />;
-    default:
-      return <Sparkles className="w-4 h-4 text-brand-red shrink-0" />;
-  }
+export interface ServiceLinkItem {
+  name: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
+
+export const itAiServices: ServiceLinkItem[] = [
+  { name: "Managed IT Services", href: "/managed-services/managed-it-services", icon: MonitorCheck },
+  { name: "IT Support Helpdesk", href: "/managed-services/it-support-services", icon: Headphones },
+  { name: "Outsourced IT Operations", href: "/managed-services/outsourced-it-support", icon: Users },
+  { name: "Device Lifecycle Management", href: "/managed-services/device-lifecycle-management", icon: Laptop },
+  { name: "Managed AI Operations", href: "/managed-services/managed-ai-operations", icon: Cpu },
+  { name: "Site Reliability Engineering", href: "/managed-services/sre-observability", icon: Sparkles },
+];
+
+export const cloudInfraServices: ServiceLinkItem[] = [
+  { name: "Multi Cloud Operations", href: "/managed-services/managed-cloud", icon: Cloud },
+  { name: "Azure Cloud Services", href: "/managed-services/azure-managed-services", icon: Layers },
+  { name: "AWS Cloud Operations", href: "/managed-services/aws-managed-services", icon: Boxes },
+  { name: "Google Cloud Operations", href: "/managed-services/google-cloud-managed-services", icon: Globe },
+  { name: "Microsoft 365 Operations", href: "/managed-services/microsoft-365-management", icon: Server },
+  { name: "FinOps Cost Management", href: "/managed-services/managed-finops", icon: Coins },
+];
+
+export const securityDevOpsServices: ServiceLinkItem[] = [
+  { name: "Managed Cybersecurity Operations", href: "/managed-services/managed-cybersecurity", icon: ShieldCheck },
+  { name: "Detection Incident Response", href: "/managed-services/managed-detection-response", icon: ShieldAlert },
+  { name: "Cyber Essentials Certification", href: "/managed-services/cyber-essentials-certification", icon: CheckCircle2 },
+  { name: "Vulnerability Threat Management", href: "/managed-services/vulnerability-management", icon: Lock },
+  { name: "DevOps Platform Engineering", href: "/managed-services/managed-devops", icon: Terminal },
+  { name: "Kubernetes Cluster SRE", href: "/managed-services/kubernetes-management", icon: Workflow },
+];
 
 export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
   if (!isOpen) return null;
-
-  // Group columns for structured 3-column layout
-  const col1Groups = managedServicesMegaMenu.filter(
-    (g) => g.title === "IT Management" || g.title === "AI & Automation Ops"
-  );
-  const col2Groups = managedServicesMegaMenu.filter(
-    (g) => g.title === "Cloud & Platforms" || g.title === "Infrastructure & Continuity"
-  );
-  const col3Groups = managedServicesMegaMenu.filter(
-    (g) => g.title === "Cybersecurity" || g.title === "DevOps & SRE"
-  );
-
-  const renderGroup = (group: MegaMenuGroup) => (
-    <div key={group.title} className="flex flex-col gap-1.5">
-      <div className="flex items-center gap-1.5 pb-1">
-        {getGroupIcon(group.title)}
-        <h5 className="text-[13px] font-bold text-white tracking-wide font-sans">
-          {group.title}
-        </h5>
-      </div>
-      <div className="flex flex-col gap-0.5">
-        {group.items.map((item) => (
-          <Link
-            key={item.name}
-            href={item.href}
-            onClick={onClose}
-            className="group/item flex items-center justify-between py-1 px-2 rounded-lg hover:bg-zinc-900/60 transition-colors"
-          >
-            <span className="text-[13px] font-medium text-zinc-300 group-hover/item:text-brand-red transition-colors leading-tight truncate">
-              {item.name}
-            </span>
-            {item.badge && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-brand-red/15 text-brand-red border border-brand-red/30 shrink-0 ml-1.5">
-                {item.badge}
-              </span>
-            )}
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
 
   return (
     <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3.5 w-[1220px] max-w-[95vw] pointer-events-auto z-50">
@@ -119,10 +96,10 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-red/60 to-transparent pointer-events-none" />
 
         {/* Inner Content Grid: Left Callout Card + Right 3 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-x-8 gap-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-x-8 gap-y-4">
           
           {/* Left Callout Box */}
-          <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-5 sm:p-6 flex flex-col justify-between min-h-[380px] h-full group bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:border-brand-red/50">
+          <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-5 sm:p-6 flex flex-col justify-between h-[390px] group bg-[#0c0c10] shadow-2xl transition-all duration-300 hover:border-brand-red/50">
             {/* Ambient Radial Red Glow */}
             <div className="absolute -top-12 -right-12 w-36 h-36 bg-brand-red/15 rounded-full blur-2xl pointer-events-none" />
 
@@ -139,10 +116,10 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
               <div className="w-10 h-[3px] bg-brand-red rounded-full my-3" />
 
               <p className="text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed">
-                Enterprise workplace IT, certified multi-cloud operations, 24/7 SOC threat containment, and SRE reliability engineering.
+                Enterprise workplace IT, certified multi-cloud management, 24/7 SOC threat containment, and SRE reliability engineering.
               </p>
 
-              <div className="mt-4 pt-4 border-t border-zinc-800/80 space-y-1.5 text-xs text-zinc-400">
+              <div className="mt-4 pt-3 border-t border-zinc-800/80 space-y-1.5 text-xs text-zinc-400">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>24/7 Global Follow-the-Sun</span>
@@ -161,17 +138,17 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
             <Link
               href="/managed-services"
               onClick={onClose}
-              className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-red transition-colors mt-6 group/cta"
+              className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-brand-red transition-colors group/cta"
             >
               <span>EXPLORE ALL SERVICES</span>
               <ArrowRight className="w-4 h-4 text-brand-red group-hover/cta:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          {/* Right Area: Header Bar + 3 Columns of Categories */}
-          <div className="flex flex-col justify-between">
+          {/* Right Area: Header Bar + 3 Columns of 6 Items Each */}
+          <div className="flex flex-col justify-between h-[390px]">
             {/* Header Bar */}
-            <div className="pb-3 mb-4 border-b border-zinc-800/80 flex items-center justify-between">
+            <div className="pb-3 border-b border-zinc-800/80 flex items-center justify-between">
               <span className="text-xs sm:text-sm font-bold tracking-wider text-brand-red uppercase font-sans">
                 ENTERPRISE MANAGED SERVICES CATALOG
               </span>
@@ -185,26 +162,82 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
               </Link>
             </div>
 
-            {/* 3 Columns */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-4">
-              {/* Column 1: IT Management & AI Ops */}
-              <div className="flex flex-col gap-4">
-                {col1Groups.map((g) => renderGroup(g))}
+            {/* 3 Columns Grid: Each exactly 6 items with icons and exact 3-word length */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 py-2">
+              
+              {/* Column 1: IT & AI Operations */}
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
+                  IT & AI Operations
+                </span>
+                {itAiServices.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                    >
+                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                        {item.name}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
 
               {/* Column 2: Cloud & Infrastructure */}
-              <div className="flex flex-col gap-4 md:border-l md:border-zinc-800/70 md:pl-6">
-                {col2Groups.map((g) => renderGroup(g))}
+              <div className="flex flex-col gap-1.5 md:border-l md:border-zinc-800/70 md:pl-6">
+                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
+                  Cloud & Infrastructure
+                </span>
+                {cloudInfraServices.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                    >
+                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                        {item.name}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
 
-              {/* Column 3: Cybersecurity & DevOps */}
-              <div className="flex flex-col gap-4 md:border-l md:border-zinc-800/70 md:pl-6">
-                {col3Groups.map((g) => renderGroup(g))}
+              {/* Column 3: Security & DevOps */}
+              <div className="flex flex-col gap-1.5 md:border-l md:border-zinc-800/70 md:pl-6">
+                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1 block px-2">
+                  Security & Reliability
+                </span>
+                {securityDevOpsServices.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors"
+                    >
+                      <Icon className="w-4 h-4 text-brand-red shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                      <span className="text-[13px] font-semibold text-zinc-200 group-hover:text-white transition-colors truncate">
+                        {item.name}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
+
             </div>
 
             {/* Mega Menu Footer Strip */}
-            <div className="border-t border-zinc-800/80 pt-4 mt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div className="border-t border-zinc-800/80 pt-3 flex flex-col sm:flex-row justify-between items-center gap-3">
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-semibold text-zinc-300">
                 <Link
                   href="/service-finder"
@@ -221,7 +254,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                   className="hover:text-brand-red transition-colors flex items-center gap-1.5"
                 >
                   <Clock className="w-3.5 h-3.5 text-brand-red" />
-                  <span>&lt;15 Min P1 SLA</span>
+                  <span>Guaranteed SLAs</span>
                 </Link>
                 <span className="text-zinc-800">|</span>
                 <Link
@@ -230,7 +263,7 @@ export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
                   className="text-brand-red hover:text-brand-red-hover transition-colors flex items-center gap-1.5"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-brand-red" />
-                  <span>Free IT Assessment</span>
+                  <span>Free Assessment</span>
                 </Link>
                 <span className="text-zinc-800">|</span>
                 <div className="flex items-center gap-2">
