@@ -522,7 +522,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
     <div
       role="region"
       aria-label={`${type} navigation menu`}
-      className="absolute top-full left-0 right-0 w-full bg-white border-b border-slate-200 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.12)] z-50 animate-fadeIn"
+      className="absolute top-full left-0 right-0 w-full bg-zinc-950/95 backdrop-blur-2xl border-b border-white/[0.1] shadow-[0_30px_70px_rgba(0,0,0,0.85)] z-50 animate-fadeIn before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
         {/* Top 4-Column Layout */}
@@ -532,12 +532,12 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
           <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
             {columns.map((col, idx) => (
               <div key={idx} className="flex flex-col">
-                <div className="mb-4 pb-2 border-b border-slate-100">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
+                <div className="mb-4 pb-2 border-b border-white/[0.08]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 flex items-center gap-1.5">
                     {col.title}
                   </h3>
                   {col.subtitle && (
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-zinc-400 mt-0.5">
                       {col.subtitle}
                     </p>
                   )}
@@ -551,23 +551,23 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                         key={item.name}
                         href={item.href}
                         onClick={onClose}
-                        className="group flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors duration-150"
+                        className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/[0.05] border border-transparent hover:border-white/[0.08] transition-all duration-150"
                       >
-                        <div className="mt-0.5 w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center shrink-0 group-hover:bg-red-50 group-hover:text-red-600 transition-colors text-slate-600">
+                        <div className="mt-0.5 w-7 h-7 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:bg-red-500/20 group-hover:text-red-400 group-hover:border-red-500/30 transition-all text-zinc-400">
                           <IconComponent className="w-4 h-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-semibold text-slate-900 group-hover:text-red-600 transition-colors truncate">
+                            <span className="text-sm font-semibold text-zinc-100 group-hover:text-red-400 transition-colors truncate">
                               {item.name}
                             </span>
                             {item.badge && (
-                              <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-red-50 text-red-600 border border-red-200/60 shrink-0">
+                              <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-red-500/15 text-red-300 border border-red-500/30 shrink-0">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
+                          <p className="text-xs text-zinc-400 group-hover:text-zinc-300 line-clamp-1 mt-0.5">
                             {item.description}
                           </p>
                         </div>
@@ -579,25 +579,23 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
             ))}
           </div>
 
-          {/* Column 4: Featured Promotional Panel */}
+          {/* Column 4: Featured Promotional Panel (Glass Theme) */}
           <div className="lg:col-span-1">
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between h-full group hover:border-slate-300 hover:shadow-md transition-all duration-300">
+            <div className="bg-zinc-900/60 backdrop-blur-xl border border-white/[0.1] rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between h-full group hover:border-red-500/40 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)] transition-all duration-300">
               
               {/* Image banner */}
-              <div className="relative h-36 w-full overflow-hidden bg-slate-200">
+              <div className="relative h-36 w-full overflow-hidden bg-zinc-900">
                 <Image
                   src={promo.image}
                   alt={promo.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                   unoptimized
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
                 <div className="absolute top-3 left-3">
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-sm ${
-                      promo.badgeColor || "bg-white text-slate-800 border-slate-200"
-                    }`}
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-sm bg-black/70 backdrop-blur-md text-zinc-200 border-white/20"
                   >
                     {promo.badge}
                   </span>
@@ -607,18 +605,18 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               {/* Promo Content */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-base font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+                  <h4 className="text-base font-bold text-white leading-snug group-hover:text-red-400 transition-colors">
                     {promo.title}
                   </h4>
-                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                  <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                     {promo.description}
                   </p>
 
                   {promo.highlights && (
-                    <ul className="mt-3.5 space-y-1.5 border-t border-slate-200/60 pt-3">
+                    <ul className="mt-3.5 space-y-1.5 border-t border-white/[0.08] pt-3">
                       {promo.highlights.map((h, i) => (
-                        <li key={i} className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                        <li key={i} className="flex items-center gap-1.5 text-xs text-zinc-300 font-medium">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -630,7 +628,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                 <Link
                   href={promo.ctaHref}
                   onClick={onClose}
-                  className="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all group/btn"
+                  className="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-semibold rounded-xl shadow-lg border border-red-400/30 transition-all group/btn"
                 >
                   <span>{promo.ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
@@ -641,37 +639,37 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
         </div>
 
         {/* Bottom Sub-bar */}
-        <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-6 text-xs text-slate-600 font-medium">
+        <div className="mt-8 pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400 font-medium">
             <Link
               href={allServicesLink}
               onClick={onClose}
-              className="font-bold text-red-600 hover:text-red-700 flex items-center gap-1 transition-colors"
+              className="font-bold text-red-400 hover:text-red-300 flex items-center gap-1 transition-colors"
             >
               <span>{allServicesText}</span>
               <ArrowRight size={13} />
             </Link>
-            <span className="text-slate-300 hidden sm:inline">•</span>
+            <span className="text-zinc-600 hidden sm:inline">•</span>
             <Link
               href="/service-level-agreements"
               onClick={onClose}
-              className="hover:text-slate-900 flex items-center gap-1 transition-colors"
+              className="hover:text-white flex items-center gap-1 transition-colors"
             >
-              <Clock className="w-3.5 h-3.5 text-slate-500" />
+              <Clock className="w-3.5 h-3.5 text-zinc-400" />
               <span>Financial-Backed SLAs (15-Min Response)</span>
             </Link>
-            <span className="text-slate-300 hidden sm:inline">•</span>
-            <div className="flex items-center gap-1 text-slate-600">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-zinc-600 hidden sm:inline">•</span>
+            <div className="flex items-center gap-1.5 text-zinc-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
               <span>UK Security Operations Center 24/7 Active</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
+          <div className="flex items-center gap-4 text-xs font-semibold text-zinc-400">
             <span>Direct NOC Helpdesk:</span>
             <a
               href={`tel:${companyData.phone}`}
-              className="text-slate-900 font-bold hover:text-red-600 transition-colors"
+              className="text-white font-bold hover:text-red-400 transition-colors"
             >
               {companyData.phone}
             </a>

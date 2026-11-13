@@ -96,17 +96,19 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setActiveMenu(null)}
-        className={`fixed inset-0 top-20 bg-slate-900/35 backdrop-blur-[2px] z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 top-20 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
           activeMenu ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
 
-      {/* Main Sticky White Navbar */}
+      {/* Main Sticky Glass Theme Navbar */}
       <header
         ref={navContainerRef}
         onMouseLeave={handleMouseLeave}
-        className={`sticky top-0 z-50 w-full bg-white/98 backdrop-blur-md transition-all duration-200 border-b ${
-          scrolled ? "border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.06)]" : "border-slate-200 shadow-sm"
+        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
+          scrolled 
+            ? "bg-black/80 backdrop-blur-2xl border-white/[0.12] shadow-[0_10px_40px_rgba(0,0,0,0.6)]" 
+            : "bg-black/50 backdrop-blur-xl border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -115,7 +117,7 @@ export default function Header() {
           <Link
             href="/"
             onClick={() => setActiveMenu(null)}
-            className="flex items-center gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-lg p-1"
+            className="flex items-center gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
             aria-label="Devopstrio Home"
           >
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center">
@@ -129,10 +131,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors">
                 Devopstrio
               </span>
-              <span className="text-[10px] font-bold text-red-600 tracking-wider uppercase mt-1">
+              <span className="text-[10px] font-bold text-red-500 tracking-wider uppercase mt-1">
                 Managed Services
               </span>
             </div>
@@ -151,16 +153,16 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
                 aria-expanded={activeMenu === "services"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                   activeMenu === "services"
-                    ? "text-red-600 bg-red-50/60"
-                    : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "services" ? "rotate-180 text-red-600" : "text-slate-400"
+                    activeMenu === "services" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
               </button>
@@ -176,16 +178,16 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
                 aria-expanded={activeMenu === "solutions"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                   activeMenu === "solutions"
-                    ? "text-red-600 bg-red-50/60"
-                    : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}
               >
                 <span>Solutions</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "solutions" ? "rotate-180 text-red-600" : "text-slate-400"
+                    activeMenu === "solutions" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
               </button>
@@ -201,16 +203,16 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
                 aria-expanded={activeMenu === "industries"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                   activeMenu === "industries"
-                    ? "text-red-600 bg-red-50/60"
-                    : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}
               >
                 <span>Industries</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "industries" ? "rotate-180 text-red-600" : "text-slate-400"
+                    activeMenu === "industries" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
               </button>
@@ -226,16 +228,16 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
                 aria-expanded={activeMenu === "resources"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                   activeMenu === "resources"
-                    ? "text-red-600 bg-red-50/60"
-                    : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}
               >
                 <span>Resources</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "resources" ? "rotate-180 text-red-600" : "text-slate-400"
+                    activeMenu === "resources" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
               </button>
@@ -245,10 +247,10 @@ export default function Header() {
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
-              className={`px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+              className={`px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                 pathname === "/about"
-                  ? "text-red-600 bg-red-50/60 font-bold"
-                  : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                  ? "text-red-400 bg-red-950/40 border border-red-500/30 font-bold shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                  : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
               }`}
             >
               About Us
@@ -258,21 +260,21 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setActiveMenu(null)}
-              className={`px-3 py-2 text-[15px] xl:text-base font-semibold rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+              className={`px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                 pathname === "/contact"
-                  ? "text-red-600 bg-red-50/60 font-bold"
-                  : "text-slate-700 hover:text-red-600 hover:bg-slate-50"
+                  ? "text-red-400 bg-red-950/40 border border-red-500/30 font-bold shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+                  : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
               }`}
             >
               Contact Us
             </Link>
           </nav>
 
-          {/* Right Action: Red CTA Button */}
+          {/* Right Action: Red Glass CTA Button */}
           <div className="flex items-center gap-3">
             <Link
               href="/request-consultation"
-              className="hidden sm:inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-sm xl:text-[15px] px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold text-sm xl:text-[15px] px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] hover:shadow-[0_0_30px_rgba(239,68,68,0.55)] border border-red-400/30 transition-all duration-200 group active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               <span>Talk to an IT Expert</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -282,11 +284,11 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 rounded-lg text-slate-800 hover:text-red-600 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+              className="lg:hidden p-2.5 rounded-xl text-zinc-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={26} /> : <Menu size={26} />}
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -299,7 +301,7 @@ export default function Header() {
         )}
       </header>
 
-      {/* Mobile Drawer (Accordion-Based) */}
+      {/* Mobile Drawer (Accordion-Based Glass Theme) */}
       <div
         className={`fixed inset-0 z-50 lg:hidden transition-all duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -307,18 +309,18 @@ export default function Header() {
       >
         {/* Dark backdrop */}
         <div
-          className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/75 backdrop-blur-md"
           onClick={() => setMobileOpen(false)}
         />
 
         {/* Slide-over panel */}
         <div
-          className={`absolute inset-y-0 right-0 w-full max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col justify-between overflow-y-auto transform transition-transform duration-300 ease-in-out ${
+          className={`absolute inset-y-0 right-0 w-full max-w-sm sm:max-w-md bg-zinc-950/95 backdrop-blur-2xl border-l border-white/[0.1] text-white shadow-2xl flex flex-col justify-between overflow-y-auto transform transition-transform duration-300 ease-in-out ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Mobile Header */}
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-5 border-b border-white/[0.08] flex items-center justify-between">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
@@ -331,15 +333,20 @@ export default function Header() {
                 height={32}
                 className="w-8 h-8 object-contain"
               />
-              <span className="text-xl font-bold tracking-tight text-slate-900">
-                Devopstrio
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold tracking-tight text-white leading-none">
+                  Devopstrio
+                </span>
+                <span className="text-[9px] font-bold text-red-500 tracking-wider uppercase mt-1">
+                  Managed Services
+                </span>
+              </div>
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors"
+              className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.08] transition-colors"
               aria-label="Close navigation"
             >
               <X size={22} />
@@ -347,19 +354,19 @@ export default function Header() {
           </div>
 
           {/* Accordion Navigation Links */}
-          <div className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-slate-100">
+          <div className="flex-1 overflow-y-auto px-5 py-4 divide-y divide-white/[0.06]">
             
             {/* 1. Services Accordion */}
             <div className="py-2.5">
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("services")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-slate-900 hover:text-red-600 transition-colors"
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                    mobileExpanded === "services" ? "rotate-180 text-red-600" : ""
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "services" ? "rotate-180 text-red-500" : ""
                   }`}
                 />
               </button>
@@ -367,16 +374,16 @@ export default function Header() {
                 <div className="pt-2 pb-3 space-y-4 pl-2">
                   {servicesColumns.map((col, idx) => (
                     <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-600 block mb-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
                         {col.title}
                       </span>
-                      <div className="space-y-1.5 pl-2 border-l border-slate-100">
+                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                         {col.items.map((item) => (
                           <Link
                             key={item.name}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1 text-sm font-medium text-slate-700 hover:text-red-600"
+                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -387,7 +394,7 @@ export default function Header() {
                   <Link
                     href="/managed-services"
                     onClick={() => setMobileOpen(false)}
-                    className="block text-xs font-bold text-red-600 hover:underline pt-1"
+                    className="block text-xs font-bold text-red-400 hover:text-red-300 pt-1"
                   >
                     View All 24 Managed Services →
                   </Link>
@@ -400,12 +407,12 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("solutions")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-slate-900 hover:text-red-600 transition-colors"
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
               >
                 <span>Solutions</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                    mobileExpanded === "solutions" ? "rotate-180 text-red-600" : ""
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "solutions" ? "rotate-180 text-red-500" : ""
                   }`}
                 />
               </button>
@@ -413,16 +420,16 @@ export default function Header() {
                 <div className="pt-2 pb-3 space-y-4 pl-2">
                   {solutionsColumns.map((col, idx) => (
                     <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-600 block mb-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
                         {col.title}
                       </span>
-                      <div className="space-y-1.5 pl-2 border-l border-slate-100">
+                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                         {col.items.map((item) => (
                           <Link
                             key={item.name}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1 text-sm font-medium text-slate-700 hover:text-red-600"
+                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -439,12 +446,12 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("industries")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-slate-900 hover:text-red-600 transition-colors"
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
               >
                 <span>Industries</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                    mobileExpanded === "industries" ? "rotate-180 text-red-600" : ""
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "industries" ? "rotate-180 text-red-500" : ""
                   }`}
                 />
               </button>
@@ -452,16 +459,16 @@ export default function Header() {
                 <div className="pt-2 pb-3 space-y-4 pl-2">
                   {industriesColumns.map((col, idx) => (
                     <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-600 block mb-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
                         {col.title}
                       </span>
-                      <div className="space-y-1.5 pl-2 border-l border-slate-100">
+                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                         {col.items.map((item) => (
                           <Link
                             key={item.name}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1 text-sm font-medium text-slate-700 hover:text-red-600"
+                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -478,12 +485,12 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => toggleMobileAccordion("resources")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-slate-900 hover:text-red-600 transition-colors"
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-                    mobileExpanded === "resources" ? "rotate-180 text-red-600" : ""
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "resources" ? "rotate-180 text-red-500" : ""
                   }`}
                 />
               </button>
@@ -491,16 +498,16 @@ export default function Header() {
                 <div className="pt-2 pb-3 space-y-4 pl-2">
                   {resourcesColumns.map((col, idx) => (
                     <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-600 block mb-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
                         {col.title}
                       </span>
-                      <div className="space-y-1.5 pl-2 border-l border-slate-100">
+                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                         {col.items.map((item) => (
                           <Link
                             key={item.name}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1 text-sm font-medium text-slate-700 hover:text-red-600"
+                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -517,7 +524,7 @@ export default function Header() {
               <Link
                 href="/about"
                 onClick={() => setMobileOpen(false)}
-                className="block py-2 text-base font-bold text-slate-900 hover:text-red-600"
+                className="block py-2 text-base font-bold text-white hover:text-red-400"
               >
                 About Us
               </Link>
@@ -526,7 +533,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="block py-2 text-base font-bold text-slate-900 hover:text-red-600"
+                className="block py-2 text-base font-bold text-white hover:text-red-400"
               >
                 Contact Us
               </Link>
@@ -534,26 +541,26 @@ export default function Header() {
           </div>
 
           {/* Mobile Footer & Prominent CTA */}
-          <div className="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+          <div className="p-5 border-t border-white/[0.08] bg-black/60 space-y-3">
             <Link
               href="/request-consultation"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-sm rounded-lg shadow transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-sm rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] transition-all"
             >
               <span>Talk to an IT Expert</span>
               <ArrowRight size={16} />
             </Link>
 
-            <div className="pt-2 text-xs text-slate-600 space-y-1">
+            <div className="pt-2 text-xs text-zinc-400 space-y-1">
               <p className="flex items-center gap-1.5">
-                <Phone size={13} className="text-red-600" />
+                <Phone size={13} className="text-red-500" />
                 <span>NOC Helpdesk: </span>
-                <a href={`tel:${companyData.phone}`} className="font-semibold text-slate-900">
+                <a href={`tel:${companyData.phone}`} className="font-semibold text-white hover:text-red-400">
                   {companyData.phone}
                 </a>
               </p>
               <p className="flex items-center gap-1.5">
-                <MapPin size={13} className="text-red-600" />
+                <MapPin size={13} className="text-red-500" />
                 <span>128 City Road, London, EC1V 2NX</span>
               </p>
             </div>
