@@ -2,12 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { companyData } from "@/data/companyData";
+import Image from "next/image";
 import { 
   ArrowRight, 
   ArrowUpRight,
   ShieldCheck, 
-  Sliders, 
   Sparkles,
   Server,
   Cloud,
@@ -15,8 +14,6 @@ import {
   Cpu,
   MonitorCheck,
   Clock,
-  Mail,
-  Phone,
   Headphones,
   Users,
   Laptop,
@@ -27,256 +24,662 @@ import {
   ShieldAlert,
   CheckCircle2,
   Lock,
-  Workflow
+  Workflow,
+  Zap,
+  Building2,
+  TrendingUp,
+  Activity,
+  LifeBuoy,
+  Briefcase,
+  Landmark,
+  Scale,
+  Building,
+  HeartPulse,
+  Code2,
+  ShoppingBag,
+  Factory,
+  GraduationCap,
+  Radio,
+  Sliders,
+  PhoneCall,
+  Mail,
+  HelpCircle
 } from "lucide-react";
+import { companyData } from "@/data/companyData";
 
-const LinkedInIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-  </svg>
-);
-
-const FacebookIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 5.848 5.848 0 0 0-.742-.018c-1.384 0-1.884.582-1.884 1.986v1.989h3.766l-.587 3.667h-3.179v7.98H9.101z" />
-  </svg>
-);
-
-const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-  </svg>
-);
-
-const WhatsappIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path fillRule="evenodd" clipRule="evenodd" d="M18.403 5.638A8.955 8.955 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.2 4.488L3 21l4.704-1.233a8.941 8.941 0 0 0 4.348 1.127h.004c4.947 0 8.975-4.027 8.977-8.977 0-2.398-.934-4.653-2.63-6.279zM12.057 19.387h-.003a7.465 7.465 0 0 1-3.803-1.042l-.272-.162-2.828.741.754-2.757-.178-.283a7.457 7.457 0 0 1-1.142-3.907c.002-4.12 3.352-7.47 7.474-7.47 1.996 0 3.872.778 5.281 2.188a7.433 7.433 0 0 1 2.184 5.285c-.002 4.122-3.353 7.473-7.468 7.473zm4.097-5.596c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.113-.15.224-.58.73-.711.879-.131.15-.262.169-.487.056-.225-.113-.949-.349-1.808-1.115-.668-.596-1.12-1.33-1.251-1.555-.131-.225-.014-.347.098-.459.1-.1.225-.262.337-.393.113-.131.15-.225.225-.375.075-.15.038-.281-.019-.393-.056-.113-.504-1.217-.691-1.667-.182-.437-.367-.378-.504-.385l-.43-.008c-.15 0-.393.056-.599.281-.206.225-.786.768-.786 1.873 0 1.104.804 2.171.916 2.321.112.15 1.582 2.416 3.834 3.387.536.231.954.369 1.279.473.539.172 1.03.148 1.418.09.432-.065 1.327-.543 1.514-1.068.187-.525.187-.974.131-1.068-.056-.094-.206-.15-.431-.263z" />
-  </svg>
-);
-
-export interface ServiceLinkItem {
+export interface MegaMenuItem {
   name: string;
   href: string;
+  description: string;
   icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
 }
 
-export const itAiServices: ServiceLinkItem[] = [
-  { name: "Managed IT Services", href: "/managed-services/managed-it-services", icon: MonitorCheck },
-  { name: "IT Support Helpdesk", href: "/managed-services/it-support-services", icon: Headphones },
-  { name: "Outsourced IT Support", href: "/managed-services/outsourced-it-support", icon: Users },
-  { name: "Device Lifecycle Management", href: "/managed-services/device-lifecycle-management", icon: Laptop },
-  { name: "Managed AI Operations", href: "/managed-services/managed-ai-operations", icon: Cpu },
-  { name: "Site Reliability Engineering", href: "/managed-services/sre-observability", icon: Sparkles },
+export interface MegaMenuColumn {
+  title: string;
+  subtitle?: string;
+  items: MegaMenuItem[];
+}
+
+export interface PromoPanelData {
+  badge: string;
+  badgeColor?: string;
+  image: string;
+  title: string;
+  description: string;
+  ctaText: string;
+  ctaHref: string;
+  highlights?: string[];
+}
+
+// -------------------------------------------------------------
+// 1. SERVICES MEGA MENU DATA
+// -------------------------------------------------------------
+export const servicesColumns: MegaMenuColumn[] = [
+  {
+    title: "IT Management & Workplace",
+    subtitle: "User, fleet & desktop support",
+    items: [
+      {
+        name: "Managed IT Services",
+        href: "/managed-services/managed-it-services",
+        description: "Proactive workplace IT operations, fleet management & SLAs.",
+        icon: MonitorCheck,
+        badge: "Core",
+      },
+      {
+        name: "IT Support Helpdesk",
+        href: "/managed-services/it-support-services",
+        description: "Responsive 24/7 technical ticketing & rapid resolution.",
+        icon: Headphones,
+      },
+      {
+        name: "Outsourced IT Support",
+        href: "/managed-services/outsourced-it-support",
+        description: "Complete IT department augmentation or outsourcing.",
+        icon: Users,
+      },
+      {
+        name: "Device Lifecycle Management",
+        href: "/managed-services/device-lifecycle-management",
+        description: "Hardware procurement, MDM configuration & automated patching.",
+        icon: Laptop,
+      },
+      {
+        name: "Microsoft 365 Operations",
+        href: "/managed-services/microsoft-365-management",
+        description: "Entra ID, Intune, Exchange, Teams & Defender security.",
+        icon: Server,
+      },
+    ],
+  },
+  {
+    title: "Multi-Cloud & DevOps Platforms",
+    subtitle: "Cloud architecture, GitOps & FinOps",
+    items: [
+      {
+        name: "Managed Cloud Services",
+        href: "/managed-services/managed-cloud",
+        description: "Unified administration across Azure, AWS & Google Cloud.",
+        icon: Cloud,
+        badge: "Popular",
+      },
+      {
+        name: "Managed DevOps Services",
+        href: "/managed-services/managed-devops",
+        description: "GitOps workflows, automated CI/CD & platform engineering.",
+        icon: Terminal,
+        badge: "Flagship",
+      },
+      {
+        name: "Kubernetes Cluster SRE",
+        href: "/managed-services/kubernetes-management",
+        description: "Production AKS, EKS & GKE cluster SRE with autoscaling.",
+        icon: Workflow,
+      },
+      {
+        name: "Managed FinOps",
+        href: "/managed-services/managed-finops",
+        description: "Cloud cost elimination, governance & budget forecasting.",
+        icon: Coins,
+        badge: "Save 30%+",
+      },
+      {
+        name: "SRE & Observability",
+        href: "/managed-services/sre-observability",
+        description: "Telemetry, error budgeting & 24/7 incident response.",
+        icon: Activity,
+      },
+    ],
+  },
+  {
+    title: "Cybersecurity & Data Resilience",
+    subtitle: "Zero-Trust defense, SOC & backup",
+    items: [
+      {
+        name: "Managed Cybersecurity",
+        href: "/managed-services/managed-cybersecurity",
+        description: "Enterprise security posture, 24/7 SOC & Zero-Trust controls.",
+        icon: ShieldCheck,
+        badge: "Essential",
+      },
+      {
+        name: "Detection & Incident Response",
+        href: "/managed-services/managed-detection-response",
+        description: "Telemetry correlation, threat hunting & rapid containment.",
+        icon: ShieldAlert,
+      },
+      {
+        name: "Cyber Essentials Certification",
+        href: "/managed-services/cyber-essentials-certification",
+        description: "UK government accredited Cyber Essentials & Plus readiness.",
+        icon: CheckCircle2,
+        badge: "Accredited",
+      },
+      {
+        name: "Backup & Disaster Recovery",
+        href: "/managed-services/backup-disaster-recovery",
+        description: "Immutable cloud backups, failover replication & strict RTOs.",
+        icon: LifeBuoy,
+      },
+      {
+        name: "Server & Fleet Management",
+        href: "/managed-services/server-management",
+        description: "Linux & Windows fleet hardening, patching & capacity tuning.",
+        icon: Layers,
+      },
+    ],
+  },
 ];
 
-export const cloudInfraServices: ServiceLinkItem[] = [
-  { name: "Multi Cloud Operations", href: "/managed-services/managed-cloud", icon: Cloud },
-  { name: "Azure Cloud Services", href: "/managed-services/azure-managed-services", icon: Layers },
-  { name: "AWS Cloud Operations", href: "/managed-services/aws-managed-services", icon: Boxes },
-  { name: "Google Cloud Operations", href: "/managed-services/google-cloud-managed-services", icon: Globe },
-  { name: "Microsoft 365 Operations", href: "/managed-services/microsoft-365-management", icon: Server },
-  { name: "FinOps Cost Management", href: "/managed-services/managed-finops", icon: Coins },
+export const servicesPromo: PromoPanelData = {
+  badge: "Free IT Health Audit",
+  badgeColor: "bg-red-50 text-red-700 border-red-200",
+  image: "/webp/assets/wavebg/navbar/servicesdrop.webp",
+  title: "Benchmark Your Enterprise IT Posture",
+  description: "Get a comprehensive 360° health audit of your cloud architecture, cybersecurity gaps, and SLA response times from our senior UK architects.",
+  ctaText: "Book Free Assessment",
+  ctaHref: "/request-it-assessment",
+  highlights: ["Zero operational disruption", "Executive risk scorecard", "Delivered within 48 hours"],
+};
+
+// -------------------------------------------------------------
+// 2. SOLUTIONS MEGA MENU DATA
+// -------------------------------------------------------------
+export const solutionsColumns: MegaMenuColumn[] = [
+  {
+    title: "Solutions by Stage",
+    subtitle: "Tailored to your operational scale",
+    items: [
+      {
+        name: "Startups & High-Growth",
+        href: "/service-finder",
+        description: "Lean, agile cloud foundations and security guardrails without heavy overhead.",
+        icon: Zap,
+        badge: "Agile",
+      },
+      {
+        name: "Small & Medium Businesses",
+        href: "/service-finder",
+        description: "Complete outsourced IT management, device support & enterprise security.",
+        icon: Building2,
+      },
+      {
+        name: "Mid-Market Scale",
+        href: "/service-finder",
+        description: "Co-managed IT augmenting your internal team with 24/7 Tier 3 escalation.",
+        icon: Workflow,
+      },
+      {
+        name: "Global Enterprises",
+        href: "/service-finder",
+        description: "Dedicated multi-region SRE pods, multi-cloud governance & 24/7 SOC.",
+        icon: Globe,
+      },
+    ],
+  },
+  {
+    title: "Strategic Transformation",
+    subtitle: "Solving high-impact IT challenges",
+    items: [
+      {
+        name: "Cloud Cost Optimization (FinOps)",
+        href: "/managed-services/managed-finops",
+        description: "Eliminate architectural waste, right-size instances & cut bills by 30%+.",
+        icon: Coins,
+      },
+      {
+        name: "Modern Workplace & Remote",
+        href: "/managed-services/microsoft-365-management",
+        description: "Zero-Trust endpoint protection, Intune MDM, and secure hybrid access.",
+        icon: Laptop,
+      },
+      {
+        name: "High-Availability 99.99% Uptime",
+        href: "/managed-services/sre-observability",
+        description: "Eliminate unplanned downtime with automated failover & SRE runbooks.",
+        icon: Activity,
+      },
+      {
+        name: "Compliance & Security Hardening",
+        href: "/managed-services/cyber-essentials-certification",
+        description: "UK Cyber Essentials Plus, ISO 27001 readiness & supply-chain audits.",
+        icon: ShieldCheck,
+      },
+    ],
+  },
+  {
+    title: "Delivery Framework",
+    subtitle: "Proven operational methodology",
+    items: [
+      {
+        name: "7-Stage Managed Methodology",
+        href: "/how-we-work",
+        description: "Discover, assess, stabilize, automate, secure, scale and continuously optimize.",
+        icon: Boxes,
+        badge: "Framework",
+      },
+      {
+        name: "Service Level Agreements (SLAs)",
+        href: "/service-level-agreements",
+        description: "Financially backed 15-minute emergency response and 99.99% uptime guarantees.",
+        icon: Clock,
+        badge: "15-Min SLA",
+      },
+      {
+        name: "Client Case Studies",
+        href: "/case-studies",
+        description: "Quantitative business outcomes, cost savings, and successful migrations.",
+        icon: Briefcase,
+      },
+    ],
+  },
 ];
 
-export const securityDevOpsServices: ServiceLinkItem[] = [
-  { name: "Managed Cybersecurity", href: "/managed-services/managed-cybersecurity", icon: ShieldCheck },
-  { name: "Detection Incident Response", href: "/managed-services/managed-detection-response", icon: ShieldAlert },
-  { name: "Cyber Essentials Certification", href: "/managed-services/cyber-essentials-certification", icon: CheckCircle2 },
-  { name: "Vulnerability Threat Management", href: "/managed-services/vulnerability-management", icon: Lock },
-  { name: "DevOps Platform Engineering", href: "/managed-services/managed-devops", icon: Terminal },
-  { name: "Kubernetes Cluster SRE", href: "/managed-services/kubernetes-management", icon: Workflow },
+export const solutionsPromo: PromoPanelData = {
+  badge: "Interactive Qualifier",
+  badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  image: "/webp/assets/wavebg/navbar/ecosystemdrop.webp",
+  title: "Find Your Ideal Managed Service Package",
+  description: "Answer 4 quick questions about your team size, infrastructure, and support needs to receive a tailored recommendation and pricing estimate.",
+  ctaText: "Launch Service Qualifier",
+  ctaHref: "/service-finder",
+  highlights: ["Instant tailored recommendations", "Transparent pricing tiers", "Takes under 60 seconds"],
+};
+
+// -------------------------------------------------------------
+// 3. INDUSTRIES MEGA MENU DATA
+// -------------------------------------------------------------
+export const industriesColumns: MegaMenuColumn[] = [
+  {
+    title: "Financial & Regulated Sectors",
+    subtitle: "High-compliance, audited environments",
+    items: [
+      {
+        name: "Banking & Financial Services",
+        href: "/case-studies",
+        description: "FCA compliance, PCI-DSS encryption, immutable logs & SOC surveillance.",
+        icon: Landmark,
+      },
+      {
+        name: "Legal & Professional Services",
+        href: "/case-studies",
+        description: "Confidential client data protection, document security & 99.99% uptime.",
+        icon: Scale,
+      },
+      {
+        name: "Government & Public Sector",
+        href: "/case-studies",
+        description: "Public Contracts Scotland compliance, sovereign cloud & Cyber Essentials.",
+        icon: Building,
+      },
+    ],
+  },
+  {
+    title: "Technology & Commercial",
+    subtitle: "High-scale, 24/7 digital platforms",
+    items: [
+      {
+        name: "Healthcare & Life Sciences",
+        href: "/case-studies",
+        description: "Patient record privacy, NHS DSPT standards and HIPAA compliance.",
+        icon: HeartPulse,
+      },
+      {
+        name: "Technology & SaaS Scaleups",
+        href: "/case-studies",
+        description: "Cloud-native Kubernetes architecture, GitOps & auto-scaling reliability.",
+        icon: Code2,
+      },
+      {
+        name: "Retail & E-Commerce",
+        href: "/case-studies",
+        description: "High-traffic autoscaling for seasonal flash sales & payment gateways.",
+        icon: ShoppingBag,
+      },
+    ],
+  },
+  {
+    title: "Industrial & Institutions",
+    subtitle: "Mission-critical uptime & connectivity",
+    items: [
+      {
+        name: "Manufacturing & Logistics",
+        href: "/case-studies",
+        description: "Warehouse network uptime, IoT telemetry & ERP system reliability.",
+        icon: Factory,
+      },
+      {
+        name: "Education & Academia",
+        href: "/case-studies",
+        description: "Campus networks, device lifecycle management & safe student access.",
+        icon: GraduationCap,
+      },
+      {
+        name: "Media, Telecom & Creative",
+        href: "/case-studies",
+        description: "High-speed storage pipelines, remote editing rigs & streaming uptime.",
+        icon: Radio,
+      },
+    ],
+  },
 ];
 
+export const industriesPromo: PromoPanelData = {
+  badge: "Proven Track Record",
+  badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+  image: "/webp/assets/wavebg/navbar/industriesdrop.webp",
+  title: "Enterprise Industry Proof & Case Studies",
+  description: "Discover how financial institutions, healthcare providers, and high-growth retail platforms maintain 99.99% uptime and bulletproof security.",
+  ctaText: "Browse Case Studies",
+  ctaHref: "/case-studies",
+  highlights: ["FCA & NHS DSPT compliant", "Zero-downtime migrations", "Real verified client metrics"],
+};
+
+// -------------------------------------------------------------
+// 4. RESOURCES MEGA MENU DATA
+// -------------------------------------------------------------
+export const resourcesColumns: MegaMenuColumn[] = [
+  {
+    title: "Self-Service & Assessment",
+    subtitle: "Direct technical tools & diagnostics",
+    items: [
+      {
+        name: "Free IT Health Assessment",
+        href: "/request-it-assessment",
+        description: "Comprehensive 360° audit of your devices, cloud spend & security posture.",
+        icon: ShieldCheck,
+        badge: "Free",
+      },
+      {
+        name: "Interactive Service Finder",
+        href: "/service-finder",
+        description: "60-second questionnaire matching your tech stack with the right MSP tier.",
+        icon: Sliders,
+      },
+      {
+        name: "Request Architecture Consultation",
+        href: "/request-consultation",
+        description: "Schedule a 30-minute technical roadmap call with a lead cloud architect.",
+        icon: PhoneCall,
+      },
+    ],
+  },
+  {
+    title: "Standards & Governance",
+    subtitle: "Transparency, methodology & SLAs",
+    items: [
+      {
+        name: "Service Level Agreements (SLAs)",
+        href: "/service-level-agreements",
+        description: "Financially guaranteed 15-minute emergency response & 99.99% uptime.",
+        icon: Clock,
+        badge: "Guaranteed",
+      },
+      {
+        name: "How We Work (7-Stage Process)",
+        href: "/how-we-work",
+        description: "Our battle-tested methodology for onboarding, automation & governance.",
+        icon: Workflow,
+      },
+      {
+        name: "Client Case Studies & Proof",
+        href: "/case-studies",
+        description: "Quantitative operational outcomes and transformation metrics.",
+        icon: Briefcase,
+      },
+    ],
+  },
+  {
+    title: "Company & Trust",
+    subtitle: "Leadership, accreditation & headquarters",
+    items: [
+      {
+        name: "About Devopstrio",
+        href: "/about",
+        description: "Principal-led managed services provider with UK, USA & global NOCs.",
+        icon: Building2,
+      },
+      {
+        name: "Direct Contact & UK NOC",
+        href: "/contact",
+        description: "London headquarters, 24/7 emergency dispatch and ticketing support.",
+        icon: Mail,
+      },
+      {
+        name: "Frequently Asked Questions",
+        href: "/#faq",
+        description: "Common questions regarding onboarding, contracts, and migration.",
+        icon: HelpCircle,
+      },
+    ],
+  },
+];
+
+export const resourcesPromo: PromoPanelData = {
+  badge: "Direct Architect Access",
+  badgeColor: "bg-red-50 text-red-700 border-red-200",
+  image: "/webp/assets/wavebg/navbar/insightsdrop.webp",
+  title: "Speak Directly With A Lead Solutions Architect",
+  description: "No sales pressure. Get immediate technical clarity on cloud migration, cyber defense, or IT outsourcing tailored to your business roadmap.",
+  ctaText: "Schedule Strategy Call",
+  ctaHref: "/request-consultation",
+  highlights: ["Principal-level architects", "Confidential NDA protected", "Actionable recommendations"],
+};
+
+// -------------------------------------------------------------
+// COMPONENT: MEGA MENU PANEL (SHARED FULL-WIDTH CONTAINER)
+// -------------------------------------------------------------
 interface MegaMenuProps {
-  isOpen?: boolean;
+  type: "services" | "solutions" | "industries" | "resources";
   onClose: () => void;
 }
 
-export default function MegaMenu({ isOpen = true, onClose }: MegaMenuProps) {
-  if (!isOpen) return null;
+export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
+  let columns: MegaMenuColumn[] = servicesColumns;
+  let promo: PromoPanelData = servicesPromo;
+  let allServicesLink = "/managed-services";
+  let allServicesText = "View all 24 Managed Services";
+
+  if (type === "solutions") {
+    columns = solutionsColumns;
+    promo = solutionsPromo;
+    allServicesLink = "/service-finder";
+    allServicesText = "Launch Interactive Service Finder";
+  } else if (type === "industries") {
+    columns = industriesColumns;
+    promo = industriesPromo;
+    allServicesLink = "/case-studies";
+    allServicesText = "Explore All Case Studies & Results";
+  } else if (type === "resources") {
+    columns = resourcesColumns;
+    promo = resourcesPromo;
+    allServicesLink = "/how-we-work";
+    allServicesText = "Explore Our 7-Stage Methodology";
+  }
 
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[1200px] max-w-[95vw] pointer-events-auto z-50">
-      <div className="animate-fadeIn bg-black border border-zinc-900 rounded-2xl pt-7 px-8 pb-5 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] grid grid-cols-[1fr_220px] xl:grid-cols-[1fr_280px] gap-x-6 xl:gap-x-8 gap-y-3 text-left relative">
-        
-        {/* Gloss reflection line */}
-        <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-800 to-transparent pointer-events-none" />
+    <div
+      role="region"
+      aria-label={`${type} navigation menu`}
+      className="absolute top-full left-0 right-0 w-full bg-white border-b border-slate-200 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.12)] z-50 animate-fadeIn"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+        {/* Top 4-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 xl:gap-10">
+          
+          {/* Columns 1 to 3: Structured Service Links */}
+          <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
+            {columns.map((col, idx) => (
+              <div key={idx} className="flex flex-col">
+                <div className="mb-4 pb-2 border-b border-slate-100">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-600 flex items-center gap-1.5">
+                    {col.title}
+                  </h3>
+                  {col.subtitle && (
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {col.subtitle}
+                    </p>
+                  )}
+                </div>
 
-        {/* Left Content Area: 3 Columns of Services */}
-        <div className="flex flex-col justify-between min-h-[350px] pr-2">
-          {/* Header */}
-          <div className="pb-2.5 mb-2 border-b border-zinc-800/80 flex items-center justify-between">
-            <span className="text-base xl:text-lg font-bold tracking-wider text-rose-500 uppercase font-sans">
-              CORE MANAGED SERVICES
-            </span>
+                <div className="flex flex-col gap-1.5">
+                  {col.items.map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={onClose}
+                        className="group flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors duration-150"
+                      >
+                        <div className="mt-0.5 w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center shrink-0 group-hover:bg-red-50 group-hover:text-red-600 transition-colors text-slate-600">
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-semibold text-slate-900 group-hover:text-red-600 transition-colors truncate">
+                              {item.name}
+                            </span>
+                            {item.badge && (
+                              <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-red-50 text-red-600 border border-red-200/60 shrink-0">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Column 4: Featured Promotional Panel */}
+          <div className="lg:col-span-1">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between h-full group hover:border-slate-300 hover:shadow-md transition-all duration-300">
+              
+              {/* Image banner */}
+              <div className="relative h-36 w-full overflow-hidden bg-slate-200">
+                <Image
+                  src={promo.image}
+                  alt={promo.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent" />
+                <div className="absolute top-3 left-3">
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-sm ${
+                      promo.badgeColor || "bg-white text-slate-800 border-slate-200"
+                    }`}
+                  >
+                    {promo.badge}
+                  </span>
+                </div>
+              </div>
+
+              {/* Promo Content */}
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-base font-bold text-slate-900 leading-snug group-hover:text-red-600 transition-colors">
+                    {promo.title}
+                  </h4>
+                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                    {promo.description}
+                  </p>
+
+                  {promo.highlights && (
+                    <ul className="mt-3.5 space-y-1.5 border-t border-slate-200/60 pt-3">
+                      {promo.highlights.map((h, i) => (
+                        <li key={i} className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Promo CTA */}
+                <Link
+                  href={promo.ctaHref}
+                  onClick={onClose}
+                  className="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all group/btn"
+                >
+                  <span>{promo.ctaText}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Sub-bar */}
+        <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-slate-600 font-medium">
             <Link
-              href="/managed-services"
+              href={allServicesLink}
               onClick={onClose}
-              className="text-sm font-semibold text-rose-500 hover:text-rose-400 transition-colors flex items-center gap-1"
+              className="font-bold text-red-600 hover:text-red-700 flex items-center gap-1 transition-colors"
             >
-              <span>View All Services</span>
-              <ArrowUpRight size={14} />
+              <span>{allServicesText}</span>
+              <ArrowRight size={13} />
             </Link>
-          </div>
-
-          {/* 3 Columns Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 flex-1">
-            {/* Col 1 */}
-            <div className="flex flex-col gap-1.5">
-              {itAiServices.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={onClose}
-                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
-                >
-                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
-                    {item.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Col 2 */}
-            <div className="flex flex-col gap-1.5">
-              {cloudInfraServices.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={onClose}
-                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
-                >
-                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
-                    {item.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Col 3 */}
-            <div className="flex flex-col gap-1.5">
-              {securityDevOpsServices.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={onClose}
-                  className="group/item block py-1.5 px-2.5 rounded-lg hover:bg-zinc-900/40 transition-colors"
-                >
-                  <span className="block text-base xl:text-lg font-semibold text-white group-hover/item:text-rose-500 transition-colors leading-snug">
-                    {item.name}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Callout Box (Services Interactive Graphic) */}
-        <div className="relative overflow-hidden rounded-2xl border border-zinc-800/90 p-6 flex flex-col justify-between min-h-[350px] h-[350px] group bg-[#09090C] shadow-2xl transition-all duration-500 hover:border-red-500/50 cursor-pointer">
-          <img
-            src="/webp/assets/wavebg/navbar/servicesdrop.webp"
-            alt="Enterprise Services"
-            className="absolute inset-0 w-full h-full object-cover opacity-95 group-hover:opacity-70 group-hover:blur-md scale-100 group-hover:scale-105 transition-all duration-700 ease-out pointer-events-none"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent group-hover:bg-black/75 transition-all duration-500 pointer-events-none" />
-
-          <div className="relative z-10">
-            <h4 className="text-xl sm:text-2xl font-bold leading-snug text-white tracking-tight mb-2 font-sans drop-shadow-md">
-              Powering Managed <br /><span className="text-red-500">Operations</span>
-            </h4>
-            <div className="w-10 h-[3px] bg-red-600 rounded-full my-3" />
-
-            <div className="transition-all duration-500 ease-out max-h-0 opacity-0 group-hover:max-h-[140px] group-hover:opacity-100 overflow-hidden">
-              <p className="text-xs sm:text-sm text-zinc-300 font-semibold leading-relaxed pt-1">
-                Deploying certified cloud-native operations, 24/7 SOC defense, and high-performance engineering worldwide.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/managed-services"
-            onClick={onClose}
-            className="relative z-10 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white group-hover:text-rose-400 transition-colors group/cta"
-          >
-            <span>EXPLORE ALL SERVICES</span>
-            <span className="text-rose-500 text-sm group-hover/cta:translate-x-1 transition-transform">
-              &rarr;
-            </span>
-          </Link>
-        </div>
-
-        {/* Mega Menu Footer (Matching Reference Screenshot) */}
-        <div className="col-span-full border-t border-zinc-900/60 pt-4 mt-2 flex flex-row justify-between items-center">
-          <div className="flex items-center gap-4 text-base font-semibold text-zinc-300">
+            <span className="text-slate-300 hidden sm:inline">•</span>
             <Link
-              href="/case-studies"
+              href="/service-level-agreements"
               onClick={onClose}
-              className="hover:text-rose-500 transition-colors flex items-center gap-1.5 font-semibold text-sm sm:text-base text-zinc-300"
+              className="hover:text-slate-900 flex items-center gap-1 transition-colors"
             >
-              <span>Events</span>
+              <Clock className="w-3.5 h-3.5 text-slate-500" />
+              <span>Financial-Backed SLAs (15-Min Response)</span>
             </Link>
-            <span className="text-zinc-800">|</span>
-            <div className="flex items-center gap-2.5">
-              <span className="text-zinc-300 text-sm sm:text-base font-semibold">Chat now:</span>
-              <a
-                href={`mailto:${companyData.email}`}
-                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
-                title="Email Us"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
-              <a
-                href={companyData.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-300 hover:text-emerald-400 transition-all duration-200 hover:scale-110 flex items-center justify-center p-0.5 rounded"
-                title="WhatsApp"
-              >
-                <WhatsappIcon className="w-5 h-5" />
-              </a>
+            <span className="text-slate-300 hidden sm:inline">•</span>
+            <div className="flex items-center gap-1 text-slate-600">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>UK Security Operations Center 24/7 Active</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="text-sm sm:text-base font-semibold tracking-wider uppercase text-zinc-300">
-              CONNECT WITH US
-            </span>
-            <div className="flex items-center gap-4 border-l border-zinc-800/80 pl-4">
-              <a
-                href={companyData.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
-                title="LinkedIn"
-              >
-                <LinkedInIcon className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61579126233218"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
-                title="Facebook"
-              >
-                <FacebookIcon className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.instagram.com/devopstrio_offcl/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-300 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"
-                title="Instagram"
-              >
-                <InstagramIcon className="w-5 h-5" />
-              </a>
-            </div>
+          <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
+            <span>Direct NOC Helpdesk:</span>
+            <a
+              href={`tel:${companyData.phone}`}
+              className="text-slate-900 font-bold hover:text-red-600 transition-colors"
+            >
+              {companyData.phone}
+            </a>
           </div>
         </div>
-
       </div>
     </div>
   );
-}
+};
 
-export { MegaMenu };
+export default MegaMenu;

@@ -119,7 +119,7 @@ export default function RootLayout({
         {/* Global DotGrid background — fixed behind everything including navbar */}
         <GlobalDotGridBg />
         <Header />
-        <main className="flex-1 w-full pt-24 sm:pt-28 md:pt-32">{children}</main>
+        <main className="flex-1 w-full">{children}</main>
         <Footer />
       </body>
     </html>
