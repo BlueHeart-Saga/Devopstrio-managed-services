@@ -536,8 +536,89 @@ export const industryInsights = [
 ];
 
 // -------------------------------------------------------------
-// 4. RESOURCES MEGA MENU DATA
+// 4. RESOURCES MEGA MENU DATA (TCS-INSPIRED 4-COLUMN ARCHITECTURE MATCHING SOLUTIONS)
 // -------------------------------------------------------------
+export interface ResourceTabItem {
+  id: string;
+  name: string;
+  hasSubmenu: boolean;
+  href?: string;
+  col3Title?: string;
+  col3Links: { name: string; href: string }[];
+  col4Title?: string;
+  col4Links: { name: string; href: string }[];
+}
+
+export const resourcesTabsData: ResourceTabItem[] = [
+  {
+    id: "assessment",
+    name: "Self-Service & Assessment",
+    hasSubmenu: true,
+    col3Title: "Technical Diagnostics",
+    col3Links: [
+      { name: "Free 360° IT Health Assessment", href: "/request-it-assessment" },
+      { name: "Interactive Service Finder", href: "/service-finder" },
+      { name: "Cloud Cost & FinOps Diagnostic", href: "/managed-services/managed-finops" },
+      { name: "Infrastructure Capacity Audit", href: "/managed-services/server-management" },
+    ],
+    col4Title: "Advisory & Reviews",
+    col4Links: [
+      { name: "Request Architecture Consultation", href: "/request-consultation" },
+      { name: "SLA Response Qualifier", href: "/service-level-agreements" },
+      { name: "Cybersecurity Posture Audit", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Cloud Migration Readiness Review", href: "/managed-services/managed-cloud" },
+    ],
+  },
+  {
+    id: "governance",
+    name: "Standards & Governance",
+    hasSubmenu: true,
+    col3Title: "Operational Standards",
+    col3Links: [
+      { name: "Service Level Agreements (SLAs)", href: "/service-level-agreements" },
+      { name: "15-Minute Emergency Response SLA", href: "/service-level-agreements" },
+      { name: "How We Work (7-Stage Process)", href: "/how-we-work" },
+      { name: "ITIL & ISO-Aligned Operations", href: "/how-we-work" },
+    ],
+    col4Title: "Proof & Resilience",
+    col4Links: [
+      { name: "Client Case Studies & Proof", href: "/case-studies" },
+      { name: "Cyber Essentials & Security Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Disaster Recovery & Business Continuity", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Compliance & Audit Readiness", href: "/managed-services/cyber-essentials-certification" },
+    ],
+  },
+  {
+    id: "company",
+    name: "Company & Leadership",
+    hasSubmenu: true,
+    col3Title: "Leadership & Trust",
+    col3Links: [
+      { name: "About Devopstrio", href: "/about" },
+      { name: "Principal Architecture Team", href: "/about" },
+      { name: "UK Headquarters & Global NOCs", href: "/contact" },
+      { name: "Partner Accreditations & Ecosystem", href: "/about" },
+    ],
+    col4Title: "Contact & Support",
+    col4Links: [
+      { name: "Direct UK NOC & Dispatch", href: "/contact" },
+      { name: "24/7 Incident Escalation Portal", href: "/contact" },
+      { name: "Client Onboarding Guide", href: "/how-we-work" },
+      { name: "Frequently Asked Questions (FAQ)", href: "/#faq" },
+    ],
+  },
+  {
+    id: "consultation",
+    name: "Direct Architecture Consultation",
+    hasSubmenu: false,
+    href: "/request-consultation",
+    col3Title: "",
+    col3Links: [],
+    col4Title: "",
+    col4Links: [],
+  },
+];
+
 export const resourcesColumns: MegaMenuColumn[] = [
   {
     title: "Self-Service & Assessment",
@@ -636,10 +717,12 @@ interface MegaMenuProps {
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   const [activeSolutionTab, setActiveSolutionTab] = React.useState<number | null>(null);
+  const [activeResourceTab, setActiveResourceTab] = React.useState<number | null>(null);
   
   // Reset active tab when menu changes
   React.useEffect(() => {
     setActiveSolutionTab(null);
+    setActiveResourceTab(null);
   }, [type]);
 
   let columns: MegaMenuColumn[] = servicesColumns;
@@ -660,8 +743,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   } else if (type === "resources") {
     columns = resourcesColumns;
     promo = resourcesPromo;
-    allServicesLink = "/how-we-work";
-    allServicesText = "Explore Our 7-Stage Methodology";
+    allServicesLink = "/case-studies";
+    allServicesText = "Explore Client Case Studies & Proof";
   }
 
   return (
@@ -974,91 +1057,128 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
             </div>
 
           </div>
-        ) : (
-          /* RESOURCES MEGA MENU (3 Columns + Promo Panel) */
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
+        ) : type === "resources" ? (
+          /* RESOURCES MEGA MENU (TCS-INSPIRED 4-COLUMN ARCHITECTURE MATCHING SOLUTIONS) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
             
-            {/* Columns 1 to 3: Structured Service Links */}
-            <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
-              {columns.map((col, idx) => (
-                <div key={idx} className="flex flex-col">
-                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 flex items-center gap-1.5">
-                      {col.title}
-                    </h3>
-                    {col.subtitle && (
-                      <p className="text-[11px] text-zinc-400 mt-0.5">
-                        {col.subtitle}
-                      </p>
-                    )}
-                  </div>
+            {/* Column 1: Strategic Hook / Spotlight Narrative (Left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col justify-between pr-4 border-r-0 lg:border-r border-white/[0.08] min-h-[220px]">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight leading-snug">
+                  Operational Insights & Governance
+                </h3>
+                <p className="text-xs text-zinc-400 mt-2.5 leading-relaxed font-normal">
+                  Equipping technical leaders with transparent SLAs, automated assessment tools, and direct access to senior UK solutions architects.
+                </p>
+              </div>
 
-                  <div className="flex flex-col gap-0.5">
-                    {col.items.map((item) => (
+              <Link
+                href="/request-consultation"
+                onClick={onClose}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors group/cta"
+              >
+                <span>Book Strategy Consultation</span>
+                <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Column 2: Master Category Selector Tabs (Center-left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col divide-y divide-white/[0.08]">
+              {resourcesTabsData.map((tab, idx) => {
+                const isActive = activeResourceTab === idx;
+                if (!tab.hasSubmenu && tab.href) {
+                  return (
+                    <Link
+                      key={tab.id}
+                      href={tab.href}
+                      onClick={onClose}
+                      className="flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-all"
+                    >
+                      <span>{tab.name}</span>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-500" />
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onMouseEnter={() => setActiveResourceTab(idx)}
+                    onClick={() => setActiveResourceTab(idx)}
+                    className={`w-full flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-left transition-all ${
+                      isActive
+                        ? "bg-white/[0.08] text-white shadow-sm"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span>{tab.name}</span>
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "text-red-500 translate-x-0.5" : "text-zinc-500"}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Columns 3 & 4: Two-Column Subcategory Links (Right ~50% width, opens only when hovered) */}
+            {activeResourceTab !== null && resourcesTabsData[activeResourceTab] ? (
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 pl-0 lg:pl-4 animate-fadeIn">
+                {/* Sub-column 1 */}
+                <div className="flex flex-col">
+                  {resourcesTabsData[activeResourceTab]?.col3Title && (
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        {resourcesTabsData[activeResourceTab].col3Title}
+                      </h4>
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-1">
+                    {resourcesTabsData[activeResourceTab]?.col3Links.map((link) => (
                       <Link
-                        key={item.name}
-                        href={item.href}
+                        key={link.name}
+                        href={link.href}
                         onClick={onClose}
-                        className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                        className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                       >
-                        <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
-                          {item.name}
+                        <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                          {link.name}
                         </span>
-                        {item.badge && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/20 shrink-0 ml-2">
-                            {item.badge}
-                          </span>
-                        )}
                       </Link>
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
 
-            {/* Column 4: Featured Promotional Panel */}
-            <div className="lg:col-span-1 flex flex-col">
-              <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/[0.08] rounded-xl p-3.5 flex flex-col justify-between h-full hover:border-red-500/40 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)] transition-all duration-300 group">
-                <div>
-                  {/* Image banner */}
-                  <div className="relative h-24 w-full rounded-lg overflow-hidden bg-zinc-950 mb-3">
-                    <Image
-                      src={promo.image}
-                      alt={promo.title}
-                      fill
-                      className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                      unoptimized
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
-                    <div className="absolute top-2 left-2">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 backdrop-blur-md text-zinc-200 border border-white/20">
-                        {promo.badge}
-                      </span>
+                {/* Sub-column 2 */}
+                <div className="flex flex-col">
+                  {resourcesTabsData[activeResourceTab]?.col4Title && (
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        {resourcesTabsData[activeResourceTab].col4Title}
+                      </h4>
                     </div>
+                  )}
+                  <div className="flex flex-col gap-1">
+                    {resourcesTabsData[activeResourceTab]?.col4Links.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      >
+                        <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                          {link.name}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
-
-                  {/* Simple punchy content */}
-                  <h4 className="text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-snug">
-                    {promo.title}
-                  </h4>
-                  <p className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
-                    {promo.description}
-                  </p>
                 </div>
-
-                {/* Compact CTA */}
-                <Link
-                  href={promo.ctaHref}
-                  onClick={onClose}
-                  className="mt-3.5 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-semibold rounded-lg shadow-md transition-all group/btn"
-                >
-                  <span>{promo.ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                </Link>
               </div>
-            </div>
+            ) : (
+              /* Clean empty area before hovering any category */
+              <div className="hidden lg:block lg:col-span-6 min-h-[220px]" />
+            )}
+
           </div>
-        )}
+        ) : null}
 
         {/* Bottom Sub-bar */}
         <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
