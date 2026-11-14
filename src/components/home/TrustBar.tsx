@@ -12,10 +12,10 @@ export const TrustBar: React.FC = () => {
     { name: "Microsoft 365", logo: "/assets/tech-logos/microsoft-365.svg" },
     { name: "Google Cloud", logo: "/assets/tech-logos/Google_Cloud.svg" },
 
-    // Row 2: RMM, Observability, ITSM & Virtualization
-    { name: "NinjaOne", logo: "/assets/tech-logos/ninja-one.svg" },
-    { name: "Datadog", logo: "/assets/tech-logos/Datadog.svg" },
-    { name: "ServiceNow", logo: "/assets/tech-logos/Service_now.svg" },
+    // Row 2: Infrastructure, Linux, Identity Security & Hybrid-Cloud
+    { name: "Red Hat", logo: "/assets/tech-logos/red_hat.svg" },
+    { name: "CyberArk", logo: "/assets/tech-logos/cyberark.svg" },
+    { name: "Nutanix", logo: "/assets/tech-logos/Nutinix.svg" },
     { name: "VMware", logo: "/assets/tech-logos/vmware.svg" },
 
     // Row 3: Cybersecurity, Endpoint Defense, Backup & Disaster Recovery
