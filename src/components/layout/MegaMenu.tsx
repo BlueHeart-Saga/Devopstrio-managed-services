@@ -532,19 +532,19 @@ export const industryInsights = [
   {
     badge: "Fintech & Banking",
     title: "FCA-Compliant 99.999% AWS Architecture",
-    description: "Zero unplanned downtime with automated immutable ledger backups & 24/7 SOC surveillance.",
+    image: "/webp/assets/wavebg/navbar/industriesdrop.webp",
     href: "/case-studies",
   },
   {
     badge: "Healthcare & NHS",
     title: "NHS DSPT & HIPAA Certified Cloud Platforms",
-    description: "Patient record privacy, encrypted multi-cloud pipelines & automated compliance audit trails.",
+    image: "/webp/assets/wavebg/navbar/insightsdrop.webp",
     href: "/case-studies",
   },
   {
     badge: "Retail & E-Commerce",
     title: "Black Friday 400% Auto-Scaling & FinOps",
-    description: "Handled 12M+ concurrent transactions smoothly while cutting cloud idle spend by 38%.",
+    image: "/webp/assets/wavebg/navbar/ecosystemdrop.webp",
     href: "/case-studies",
   },
 ];
@@ -1048,17 +1048,25 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                     key={idx}
                     href={insight.href}
                     onClick={onClose}
-                    className="group block p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.06] hover:border-red-500/30 transition-all duration-200"
+                    className="group flex items-center gap-3 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.06] hover:border-red-500/30 transition-all duration-200"
                   >
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-red-400 block mb-0.5">
-                      {insight.badge}
-                    </span>
-                    <h4 className="text-xs font-medium text-white group-hover:text-red-300 transition-colors line-clamp-1 leading-snug">
-                      {insight.title}
-                    </h4>
-                    <p className="text-[11px] text-zinc-400 font-normal mt-0.5 line-clamp-2 leading-tight">
-                      {insight.description}
-                    </p>
+                    <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-zinc-900 border border-white/10">
+                      <Image
+                        src={insight.image}
+                        alt={insight.title}
+                        fill
+                        className="object-cover opacity-90 group-hover:scale-110 transition-transform duration-300"
+                        unoptimized
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0 pr-1">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-red-400 block mb-0.5">
+                        {insight.badge}
+                      </span>
+                      <h4 className="text-[13px] font-normal text-zinc-200 group-hover:text-white transition-colors line-clamp-2 leading-snug">
+                        {insight.title}
+                      </h4>
+                    </div>
                   </Link>
                 ))}
               </div>
