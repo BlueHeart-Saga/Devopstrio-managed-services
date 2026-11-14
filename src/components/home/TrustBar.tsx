@@ -35,50 +35,48 @@ export const TrustBar: React.FC = () => {
       </div>
 
       {/* 4-Column x 3-Row Checkerboard Grid Mosaic (12 MSP-Only Tiles) */}
-      <div className="border-t border-l border-white/[0.08] rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl bg-black/40">
+      <div className="border-t border-l border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl bg-black/50">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
           {mspEcosystemItems.map((item, idx) => {
-            // 4-column checkerboard on desktop
+            // 4-column checkerboard on desktop (lg)
             const row4 = Math.floor(idx / 4);
             const col4 = idx % 4;
-            const isEven4 = (row4 + col4) % 2 === 0;
+            const isLight4 = (row4 + col4) % 2 === 0;
 
-            // 3-column checkerboard on tablet
-            const row3 = Math.floor(idx / 3);
-            const col3 = idx % 3;
-            const isEven3 = (row3 + col3) % 2 === 0;
+            // 3-column checkerboard on tablet (sm to lg)
+            const isLight3 = idx % 2 === 0;
 
-            // 2-column checkerboard on mobile
+            // 2-column checkerboard on mobile (below sm)
             const row2 = Math.floor(idx / 2);
             const col2 = idx % 2;
-            const isEven2 = (row2 + col2) % 2 === 0;
+            const isLight2 = (row2 + col2) % 2 === 0;
 
             return (
               <div
                 key={item.name}
-                className={`h-28 sm:h-32 md:h-36 flex flex-col items-center justify-center p-4 sm:p-6 transition-all duration-300 border-r border-b border-white/[0.08] cursor-default group relative overflow-hidden ${
-                  isEven4
-                    ? "lg:bg-zinc-950/70 lg:hover:bg-zinc-900/80"
-                    : "lg:bg-zinc-900/40 lg:hover:bg-zinc-900/70"
+                className={`h-28 sm:h-32 md:h-36 lg:h-40 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 transition-colors duration-300 border-r border-b border-white/[0.08] cursor-default group relative overflow-hidden ${
+                  isLight4
+                    ? "lg:bg-white/[0.055] lg:hover:bg-white/[0.09]"
+                    : "lg:bg-white/[0.018] lg:hover:bg-white/[0.06]"
                 } ${
-                  isEven3
-                    ? "sm:max-lg:bg-zinc-950/70 sm:max-lg:hover:bg-zinc-900/80"
-                    : "sm:max-lg:bg-zinc-900/40 sm:max-lg:hover:bg-zinc-900/70"
+                  isLight3
+                    ? "sm:max-lg:bg-white/[0.055] sm:max-lg:hover:bg-white/[0.09]"
+                    : "sm:max-lg:bg-white/[0.018] sm:max-lg:hover:bg-white/[0.06]"
                 } ${
-                  isEven2
-                    ? "max-sm:bg-zinc-950/70 max-sm:hover:bg-zinc-900/80"
-                    : "max-sm:bg-zinc-900/40 max-sm:hover:bg-zinc-900/70"
+                  isLight2
+                    ? "max-sm:bg-white/[0.055] max-sm:hover:bg-white/[0.09]"
+                    : "max-sm:bg-white/[0.018] max-sm:hover:bg-white/[0.06]"
                 }`}
                 title={item.name}
               >
-                {/* Logo Container */}
+                {/* Logo Container with smooth scale and brightness enhancement */}
                 <div className="relative h-12 sm:h-14 md:h-16 w-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                   <Image
                     src={item.logo}
                     alt={item.name}
                     width={140}
                     height={50}
-                    className="max-h-9 sm:max-h-11 md:max-h-12 w-auto max-w-[78%] object-contain filter brightness-95 group-hover:brightness-110 transition-all duration-300"
+                    className="max-h-9 sm:max-h-11 md:max-h-12 w-auto max-w-[76%] object-contain filter brightness-95 group-hover:brightness-110 transition-all duration-300"
                     unoptimized
                   />
                 </div>
