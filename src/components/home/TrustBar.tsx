@@ -71,9 +71,6 @@ export const TrustBar: React.FC = () => {
                 }`}
                 title={item.name}
               >
-                {/* Subtle top red hover indicator */}
-                <div className="absolute top-0 inset-x-0 h-[2px] bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
                 {/* Logo Container */}
                 <div className="relative h-12 sm:h-14 md:h-16 w-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                   <Image
