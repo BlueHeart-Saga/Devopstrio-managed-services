@@ -6,6 +6,7 @@ import Image from "next/image";
 import { 
   ArrowRight, 
   ArrowUpRight,
+  ChevronRight,
   ShieldCheck, 
   Sparkles,
   Server,
@@ -241,8 +242,87 @@ export const servicesPromo: PromoPanelData = {
 };
 
 // -------------------------------------------------------------
-// 2. SOLUTIONS MEGA MENU DATA
+// 2. SOLUTIONS MEGA MENU DATA (TCS-INSPIRED 4-COLUMN ARCHITECTURE)
 // -------------------------------------------------------------
+export interface SolutionTabItem {
+  id: string;
+  name: string;
+  hasSubmenu: boolean;
+  href?: string;
+  col3Title?: string;
+  col3Links: { name: string; href: string }[];
+  col4Title?: string;
+  col4Links: { name: string; href: string }[];
+}
+
+export const solutionsTabsData: SolutionTabItem[] = [
+  {
+    id: "stage",
+    name: "Solutions by Business Scale",
+    hasSubmenu: true,
+    col3Title: "Stage & Growth Tier",
+    col3Links: [
+      { name: "Startups & High-Growth", href: "/service-finder" },
+      { name: "Small & Medium Businesses", href: "/service-finder" },
+      { name: "Mid-Market Scale", href: "/service-finder" },
+      { name: "Global Enterprise Operations", href: "/service-finder" },
+    ],
+    col4Title: "Operational Model",
+    col4Links: [
+      { name: "Complete IT Outsourcing", href: "/managed-services/outsourced-it-support" },
+      { name: "Co-Managed IT & Team Augmentation", href: "/managed-services/managed-it-services" },
+      { name: "24/7 Dedicated NOC & SOC Pods", href: "/managed-services/sre-observability" },
+      { name: "Device & Workplace Fleet Support", href: "/managed-services/device-lifecycle-management" },
+    ],
+  },
+  {
+    id: "transformation",
+    name: "Strategic Transformation",
+    hasSubmenu: true,
+    col3Title: "Cloud & Infrastructure",
+    col3Links: [
+      { name: "Cloud Cost Optimization (FinOps)", href: "/managed-services/managed-finops" },
+      { name: "Cloud Migration & Modernisation", href: "/managed-services/managed-cloud" },
+      { name: "Zero-Trust Modern Workplace", href: "/managed-services/microsoft-365-management" },
+      { name: "High-Availability 99.99% Uptime", href: "/managed-services/sre-observability" },
+    ],
+    col4Title: "Security & Platforms",
+    col4Links: [
+      { name: "Managed DevOps & CI/CD Pipelines", href: "/managed-services/managed-devops" },
+      { name: "Kubernetes & Container SRE", href: "/managed-services/kubernetes-management" },
+      { name: "Backup & Disaster Recovery (BCDR)", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Cyber Essentials & Security Hardening", href: "/managed-services/cyber-essentials-certification" },
+    ],
+  },
+  {
+    id: "framework",
+    name: "Delivery Framework & Governance",
+    hasSubmenu: true,
+    col3Title: "Operational Standards",
+    col3Links: [
+      { name: "7-Stage Managed Methodology", href: "/how-we-work" },
+      { name: "Service Level Agreements (SLAs)", href: "/service-level-agreements" },
+      { name: "15-Minute Emergency Response", href: "/service-level-agreements" },
+    ],
+    col4Title: "Proof & Advisory",
+    col4Links: [
+      { name: "Client Case Studies & Proof", href: "/case-studies" },
+      { name: "Free 360° IT Health Assessment", href: "/request-it-assessment" },
+      { name: "Executive Architecture Consultation", href: "/request-consultation" },
+    ],
+  },
+  {
+    id: "consultation",
+    name: "Direct Architecture Consultation",
+    hasSubmenu: false,
+    href: "/request-consultation",
+    col3Title: "",
+    col3Links: [],
+    col4Title: "",
+    col4Links: [],
+  },
+];
+
 export const solutionsColumns: MegaMenuColumn[] = [
   {
     title: "Solutions by Stage",
@@ -533,6 +613,7 @@ interface MegaMenuProps {
 }
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
+  const [activeSolutionTab, setActiveSolutionTab] = React.useState<number>(0);
   let columns: MegaMenuColumn[] = servicesColumns;
   let promo: PromoPanelData = servicesPromo;
   let allServicesLink = "/managed-services";
@@ -681,8 +762,124 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
             </div>
 
           </div>
+        ) : type === "solutions" ? (
+          /* TCS-INSPIRED SOLUTIONS MEGA MENU (STRATEGIC HOOK + CATEGORY TABS + 2-COLUMN DYNAMIC LINKS) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
+            
+            {/* Column 1: Strategic Hook / Spotlight Narrative (Left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col justify-between pr-4 border-r-0 lg:border-r border-white/[0.08] min-h-[220px]">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight leading-snug">
+                  Outcome-Driven Managed Solutions
+                </h3>
+                <p className="text-xs text-zinc-400 mt-2.5 leading-relaxed font-normal">
+                  Scale your IT operations with certainty. Devopstrio combines 24/7 UK NOC monitoring, automated cloud infrastructure, and guaranteed response SLAs engineered for your business stage.
+                </p>
+              </div>
+
+              <Link
+                href="/service-finder"
+                onClick={onClose}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors group/cta"
+              >
+                <span>Launch Service Qualifier</span>
+                <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Column 2: Master Category Selector Tabs (Center-left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col divide-y divide-white/[0.08]">
+              {solutionsTabsData.map((tab, idx) => {
+                const isActive = activeSolutionTab === idx;
+                if (!tab.hasSubmenu && tab.href) {
+                  return (
+                    <Link
+                      key={tab.id}
+                      href={tab.href}
+                      onClick={onClose}
+                      className="flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-all"
+                    >
+                      <span>{tab.name}</span>
+                      <ArrowUpRight className="w-4 h-4 text-zinc-500" />
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onMouseEnter={() => setActiveSolutionTab(idx)}
+                    onClick={() => setActiveSolutionTab(idx)}
+                    className={`w-full flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-left transition-all ${
+                      isActive
+                        ? "bg-white/[0.08] text-white shadow-sm"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span>{tab.name}</span>
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "text-red-500 translate-x-0.5" : "text-zinc-500"}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Columns 3 & 4: Two-Column Subcategory Links (Right ~50% width) */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 pl-0 lg:pl-4">
+              {/* Sub-column 1 */}
+              <div className="flex flex-col">
+                {solutionsTabsData[activeSolutionTab]?.col3Title && (
+                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                      {solutionsTabsData[activeSolutionTab].col3Title}
+                    </h4>
+                  </div>
+                )}
+                <div className="flex flex-col gap-1">
+                  {solutionsTabsData[activeSolutionTab]?.col3Links.map((link) => (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={onClose}
+                      className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                    >
+                      <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                        {link.name}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sub-column 2 */}
+              <div className="flex flex-col">
+                {solutionsTabsData[activeSolutionTab]?.col4Title && (
+                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                      {solutionsTabsData[activeSolutionTab].col4Title}
+                    </h4>
+                  </div>
+                )}
+                <div className="flex flex-col gap-1">
+                  {solutionsTabsData[activeSolutionTab]?.col4Links.map((link) => (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={onClose}
+                      className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                    >
+                      <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                        {link.name}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
         ) : (
-          /* SOLUTIONS, INDUSTRIES & RESOURCES LAYOUT (3 Columns + Promo Panel) */
+          /* INDUSTRIES & RESOURCES LAYOUT (3 Columns + Promo Panel) */
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
             
             {/* Columns 1 to 3: Structured Service Links */}
