@@ -906,18 +906,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                 </div>
               </div>
             ) : (
-              /* Initial Hover Invitation State (No active tab by default) */
-              <div className="lg:col-span-6 flex flex-col justify-center items-center text-center p-8 border border-dashed border-white/[0.08] rounded-2xl min-h-[220px] bg-white/[0.01]">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-red-500 mb-2.5">
-                  <ArrowRight className="w-5 h-5 animate-pulse" />
-                </div>
-                <h4 className="text-sm font-medium text-white mb-1">
-                  Explore Solutions by Category
-                </h4>
-                <p className="text-xs text-zinc-400 max-w-sm font-normal leading-relaxed">
-                  Hover over any solution category on the left to reveal targeted IT capabilities, operational models, and SLAs.
-                </p>
-              </div>
+              /* Clean empty area before hovering any category */
+              <div className="hidden lg:block lg:col-span-6 min-h-[220px]" />
             )}
 
           </div>
