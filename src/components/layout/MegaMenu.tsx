@@ -513,6 +513,28 @@ export const industriesPromo: PromoPanelData = {
   highlights: ["FCA & NHS DSPT compliant", "Zero-downtime migrations", "Real verified client metrics"],
 };
 
+// 3 Cards List View Insights for Industries Mega Menu
+export const industryInsights = [
+  {
+    badge: "Fintech & Banking",
+    title: "FCA-Compliant 99.999% AWS Architecture",
+    description: "Zero unplanned downtime with automated immutable ledger backups & 24/7 SOC surveillance.",
+    href: "/case-studies",
+  },
+  {
+    badge: "Healthcare & NHS",
+    title: "NHS DSPT & HIPAA Certified Cloud Platforms",
+    description: "Patient record privacy, encrypted multi-cloud pipelines & automated compliance audit trails.",
+    href: "/case-studies",
+  },
+  {
+    badge: "Retail & E-Commerce",
+    title: "Black Friday 400% Auto-Scaling & FinOps",
+    description: "Handled 12M+ concurrent transactions smoothly while cutting cloud idle spend by 38%.",
+    href: "/case-studies",
+  },
+];
+
 // -------------------------------------------------------------
 // 4. RESOURCES MEGA MENU DATA
 // -------------------------------------------------------------
@@ -613,7 +635,13 @@ interface MegaMenuProps {
 }
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
-  const [activeSolutionTab, setActiveSolutionTab] = React.useState<number>(0);
+  const [activeSolutionTab, setActiveSolutionTab] = React.useState<number | null>(null);
+  
+  // Reset active tab when menu changes
+  React.useEffect(() => {
+    setActiveSolutionTab(null);
+  }, [type]);
+
   let columns: MegaMenuColumn[] = servicesColumns;
   let promo: PromoPanelData = servicesPromo;
   let allServicesLink = "/managed-services";
@@ -824,62 +852,140 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               })}
             </div>
 
-            {/* Columns 3 & 4: Two-Column Subcategory Links (Right ~50% width) */}
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 pl-0 lg:pl-4">
-              {/* Sub-column 1 */}
-              <div className="flex flex-col">
-                {solutionsTabsData[activeSolutionTab]?.col3Title && (
-                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
-                      {solutionsTabsData[activeSolutionTab].col3Title}
-                    </h4>
+            {/* Columns 3 & 4: Two-Column Subcategory Links (Right ~50% width, opens only when hovered) */}
+            {activeSolutionTab !== null && solutionsTabsData[activeSolutionTab] ? (
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 pl-0 lg:pl-4 animate-fadeIn">
+                {/* Sub-column 1 */}
+                <div className="flex flex-col">
+                  {solutionsTabsData[activeSolutionTab]?.col3Title && (
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        {solutionsTabsData[activeSolutionTab].col3Title}
+                      </h4>
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-1">
+                    {solutionsTabsData[activeSolutionTab]?.col3Links.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      >
+                        <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                          {link.name}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
-                )}
-                <div className="flex flex-col gap-1">
-                  {solutionsTabsData[activeSolutionTab]?.col3Links.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={onClose}
-                      className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
-                    >
-                      <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
-                        {link.name}
-                      </span>
-                    </Link>
-                  ))}
+                </div>
+
+                {/* Sub-column 2 */}
+                <div className="flex flex-col">
+                  {solutionsTabsData[activeSolutionTab]?.col4Title && (
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        {solutionsTabsData[activeSolutionTab].col4Title}
+                      </h4>
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-1">
+                    {solutionsTabsData[activeSolutionTab]?.col4Links.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      >
+                        <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                          {link.name}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
+            ) : (
+              /* Initial Hover Invitation State (No active tab by default) */
+              <div className="lg:col-span-6 flex flex-col justify-center items-center text-center p-8 border border-dashed border-white/[0.08] rounded-2xl min-h-[220px] bg-white/[0.01]">
+                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-red-500 mb-2.5">
+                  <ArrowRight className="w-5 h-5 animate-pulse" />
+                </div>
+                <h4 className="text-sm font-medium text-white mb-1">
+                  Explore Solutions by Category
+                </h4>
+                <p className="text-xs text-zinc-400 max-w-sm font-normal leading-relaxed">
+                  Hover over any solution category on the left to reveal targeted IT capabilities, operational models, and SLAs.
+                </p>
+              </div>
+            )}
 
-              {/* Sub-column 2 */}
-              <div className="flex flex-col">
-                {solutionsTabsData[activeSolutionTab]?.col4Title && (
-                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
-                      {solutionsTabsData[activeSolutionTab].col4Title}
-                    </h4>
-                  </div>
-                )}
-                <div className="flex flex-col gap-1">
-                  {solutionsTabsData[activeSolutionTab]?.col4Links.map((link) => (
+          </div>
+        ) : type === "industries" ? (
+          /* INDUSTRIES MEGA MENU: LINKS ONLY (TOP TITLES REMOVED) + 3 CARDS LIST VIEW INSIGHTS */
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-start">
+            
+            {/* Columns 1 to 3: Industry Links across 3 columns (Top titles removed, clean links only) */}
+            <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
+              {industriesColumns.map((col, idx) => (
+                <div key={idx} className="flex flex-col gap-1 pt-1">
+                  {col.items.map((item) => (
                     <Link
-                      key={link.name}
-                      href={link.href}
+                      key={item.name}
+                      href={item.href}
                       onClick={onClose}
-                      className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                     >
-                      <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
-                        {link.name}
+                      <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
+                        {item.name}
                       </span>
                     </Link>
                   ))}
                 </div>
+              ))}
+            </div>
+
+            {/* Column 4: 3 Cards List View Insights (Right side promo card replaced with 3 list cards) */}
+            <div className="lg:col-span-1 flex flex-col">
+              <div className="flex items-center justify-between mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                  Industry Insights
+                </h3>
+                <Link
+                  href="/case-studies"
+                  onClick={onClose}
+                  className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
+                >
+                  <span>All Proof</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                {industryInsights.map((insight, idx) => (
+                  <Link
+                    key={idx}
+                    href={insight.href}
+                    onClick={onClose}
+                    className="group block p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.06] hover:border-red-500/30 transition-all duration-200"
+                  >
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-red-400 block mb-0.5">
+                      {insight.badge}
+                    </span>
+                    <h4 className="text-xs font-medium text-white group-hover:text-red-300 transition-colors line-clamp-1 leading-snug">
+                      {insight.title}
+                    </h4>
+                    <p className="text-[11px] text-zinc-400 font-normal mt-0.5 line-clamp-2 leading-tight">
+                      {insight.description}
+                    </p>
+                  </Link>
+                ))}
               </div>
             </div>
 
           </div>
         ) : (
-          /* INDUSTRIES & RESOURCES LAYOUT (3 Columns + Promo Panel) */
+          /* RESOURCES MEGA MENU (3 Columns + Promo Panel) */
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
             
             {/* Columns 1 to 3: Structured Service Links */}
