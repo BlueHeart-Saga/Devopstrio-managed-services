@@ -99,12 +99,12 @@ export const servicesCol1: ServiceCategoryWithLinks = {
   href: "/managed-services/managed-it-services",
   icon: MonitorCheck,
   links: [
-    { name: "Managed IT Support", href: "/managed-services/it-support-services" },
-    { name: "IT Helpdesk & Service Desk", href: "/managed-services/it-support-services" },
-    { name: "Outsourced IT Management", href: "/managed-services/outsourced-it-support" },
+    { name: "IT Helpdesk & Support", href: "/managed-services/it-support-services" },
+    { name: "Outsourced IT", href: "/managed-services/outsourced-it-support" },
     { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
-    { name: "IT Infrastructure Management", href: "/managed-services/server-management" },
-    { name: "Endpoint & Device Management", href: "/managed-services/device-lifecycle-management" },
+    { name: "Infrastructure Management", href: "/managed-services/server-management" },
+    { name: "Endpoint & Device Care", href: "/managed-services/device-lifecycle-management" },
+    { name: "User Onboarding & Identity", href: "/managed-services/device-lifecycle-management" },
   ],
 };
 
@@ -115,16 +115,16 @@ export const servicesCol2: ServiceCategoryWithLinks = {
   href: "/managed-services/managed-cloud",
   icon: Cloud,
   links: [
-    { name: "Azure Managed Services", href: "/managed-services/azure-managed-services" },
-    { name: "AWS Managed Services", href: "/managed-services/aws-managed-services" },
-    { name: "Google Cloud Management", href: "/managed-services/google-cloud-managed-services" },
-    { name: "Multi-Cloud Management", href: "/managed-services/managed-cloud" },
-    { name: "Cloud Migration & Modernisation", href: "/managed-services/managed-cloud" },
-    { name: "Cloud Cost Optimisation", href: "/managed-services/managed-finops" },
+    { name: "Microsoft Azure", href: "/managed-services/azure-managed-services" },
+    { name: "Amazon Web Services (AWS)", href: "/managed-services/aws-managed-services" },
+    { name: "Google Cloud Platform", href: "/managed-services/google-cloud-managed-services" },
+    { name: "Multi-Cloud Architecture", href: "/managed-services/managed-cloud" },
+    { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
+    { name: "FinOps & Cost Control", href: "/managed-services/managed-finops" },
   ],
 };
 
-// Column 3: Security & Infrastructure (Categories 03-06 with descriptions)
+// Column 3: Security & Infrastructure
 export const servicesCol3: {
   title: string;
   items: ServiceCategorySummary[];
@@ -133,36 +133,50 @@ export const servicesCol3: {
   items: [
     {
       number: "03",
-      title: "Managed Security Services",
+      title: "Cybersecurity & 24/7 SOC",
       description: "SOC, MDR, EDR and threat protection.",
       href: "/managed-services/managed-cybersecurity",
       icon: ShieldCheck,
     },
     {
       number: "04",
-      title: "Managed Network Services",
+      title: "Network & Firewalls",
       description: "Network, firewall and connectivity management.",
       href: "/managed-services/network-management",
       icon: Globe,
     },
     {
       number: "05",
-      title: "Managed Infrastructure Services",
+      title: "Servers & Virtualisation",
       description: "Servers, storage and virtualisation.",
       href: "/managed-services/server-management",
       icon: Server,
     },
     {
       number: "06",
-      title: "Managed Workplace Services",
+      title: "Microsoft 365 Workplace",
       description: "Microsoft 365 and workplace management.",
       href: "/managed-services/microsoft-365-management",
       icon: Laptop,
     },
+    {
+      number: "07",
+      title: "Endpoint Protection (EDR)",
+      description: "Comprehensive endpoint threat defense.",
+      href: "/managed-services/device-lifecycle-management",
+      icon: ShieldCheck,
+    },
+    {
+      number: "08",
+      title: "Zero-Trust Security",
+      description: "Identity and perimeter-free access control.",
+      href: "/managed-services/managed-cybersecurity",
+      icon: ShieldCheck,
+    },
   ],
 };
 
-// Column 4: Engineering & Operations (Categories 07-12 with descriptions)
+// Column 4: Engineering & Operations
 export const servicesCol4: {
   title: string;
   items: ServiceCategorySummary[];
@@ -170,43 +184,43 @@ export const servicesCol4: {
   title: "Engineering & Operations",
   items: [
     {
-      number: "07",
-      title: "Managed DevOps Services",
+      number: "09",
+      title: "DevOps & CI/CD Pipelines",
       description: "CI/CD, automation and release management.",
       href: "/managed-services/managed-devops",
       icon: Terminal,
     },
     {
-      number: "08",
-      title: "Managed Kubernetes & Container Services",
+      number: "10",
+      title: "Kubernetes & Containers",
       description: "Kubernetes, Docker and platform engineering.",
       href: "/managed-services/kubernetes-management",
       icon: Boxes,
     },
     {
-      number: "09",
-      title: "Managed Monitoring & Observability",
+      number: "11",
+      title: "Monitoring & Observability",
       description: "Performance, logs and incident monitoring.",
       href: "/managed-services/sre-observability",
       icon: Activity,
     },
     {
-      number: "10",
-      title: "Managed Backup & Disaster Recovery",
+      number: "12",
+      title: "Backup & Disaster Recovery",
       description: "Backup, recovery and business continuity.",
       href: "/managed-services/backup-disaster-recovery",
       icon: LifeBuoy,
     },
     {
-      number: "11",
-      title: "Managed IT Asset & Hardware Services",
+      number: "13",
+      title: "Hardware & Asset Lifecycle",
       description: "Hardware lifecycle and asset management.",
       href: "/managed-services/device-lifecycle-management",
       icon: Cpu,
     },
     {
-      number: "12",
-      title: "Managed Compliance & IT Governance",
+      number: "14",
+      title: "Compliance & IT Governance",
       description: "Compliance, audits and risk management.",
       href: "/managed-services/cyber-essentials-certification",
       icon: CheckCircle2,
@@ -262,17 +276,17 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Stage & Growth Tier",
     col3Links: [
-      { name: "Startups & High-Growth", href: "/service-finder" },
-      { name: "Small & Medium Businesses", href: "/service-finder" },
-      { name: "Mid-Market Scale", href: "/service-finder" },
-      { name: "Global Enterprise Operations", href: "/service-finder" },
+      { name: "Startups & Scaleups", href: "/service-finder" },
+      { name: "Small & Mid-Sized Businesses", href: "/service-finder" },
+      { name: "Mid-Market Enterprise", href: "/service-finder" },
+      { name: "Global Operations", href: "/service-finder" },
     ],
     col4Title: "Operational Model",
     col4Links: [
       { name: "Complete IT Outsourcing", href: "/managed-services/outsourced-it-support" },
-      { name: "Co-Managed IT & Team Augmentation", href: "/managed-services/managed-it-services" },
-      { name: "24/7 Dedicated NOC & SOC Pods", href: "/managed-services/sre-observability" },
-      { name: "Device & Workplace Fleet Support", href: "/managed-services/device-lifecycle-management" },
+      { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
+      { name: "24/7 Dedicated NOC & SOC", href: "/managed-services/sre-observability" },
+      { name: "Device & Fleet Support", href: "/managed-services/device-lifecycle-management" },
     ],
   },
   {
@@ -281,17 +295,17 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Cloud & Infrastructure",
     col3Links: [
-      { name: "Cloud Cost Optimization (FinOps)", href: "/managed-services/managed-finops" },
-      { name: "Cloud Migration & Modernisation", href: "/managed-services/managed-cloud" },
-      { name: "Zero-Trust Modern Workplace", href: "/managed-services/microsoft-365-management" },
+      { name: "Cloud Cost Optimization", href: "/managed-services/managed-finops" },
+      { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
+      { name: "Zero-Trust Workplace", href: "/managed-services/microsoft-365-management" },
       { name: "High-Availability 99.99% Uptime", href: "/managed-services/sre-observability" },
     ],
     col4Title: "Security & Platforms",
     col4Links: [
-      { name: "Managed DevOps & CI/CD Pipelines", href: "/managed-services/managed-devops" },
-      { name: "Kubernetes & Container SRE", href: "/managed-services/kubernetes-management" },
-      { name: "Backup & Disaster Recovery (BCDR)", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Cyber Essentials & Security Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "DevOps & CI/CD Pipelines", href: "/managed-services/managed-devops" },
+      { name: "Kubernetes & Containers", href: "/managed-services/kubernetes-management" },
+      { name: "Backup & Disaster Recovery", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Cyber Essentials Hardening", href: "/managed-services/cyber-essentials-certification" },
     ],
   },
   {
@@ -300,15 +314,15 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Operational Standards",
     col3Links: [
-      { name: "7-Stage Managed Methodology", href: "/how-we-work" },
+      { name: "7-Stage Delivery Method", href: "/how-we-work" },
       { name: "Service Level Agreements (SLAs)", href: "/service-level-agreements" },
       { name: "15-Minute Emergency Response", href: "/service-level-agreements" },
     ],
     col4Title: "Proof & Advisory",
     col4Links: [
-      { name: "Client Case Studies & Proof", href: "/case-studies" },
-      { name: "Free 360° IT Health Assessment", href: "/request-it-assessment" },
-      { name: "Executive Architecture Consultation", href: "/request-consultation" },
+      { name: "Client Case Studies", href: "/case-studies" },
+      { name: "Free 360° IT Health Audit", href: "/request-it-assessment" },
+      { name: "Executive Architecture Review", href: "/request-consultation" },
     ],
   },
   {
@@ -556,17 +570,17 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Technical Diagnostics",
     col3Links: [
-      { name: "Free 360° IT Health Assessment", href: "/request-it-assessment" },
+      { name: "Free IT Health Audit", href: "/request-it-assessment" },
       { name: "Interactive Service Finder", href: "/service-finder" },
-      { name: "Cloud Cost & FinOps Diagnostic", href: "/managed-services/managed-finops" },
-      { name: "Infrastructure Capacity Audit", href: "/managed-services/server-management" },
+      { name: "Cloud Cost Diagnostic", href: "/managed-services/managed-finops" },
+      { name: "Infrastructure Audit", href: "/managed-services/server-management" },
     ],
     col4Title: "Advisory & Reviews",
     col4Links: [
-      { name: "Request Architecture Consultation", href: "/request-consultation" },
+      { name: "Architecture Consultation", href: "/request-consultation" },
       { name: "SLA Response Qualifier", href: "/service-level-agreements" },
-      { name: "Cybersecurity Posture Audit", href: "/managed-services/cyber-essentials-certification" },
-      { name: "Cloud Migration Readiness Review", href: "/managed-services/managed-cloud" },
+      { name: "Security Posture Audit", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Cloud Readiness Review", href: "/managed-services/managed-cloud" },
     ],
   },
   {
@@ -575,17 +589,17 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Operational Standards",
     col3Links: [
-      { name: "Service Level Agreements (SLAs)", href: "/service-level-agreements" },
-      { name: "15-Minute Emergency Response SLA", href: "/service-level-agreements" },
-      { name: "How We Work (7-Stage Process)", href: "/how-we-work" },
-      { name: "ITIL & ISO-Aligned Operations", href: "/how-we-work" },
+      { name: "Service Level Agreements", href: "/service-level-agreements" },
+      { name: "15-Minute Response SLA", href: "/service-level-agreements" },
+      { name: "7-Stage Delivery Method", href: "/how-we-work" },
+      { name: "ITIL & ISO Frameworks", href: "/how-we-work" },
     ],
     col4Title: "Proof & Resilience",
     col4Links: [
-      { name: "Client Case Studies & Proof", href: "/case-studies" },
-      { name: "Cyber Essentials & Security Hardening", href: "/managed-services/cyber-essentials-certification" },
-      { name: "Disaster Recovery & Business Continuity", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Compliance & Audit Readiness", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Client Case Studies", href: "/case-studies" },
+      { name: "Cyber Essentials Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Disaster Recovery (BCDR)", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Compliance & Audit Proof", href: "/managed-services/cyber-essentials-certification" },
     ],
   },
   {
@@ -595,16 +609,16 @@ export const resourcesTabsData: ResourceTabItem[] = [
     col3Title: "Leadership & Trust",
     col3Links: [
       { name: "About Devopstrio", href: "/about" },
-      { name: "Principal Architecture Team", href: "/about" },
-      { name: "UK Headquarters & Global NOCs", href: "/contact" },
-      { name: "Partner Accreditations & Ecosystem", href: "/about" },
+      { name: "Principal Architects", href: "/about" },
+      { name: "UK Headquarters & NOC", href: "/contact" },
+      { name: "Partner Ecosystem", href: "/about" },
     ],
     col4Title: "Contact & Support",
     col4Links: [
-      { name: "Direct UK NOC & Dispatch", href: "/contact" },
-      { name: "24/7 Incident Escalation Portal", href: "/contact" },
+      { name: "UK NOC Dispatch", href: "/contact" },
+      { name: "24/7 Incident Escalation", href: "/contact" },
       { name: "Client Onboarding Guide", href: "/how-we-work" },
-      { name: "Frequently Asked Questions (FAQ)", href: "/#faq" },
+      { name: "Frequently Asked Questions", href: "/#faq" },
     ],
   },
   {
@@ -826,20 +840,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                 </h3>
               </div>
 
-              <div className="flex flex-col divide-y divide-white/[0.06]">
+              <div className="flex flex-col gap-1">
                 {servicesCol3.items.map((item) => (
                   <Link
                     key={item.title}
                     href={item.href}
                     onClick={onClose}
-                    className="group block py-2 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
+                    className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                   >
-                    <div className="text-[15px] font-normal text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all leading-snug">
+                    <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
                       {item.title}
-                    </div>
-                    <p className="text-[12px] font-normal text-zinc-400 mt-0.5 leading-snug">
-                      {item.description}
-                    </p>
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -853,20 +864,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                 </h3>
               </div>
 
-              <div className="flex flex-col divide-y divide-white/[0.06]">
+              <div className="flex flex-col gap-1">
                 {servicesCol4.items.map((item) => (
                   <Link
                     key={item.title}
                     href={item.href}
                     onClick={onClose}
-                    className="group block py-1.5 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
+                    className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                   >
-                    <div className="text-[15px] font-normal text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all leading-snug">
+                    <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
                       {item.title}
-                    </div>
-                    <p className="text-[12px] font-normal text-zinc-400 mt-0.5 leading-snug">
-                      {item.description}
-                    </p>
+                    </span>
                   </Link>
                 ))}
               </div>
