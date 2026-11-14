@@ -563,31 +563,30 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-6">
         {type === "services" ? (
-          /* FINAL FOUR-COLUMN SERVICES MEGA MENU (NO RIGHT IMAGE CARD) */
+          /* FINAL FOUR-COLUMN SERVICES MEGA MENU (NO ICONS, NO NUMBERS, THIN ELEGANT TYPOGRAPHY) */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 items-start">
             
-            {/* Column 1: 01. Managed IT Services */}
+            {/* Column 1: Managed IT Services */}
             <div className="flex flex-col">
-              <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+              <div className="mb-3 pb-2 border-b border-white/[0.08]">
                 <Link
                   href={servicesCol1.href}
                   onClick={onClose}
-                  className="group/head flex items-center gap-2"
+                  className="group/head block"
                 >
-                  <servicesCol1.icon className="w-4 h-4 text-red-500 shrink-0 group-hover/head:scale-110 transition-transform" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
-                    {servicesCol1.number}. {servicesCol1.title}
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
+                    {servicesCol1.title}
                   </h3>
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-1">
                 {servicesCol1.links.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={onClose}
-                    className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                    className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
                       {link.name}
@@ -597,28 +596,27 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               </div>
             </div>
 
-            {/* Column 2: 02. Managed Cloud Services */}
+            {/* Column 2: Managed Cloud Services */}
             <div className="flex flex-col">
-              <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+              <div className="mb-3 pb-2 border-b border-white/[0.08]">
                 <Link
                   href={servicesCol2.href}
                   onClick={onClose}
-                  className="group/head flex items-center gap-2"
+                  className="group/head block"
                 >
-                  <servicesCol2.icon className="w-4 h-4 text-red-500 shrink-0 group-hover/head:scale-110 transition-transform" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
-                    {servicesCol2.number}. {servicesCol2.title}
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
+                    {servicesCol2.title}
                   </h3>
                 </Link>
               </div>
 
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-1">
                 {servicesCol2.links.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={onClose}
-                    className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                    className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                   >
                     <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
                       {link.name}
@@ -628,10 +626,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               </div>
             </div>
 
-            {/* Column 3: Security & Infrastructure (Categories 03-06 with descriptions) */}
+            {/* Column 3: Security & Infrastructure */}
             <div className="flex flex-col">
               <div className="mb-3 pb-2 border-b border-white/[0.08]">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-red-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500">
                   {servicesCol3.title}
                 </h3>
               </div>
@@ -639,32 +637,26 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               <div className="flex flex-col divide-y divide-white/[0.06]">
                 {servicesCol3.items.map((item) => (
                   <Link
-                    key={item.number}
+                    key={item.title}
                     href={item.href}
                     onClick={onClose}
                     className="group block py-2 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
                   >
-                    <div className="flex items-start gap-2.5">
-                      <item.icon className="w-4 h-4 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-sm font-semibold text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all flex items-start gap-1.5 leading-snug">
-                          <span className="text-xs text-red-400/90 font-mono font-medium shrink-0">{item.number}.</span>
-                          <span className="leading-snug">{item.title}</span>
-                        </div>
-                        <p className="text-[12px] text-zinc-400 mt-0.5 leading-snug line-clamp-1">
-                          {item.description}
-                        </p>
-                      </div>
+                    <div className="text-[15px] font-normal text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all leading-snug">
+                      {item.title}
                     </div>
+                    <p className="text-[12px] font-normal text-zinc-400 mt-0.5 leading-snug">
+                      {item.description}
+                    </p>
                   </Link>
                 ))}
               </div>
             </div>
 
-            {/* Column 4: Engineering & Operations (Categories 07-12 with descriptions) */}
+            {/* Column 4: Engineering & Operations */}
             <div className="flex flex-col">
               <div className="mb-3 pb-2 border-b border-white/[0.08]">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-red-500">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500">
                   {servicesCol4.title}
                 </h3>
               </div>
@@ -672,23 +664,17 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               <div className="flex flex-col divide-y divide-white/[0.06]">
                 {servicesCol4.items.map((item) => (
                   <Link
-                    key={item.number}
+                    key={item.title}
                     href={item.href}
                     onClick={onClose}
                     className="group block py-1.5 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
                   >
-                    <div className="flex items-start gap-2.5">
-                      <item.icon className="w-4 h-4 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-sm font-semibold text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all flex items-start gap-1.5 leading-snug">
-                          <span className="text-xs text-red-400/90 font-mono font-medium shrink-0">{item.number}.</span>
-                          <span className="leading-snug">{item.title}</span>
-                        </div>
-                        <p className="text-[12px] text-zinc-400 mt-0.5 leading-snug line-clamp-1">
-                          {item.description}
-                        </p>
-                      </div>
+                    <div className="text-[15px] font-normal text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all leading-snug">
+                      {item.title}
                     </div>
+                    <p className="text-[12px] font-normal text-zinc-400 mt-0.5 leading-snug">
+                      {item.description}
+                    </p>
                   </Link>
                 ))}
               </div>

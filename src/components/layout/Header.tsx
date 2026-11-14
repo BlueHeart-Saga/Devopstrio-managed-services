@@ -106,7 +106,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setActiveMenu(null)}
-        className={`fixed inset-0 top-20 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 top-16 lg:top-[68px] bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
           activeMenu ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -121,30 +121,30 @@ export default function Header() {
             : "bg-black/50 backdrop-blur-xl border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[68px] flex items-center justify-between">
           
           {/* Brand Logo */}
           <Link
             href="/"
             onClick={() => setActiveMenu(null)}
-            className="flex items-center gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
+            className="flex items-center gap-2.5 sm:gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
             aria-label="Devopstrio Home"
           >
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio Logo"
-                width={40}
-                height={40}
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105"
+                width={36}
+                height={36}
+                className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
                 priority
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors">
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors">
                 Devopstrio
               </span>
-              <span className="text-[10px] font-bold text-red-500 tracking-wider uppercase mt-1">
+              <span className="text-[9px] font-bold text-red-500 tracking-wider uppercase mt-0.5 sm:mt-1">
                 Managed Services
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
                 aria-expanded={activeMenu === "services"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "services"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -171,7 +171,7 @@ export default function Header() {
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeMenu === "services" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -196,7 +196,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
                 aria-expanded={activeMenu === "solutions"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "solutions"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -204,7 +204,7 @@ export default function Header() {
               >
                 <span>Solutions</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeMenu === "solutions" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -228,7 +228,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
                 aria-expanded={activeMenu === "industries"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "industries"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -236,7 +236,7 @@ export default function Header() {
               >
                 <span>Industries</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeMenu === "industries" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -260,7 +260,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
                 aria-expanded={activeMenu === "resources"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "resources"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -268,7 +268,7 @@ export default function Header() {
               >
                 <span>Resources</span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
                     activeMenu === "resources" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -286,9 +286,9 @@ export default function Header() {
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/about"
-                  ? "text-white font-bold"
+                  ? "text-white font-medium"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -306,9 +306,9 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/contact"
-                  ? "text-white font-bold"
+                  ? "text-white font-medium"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -327,7 +327,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/request-consultation"
-              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-semibold text-sm xl:text-[15px] px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] hover:shadow-[0_0_30px_rgba(239,68,68,0.55)] border border-red-400/30 transition-all duration-200 group active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium text-xs sm:text-sm px-4 py-2 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] hover:shadow-[0_0_30px_rgba(239,68,68,0.55)] border border-red-400/30 transition-all duration-200 group active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               <span>Talk to an IT Expert</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -428,7 +428,7 @@ export default function Header() {
                   {/* Col 1 */}
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
-                      {servicesCol1.number}. {servicesCol1.title}
+                      {servicesCol1.title}
                     </span>
                     <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                       {servicesCol1.links.map((link) => (
@@ -436,7 +436,7 @@ export default function Header() {
                           key={link.name}
                           href={link.href}
                           onClick={() => setMobileOpen(false)}
-                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                          className="block py-1.5 px-2 rounded-lg text-sm font-normal text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                         >
                           {link.name}
                         </Link>
@@ -447,7 +447,7 @@ export default function Header() {
                   {/* Col 2 */}
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
-                      {servicesCol2.number}. {servicesCol2.title}
+                      {servicesCol2.title}
                     </span>
                     <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                       {servicesCol2.links.map((link) => (
@@ -455,7 +455,7 @@ export default function Header() {
                           key={link.name}
                           href={link.href}
                           onClick={() => setMobileOpen(false)}
-                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                          className="block py-1.5 px-2 rounded-lg text-sm font-normal text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                         >
                           {link.name}
                         </Link>
@@ -471,12 +471,11 @@ export default function Header() {
                     <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                       {servicesCol3.items.map((item) => (
                         <Link
-                          key={item.number}
+                          key={item.title}
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
-                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                          className="block py-1.5 px-2 rounded-lg text-sm font-normal text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                         >
-                          <span className="text-red-400/90 font-mono text-xs mr-1.5">{item.number}.</span>
                           <span>{item.title}</span>
                         </Link>
                       ))}
@@ -491,12 +490,11 @@ export default function Header() {
                     <div className="space-y-1 pl-2 border-l border-white/[0.1]">
                       {servicesCol4.items.map((item) => (
                         <Link
-                          key={item.number}
+                          key={item.title}
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
-                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                          className="block py-1.5 px-2 rounded-lg text-sm font-normal text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                         >
-                          <span className="text-red-400/90 font-mono text-xs mr-1.5">{item.number}.</span>
                           <span>{item.title}</span>
                         </Link>
                       ))}
