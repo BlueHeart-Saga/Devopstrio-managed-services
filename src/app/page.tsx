@@ -1,6 +1,5 @@
 import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
-import { TrustBar } from "@/components/home/TrustBar";
 import { BusinessPillars } from "@/components/home/BusinessPillars";
 import { ServiceFinderPreview } from "@/components/home/ServiceFinderPreview";
 import { ManagedITSection } from "@/components/home/ManagedITSection";
@@ -23,13 +22,10 @@ export const revalidate = 0;
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
-      {/* 1. Hero with interactive DotGrid canvas background */}
+      {/* 1. Hero with integrated Managed Services Technology Ecosystem (3 rows, 12 MSP logos, unified canvas) */}
       <HeroSection />
 
-      {/* 2. Valuable Clients & Technology Partners (Dual-row marquee cards section) */}
-      <TrustBar />
-
-      {/* 3. Three Business Pillars */}
+      {/* 2. Three Business Pillars */}
       <BusinessPillars />
 
       {/* 4. Interactive Service Finder Qualifier */}

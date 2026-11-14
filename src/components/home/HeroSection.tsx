@@ -2,6 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
+import { TrustBar } from "./TrustBar";
 
 const DotGrid = dynamic(() => import("@/components/ui/DotGrid"), {
   ssr: false,
@@ -9,8 +10,8 @@ const DotGrid = dynamic(() => import("@/components/ui/DotGrid"), {
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative overflow-hidden w-full bg-black">
-      {/* Interactive DotGrid Background covering all the way to top, behind navbar and headline */}
+    <section className="relative overflow-hidden w-full bg-black pt-24 sm:pt-32 md:pt-36 pb-20 sm:pb-28">
+      {/* Interactive DotGrid Background covering the entire unified Hero and Ecosystem section */}
       <div className="absolute inset-0 w-full h-full">
         <DotGrid
           baseColor="#3f3f46"
@@ -36,17 +37,21 @@ export const HeroSection: React.FC = () => {
         />
       </div>
 
-      {/* Subtle Central Glow Behind Headline */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[320px] bg-red-600/10 blur-[140px] rounded-full pointer-events-none z-[1]" />
+      {/* Subtle Central Glow Behind Headline and Logos */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-red-600/10 blur-[160px] rounded-full pointer-events-none z-[1]" />
 
-      {/* Hero Content: Headline */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 md:pt-36 pb-20 sm:pb-28">
-        <div className="text-center max-w-5xl mx-auto pointer-events-none">
+      {/* Main Unified Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+        {/* Hero Headline */}
+        <div className="text-center max-w-5xl mx-auto pointer-events-none mb-10 sm:mb-14">
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             We Manage Your Technology. <br className="hidden sm:inline" />
             You Focus on Growth.
           </h1>
         </div>
+
+        {/* Unified Trusted Partner Ecosystem (3 rows, 12 MSP-relevant logos, no border, same background) */}
+        <TrustBar />
       </div>
 
       {/* Bottom Subtle Vignette for Seamless Theme Blending into next section */}
