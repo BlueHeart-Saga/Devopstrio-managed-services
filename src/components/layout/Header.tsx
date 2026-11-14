@@ -153,16 +153,24 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
                 aria-expanded={activeMenu === "services"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "services"
-                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                    ? "text-white"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>Services</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "services" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
+                    activeMenu === "services" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                {/* Clean Bottom Hover / Active Glow Indicator */}
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "services"
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
                   }`}
                 />
               </button>
@@ -178,16 +186,23 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
                 aria-expanded={activeMenu === "solutions"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "solutions"
-                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                    ? "text-white"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>Solutions</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "solutions" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
+                    activeMenu === "solutions" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "solutions"
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
                   }`}
                 />
               </button>
@@ -203,16 +218,23 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
                 aria-expanded={activeMenu === "industries"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "industries"
-                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                    ? "text-white"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>Industries</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "industries" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
+                    activeMenu === "industries" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "industries"
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
                   }`}
                 />
               </button>
@@ -228,16 +250,23 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
                 aria-expanded={activeMenu === "resources"}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "resources"
-                    ? "text-red-400 bg-red-950/40 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                    : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                    ? "text-white"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>Resources</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
-                    activeMenu === "resources" ? "rotate-180 text-red-400" : "text-zinc-400 group-hover:text-zinc-200"
+                    activeMenu === "resources" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "resources"
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
                   }`}
                 />
               </button>
@@ -247,26 +276,40 @@ export default function Header() {
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
-              className={`px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/about"
-                  ? "text-red-400 bg-red-950/40 border border-red-500/30 font-bold shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                  : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                  ? "text-white font-bold"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
-              About Us
+              <span>About Us</span>
+              <span
+                className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                  pathname === "/about"
+                    ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                    : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                }`}
+              />
             </Link>
 
             {/* 6. Contact Us (Direct Link) */}
             <Link
               href="/contact"
               onClick={() => setActiveMenu(null)}
-              className={`px-3.5 py-2 text-[15px] xl:text-base font-semibold rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3 py-2 text-[15px] xl:text-base font-semibold rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/contact"
-                  ? "text-red-400 bg-red-950/40 border border-red-500/30 font-bold shadow-[0_0_15px_rgba(239,68,68,0.15)]"
-                  : "text-zinc-200 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                  ? "text-white font-bold"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
-              Contact Us
+              <span>Contact Us</span>
+              <span
+                className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                  pathname === "/contact"
+                    ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                    : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                }`}
+              />
             </Link>
           </nav>
 
