@@ -17,7 +17,17 @@ import {
   CheckCircle2,
   ExternalLink
 } from "lucide-react";
-import { MegaMenu, servicesColumns, solutionsColumns, industriesColumns, resourcesColumns } from "./MegaMenu";
+import { 
+  MegaMenu, 
+  servicesCol1, 
+  servicesCol2, 
+  servicesCol3, 
+  servicesCol4,
+  servicesColumns, 
+  solutionsColumns, 
+  industriesColumns, 
+  resourcesColumns 
+} from "./MegaMenu";
 import { companyData } from "@/data/companyData";
 
 export default function Header() {
@@ -415,25 +425,84 @@ export default function Header() {
               </button>
               {mobileExpanded === "services" && (
                 <div className="pt-2 pb-3 space-y-4 pl-2">
-                  {servicesColumns.map((col, idx) => (
-                    <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
-                        {col.title}
-                      </span>
-                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
-                        {col.items.map((item) => (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
+                  {/* Col 1 */}
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
+                      {servicesCol1.number}. {servicesCol1.title}
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                      {servicesCol1.links.map((link) => (
+                        <Link
+                          key={link.name}
+                          href={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        >
+                          {link.name}
+                        </Link>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Col 2 */}
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
+                      {servicesCol2.number}. {servicesCol2.title}
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                      {servicesCol2.links.map((link) => (
+                        <Link
+                          key={link.name}
+                          href={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        >
+                          {link.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Col 3 */}
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
+                      {servicesCol3.title}
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                      {servicesCol3.items.map((item) => (
+                        <Link
+                          key={item.number}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        >
+                          <span className="text-red-400/90 font-mono text-xs mr-1.5">{item.number}.</span>
+                          <span>{item.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Col 4 */}
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
+                      {servicesCol4.title}
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                      {servicesCol4.items.map((item) => (
+                        <Link
+                          key={item.number}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                        >
+                          <span className="text-red-400/90 font-mono text-xs mr-1.5">{item.number}.</span>
+                          <span>{item.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
                   <Link
                     href="/managed-services"
                     onClick={() => setMobileOpen(false)}

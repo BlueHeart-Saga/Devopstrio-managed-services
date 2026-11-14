@@ -73,122 +73,159 @@ export interface PromoPanelData {
 }
 
 // -------------------------------------------------------------
-// 1. SERVICES MEGA MENU DATA
+// 1. SERVICES MEGA MENU DATA (FOUR-COLUMN MSP ARCHITECTURE)
 // -------------------------------------------------------------
+export interface ServiceCategorySummary {
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+export interface ServiceCategoryWithLinks {
+  number: string;
+  title: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  links: { name: string; href: string }[];
+}
+
+// Column 1: 01. Managed IT Services
+export const servicesCol1: ServiceCategoryWithLinks = {
+  number: "01",
+  title: "Managed IT Services",
+  href: "/managed-services/managed-it-services",
+  icon: MonitorCheck,
+  links: [
+    { name: "Managed IT Support", href: "/managed-services/it-support-services" },
+    { name: "IT Helpdesk & Service Desk", href: "/managed-services/it-support-services" },
+    { name: "Outsourced IT Management", href: "/managed-services/outsourced-it-support" },
+    { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
+    { name: "IT Infrastructure Management", href: "/managed-services/server-management" },
+    { name: "Endpoint & Device Management", href: "/managed-services/device-lifecycle-management" },
+  ],
+};
+
+// Column 2: 02. Managed Cloud Services
+export const servicesCol2: ServiceCategoryWithLinks = {
+  number: "02",
+  title: "Managed Cloud Services",
+  href: "/managed-services/managed-cloud",
+  icon: Cloud,
+  links: [
+    { name: "Azure Managed Services", href: "/managed-services/azure-managed-services" },
+    { name: "AWS Managed Services", href: "/managed-services/aws-managed-services" },
+    { name: "Google Cloud Management", href: "/managed-services/google-cloud-managed-services" },
+    { name: "Multi-Cloud Management", href: "/managed-services/managed-cloud" },
+    { name: "Cloud Migration & Modernisation", href: "/managed-services/managed-cloud" },
+    { name: "Cloud Cost Optimisation", href: "/managed-services/managed-finops" },
+  ],
+};
+
+// Column 3: Security & Infrastructure (Categories 03-06 with descriptions)
+export const servicesCol3: {
+  title: string;
+  items: ServiceCategorySummary[];
+} = {
+  title: "Security & Infrastructure",
+  items: [
+    {
+      number: "03",
+      title: "Managed Security Services",
+      description: "SOC, MDR, EDR and threat protection.",
+      href: "/managed-services/managed-cybersecurity",
+      icon: ShieldCheck,
+    },
+    {
+      number: "04",
+      title: "Managed Network Services",
+      description: "Network, firewall and connectivity management.",
+      href: "/managed-services/network-management",
+      icon: Globe,
+    },
+    {
+      number: "05",
+      title: "Managed Infrastructure Services",
+      description: "Servers, storage and virtualisation.",
+      href: "/managed-services/server-management",
+      icon: Server,
+    },
+    {
+      number: "06",
+      title: "Managed Workplace Services",
+      description: "Microsoft 365 and workplace management.",
+      href: "/managed-services/microsoft-365-management",
+      icon: Laptop,
+    },
+  ],
+};
+
+// Column 4: Engineering & Operations (Categories 07-12 with descriptions)
+export const servicesCol4: {
+  title: string;
+  items: ServiceCategorySummary[];
+} = {
+  title: "Engineering & Operations",
+  items: [
+    {
+      number: "07",
+      title: "Managed DevOps Services",
+      description: "CI/CD, automation and release management.",
+      href: "/managed-services/managed-devops",
+      icon: Terminal,
+    },
+    {
+      number: "08",
+      title: "Managed Kubernetes & Container Services",
+      description: "Kubernetes, Docker and platform engineering.",
+      href: "/managed-services/kubernetes-management",
+      icon: Boxes,
+    },
+    {
+      number: "09",
+      title: "Managed Monitoring & Observability",
+      description: "Performance, logs and incident monitoring.",
+      href: "/managed-services/sre-observability",
+      icon: Activity,
+    },
+    {
+      number: "10",
+      title: "Managed Backup & Disaster Recovery",
+      description: "Backup, recovery and business continuity.",
+      href: "/managed-services/backup-disaster-recovery",
+      icon: LifeBuoy,
+    },
+    {
+      number: "11",
+      title: "Managed IT Asset & Hardware Services",
+      description: "Hardware lifecycle and asset management.",
+      href: "/managed-services/device-lifecycle-management",
+      icon: Cpu,
+    },
+    {
+      number: "12",
+      title: "Managed Compliance & IT Governance",
+      description: "Compliance, audits and risk management.",
+      href: "/managed-services/cyber-essentials-certification",
+      icon: CheckCircle2,
+    },
+  ],
+};
+
+// Legacy fallback structure for backward compatibility
 export const servicesColumns: MegaMenuColumn[] = [
   {
-    title: "IT Management & Workplace",
-    subtitle: "User, fleet & desktop support",
-    items: [
-      {
-        name: "Managed IT Services",
-        href: "/managed-services/managed-it-services",
-        description: "Proactive workplace IT operations, fleet management & SLAs.",
-        icon: MonitorCheck,
-        badge: "Core",
-      },
-      {
-        name: "IT Support Helpdesk",
-        href: "/managed-services/it-support-services",
-        description: "Responsive 24/7 technical ticketing & rapid resolution.",
-        icon: Headphones,
-      },
-      {
-        name: "Outsourced IT Support",
-        href: "/managed-services/outsourced-it-support",
-        description: "Complete IT department augmentation or outsourcing.",
-        icon: Users,
-      },
-      {
-        name: "Device Lifecycle Management",
-        href: "/managed-services/device-lifecycle-management",
-        description: "Hardware procurement, MDM configuration & automated patching.",
-        icon: Laptop,
-      },
-      {
-        name: "Microsoft 365 Operations",
-        href: "/managed-services/microsoft-365-management",
-        description: "Entra ID, Intune, Exchange, Teams & Defender security.",
-        icon: Server,
-      },
-    ],
+    title: "01. Managed IT Services",
+    items: servicesCol1.links.map(l => ({ name: l.name, href: l.href, description: "", icon: MonitorCheck })),
   },
   {
-    title: "Multi-Cloud & DevOps Platforms",
-    subtitle: "Cloud architecture, GitOps & FinOps",
-    items: [
-      {
-        name: "Managed Cloud Services",
-        href: "/managed-services/managed-cloud",
-        description: "Unified administration across Azure, AWS & Google Cloud.",
-        icon: Cloud,
-        badge: "Popular",
-      },
-      {
-        name: "Managed DevOps Services",
-        href: "/managed-services/managed-devops",
-        description: "GitOps workflows, automated CI/CD & platform engineering.",
-        icon: Terminal,
-        badge: "Flagship",
-      },
-      {
-        name: "Kubernetes Cluster SRE",
-        href: "/managed-services/kubernetes-management",
-        description: "Production AKS, EKS & GKE cluster SRE with autoscaling.",
-        icon: Workflow,
-      },
-      {
-        name: "Managed FinOps",
-        href: "/managed-services/managed-finops",
-        description: "Cloud cost elimination, governance & budget forecasting.",
-        icon: Coins,
-        badge: "Save 30%+",
-      },
-      {
-        name: "SRE & Observability",
-        href: "/managed-services/sre-observability",
-        description: "Telemetry, error budgeting & 24/7 incident response.",
-        icon: Activity,
-      },
-    ],
+    title: "02. Managed Cloud Services",
+    items: servicesCol2.links.map(l => ({ name: l.name, href: l.href, description: "", icon: Cloud })),
   },
   {
-    title: "Cybersecurity & Data Resilience",
-    subtitle: "Zero-Trust defense, SOC & backup",
-    items: [
-      {
-        name: "Managed Cybersecurity",
-        href: "/managed-services/managed-cybersecurity",
-        description: "Enterprise security posture, 24/7 SOC & Zero-Trust controls.",
-        icon: ShieldCheck,
-        badge: "Essential",
-      },
-      {
-        name: "Detection & Incident Response",
-        href: "/managed-services/managed-detection-response",
-        description: "Telemetry correlation, threat hunting & rapid containment.",
-        icon: ShieldAlert,
-      },
-      {
-        name: "Cyber Essentials Certification",
-        href: "/managed-services/cyber-essentials-certification",
-        description: "UK government accredited Cyber Essentials & Plus readiness.",
-        icon: CheckCircle2,
-        badge: "Accredited",
-      },
-      {
-        name: "Backup & Disaster Recovery",
-        href: "/managed-services/backup-disaster-recovery",
-        description: "Immutable cloud backups, failover replication & strict RTOs.",
-        icon: LifeBuoy,
-      },
-      {
-        name: "Server & Fleet Management",
-        href: "/managed-services/server-management",
-        description: "Linux & Windows fleet hardening, patching & capacity tuning.",
-        icon: Layers,
-      },
-    ],
+    title: "Security & Infrastructure",
+    items: servicesCol3.items.map(i => ({ name: `${i.number}. ${i.title}`, href: i.href, description: i.description, icon: i.icon })),
   },
 ];
 
@@ -525,89 +562,224 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
       className="absolute top-full left-0 right-0 w-full bg-zinc-950/95 backdrop-blur-2xl border-b border-white/[0.1] shadow-[0_30px_70px_rgba(0,0,0,0.85)] z-50 animate-fadeIn before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-6">
-        {/* Top 4-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
-          
-          {/* Columns 1 to 3: Structured Service Links (Simple, borderless, icon-free hover like mobile drawer) */}
-          <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
-            {columns.map((col, idx) => (
-              <div key={idx} className="flex flex-col">
-                <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 flex items-center gap-1.5">
-                    {col.title}
+        {type === "services" ? (
+          /* FINAL FOUR-COLUMN SERVICES MEGA MENU (NO RIGHT IMAGE CARD) */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 items-start">
+            
+            {/* Column 1: 01. Managed IT Services */}
+            <div className="flex flex-col">
+              <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                <Link
+                  href={servicesCol1.href}
+                  onClick={onClose}
+                  className="group/head flex items-center gap-2"
+                >
+                  <servicesCol1.icon className="w-4 h-4 text-red-500 shrink-0 group-hover/head:scale-110 transition-transform" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
+                    {servicesCol1.number}. {servicesCol1.title}
                   </h3>
-                  {col.subtitle && (
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
-                      {col.subtitle}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-0.5">
-                  {col.items.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={onClose}
-                      className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
-                    >
-                      <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
-                        {item.name}
-                      </span>
-                      {item.badge && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/20 shrink-0 ml-2">
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
-                  ))}
-                </div>
+                </Link>
               </div>
-            ))}
-          </div>
 
-          {/* Column 4: Featured Promotional Panel (Simple, clean, reduced text) */}
-          <div className="lg:col-span-1 flex flex-col">
-            <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/[0.08] rounded-xl p-3.5 flex flex-col justify-between h-full hover:border-red-500/40 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)] transition-all duration-300 group">
-              <div>
-                {/* Image banner */}
-                <div className="relative h-24 w-full rounded-lg overflow-hidden bg-zinc-950 mb-3">
-                  <Image
-                    src={promo.image}
-                    alt={promo.title}
-                    fill
-                    className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                    unoptimized
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
-                  <div className="absolute top-2 left-2">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 backdrop-blur-md text-zinc-200 border border-white/20">
-                      {promo.badge}
+              <div className="flex flex-col gap-0.5">
+                {servicesCol1.links.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={onClose}
+                    className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
+                      {link.name}
                     </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 2: 02. Managed Cloud Services */}
+            <div className="flex flex-col">
+              <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                <Link
+                  href={servicesCol2.href}
+                  onClick={onClose}
+                  className="group/head flex items-center gap-2"
+                >
+                  <servicesCol2.icon className="w-4 h-4 text-red-500 shrink-0 group-hover/head:scale-110 transition-transform" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 group-hover/head:text-red-400 transition-colors">
+                    {servicesCol2.number}. {servicesCol2.title}
+                  </h3>
+                </Link>
+              </div>
+
+              <div className="flex flex-col gap-0.5">
+                {servicesCol2.links.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={onClose}
+                    className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
+                      {link.name}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 3: Security & Infrastructure (Categories 03-06 with descriptions) */}
+            <div className="flex flex-col">
+              <div className="mb-3 pb-2 border-b border-white/[0.08]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-red-500">
+                  {servicesCol3.title}
+                </h3>
+              </div>
+
+              <div className="flex flex-col divide-y divide-white/[0.06]">
+                {servicesCol3.items.map((item) => (
+                  <Link
+                    key={item.number}
+                    href={item.href}
+                    onClick={onClose}
+                    className="group block py-2 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <item.icon className="w-4 h-4 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all flex items-start gap-1.5 leading-snug">
+                          <span className="text-xs text-red-400/90 font-mono font-medium shrink-0">{item.number}.</span>
+                          <span className="leading-snug">{item.title}</span>
+                        </div>
+                        <p className="text-[12px] text-zinc-400 mt-0.5 leading-snug line-clamp-1">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Column 4: Engineering & Operations (Categories 07-12 with descriptions) */}
+            <div className="flex flex-col">
+              <div className="mb-3 pb-2 border-b border-white/[0.08]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-red-500">
+                  {servicesCol4.title}
+                </h3>
+              </div>
+
+              <div className="flex flex-col divide-y divide-white/[0.06]">
+                {servicesCol4.items.map((item) => (
+                  <Link
+                    key={item.number}
+                    href={item.href}
+                    onClick={onClose}
+                    className="group block py-1.5 px-2 rounded-lg hover:bg-white/[0.05] transition-all duration-150"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <item.icon className="w-4 h-4 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold text-zinc-100 group-hover:text-white group-hover:translate-x-0.5 transition-all flex items-start gap-1.5 leading-snug">
+                          <span className="text-xs text-red-400/90 font-mono font-medium shrink-0">{item.number}.</span>
+                          <span className="leading-snug">{item.title}</span>
+                        </div>
+                        <p className="text-[12px] text-zinc-400 mt-0.5 leading-snug line-clamp-1">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        ) : (
+          /* SOLUTIONS, INDUSTRIES & RESOURCES LAYOUT (3 Columns + Promo Panel) */
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-stretch">
+            
+            {/* Columns 1 to 3: Structured Service Links */}
+            <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
+              {columns.map((col, idx) => (
+                <div key={idx} className="flex flex-col">
+                  <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 flex items-center gap-1.5">
+                      {col.title}
+                    </h3>
+                    {col.subtitle && (
+                      <p className="text-[11px] text-zinc-400 mt-0.5">
+                        {col.subtitle}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-0.5">
+                    {col.items.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      >
+                        <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
+                          {item.name}
+                        </span>
+                        {item.badge && (
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/20 shrink-0 ml-2">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    ))}
                   </div>
                 </div>
+              ))}
+            </div>
 
-                {/* Simple punchy content */}
-                <h4 className="text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-snug">
-                  {promo.title}
-                </h4>
-                <p className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
-                  {promo.description}
-                </p>
+            {/* Column 4: Featured Promotional Panel */}
+            <div className="lg:col-span-1 flex flex-col">
+              <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/[0.08] rounded-xl p-3.5 flex flex-col justify-between h-full hover:border-red-500/40 hover:shadow-[0_0_25px_rgba(239,68,68,0.15)] transition-all duration-300 group">
+                <div>
+                  {/* Image banner */}
+                  <div className="relative h-24 w-full rounded-lg overflow-hidden bg-zinc-950 mb-3">
+                    <Image
+                      src={promo.image}
+                      alt={promo.title}
+                      fill
+                      className="object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                      unoptimized
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
+                    <div className="absolute top-2 left-2">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 backdrop-blur-md text-zinc-200 border border-white/20">
+                        {promo.badge}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Simple punchy content */}
+                  <h4 className="text-sm font-bold text-white group-hover:text-red-400 transition-colors leading-snug">
+                    {promo.title}
+                  </h4>
+                  <p className="text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                    {promo.description}
+                  </p>
+                </div>
+
+                {/* Compact CTA */}
+                <Link
+                  href={promo.ctaHref}
+                  onClick={onClose}
+                  className="mt-3.5 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-semibold rounded-lg shadow-md transition-all group/btn"
+                >
+                  <span>{promo.ctaText}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
               </div>
-
-              {/* Compact CTA */}
-              <Link
-                href={promo.ctaHref}
-                onClick={onClose}
-                className="mt-3.5 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-xs font-semibold rounded-lg shadow-md transition-all group/btn"
-              >
-                <span>{promo.ctaText}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-              </Link>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Bottom Sub-bar */}
         <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
