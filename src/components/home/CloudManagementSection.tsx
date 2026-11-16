@@ -82,7 +82,10 @@ export const CloudManagementSection: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Smarter Cloud Management Across Azure, AWS & Google Cloud
+            Smarter Cloud Management Across{" "}
+            <span className="font-normal text-rose-500">
+              Azure, AWS & Google Cloud
+            </span>
           </h2>
           <p className="text-base sm:text-lg text-zinc-400 mt-4 font-normal leading-relaxed">
             Keep your cloud secure, optimised, and running smoothly with 24/7 monitoring and automation.
