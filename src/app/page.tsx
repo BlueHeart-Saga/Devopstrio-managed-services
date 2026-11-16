@@ -1,5 +1,6 @@
 import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { OurImpactSection } from "@/components/home/OurImpactSection";
 import { BusinessPillars } from "@/components/home/BusinessPillars";
 import { ManagedITSection } from "@/components/home/ManagedITSection";
 import { CloudManagementSection } from "@/components/home/CloudManagementSection";
@@ -18,7 +19,10 @@ export default function HomePage() {
       {/* 1. Hero with integrated Managed Services Technology Ecosystem */}
       <HeroSection />
 
-      {/* 2. Three Business Pillars */}
+      {/* 2. Our Operational Impact Stats */}
+      <OurImpactSection />
+
+      {/* 3. Three Business Pillars */}
       <BusinessPillars />
 
       {/* 3. Managed IT & Workplace Support */}
