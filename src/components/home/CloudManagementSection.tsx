@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Bookmark, ArrowRight, DollarSign } from "lucide-react";
+import { ArrowRight, DollarSign } from "lucide-react";
 
 interface CloudCard {
   id: string;
@@ -82,10 +82,10 @@ export const CloudManagementSection: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Certified Cloud Operations Across Azure, AWS & Google Cloud
+            Smarter Cloud Management Across Azure, AWS & Google Cloud
           </h2>
           <p className="text-base sm:text-lg text-zinc-400 mt-4 font-normal leading-relaxed">
-            Proactive 24/7 monitoring, infrastructure automation, and rigorous FinOps governance for single or multi-cloud estates.
+            Keep your cloud secure, optimised, and running smoothly with 24/7 monitoring and automation.
           </p>
         </div>
 
@@ -101,14 +101,11 @@ export const CloudManagementSection: React.FC = () => {
               <div
                 className={`${card.bgTint} p-6 sm:p-7 flex flex-col justify-between min-h-[220px] sm:min-h-[240px] transition-colors`}
               >
-                {/* Top Row: Rate/Badge + Bookmark Icon */}
+                {/* Top Row: Rate/Badge (Save/Bookmark icon removed) */}
                 <div className="flex items-center justify-between">
                   <span className="text-xs sm:text-[13px] font-bold text-zinc-800 tracking-tight">
                     {card.badge}
                   </span>
-                  <div className="text-zinc-600 group-hover:text-black transition-colors">
-                    <Bookmark className="w-4 h-4" />
-                  </div>
                 </div>
 
                 {/* Center Title + Right Arrow */}
@@ -189,3 +186,5 @@ export const CloudManagementSection: React.FC = () => {
     </section>
   );
 };
+
+export default CloudManagementSection;
