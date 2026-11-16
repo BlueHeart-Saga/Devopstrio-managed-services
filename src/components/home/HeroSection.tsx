@@ -10,7 +10,7 @@ const DotGrid = dynamic(() => import("@/components/ui/DotGrid"), {
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative overflow-hidden w-full bg-black pt-24 sm:pt-32 md:pt-36 pb-20 sm:pb-28">
+    <section className="relative overflow-hidden w-full bg-black pt-24 sm:pt-32 md:pt-36 pb-8 sm:pb-12">
       {/* Interactive DotGrid Background covering the entire unified Hero and Ecosystem section */}
       <div className="absolute inset-0 w-full h-full">
         <DotGrid

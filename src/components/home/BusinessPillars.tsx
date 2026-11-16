@@ -59,13 +59,16 @@ export function BusinessPillars() {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section className="w-full py-24 bg-[#030303] text-white relative overflow-hidden">
+    <section className="w-full pt-2 sm:pt-4 pb-16 sm:pb-20 bg-black text-white relative overflow-hidden border-b-0">
+      {/* Top Ambient Blend with Hero Section BG */}
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-10" />
+
       {/* Background Ambient Curved Light Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-[1250px] h-[400px] md:h-[550px] bg-gradient-to-r from-red-600/10 via-rose-500/15 to-red-600/10 rounded-[100%] blur-[140px] pointer-events-none opacity-80" />
 
       <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 relative z-10">
         {/* Top Tagline */}
-        <div className="text-center max-w-4xl mx-auto mb-14">
+        <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
           <div className="relative inline-block w-full">
             <h2 className="text-3xl md:text-4xl xl:text-5xl font-semibold tracking-tight text-white mb-4 font-sans leading-[1.45]">
               Three Pillars{" "}
@@ -109,8 +112,8 @@ export function BusinessPillars() {
           </div>
         </div>
 
-        {/* 3 Pillar Cards Container */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b border-zinc-800/80 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80 bg-zinc-950/30 backdrop-blur-md rounded-2xl overflow-hidden min-h-[480px] md:min-h-[530px] transition-all duration-500">
+        {/* 3 Pillar Cards Container (Bottom border line removed) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b-0 border-zinc-800/80 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80 bg-zinc-950/30 backdrop-blur-md rounded-2xl overflow-hidden min-h-[480px] md:min-h-[530px] transition-all duration-500">
           {pillars.map((pillar) => {
             const isHovered = activeHoverId === pillar.id;
 
