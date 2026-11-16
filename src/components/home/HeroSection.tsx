@@ -54,8 +54,8 @@ export const HeroSection: React.FC = () => {
         <TrustBar />
       </div>
 
-      {/* Bottom Subtle Vignette for Seamless Theme Blending into next section */}
-      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black via-black/60 to-transparent pointer-events-none z-[2]" />
+      {/* Bottom Deep Black Shadow & Gradient Vignette for Seamless Premium Transition into Next Section */}
+      <div className="absolute inset-x-0 bottom-0 h-36 sm:h-52 bg-gradient-to-t from-black via-black/90 to-transparent pointer-events-none z-[2]" />
     </section>
   );
 };

@@ -59,9 +59,9 @@ export function BusinessPillars() {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section className="w-full pt-2 sm:pt-4 pb-16 sm:pb-20 bg-black text-white relative overflow-hidden border-b-0">
-      {/* Top Ambient Blend with Hero Section BG */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-10" />
+    <section className="w-full pt-4 sm:pt-6 pb-16 sm:pb-20 bg-black text-white relative overflow-hidden border-b-0">
+      {/* Top Ambient Blend with Previous Section Black Canvas */}
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/90 to-transparent pointer-events-none z-10" />
 
       {/* Background Ambient Curved Light Halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-[1250px] h-[400px] md:h-[550px] bg-gradient-to-r from-red-600/10 via-rose-500/15 to-red-600/10 rounded-[100%] blur-[140px] pointer-events-none opacity-80" />
@@ -71,8 +71,8 @@ export function BusinessPillars() {
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
           <div className="relative inline-block w-full">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-wide text-white mb-4 font-sans leading-[1.3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              Three Pillars{" "}
-              <span className="bg-rose-500 text-white font-normal px-4 py-1 mx-1.5 rounded-xl inline-block shadow-[0_0_20px_rgba(244,63,94,0.35)]">
+              Three Pillars {" "}
+              <span>
                 Supporting
               </span>{" "}
               Your{" "}
@@ -112,8 +112,8 @@ export function BusinessPillars() {
           </div>
         </div>
 
-        {/* 3 Pillar Cards Container (Bottom border line removed) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b-0 border-zinc-800/80 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80 bg-zinc-950/30 backdrop-blur-md rounded-2xl overflow-hidden min-h-[480px] md:min-h-[530px] transition-all duration-500">
+        {/* 3 Pillar Cards Container (Bottom border line removed, pure black background completely) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-b-0 border-zinc-800/80 divide-y md:divide-y-0 md:divide-x divide-zinc-800/80 bg-black rounded-2xl overflow-hidden min-h-[480px] md:min-h-[530px] transition-all duration-500">
           {pillars.map((pillar) => {
             const isHovered = activeHoverId === pillar.id;
 
@@ -125,8 +125,8 @@ export function BusinessPillars() {
                 onClick={() => setActiveHoverId(activeHoverId === pillar.id ? null : pillar.id)}
                 className={`p-8 md:p-10 flex flex-col justify-between h-full relative transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] min-h-[480px] md:min-h-[530px] cursor-pointer group ${
                   isHovered
-                    ? "bg-[#030303] shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-20"
-                    : "bg-transparent"
+                    ? "bg-black shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-20"
+                    : "bg-black"
                 }`}
               >
                 {/* Title & Subtitle Block (Vertically centered by default, glides UP smoothly on hover) */}

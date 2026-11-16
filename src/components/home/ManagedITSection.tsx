@@ -1,48 +1,46 @@
+"use client";
+
 import React from "react";
-import Link from "next/link";
-import { 
-  Laptop, 
-  Headphones, 
-  UserCheck, 
-  ShieldAlert, 
-  Network, 
-  ArrowRight, 
-  CheckCircle2 
-} from "lucide-react";
+import FlowingMenu, { FlowingMenuItem } from "@/components/ui/FlowingMenu/FlowingMenu";
 
 export const ManagedITSection: React.FC = () => {
-  const capabilities = [
+  const items: FlowingMenuItem[] = [
     {
-      title: "24/7 IT Helpdesk & Fast Remote Resolution",
-      desc: "Instant telephone, email, and portal support for all your employees with average wait times under 2 minutes.",
-      icon: <Headphones className="w-5 h-5 text-brand-red" />,
+      text: "24/7 IT Helpdesk & Support",
+      link: "/managed-services/it-support-services",
+      marquee: "Instant Response • 24/7 Engineers • Phone & Ticket • Tier 3 Escalation",
+      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
-      title: "Device Lifecycle Management & Intune MDM",
-      desc: "Zero-touch laptop provisioning, automated disk encryption (BitLocker/FileVault), and secure remote wiping.",
-      icon: <Laptop className="w-5 h-5 text-brand-red" />,
+      text: "Device Lifecycle & Intune MDM",
+      link: "/managed-services/managed-it-services",
+      marquee: "Zero-Touch Provisioning • Intune & Jamf • Remote Wipe • BitLocker",
+      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
-      title: "Automated User Onboarding & Offboarding",
-      desc: "One-click identity provisioning across Microsoft 365, Google Workspace, Slack, and internal enterprise SaaS.",
-      icon: <UserCheck className="w-5 h-5 text-brand-red" />,
+      text: "Automated User Onboarding",
+      link: "/managed-services/managed-it-services",
+      marquee: "M365 & Google Workspace • Slack & SaaS • 1-Click Access • Fast Offboarding",
+      image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
-      title: "Silent Out-of-Hours Patch Management",
-      desc: "Automated OS and third-party updates applied overnight to prevent zero-day exploits without disrupting workday flow.",
-      icon: <ShieldAlert className="w-5 h-5 text-brand-red" />,
+      text: "Silent Patch Management",
+      link: "/managed-services/managed-it-services",
+      marquee: "Overnight Updates • Zero-Day Defense • Zero Downtime • Fleet Compliance",
+      image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
-      title: "Office Network & Wi-Fi Management",
-      desc: "Proactive monitoring and failover tuning for Cisco Meraki, Ubiquiti, Fortinet firewalls, and business fiber.",
-      icon: <Network className="w-5 h-5 text-brand-red" />,
+      text: "Office Network & Wi-Fi Ops",
+      link: "/managed-services/managed-it-services",
+      marquee: "Cisco Meraki • Ubiquiti UniFi • Fortinet Firewalls • Failover Tuning",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
   ];
 
   return (
-    <section className="py-20 bg-black">
+    <section className="py-20 sm:py-24 bg-black text-white border-t border-zinc-900 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Description (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
@@ -52,59 +50,30 @@ export const ManagedITSection: React.FC = () => {
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">
               Eliminate daily technical headaches and empower your team. We standardize your hardware fleet, secure every endpoint, and provide an always-on helpdesk.
             </p>
-
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-300 font-normal">
-                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
-                <span>Dedicated London-based Account Manager & vCIO Roadmap</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-300 font-normal">
-                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
-                <span>Direct Escalation to Tier 2 & Tier 3 Certified Engineers</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm sm:text-base text-zinc-300 font-normal">
-                <CheckCircle2 className="w-4 h-4 text-brand-red shrink-0" />
-                <span>Transparent Live Service Dashboard & SLA Metrics</span>
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <Link
-                href="/managed-services/managed-it-services"
-                className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold transition-all flex items-center gap-2 shadow-red-glow"
-              >
-                Explore Managed IT Services
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/managed-services/it-support-services"
-                className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm sm:text-base font-semibold transition-all"
-              >
-                View IT Support Tiers
-              </Link>
-            </div>
           </div>
 
-          {/* Right Cards Grid (7 Cols) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {capabilities.map((cap, idx) => (
-              <div
-                key={idx}
-                className={`p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all ${
-                  idx === 0 ? "sm:col-span-2 bg-zinc-900/60" : ""
-                }`}
-              >
-                <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center mb-4">
-                  {cap.icon}
-                </div>
-                <h3 className="text-lg font-medium text-white mb-2">{cap.title}</h3>
-                <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">{cap.desc}</p>
-              </div>
-            ))}
+          {/* Right Cards: Interactive FlowingMenu from React Bits (7 Cols) */}
+          <div className="lg:col-span-7 h-[420px] sm:h-[480px] relative rounded-3xl overflow-hidden border border-white/[0.08] bg-black shadow-2xl">
+            <FlowingMenu
+              items={items}
+              speed={45}
+              stretch={0.5}
+              magnet={0.2}
+              followCursor={0.35}
+              align="left"
+              showIndex={true}
+              showArrow={true}
+              textColor="#ffffff"
+              bgColor="#000000"
+              marqueeBgColor="#E32636"
+              marqueeTextColor="#ffffff"
+              borderColor="rgba(255, 255, 255, 0.08)"
+            />
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default ManagedITSection;
