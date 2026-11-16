@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
-import { companyData } from "@/data/companyData";
+import { ArrowUp } from "lucide-react";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -280,61 +279,6 @@ export function Footer() {
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Seattle</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Atlanta</Link></li>
             </ul>
-          </div>
-        </div>
-
-        {/* Global Operations Centers Strip */}
-        <div className="border-t border-zinc-900 pt-10 pb-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-rose-500 block mb-1">
-                Global Operations Network
-              </span>
-              <h5 className="text-base sm:text-lg font-bold text-white">
-                Follow-the-Sun Operations Centers
-              </h5>
-            </div>
-            <p className="text-xs text-zinc-400 max-w-md">
-              Engineers stationed across the UK, USA, and India to guarantee under 15-minute response times worldwide.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            {companyData.offices.map((office, idx) => (
-              <div
-                key={idx}
-                className="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/60 hover:border-zinc-700/80 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-semibold text-white text-sm flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                      {office.city}
-                    </span>
-                    {office.isHeadquarters && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold">
-                        HQ
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] font-semibold text-rose-500 mb-1">
-                    {office.role}
-                  </p>
-                  <p className="text-xs text-zinc-400 leading-snug line-clamp-2">
-                    {office.address}
-                  </p>
-                </div>
-                <a
-                  href={office.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors mt-3"
-                >
-                  <span>View Map</span>
-                  <ArrowUpRight className="w-3 h-3 text-rose-500" />
-                </a>
-              </div>
-            ))}
           </div>
         </div>
 

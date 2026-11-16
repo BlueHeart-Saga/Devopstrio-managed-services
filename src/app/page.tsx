@@ -1,6 +1,7 @@
 import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { BusinessPillars } from "@/components/home/BusinessPillars";
+import { ManagedLifecycleWheel } from "@/components/home/ManagedLifecycleWheel";
 import { ServiceFinderPreview } from "@/components/home/ServiceFinderPreview";
 import { ManagedITSection } from "@/components/home/ManagedITSection";
 import { CloudManagementSection } from "@/components/home/CloudManagementSection";
@@ -27,6 +28,9 @@ export default function HomePage() {
 
       {/* 2. Three Business Pillars */}
       <BusinessPillars />
+
+      {/* 3. 360-Degree Managed Lifecycle Wheel */}
+      <ManagedLifecycleWheel />
 
       {/* 4. Interactive Service Finder Qualifier */}
       <ServiceFinderPreview />
