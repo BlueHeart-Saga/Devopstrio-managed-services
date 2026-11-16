@@ -1,159 +1,183 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { 
-  Server, 
   ShieldCheck, 
-  Cloud, 
-  Activity, 
-  Cpu, 
-  Zap 
+  Clock, 
+  Headphones, 
+  TrendingDown, 
+  Server, 
+  Award, 
+  CheckCircle2 
 } from "lucide-react";
 
 export const OurImpactSection: React.FC = () => {
   return (
-    <section className="w-full bg-black text-white py-14 sm:py-16 relative overflow-hidden border-t border-white/[0.08]">
+    <section className="w-full bg-black text-white py-24 sm:py-32 relative overflow-hidden border-t border-white/[0.08]">
       {/* Background Subtle Ambient Glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[300px] bg-rose-600/[0.04] blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-rose-600/[0.04] blur-[160px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* ======================================================== */}
-        {/* TOP ROW: Brand Header & Tech Silhouette Icons            */}
-        {/* ======================================================== */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-6">
-          {/* Left: Brand Badge & Headline */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-2.5 shrink-0">
-              <Image
-                src="/logo/logo.webp"
-                alt="Devopstrio Logo"
-                width={36}
-                height={36}
-                className="w-9 h-9 object-contain filter drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]"
-              />
-              <span className="text-sm font-extrabold uppercase tracking-widest text-white">
-                Devopstrio®
-              </span>
-            </div>
-
-            <div className="hidden sm:block h-6 w-px bg-zinc-800" />
-
-            <div className="max-w-xl">
-              <span className="text-[11px] font-bold text-rose-500 uppercase tracking-widest block mb-0.5">
-                Our Operational Impact
-              </span>
-              <p className="text-xs sm:text-sm font-light text-zinc-300 uppercase tracking-wide leading-snug">
-                Contractually Backed SLA Performance & Fleet Telemetry Across Global Client Estates
-              </p>
-            </div>
-          </div>
-
-          {/* Right: Modern Infrastructure & DevOps Silhouettes on the Line */}
-          <div className="hidden md:flex items-center gap-5 text-zinc-600 mb-1">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-              <Activity className="w-4 h-4 text-rose-500 animate-pulse" />
-              <span>Live Fleet Telemetry</span>
-            </div>
-            <div className="h-4 w-px bg-zinc-800" />
-            <div className="flex items-center gap-4 text-zinc-500">
-              <span title="Multi-Cloud"><Cloud className="w-5 h-5 hover:text-white transition-colors" /></span>
-              <span title="Bare-Metal & Hybrid"><Server className="w-5 h-5 hover:text-white transition-colors" /></span>
-              <span title="Compute Nodes"><Cpu className="w-5 h-5 hover:text-white transition-colors" /></span>
-              <span title="Zero-Trust SOC"><ShieldCheck className="w-5 h-5 hover:text-white transition-colors" /></span>
-              <span title="High-Velocity Release"><Zap className="w-5 h-5 hover:text-white transition-colors" /></span>
-            </div>
-          </div>
+        {/* Clean Header: Just "Our Impact." */}
+        <div className="mb-12 sm:mb-16">
+          <span className="text-xs font-bold uppercase tracking-widest text-rose-500 block mb-3">
+            Proven Operations
+          </span>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide font-sans drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+            Our Impact.
+          </h2>
         </div>
 
-        {/* ======================================================== */}
-        {/* STATS MOSAIC CONTAINER (Enclosed by top & bottom lines)  */}
-        {/* ======================================================== */}
-        <div className="border-t border-b border-zinc-800/90 py-8 sm:py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* LEFT GIANT STAT (5 Columns): 99.99% Uptime */}
-            <div className="lg:col-span-5 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-zinc-800/80 pb-8 lg:pb-0 lg:pr-8">
-              <div className="flex items-baseline">
-                <span className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-rose-500 tracking-tighter leading-none filter drop-shadow-[0_0_30px_rgba(244,63,94,0.35)]">
-                  99.99%
-                </span>
+        {/* Bento Grid Layout with Improved Section Height */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          
+          {/* Left Hero Bento Card (Col 5) */}
+          <div className="lg:col-span-5 rounded-[28px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group shadow-lg min-h-[380px] lg:min-h-[460px]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                Primary Guarantee
+              </span>
+              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-rose-400 transition-colors">
+                <ShieldCheck className="w-5 h-5 stroke-[1.8]" />
               </div>
-              <p className="text-sm sm:text-base font-light text-zinc-300 tracking-wide uppercase mt-4">
-                Contractually Backed Platform Uptime SLA
-              </p>
-              <span className="text-xs text-zinc-400 font-normal mt-1">
-                Measured continuously across production clusters with automated financial penalty credits.
+            </div>
+
+            <div className="my-auto py-8">
+              <span className="text-6xl sm:text-7xl lg:text-8xl font-semibold text-rose-500 tracking-tight leading-none filter drop-shadow-[0_0_25px_rgba(244,63,94,0.3)]">
+                99.99%
               </span>
             </div>
 
-            {/* RIGHT STATS GRID (7 Columns): 2 Rows x 3 Columns */}
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-7 sm:gap-y-8">
-              
-              {/* Row 1, Col 1: < 15m Response */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            <div className="border-t border-zinc-800/80 pt-5">
+              <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide">
+                Uptime SLA
+              </h3>
+              <p className="text-sm text-zinc-400 font-normal mt-1">
+                Contractually backed
+              </p>
+            </div>
+          </div>
+
+          {/* Right 6 Bento Cards (Col 7: 3 Columns x 2 Rows) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            
+            {/* Card 1: Response Time */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <Clock className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   &lt; 15m
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Critical incident response SLA guaranteed 24/7/365
+                <span className="text-base font-semibold text-white block">
+                  Response Time
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  Critical SLA
                 </span>
               </div>
+            </div>
 
-              {/* Row 1, Col 2: 24/7 Active SOC */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            {/* Card 2: Active SOC */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <Headphones className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   24/7
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Follow-the-sun UK, US & India SOC coverage
+                <span className="text-base font-semibold text-white block">
+                  Active SOC
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  Follow-the-sun
                 </span>
               </div>
+            </div>
 
-              {/* Row 1, Col 3: 38% FinOps Savings */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            {/* Card 3: Cloud Savings */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <TrendingDown className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   38%
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Average client cloud spend reduction via FinOps
+                <span className="text-base font-semibold text-white block">
+                  Cloud Savings
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  FinOps audit
                 </span>
               </div>
+            </div>
 
-              {/* Row 2, Col 1: 15,000+ Endpoints */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            {/* Card 4: Fleet Endpoints */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <Server className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   15k+
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Fleet endpoints, containers & servers monitored
+                <span className="text-base font-semibold text-white block">
+                  Fleet Endpoints
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  Monitored 24/7
                 </span>
               </div>
+            </div>
 
-              {/* Row 2, Col 2: 100% Audit Pass Rate */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            {/* Card 5: Audit Pass */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <Award className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   100%
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Cyber Essentials & ISO 27001 audit pass rate
+                <span className="text-base font-semibold text-white block">
+                  Audit Pass
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  Cyber Essentials
                 </span>
               </div>
+            </div>
 
-              {/* Row 2, Col 3: Zero Breach Escapes */}
-              <div className="flex flex-col">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-rose-500 tracking-tight leading-none mb-2">
+            {/* Card 6: Zero Breaches */}
+            <div className="rounded-[24px] bg-zinc-900/40 hover:bg-zinc-900/70 border border-white/[0.08] hover:border-zinc-700/80 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-sm group min-h-[190px] sm:min-h-[215px]">
+              <div className="flex items-center justify-between">
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <CheckCircle2 className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+              </div>
+              <div>
+                <span className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-rose-500 tracking-tight leading-none block mb-2">
                   0
                 </span>
-                <span className="text-xs sm:text-[13px] font-medium text-zinc-300 leading-snug">
-                  Uncontained severity-1 breaches in client history
+                <span className="text-base font-semibold text-white block">
+                  Zero Breaches
+                </span>
+                <span className="text-xs text-zinc-400 font-normal block mt-0.5">
+                  Sev-1 escapes
                 </span>
               </div>
-
             </div>
 
           </div>
+
         </div>
 
       </div>
