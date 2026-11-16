@@ -61,7 +61,7 @@ export const ManagedITSection: React.FC = () => {
               magnet={0.2}
               followCursor={0.35}
               align="left"
-              showIndex={true}
+              showIndex={false}
               showArrow={true}
               textColor="#ffffff"
               bgColor="#000000"
