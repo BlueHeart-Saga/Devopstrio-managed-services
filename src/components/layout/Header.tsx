@@ -106,7 +106,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setActiveMenu(null)}
-        className={`fixed inset-0 top-16 lg:top-[68px] bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 top-20 lg:top-[78px] bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
           activeMenu ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -121,30 +121,30 @@ export default function Header() {
             : "bg-black/50 backdrop-blur-xl border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[68px] flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 lg:h-[78px] flex items-center justify-between">
           
           {/* Brand Logo */}
           <Link
             href="/"
             onClick={() => setActiveMenu(null)}
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
+            className="flex items-center gap-3 sm:gap-3.5 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
             aria-label="Devopstrio Home"
           >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio Logo"
-                width={36}
-                height={36}
-                className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                width={48}
+                height={48}
+                className="w-11 h-11 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_12px_rgba(255,255,255,0.15)]"
                 priority
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors">
+              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
                 Devopstrio
               </span>
-              <span className="text-[9px] font-bold text-red-500 tracking-wider uppercase mt-0.5 sm:mt-1">
+              <span className="text-[11px] sm:text-xs font-extrabold text-red-500 tracking-[0.14em] uppercase mt-1 sm:mt-1.5 drop-shadow-[0_0_10px_rgba(239,68,68,0.4)]">
                 Managed Services
               </span>
             </div>
@@ -377,20 +377,20 @@ export default function Header() {
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2.5"
+              className="flex items-center gap-3"
             >
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio Logo"
-                width={32}
-                height={32}
-                className="w-8 h-8 object-contain"
+                width={44}
+                height={44}
+                className="w-10 h-10 object-contain"
               />
               <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-white leading-none">
+                <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">
                   Devopstrio
                 </span>
-                <span className="text-[9px] font-bold text-red-500 tracking-wider uppercase mt-1">
+                <span className="text-[11px] font-extrabold text-red-500 tracking-[0.14em] uppercase mt-1">
                   Managed Services
                 </span>
               </div>
