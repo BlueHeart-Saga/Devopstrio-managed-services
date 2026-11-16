@@ -1207,20 +1207,6 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               <span>{allServicesText}</span>
               <ArrowRight size={13} />
             </Link>
-            <span className="text-zinc-700 hidden sm:inline">•</span>
-            <Link
-              href="/service-level-agreements"
-              onClick={onClose}
-              className="hover:text-white flex items-center gap-1 transition-colors"
-            >
-              <Clock className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Financial-Backed SLAs (15-Min Response)</span>
-            </Link>
-            <span className="text-zinc-700 hidden sm:inline">•</span>
-            <div className="flex items-center gap-1.5 text-zinc-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-              <span>UK SOC 24/7 Active</span>
-            </div>
           </div>
 
           <div className="flex items-center gap-3 text-xs font-semibold text-zinc-400">
