@@ -34,7 +34,7 @@ export function Footer() {
 
   return (
     <footer
-      className="w-full bg-[#030303] text-zinc-400 pt-20 sm:pt-24 pb-6 relative font-sans mt-32 sm:mt-40 md:mt-44 overflow-hidden"
+      className="w-full bg-[#030303] text-zinc-400 pt-16 sm:pt-20 pb-6 relative font-sans mt-20 sm:mt-24"
       suppressHydrationWarning
     >
       {/* Premium Dual-Line White Top Border */}
@@ -51,10 +51,10 @@ export function Footer() {
       <div className="absolute top-0 left-[20%] w-[350px] h-[350px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.01),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 relative z-10">
-        {/* Floating Newsletter Card (Elevated higher on top boundary) */}
-        <div className="max-w-5xl mx-auto w-full bg-white rounded-2xl p-6 sm:p-8 md:px-10 md:py-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 -mt-28 sm:-mt-34 md:-mt-40 mb-16 sm:mb-20 shadow-[0_25px_50px_rgba(0,0,0,0.6)] relative z-20 border border-zinc-200/50">
+        {/* Floating Newsletter Card (Cleanly positioned with full visibility) */}
+        <div className="max-w-5xl mx-auto w-full bg-white rounded-2xl p-6 sm:p-8 md:px-10 md:py-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 mb-16 sm:mb-20 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-20 border border-zinc-200/80">
           <div className="flex-1 text-center md:text-left">
-            <h3 className="text-xl sm:text-2xl font-bold text-black mb-2 tracking-tight leading-tight">
+            <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 mb-2 tracking-tight leading-tight">
               Subscribe Newsletter
             </h3>
             <p className="text-zinc-600 text-xs sm:text-sm font-medium max-w-md mx-auto md:mx-0 leading-relaxed">
@@ -62,15 +62,15 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="w-full md:w-[400px] shrink-0">
+          <div className="w-full md:w-[420px] shrink-0">
             {subscribed ? (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs sm:text-sm font-semibold text-center">
+              <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 text-xs sm:text-sm font-semibold text-center">
                 Thank you! Your briefing subscription is confirmed.
               </div>
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="flex relative w-full border border-zinc-200 rounded-xl bg-zinc-50 focus-within:border-rose-500 focus-within:shadow-[0_0_15px_rgba(225,29,72,0.15)] transition-all duration-300 p-1.5 shadow-sm"
+                className="flex relative w-full border border-zinc-200 rounded-xl bg-zinc-50 focus-within:border-brand-red focus-within:shadow-[0_0_15px_rgba(227,38,54,0.15)] transition-all duration-300 p-1.5 shadow-sm"
               >
                 <input
                   type="email"
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 6-Column Mega Menu (Row 1) */}
+        {/* 6-Column Mega Menu (Row 1): Services | Solutions | Industries | Resources | Company */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12 mb-20">
           {/* Col 1: Brand Intro */}
           <div className="flex flex-col items-center text-center gap-0">
@@ -121,71 +121,71 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Col 2: Core Expertise */}
+          {/* Col 2: Services (Real Navbar Links) */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Core Expertise
+              Services
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
               <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT Services</Link></li>
-              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Services</Link></li>
-              <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps and Automation</Link></li>
-              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
-              <li><Link href="/managed-services/it-support-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Support Services</Link></li>
+              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud Services</Link></li>
+              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity & 24/7 SOC</Link></li>
+              <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps & CI/CD Pipelines</Link></li>
+              <li><Link href="/managed-services/kubernetes-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes & Containers</Link></li>
+              <li><Link href="/managed-services/it-support-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Helpdesk & Support</Link></li>
               <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Outsourced IT Support</Link></li>
               <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed FinOps</Link></li>
-              <li><Link href="/managed-services/sre-observability" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SRE & Observability</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Industries */}
+          {/* Col 3: Solutions (Real Navbar Links) */}
+          <div>
+            <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
+              Solutions
+            </h4>
+            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Startups & Scaleups</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Small & Mid Businesses</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mid-Market Enterprise</Link></li>
+              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Complete IT Outsourcing</Link></li>
+              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Co-Managed IT Operations</Link></li>
+              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Cost Optimization</Link></li>
+              <li><Link href="/managed-services/microsoft-365-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Zero-Trust Workplace</Link></li>
+              <li><Link href="/managed-services/sre-observability" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">High-Availability 99.99%</Link></li>
+            </ul>
+          </div>
+
+          {/* Col 4: Industries (Real Navbar Links) */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
               Industries
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking and Finance</Link></li>
-              <li><Link href="/industries/healthcare" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare</Link></li>
-              <li><Link href="/industries/retail-ecommerce" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail and E-Commerce</Link></li>
-              <li><Link href="/industries/manufacturing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing</Link></li>
-              <li><Link href="/industries/professional-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Professional Services</Link></li>
+              <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking & Finance</Link></li>
+              <li><Link href="/industries/healthcare" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare & NHS</Link></li>
+              <li><Link href="/industries/retail-ecommerce" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail & E-Commerce</Link></li>
+              <li><Link href="/industries/manufacturing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing & Logistics</Link></li>
+              <li><Link href="/industries/professional-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Legal & Professional</Link></li>
               <li><Link href="/industries/technology-software" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology & SaaS</Link></li>
               <li><Link href="/industries/logistics-transportation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Logistics & Supply Chain</Link></li>
-              <li><Link href="/industries/education" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Education</Link></li>
+              <li><Link href="/industries/education" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Education & EdTech</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Ecosystem */}
+          {/* Col 5: Resources (Real Navbar Links) */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Ecosystem
+              Resources
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Strategic Partnerships</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Platforms and Solutions</Link></li>
-              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud Landing Zone</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Global Delivery Model</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Engineering Excellence</Link></li>
-              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Level Agreements</Link></li>
-              <li><Link href="/managed-services/kubernetes-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes Operations</Link></li>
-              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">24/7 Security Operations</Link></li>
-            </ul>
-          </div>
-
-          {/* Col 5: Insights */}
-          <div>
-            <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Insights
-            </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Case Studies</Link></li>
-              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Free IT Assessment</Link></li>
+              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Free IT Health Audit</Link></li>
               <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Interactive Service Finder</Link></li>
-              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLA Guarantees</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">7-Stage Methodology</Link></li>
-              <li><Link href="/about" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Awards and Milestones</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps Benchmarks</Link></li>
-              <li><Link href="/managed-services/it-helpdesk-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">24/7 Support Desk</Link></li>
+              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Level Agreements</Link></li>
+              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">7-Stage Delivery Method</Link></li>
+              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Client Case Studies</Link></li>
+              <li><Link href="/managed-services/cyber-essentials-certification" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cyber Essentials Hardening</Link></li>
+              <li><Link href="/managed-services/backup-disaster-recovery" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Disaster Recovery (BCDR)</Link></li>
+              <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Architecture Consultation</Link></li>
             </ul>
           </div>
 
@@ -201,7 +201,7 @@ export function Footer() {
               <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Client Case Studies</Link></li>
               <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Request Consultation</Link></li>
               <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Free IT Assessment</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Global Locations</Link></li>
+              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">UK Headquarters & NOC</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact Us</Link></li>
             </ul>
           </div>
@@ -283,7 +283,60 @@ export function Footer() {
           </div>
         </div>
 
-        
+        {/* Global Operations Centers Strip */}
+        <div className="border-t border-zinc-900 pt-10 pb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-rose-500 block mb-1">
+                Global Operations Network
+              </span>
+              <h5 className="text-base sm:text-lg font-bold text-white">
+                Follow-the-Sun Operations Centers
+              </h5>
+            </div>
+            <p className="text-xs text-zinc-400 max-w-md">
+              Engineers stationed across the UK, USA, and India to guarantee under 15-minute response times worldwide.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {companyData.offices.map((office, idx) => (
+              <div
+                key={idx}
+                className="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/60 hover:border-zinc-700/80 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-semibold text-white text-sm flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-rose-500" />
+                      {office.city}
+                    </span>
+                    {office.isHeadquarters && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold">
+                        HQ
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] font-semibold text-rose-500 mb-1">
+                    {office.role}
+                  </p>
+                  <p className="text-xs text-zinc-400 leading-snug line-clamp-2">
+                    {office.address}
+                  </p>
+                </div>
+                <a
+                  href={office.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white transition-colors mt-3"
+                >
+                  <span>View Map</span>
+                  <ArrowUpRight className="w-3 h-3 text-rose-500" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* BOTTOM ROW: Socials, Legal, and Copyright matching reference */}
         <div className="flex flex-col md:flex-row justify-between items-center mb-8 pt-8 border-t border-zinc-900 gap-6 w-full">
