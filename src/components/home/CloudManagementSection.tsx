@@ -80,11 +80,11 @@ export const CloudManagementSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+        <div className="text-center max-w-4xl mx-auto mb-16">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Certified Cloud Operations Across Azure, AWS & Google Cloud
           </h2>
-          <p className="text-base sm:text-lg text-zinc-300 mt-4 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-400 mt-4 font-normal leading-relaxed">
             Proactive 24/7 monitoring, infrastructure automation, and rigorous FinOps governance for single or multi-cloud estates.
           </p>
         </div>

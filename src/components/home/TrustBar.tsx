@@ -29,7 +29,7 @@ export const TrustBar: React.FC = () => {
     <div className="w-full max-w-6xl mx-auto">
       {/* Section Title: Clean title only, without eyebrow or subtext */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-light text-white tracking-tight">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-light text-white tracking-wide drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
           Technologies Powering Our Managed IT Services
         </h2>
       </div>

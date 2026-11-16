@@ -26,7 +26,7 @@ export const SolutionsBySize: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-rose-500 block mb-3">
                 Tailored IT Operations
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-[1.2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                 Solutions <br />
                 by Scale
               </h2>
@@ -46,7 +46,7 @@ export const SolutionsBySize: React.FC = () => {
                 <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wider block mb-1">
                   1 – 25 Seats
                 </span>
-                <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-rose-400 transition-colors">
+                <h3 className="text-2xl font-light tracking-wide text-white group-hover:text-rose-400 transition-colors">
                   Startups &<br />Scaleups
                 </h3>
               </div>
@@ -74,7 +74,7 @@ export const SolutionsBySize: React.FC = () => {
                 <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wider block mb-1">
                   25 – 150 Seats
                 </span>
-                <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-rose-400 transition-colors">
+                <h3 className="text-2xl font-light tracking-wide text-white group-hover:text-rose-400 transition-colors">
                   SMEs &<br />Growing
                 </h3>
               </div>
@@ -102,7 +102,7 @@ export const SolutionsBySize: React.FC = () => {
                 <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wider block mb-1">
                   150 – 500 Seats
                 </span>
-                <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-rose-400 transition-colors">
+                <h3 className="text-2xl font-light tracking-wide text-white group-hover:text-rose-400 transition-colors">
                   Mid-Market<br />Enterprises
                 </h3>
               </div>
@@ -130,7 +130,7 @@ export const SolutionsBySize: React.FC = () => {
                 <span className="text-[11px] font-bold text-rose-500 uppercase tracking-wider block mb-1">
                   500+ Seats
                 </span>
-                <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-rose-400 transition-colors">
+                <h3 className="text-2xl font-light tracking-wide text-white group-hover:text-rose-400 transition-colors">
                   Enterprise<br />Scale
                 </h3>
               </div>

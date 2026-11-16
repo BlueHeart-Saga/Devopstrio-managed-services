@@ -70,14 +70,14 @@ export function BusinessPillars() {
         {/* Top Tagline */}
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
           <div className="relative inline-block w-full">
-            <h2 className="text-3xl md:text-4xl xl:text-5xl font-semibold tracking-tight text-white mb-4 font-sans leading-[1.45]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-wide text-white mb-4 font-sans leading-[1.3] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
               Three Pillars{" "}
-              <span className="bg-rose-500 text-white font-semibold px-4 py-1 mx-1.5 rounded-xl inline-block shadow-[0_0_20px_rgba(244,63,94,0.35)]">
+              <span className="bg-rose-500 text-white font-normal px-4 py-1 mx-1.5 rounded-xl inline-block shadow-[0_0_20px_rgba(244,63,94,0.35)]">
                 Supporting
               </span>{" "}
               Your{" "}
               <span className="relative inline-block text-white px-1 mx-1 whitespace-nowrap">
-                <span className="text-white font-semibold relative z-10">
+                <span className="text-white font-light relative z-10">
                   Business IT
                 </span>
                 {/* Modern Pencil Art Hand-Sketched Underline */}
@@ -139,7 +139,7 @@ export function BusinessPillars() {
                 >
                   <div className="mb-2 flex items-baseline justify-between">
                     <Link href={pillar.mainLink} className="group/title block">
-                      <h3 className="text-3xl lg:text-4xl xl:text-5xl font-semibold tracking-tight text-rose-500 group-hover/title:text-rose-400 font-sans transition-colors duration-300 leading-tight">
+                      <h3 className="text-3xl lg:text-4xl xl:text-5xl font-light tracking-wide text-rose-500 group-hover/title:text-rose-400 font-sans transition-colors duration-300 leading-tight">
                         {pillar.title}
                       </h3>
                     </Link>

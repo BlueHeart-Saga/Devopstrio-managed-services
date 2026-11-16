@@ -117,10 +117,10 @@ export const IndustryGrid: React.FC = () => {
 
         {/* Section Heading matching reference typography */}
         <div className="max-w-3xl mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight font-sans">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide font-sans drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Industries.
           </h2>
-          <p className="text-base sm:text-lg text-zinc-300 mt-3 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-400 mt-3 font-normal leading-relaxed">
             The latest and best technology operations, compliance frameworks, and cloud architectures selected for your vertical.
           </p>
         </div>
