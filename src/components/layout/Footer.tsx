@@ -33,7 +33,7 @@ export function Footer() {
 
   return (
     <footer
-      className="w-full bg-[#030303] text-zinc-400 pt-16 sm:pt-20 pb-6 relative font-sans mt-20 sm:mt-24"
+      className="w-full bg-[#030303] text-zinc-400 pb-12 relative font-sans mt-28 sm:mt-36"
       suppressHydrationWarning
     >
       {/* Premium Dual-Line White Top Border */}
@@ -45,13 +45,9 @@ export function Footer() {
         <div className="w-[70%] h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mt-[3px]" />
       </div>
 
-      {/* Background Glows for visual depth */}
-      <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.015),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
-      <div className="absolute top-0 left-[20%] w-[350px] h-[350px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.01),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
-
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 relative z-10">
-        {/* Floating Newsletter Card (Cleanly positioned with full visibility) */}
-        <div className="max-w-5xl mx-auto w-full bg-white rounded-2xl p-6 sm:p-8 md:px-10 md:py-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 mb-16 sm:mb-20 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-20 border border-zinc-200/80">
+      {/* Floating Newsletter Card (Half Outside, Half Inside footer top bar) */}
+      <div className="-translate-y-1/2 relative z-30 max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="w-full bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:px-10 md:py-8 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-zinc-200/90">
           <div className="flex-1 text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 mb-2 tracking-tight leading-tight">
               Subscribe Newsletter
@@ -90,7 +86,13 @@ export function Footer() {
             )}
           </div>
         </div>
+      </div>
 
+      {/* Background Glows for visual depth */}
+      <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.015),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
+      <div className="absolute top-0 left-[20%] w-[350px] h-[350px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.01),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
+
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 relative z-10 pt-4 sm:pt-6">
         {/* 6-Column Mega Menu (Row 1): Services | Solutions | Industries | Resources | Company */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12 mb-20">
           {/* Col 1: Brand Intro */}
