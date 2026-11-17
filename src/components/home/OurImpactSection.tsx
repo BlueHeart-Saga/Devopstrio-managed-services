@@ -28,19 +28,20 @@ export const OurImpactSection: React.FC = () => {
   ];
 
   return (
-    <section className="w-full bg-[#0052cc] text-white py-16 sm:py-20 lg:py-24 relative overflow-hidden font-sans">
-      {/* Background Subtle Gradient & Glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#004bbb] via-[#0052cc] to-[#003ea1] pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-white/[0.04] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-white/[0.06] rounded-full blur-3xl pointer-events-none" />
+    <section className="w-full bg-black text-white py-16 sm:py-24 relative overflow-hidden font-sans border-t border-white/[0.08]">
+      {/* Top Subtle Red Gradient Line */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-rose-500/30 to-transparent" />
 
-      {/* Decorative Heritage Architecture Line Art in Bottom-Right (Inspired by Zoho Made in India motif) */}
+      {/* Subtle Ambient Red Glow for Depth on Pure Black Canvas */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[1100px] h-72 bg-rose-600/[0.035] rounded-full blur-[160px] pointer-events-none" />
+
+      {/* Decorative Heritage Architecture Line Art in Bottom-Right (Indian Temple & Engineering Pride Motif) */}
       <div className="absolute right-0 bottom-0 pointer-events-none opacity-20 sm:opacity-25 w-[320px] sm:w-[480px] lg:w-[620px] select-none">
         <svg
           viewBox="0 0 600 400"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-auto text-white stroke-current stroke-[1.2]"
+          className="w-full h-auto text-zinc-500 stroke-current stroke-[1.2]"
         >
           {/* Main Temple Gopuram / Vimana Tower */}
           <path d="M 440 380 L 440 280 L 460 280 L 460 230 L 475 230 L 475 180 L 490 180 L 490 130 L 500 130 L 500 90 L 507 90 L 507 65 C 507 55 510 50 515 45 C 520 50 523 55 523 65 L 523 90 L 530 90 L 530 130 L 540 130 L 540 180 L 555 180 L 555 230 L 570 230 L 570 280 L 590 280 L 590 380 Z" />
@@ -81,20 +82,20 @@ export const OurImpactSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Main Zoho-Style Headline */}
+        {/* Main Zoho-Style Headline matching Black & Red Theme */}
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Made in India.
             <br />
-            <span className="font-normal text-white">Made for the World.</span>
+            <span className="font-normal text-rose-500">Made for the World.</span>
           </h2>
           
-          {/* Signature Accent Green Underline Pill (like in the Zoho design) */}
-          <div className="w-12 h-1 bg-emerald-400 rounded-full mx-auto mt-4 sm:mt-5" />
+          {/* Signature Accent Red Pill */}
+          <div className="w-12 h-1 bg-rose-500 rounded-full mx-auto mt-4 sm:mt-5 shadow-[0_0_12px_rgba(244,63,94,0.5)]" />
         </div>
 
-        {/* 5 Stats Row with Vertical Dividers */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-4 lg:gap-0 lg:divide-x divide-white/20 py-4 sm:py-6 text-center">
+        {/* 5 Stats Row with Vertical Dividers on Pure Black Canvas */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 sm:gap-y-6 lg:gap-y-0 lg:divide-x divide-white/[0.08] py-4 sm:py-6 text-center">
           {stats.map((stat, idx) => (
             <div 
               key={idx} 
@@ -102,24 +103,24 @@ export const OurImpactSection: React.FC = () => {
                 idx === 4 ? "col-span-2 sm:col-span-1" : ""
               }`}
             >
-              <span className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-semibold text-white tracking-tight leading-none mb-3">
+              <span className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-light text-white tracking-tight leading-none mb-3">
                 {stat.value}
               </span>
-              <span className="text-xs sm:text-sm font-normal text-blue-100 tracking-wide leading-snug max-w-[170px]">
+              <span className="text-xs sm:text-sm font-normal text-zinc-400 tracking-wide leading-snug max-w-[170px]">
                 {stat.label}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Centered Outlined Action Button (Zoho style: MORE ABOUT DEVOPSTRIO >) */}
+        {/* Centered Outlined Action Button matching our black theme */}
         <div className="mt-12 sm:mt-16 flex justify-center">
           <Link
             href="/about"
-            className="inline-flex items-center gap-2.5 px-7 py-3 border border-white/50 hover:border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-white/10 active:scale-95"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 border border-white/20 hover:border-white bg-white/[0.03] hover:bg-white text-white hover:text-black text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 rounded-md shadow-md active:scale-95 group"
           >
             <span>MORE ABOUT DEVOPSTRIO</span>
-            <span className="text-base leading-none">&gt;</span>
+            <span className="text-base leading-none group-hover:translate-x-1 transition-transform">&gt;</span>
           </Link>
         </div>
 

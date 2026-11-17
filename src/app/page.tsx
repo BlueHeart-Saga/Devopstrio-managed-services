@@ -1,6 +1,5 @@
 import React from "react";
 import { HeroSection } from "@/components/home/HeroSection";
-import { OurImpactSection } from "@/components/home/OurImpactSection";
 import { BusinessPillars } from "@/components/home/BusinessPillars";
 import { ManagedITSection } from "@/components/home/ManagedITSection";
 import { CloudManagementSection } from "@/components/home/CloudManagementSection";
@@ -8,7 +7,7 @@ import { SolutionsBySize } from "@/components/home/SolutionsBySize";
 import { IndustryGrid } from "@/components/home/IndustryGrid";
 import { WhyDevopstrio } from "@/components/home/WhyDevopstrio";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { FinalCTA } from "@/components/home/FinalCTA";
+import { OurImpactSection } from "@/components/home/OurImpactSection";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -21,49 +20,44 @@ export default function HomePage() {
         <HeroSection />
       </section>
 
-      {/* 2. Our Operational Impact Stats */}
-      <section id="impact" className="snap-section w-full">
-        <OurImpactSection />
-      </section>
-
-      {/* 3. Three Business Pillars */}
+      {/* 2. Three Business Pillars */}
       <section id="pillars" className="snap-section w-full">
         <BusinessPillars />
       </section>
 
-      {/* 4. Managed IT & Workplace Support */}
+      {/* 3. Managed IT & Workplace Support */}
       <section id="managed-it" className="snap-section w-full">
         <ManagedITSection />
       </section>
 
-      {/* 5. Cloud Operations (Azure, AWS, GCP, FinOps) */}
+      {/* 4. Cloud Operations (Azure, AWS, GCP, FinOps) */}
       <section id="cloud-operations" className="snap-section w-full">
         <CloudManagementSection />
       </section>
 
-      {/* 6. Solutions by Business Size */}
+      {/* 5. Solutions by Business Size */}
       <section id="solutions-by-scale" className="snap-section w-full">
         <SolutionsBySize />
       </section>
 
-      {/* 7. Industry Solutions */}
+      {/* 6. Industry Solutions */}
       <section id="industries" className="snap-section w-full">
         <IndustryGrid />
       </section>
 
-      {/* 8. Why Devopstrio */}
+      {/* 7. Why Devopstrio */}
       <section id="why-devopstrio" className="snap-section w-full">
         <WhyDevopstrio />
       </section>
 
-      {/* 9. Client Case Studies & Operational Metrics */}
+      {/* 8. Client Case Studies & Operational Metrics */}
       <section id="case-studies" className="snap-section w-full">
         <CaseStudiesSection />
       </section>
 
-      {/* 10. Final High-Impact Conversion CTA */}
-      <section id="get-started" className="snap-section w-full">
-        <FinalCTA />
+      {/* 9. Operational Impact & Credibility Banner (Footer Top Side / Last Section) */}
+      <section id="impact" className="snap-section w-full">
+        <OurImpactSection />
       </section>
     </div>
   );
