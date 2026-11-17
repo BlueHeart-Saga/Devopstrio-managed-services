@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { caseStudiesData } from "@/data/caseStudiesData";
@@ -11,8 +11,9 @@ export const CaseStudiesSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const updateScrollState = () => {
+  const updateScrollState = useCallback(() => {
     if (!carouselRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
     setCanScrollLeft(scrollLeft > 10);
@@ -24,7 +25,7 @@ export const CaseStudiesSection: React.FC = () => {
       const newIndex = Math.round(scrollLeft / cardWidth);
       setActiveIndex(Math.min(Math.max(0, newIndex), caseStudiesData.length - 1));
     }
-  };
+  }, []);
 
   useEffect(() => {
     const el = carouselRef.current;
@@ -36,16 +37,49 @@ export const CaseStudiesSection: React.FC = () => {
       el.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
     };
-  }, []);
+  }, [updateScrollState]);
+
+  // Auto-scroll effect: every 4.5 seconds advance to next card, loop at end
+  useEffect(() => {
+    if (isHovered) return;
+
+    const interval = setInterval(() => {
+      if (!carouselRef.current) return;
+      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+      const card = carouselRef.current.firstElementChild as HTMLElement;
+      if (!card) return;
+      const cardWidth = card.offsetWidth + 24;
+
+      // When reaching or near the end, loop back to start
+      if (scrollLeft + clientWidth >= scrollWidth - 20) {
+        carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        carouselRef.current.scrollBy({ left: cardWidth, behavior: "smooth" });
+      }
+    }, 4500);
+
+    return () => clearInterval(interval);
+  }, [isHovered]);
 
   const scroll = (direction: "left" | "right") => {
     if (!carouselRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
     const card = carouselRef.current.firstElementChild as HTMLElement;
     const cardWidth = (card?.offsetWidth || 340) + 24;
-    carouselRef.current.scrollBy({
-      left: direction === "left" ? -cardWidth : cardWidth,
-      behavior: "smooth",
-    });
+
+    if (direction === "right") {
+      if (scrollLeft + clientWidth >= scrollWidth - 20) {
+        carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        carouselRef.current.scrollBy({ left: cardWidth, behavior: "smooth" });
+      }
+    } else {
+      if (scrollLeft <= 10) {
+        carouselRef.current.scrollTo({ left: scrollWidth, behavior: "smooth" });
+      } else {
+        carouselRef.current.scrollBy({ left: -cardWidth, behavior: "smooth" });
+      }
+    }
   };
 
   const scrollToIndex = (index: number) => {
@@ -59,7 +93,11 @@ export const CaseStudiesSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]">
+    <section 
+      className="py-20 sm:py-28 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       {/* Background subtle ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-rose-600/[0.02] rounded-full blur-[160px] pointer-events-none" />
 
@@ -78,41 +116,31 @@ export const CaseStudiesSection: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => scroll("left")}
-              disabled={!canScrollLeft}
               aria-label="Previous slide"
-              className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-                canScrollLeft
-                  ? "bg-zinc-950/70 hover:bg-zinc-900 border-white/20 text-white shadow-md active:scale-95"
-                  : "bg-zinc-950/30 border-white/[0.06] text-zinc-600 cursor-not-allowed"
-              }`}
+              className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border bg-zinc-950/70 hover:bg-zinc-900 border-white/20 text-white shadow-md active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => scroll("right")}
-              disabled={!canScrollRight}
               aria-label="Next slide"
-              className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-                canScrollRight
-                  ? "bg-zinc-900 hover:bg-zinc-800 border-white/20 text-white shadow-md active:scale-95"
-                  : "bg-zinc-950/30 border-white/[0.06] text-zinc-600 cursor-not-allowed"
-              }`}
+              className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border bg-zinc-900 hover:bg-zinc-800 border-white/20 text-white shadow-md active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Carousel Track */}
+        {/* Carousel Track: Exactly 3 cards visible on desktop, no scrollbar kit */}
         <div
           ref={carouselRef}
-          className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory pb-2"
         >
           {caseStudiesData.map((cs) => (
             <Link
               key={cs.id}
               href="/case-studies"
-              className="w-[85vw] sm:w-[340px] md:w-[360px] lg:w-[380px] shrink-0 snap-start rounded-2xl bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
+              className="w-[85vw] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] shrink-0 snap-start rounded-2xl bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
             >
               {/* Card Image Banner */}
               <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-zinc-900">
