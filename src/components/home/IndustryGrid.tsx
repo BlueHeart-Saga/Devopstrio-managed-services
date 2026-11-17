@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Shield, Sparkles, LayoutGrid } from "lucide-react";
+import { ArrowRight, CheckCircle2, Shield, LayoutGrid } from "lucide-react";
 
 interface IndustryCard {
   id: string;
@@ -131,15 +131,11 @@ export const IndustryGrid: React.FC = () => {
         
         {/* Section Heading */}
         <div className="max-w-3xl mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-rose-500 block mb-2">
-            Industry Expertise
-          </span>
+         
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Industries <span className="font-normal text-rose-500">We Empower</span>
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 mt-3 font-normal leading-relaxed">
-            The latest cloud operations, compliance frameworks, and resilient architectures tailored specifically for your vertical.
-          </p>
+         
         </div>
 
         {/* Tab List - Moved directly below heading */}
@@ -156,11 +152,9 @@ export const IndustryGrid: React.FC = () => {
                     : "bg-zinc-950/60 text-zinc-400 hover:text-white hover:bg-zinc-900 border border-white/[0.08] backdrop-blur-md"
                 }`}
               >
-                {cat.id === "all" ? (
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                ) : (
-                  <Sparkles className="w-3 h-3 opacity-70" />
-                )}
+                {cat.id === "all" && (
+  <LayoutGrid className="w-3.5 h-3.5" />
+)}
                 {cat.label}
               </button>
             );

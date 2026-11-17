@@ -3,8 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { 
-  Sparkles, 
-  Building, 
+  Rocket, 
+  Building2, 
   Layers, 
   Globe, 
   ShieldCheck,
@@ -18,7 +18,7 @@ export const SolutionsBySize: React.FC = () => {
       seats: "1 – 25 Seats",
       title: "Startups & Scaleups",
       href: "/service-finder?size=startup",
-      icon: Sparkles,
+      icon: Rocket,
       glowColor: "from-rose-600/15 via-red-500/10 to-transparent",
     },
     {
@@ -26,7 +26,7 @@ export const SolutionsBySize: React.FC = () => {
       seats: "25 – 150 Seats",
       title: "SMEs & Growing Teams",
       href: "/service-finder?size=sme",
-      icon: Building,
+      icon: Building2,
       glowColor: "from-amber-600/15 via-orange-500/10 to-transparent",
     },
     {
@@ -59,7 +59,7 @@ export const SolutionsBySize: React.FC = () => {
   return (
     <section className="py-20 sm:py-28 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]">
       {/* Background ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-rose-600/[0.03] rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-white/[0.02] rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* 3x2 Grid */}
@@ -68,13 +68,17 @@ export const SolutionsBySize: React.FC = () => {
           {/* Row 1, Col 1: Section Heading */}
           <div className="p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              
+              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 block mb-3">
+                Tailored IT Operations
+              </span>
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-[1.2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                 Solutions <br />
-                by <span className="font-normal text-rose-500">Scale</span>
+                by <span className="font-normal text-zinc-300">Scale</span>
               </h2>
             </div>
-         
+            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed mt-4">
+              Right-sized managed engineering designed for each phase of growth.
+            </p>
           </div>
 
           {/* Scale Cards */}
@@ -93,12 +97,12 @@ export const SolutionsBySize: React.FC = () => {
                 className={`absolute -top-16 -right-16 w-44 h-44 rounded-full bg-gradient-to-br ${tier.glowColor} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
               />
 
-              {/* Top Row: Seats Pill + Borderless Icon */}
+              {/* Top Row: Seats Pill (Border-free, Neutral Clean Text) + Borderless Icon */}
               <div className="flex items-center justify-between gap-4 relative z-10 mb-6">
-                <span className={`text-[11px] sm:text-xs font-medium px-3.5 py-1 rounded-full tracking-wide ${
+                <span className={`text-[11px] sm:text-xs font-medium px-3 py-1 rounded-full tracking-wide ${
                   tier.isSpecial 
-                    ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400" 
-                    : "bg-white/[0.04] border border-white/[0.08] text-zinc-300 group-hover:border-white/[0.16]"
+                    ? "bg-emerald-500/10 text-emerald-400" 
+                    : "bg-white/[0.05] text-zinc-300 group-hover:text-white"
                 } transition-colors`}>
                   {tier.seats}
                 </span>
@@ -107,9 +111,9 @@ export const SolutionsBySize: React.FC = () => {
                 <div className={`${
                   tier.isSpecial 
                     ? "text-emerald-400 group-hover:text-emerald-300" 
-                    : "text-zinc-400 group-hover:text-rose-400"
+                    : "text-zinc-400 group-hover:text-white"
                 } group-hover:scale-110 transition-transform duration-300 shrink-0`}>
-                  <tier.icon className="w-7 h-7 stroke-[1.6]" />
+                  <tier.icon className="w-7 h-7 stroke-[1.5]" />
                 </div>
               </div>
 
@@ -118,7 +122,7 @@ export const SolutionsBySize: React.FC = () => {
                 <h3 className={`text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug ${
                   tier.isSpecial 
                     ? "group-hover:text-emerald-400" 
-                    : "group-hover:text-rose-400"
+                    : "group-hover:text-zinc-200"
                 } transition-colors`}>
                   {tier.title}
                 </h3>
@@ -129,7 +133,7 @@ export const SolutionsBySize: React.FC = () => {
                 <span className={`flex items-center gap-1.5 ${
                   tier.isSpecial 
                     ? "text-emerald-400 group-hover:text-emerald-300" 
-                    : "text-rose-500 group-hover:text-rose-400"
+                    : "text-zinc-400 group-hover:text-white"
                 }`}>
                   {tier.isSpecial ? "View Pricing Structure" : "Explore Tier"}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
