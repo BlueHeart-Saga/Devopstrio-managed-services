@@ -3,14 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Shield, Sparkles, LayoutGrid } from "lucide-react";
+import { ArrowRight, CheckCircle2, LayoutGrid } from "lucide-react";
 
 interface IndustryCard {
   id: string;
   category: string;
   title: string;
-  shortSubtitle: string;
-  description: string;
   btnText: string;
   href: string;
   image: string;
@@ -38,9 +36,6 @@ export const IndustryGrid: React.FC = () => {
       id: "financial",
       category: "FINANCIAL SERVICES",
       title: "Banking & Financial Services",
-      shortSubtitle: "FCA & PCI-DSS Compliant Infrastructure",
-      description:
-        "Bank-grade cloud operations engineered for zero-trust isolation, continuous compliance auditing, and sub-millisecond resiliency.",
       btnText: "Explore Banking",
       href: "/industries/financial-services",
       image: "/assets/industries/Banking-and-Finance.webp",
@@ -53,9 +48,6 @@ export const IndustryGrid: React.FC = () => {
       id: "healthcare",
       category: "HEALTHCARE & LIFE SCIENCES",
       title: "Healthcare & Life Sciences",
-      shortSubtitle: "NHS DSPT & HIPAA Clinical Data",
-      description:
-        "Confidential computing and encrypted data pipelines ensuring patient confidentiality and NHS Information Governance compliance.",
       btnText: "Explore Healthcare",
       href: "/industries/healthcare",
       image: "/assets/industries/Healthcare-and-Life-Sciences.webp",
@@ -68,9 +60,6 @@ export const IndustryGrid: React.FC = () => {
       id: "retail",
       category: "RETAIL & E-COMMERCE",
       title: "Retail & E-Commerce",
-      shortSubtitle: "Sub-Second Auto-Scaling & DB Failover",
-      description:
-        "High-concurrency infrastructure engineered to effortlessly withstand massive traffic surges during peak events.",
       btnText: "Explore Retail",
       href: "/industries/retail-ecommerce",
       image: "/assets/industries/Retail-and-E-Commerce.webp",
@@ -83,9 +72,6 @@ export const IndustryGrid: React.FC = () => {
       id: "legal",
       category: "LEGAL & PROFESSIONAL",
       title: "Legal & Professional Services",
-      shortSubtitle: "Zero-Trust Vaults & SRA Compliance",
-      description:
-        "Client confidentiality architectures, matter-level isolation, and automated identity governance meeting SRA standards.",
       btnText: "Explore Legal IT",
       href: "/industries/professional-services",
       image: "/assets/industries/Government-and-Public-Sector.webp",
@@ -98,9 +84,6 @@ export const IndustryGrid: React.FC = () => {
       id: "manufacturing",
       category: "MANUFACTURING & OT",
       title: "Manufacturing & Industrial OT",
-      shortSubtitle: "Factory Networks & IoT Telemetry",
-      description:
-        "Secure convergence of IT and OT networks, telemetry ingestion pipelines, and resilient shop-floor operational continuity.",
       btnText: "Explore Manufacturing",
       href: "/industries/manufacturing",
       image: "/assets/industries/Manufacturing.webp",
@@ -113,9 +96,6 @@ export const IndustryGrid: React.FC = () => {
       id: "tech",
       category: "TECHNOLOGY & SAAS",
       title: "Technology, SaaS & Software",
-      shortSubtitle: "Kubernetes, GitOps & 24/7 SRE",
-      description:
-        "Multi-tenant cloud architecture, automated GitOps CI/CD delivery, and 24/7 follow-the-sun SRE coverage for modern software teams.",
       btnText: "Explore SaaS Ops",
       href: "/industries/technology-software",
       image: "/assets/industries/Telecommunications.webp",
@@ -136,14 +116,14 @@ export const IndustryGrid: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Heading */}
-        <div className="max-w-3xl mb-6">
+        {/* Section Heading: "Managed Services for Every Industry" */}
+        <div className="max-w-4xl mb-6">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Industries <span className="font-normal text-rose-500">We Empower</span>
+            Managed Services <span className="font-normal text-rose-500">for Every Industry</span>
           </h2>
         </div>
 
-        {/* Tab List - Moved directly below heading */}
+        {/* Tab List: All Industries has icon, all individual industry tabs have no icon */}
         <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-3 mb-8 no-scrollbar border-b border-white/[0.06]">
           {categories.map((cat) => {
             const isActive = activeTab === cat.id;
@@ -157,12 +137,10 @@ export const IndustryGrid: React.FC = () => {
                     : "bg-zinc-950/60 text-zinc-400 hover:text-white hover:bg-zinc-900 border border-white/[0.08] backdrop-blur-md"
                 }`}
               >
-                {cat.id === "all" ? (
+                {cat.id === "all" && (
                   <LayoutGrid className="w-3.5 h-3.5" />
-                ) : (
-                  <Sparkles className="w-3 h-3 opacity-70" />
                 )}
-                {cat.label}
+                <span>{cat.label}</span>
               </button>
             );
           })}
@@ -180,35 +158,23 @@ export const IndustryGrid: React.FC = () => {
             <div className="relative rounded-[28px] bg-zinc-950/85 backdrop-blur-2xl border border-white/[0.1] hover:border-zinc-700/80 p-6 sm:p-8 shadow-2xl transition-all duration-300 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
-                {/* Left Side: Content */}
+                {/* Left Side: Content without red tag and simplified */}
                 <div className="lg:col-span-7 flex flex-col justify-between">
                   <div>
-                    {/* Category & SLA Badge */}
-                    <div className="flex flex-wrap items-center gap-3 mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 border border-rose-500/20">
-                        <Shield className="w-3.5 h-3.5 text-rose-400" />
-                        {selectedIndustry.category}
-                      </span>
+                    {/* SLA Badge only (No top red tag) */}
+                    <div className="flex items-center gap-3 mb-3">
                       <span className="px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 bg-white/[0.04] border border-white/[0.08]">
                         {selectedIndustry.slaTag}
                       </span>
                     </div>
 
                     {/* Headline */}
-                    <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide leading-snug">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-wide leading-snug">
                       {selectedIndustry.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-zinc-400 mt-1 font-medium">
-                      {selectedIndustry.shortSubtitle}
-                    </p>
-
-                    {/* Description */}
-                    <p className="text-sm text-zinc-300 font-normal leading-relaxed mt-3 max-w-xl">
-                      {selectedIndustry.description}
-                    </p>
 
                     {/* Feature Highlights Pills */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
                       {selectedIndustry.highlights.map((highlight, idx) => (
                         <div
                           key={idx}
@@ -222,7 +188,7 @@ export const IndustryGrid: React.FC = () => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-4 mt-6 pt-5 border-t border-white/[0.06]">
+                  <div className="flex flex-wrap items-center gap-4 mt-8 pt-5 border-t border-white/[0.06]">
                     <Link
                       href={selectedIndustry.href}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all duration-300 hover:scale-[1.02]"
@@ -241,8 +207,8 @@ export const IndustryGrid: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right Side: Image Container */}
-                <div className="lg:col-span-5 relative w-full h-[220px] sm:h-[280px] rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl group-hover:border-zinc-700/80 transition-all duration-500">
+                {/* Right Side: Vertically rectangular image container */}
+                <div className="lg:col-span-5 relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl group-hover:border-zinc-700/80 transition-all duration-500">
                   <Image
                     src={selectedIndustry.image}
                     alt={selectedIndustry.title}
@@ -273,30 +239,24 @@ export const IndustryGrid: React.FC = () => {
                   <Link
                     key={card.id}
                     href={card.href}
-                    className="lg:col-span-2 rounded-[28px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden p-6 sm:p-7 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
+                    className="lg:col-span-2 rounded-[28px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden p-6 sm:p-7 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer flex flex-col justify-between"
                   >
                     {/* Subtle ambient card glow */}
                     <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${card.glowColor} rounded-full blur-3xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity`} />
 
-                    {/* Dedicated 2-Column Split: Text strictly in Col 1, Image strictly in Col 2 */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center relative z-10 h-full">
+                    {/* Dedicated 2-Column Split: Text in Col 1, Vertically Rectangle Image in Col 2 */}
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch relative z-10 h-full">
                       
-                      {/* Left: Text & CTA (7 Columns) */}
-                      <div className="sm:col-span-7 flex flex-col justify-between h-full">
+                      {/* Left: Title & Bottom CTA (No red tag, no sub-text) */}
+                      <div className="sm:col-span-7 flex flex-col justify-between h-full py-1">
                         <div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-rose-500 block mb-1.5">
-                            {card.category}
-                          </span>
-                          <h3 className="text-lg sm:text-xl font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
+                          <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
                             {card.title}
                           </h3>
-                          <p className="text-xs text-zinc-400 font-normal mt-1 line-clamp-1">
-                            {card.shortSubtitle}
-                          </p>
                         </div>
 
                         {/* Bottom CTA Action */}
-                        <div className="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between">
+                        <div className="pt-4 mt-6 border-t border-white/[0.06] flex items-center justify-between">
                           <span className="text-xs sm:text-sm font-semibold text-rose-500 group-hover:text-rose-400 flex items-center gap-1.5 transition-colors">
                             <span>{card.btnText}</span>
                             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
@@ -307,8 +267,8 @@ export const IndustryGrid: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Right: Image Preview Container (5 Columns - Completely separate from text) */}
-                      <div className="sm:col-span-5 relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden shadow-xl border border-white/[0.08] group-hover:border-zinc-700/80 transition-all">
+                      {/* Right: Vertically Rectangle Image Container (Standing tall in portrait orientation) */}
+                      <div className="sm:col-span-5 relative w-full h-44 sm:h-full min-h-[180px] sm:min-h-[200px] rounded-2xl overflow-hidden shadow-xl border border-white/[0.08] group-hover:border-zinc-700/80 transition-all">
                         <Image
                           src={card.image}
                           alt={card.title}
@@ -332,21 +292,15 @@ export const IndustryGrid: React.FC = () => {
                   {/* Subtle ambient card glow */}
                   <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${card.glowColor} rounded-full blur-2xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity`} />
 
-                  {/* Top Text Content */}
-                  <div className="relative z-10">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-500 block mb-1.5">
-                      {card.category}
-                    </span>
+                  {/* Top Text Content: Title only (No red tag, no sub text) */}
+                  <div className="relative z-10 mb-3">
                     <h3 className="text-base sm:text-lg font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 font-normal mt-1 line-clamp-1">
-                      {card.shortSubtitle}
-                    </p>
                   </div>
 
                   {/* Middle Image Preview Container */}
-                  <div className="relative w-full h-28 sm:h-32 rounded-xl overflow-hidden my-3 border border-white/[0.06] opacity-85 group-hover:opacity-100 transition-all duration-500">
+                  <div className="relative w-full h-32 sm:h-36 rounded-xl overflow-hidden my-2 border border-white/[0.06] opacity-90 group-hover:opacity-100 transition-all duration-500">
                     <Image
                       src={card.image}
                       alt={card.title}
