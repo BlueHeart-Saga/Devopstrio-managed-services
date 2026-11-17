@@ -85,7 +85,7 @@ export const OurImpactSection: React.FC = () => {
         {/* Main Zoho-Style Headline matching Black & Red Theme */}
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Made in India.
+            Made with Expertise.
             <br />
             <span className="font-normal text-rose-500">Made for the World.</span>
           </h2>

@@ -68,8 +68,8 @@ export const FinalCTA: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Main 2-Line Headline (Matching Reference Cadence) */}
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-          Engineered in the UK. <br />
-          <span className="font-normal text-rose-500">Built for the World.</span>
+          Made with Expertise. <br />
+          <span className="font-normal text-rose-500">Made for the World.</span>
         </h2>
 
         {/* Small Accent Pill Divider (matching the reference green dash) */}
