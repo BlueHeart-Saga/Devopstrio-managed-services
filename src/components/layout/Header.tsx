@@ -141,10 +141,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
+              <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
                 Devopstrio
               </span>
-              <span className="text-[11px] sm:text-xs font-extrabold text-red-500 tracking-[0.14em] uppercase mt-1 sm:mt-1.5 drop-shadow-[0_0_10px_rgba(239,68,68,0.4)]">
+              <span className="text-[10.5px] sm:text-[11.5px] font-light text-white tracking-[0.18em] uppercase mt-1 sm:mt-1.5">
                 Managed Services
               </span>
             </div>
@@ -387,10 +387,10 @@ export default function Header() {
                 className="w-10 h-10 object-contain"
               />
               <div className="flex flex-col">
-                <span className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">
+                <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-none">
                   Devopstrio
                 </span>
-                <span className="text-[11px] font-extrabold text-red-500 tracking-[0.14em] uppercase mt-1">
+                <span className="text-[10.5px] sm:text-[11px] font-light text-white tracking-[0.18em] uppercase mt-1">
                   Managed Services
                 </span>
               </div>

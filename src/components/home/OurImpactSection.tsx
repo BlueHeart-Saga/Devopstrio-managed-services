@@ -18,9 +18,7 @@ export const OurImpactSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Proven Operational <span className="font-normal text-rose-500">Impact</span>
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 font-light mt-3 tracking-wide italic">
-            &ldquo;Reliability backed by contractual guarantees, not promises.&rdquo;
-          </p>
+          
         </div>
 
         {/* Top Horizontal Border Line on Pure Black Canvas */}
