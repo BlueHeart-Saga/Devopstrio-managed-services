@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "How We Work | 7-Stage Delivery Framework | Devopstrio",
@@ -66,14 +66,14 @@ export default function HowWeWorkPage() {
   ];
 
   return (
-    <div className="bg-black min-h-screen py-16 md:py-24">
+    <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
-            How We Work
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+            How We <span className="font-normal text-rose-500">Work</span>
           </h1>
-          <p className="text-base text-zinc-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal">
             Transitioning your technology operations should be seamless and stress-free. Our proven 7-stage framework ensures zero disruption to your daily business operations.
           </p>
         </div>
@@ -83,35 +83,35 @@ export default function HowWeWorkPage() {
           {steps.map((s) => (
             <div
               key={s.num}
-              className="p-8 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all flex flex-col md:flex-row gap-6"
+              className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all flex flex-col md:flex-row gap-6"
             >
               <div className="shrink-0">
-                <span className="text-4xl font-bold text-brand-red font-mono block">
+                <span className="text-3xl sm:text-4xl font-light text-rose-500 font-mono block">
                   {s.num}
                 </span>
               </div>
 
               <div className="space-y-4 flex-1">
                 <div>
-                  <h2 className="text-xl font-bold text-white">{s.name}</h2>
-                  <p className="text-sm font-semibold text-brand-red/90 mt-0.5">{s.subtitle}</p>
+                  <h2 className="text-xl sm:text-2xl font-light text-white tracking-wide">{s.name}</h2>
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-rose-400 mt-1">{s.subtitle}</p>
                 </div>
 
-                <p className="text-sm text-zinc-300 font-semibold leading-relaxed">
+                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
                   {s.desc}
                 </p>
 
                 <div className="pt-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 block mb-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 block mb-2">
                     Key Deliverables:
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {s.deliverables.map((d, i) => (
                       <span
                         key={i}
-                        className="px-3.5 py-1.5 rounded-lg bg-zinc-800 text-sm font-semibold text-zinc-200 flex items-center gap-2"
+                        className="px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-xs font-normal text-zinc-300 flex items-center gap-2"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-brand-red" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-rose-500" />
                         {d}
                       </span>
                     ))}
@@ -123,18 +123,19 @@ export default function HowWeWorkPage() {
         </div>
 
         {/* Final CTA */}
-        <div className="p-10 rounded-2xl bg-zinc-900/40 text-center space-y-6">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
-            Ready to Start Stage 01: Discovery?
+        <div className="p-10 rounded-2xl bg-zinc-950/70 border border-white/[0.08] text-center space-y-6">
+          <h3 className="text-2xl sm:text-4xl font-light text-white tracking-wide">
+            Ready to Start Stage 01: <span className="font-normal text-rose-500">Discovery?</span>
           </h3>
-          <p className="text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+          <p className="text-base text-zinc-400 max-w-xl mx-auto leading-relaxed font-normal">
             Schedule an introductory discovery call with a senior Devopstrio architect to evaluate your technical requirements and timeline.
           </p>
           <Link
             href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-base font-semibold transition-all"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
           >
-            Book Discovery Session <ArrowRight className="w-4 h-4" />
+            <span>Book Discovery Session</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

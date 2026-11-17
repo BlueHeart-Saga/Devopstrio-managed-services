@@ -3,18 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { 
-  SlidersHorizontal, 
   ArrowRight, 
   ArrowLeft, 
-  CheckCircle2, 
   ShieldCheck, 
   Cloud, 
   Monitor, 
   GitBranch, 
-  Database,
-  Building,
-  RotateCcw,
-  Sparkles
+  RotateCcw, 
+  Sparkles 
 } from "lucide-react";
 
 export default function ServiceFinderPage() {
@@ -29,25 +25,25 @@ export default function ServiceFinderPage() {
       id: "it-outages", 
       title: "IT Downtime & User Helpdesk", 
       desc: "Frequent employee laptop crashes, unmanaged updates, slow ticket responses, and remote workplace issues.",
-      icon: <Monitor className="w-5 h-5 text-brand-red" />
+      icon: <Monitor className="w-5 h-5 text-rose-500" />
     },
     { 
       id: "cloud-cost", 
       title: "Cloud Overspend & Governance", 
       desc: "Runaway monthly AWS/Azure/GCP bills, oversized virtual machines, idle storage, and lack of FinOps governance.",
-      icon: <Cloud className="w-5 h-5 text-brand-red" />
+      icon: <Cloud className="w-5 h-5 text-rose-500" />
     },
     { 
       id: "security", 
       title: "Cybersecurity & Compliance", 
       desc: "Ransomware concerns, lack of 24/7 SOC surveillance, needing UK Cyber Essentials or ISO 27001 accreditation.",
-      icon: <ShieldCheck className="w-5 h-5 text-brand-red" />
+      icon: <ShieldCheck className="w-5 h-5 text-rose-500" />
     },
     { 
       id: "devops", 
       title: "DevOps & Release Velocity", 
       desc: "Manual deployment failures, container orchestration complexity (Kubernetes), and developer bottlenecks.",
-      icon: <GitBranch className="w-5 h-5 text-brand-red" />
+      icon: <GitBranch className="w-5 h-5 text-rose-500" />
     },
   ];
 
@@ -140,14 +136,14 @@ export default function ServiceFinderPage() {
   };
 
   return (
-    <div className="py-16 md:py-24 bg-black min-h-screen">
+    <div className="py-16 md:py-24 bg-black min-h-screen text-white font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center space-y-4 mb-12">
-          <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Managed Services Finder
+          <h1 className="text-3xl sm:text-5xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+            Managed Services <span className="font-normal text-rose-500">Finder</span>
           </h1>
-          <p className="text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
+          <p className="text-base text-zinc-400 max-w-xl mx-auto leading-relaxed font-normal">
             Discover the ideal managed technology operations architecture and service package for your specific business requirements.
           </p>
 
@@ -158,7 +154,7 @@ export default function ServiceFinderPage() {
                 key={s}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   step === s 
-                    ? "w-10 bg-brand-red" 
+                    ? "w-10 bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.5)]" 
                     : step > s 
                     ? "w-6 bg-emerald-500" 
                     : "w-6 bg-zinc-800"
@@ -170,8 +166,8 @@ export default function ServiceFinderPage() {
 
         {/* Step 1: Challenge */}
         {step === 1 && (
-          <div className="p-8 rounded-2xl bg-zinc-900/40 space-y-6 animate-in fade-in">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <div className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6 animate-in fade-in">
+            <h2 className="text-xl sm:text-2xl font-light text-white tracking-wide">
               What is your primary operational challenge?
             </h2>
 
@@ -181,15 +177,15 @@ export default function ServiceFinderPage() {
                   key={c.id}
                   type="button"
                   onClick={() => setChallenge(c.id)}
-                  className={`p-5 rounded-2xl text-left transition-all ${
+                  className={`p-5 rounded-2xl text-left transition-all border ${
                     challenge === c.id
-                      ? "bg-zinc-800 ring-2 ring-brand-red text-white"
-                      : "bg-zinc-900/60 text-zinc-300 hover:bg-zinc-800/80 hover:text-white"
+                      ? "bg-zinc-900 border-rose-500/80 shadow-[0_0_20px_rgba(225,29,72,0.2)] text-white"
+                      : "bg-zinc-900/60 border-white/[0.06] text-zinc-400 hover:bg-zinc-850 hover:text-white"
                   }`}
                 >
                   <div className="mb-3">{c.icon}</div>
-                  <h3 className="text-base font-semibold text-white mb-1">{c.title}</h3>
-                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{c.desc}</p>
+                  <h3 className="text-base font-light text-white tracking-wide mb-1">{c.title}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">{c.desc}</p>
                 </button>
               ))}
             </div>
@@ -199,7 +195,7 @@ export default function ServiceFinderPage() {
                 type="button"
                 disabled={!challenge}
                 onClick={() => setStep(2)}
-                className="px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-red-hover disabled:opacity-40 text-white font-semibold text-sm flex items-center gap-2 transition-all"
+                className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
                 Continue to Company Size <ArrowRight className="w-4 h-4" />
               </button>
@@ -209,8 +205,8 @@ export default function ServiceFinderPage() {
 
         {/* Step 2: Size */}
         {step === 2 && (
-          <div className="p-8 rounded-2xl bg-zinc-900/40 space-y-6 animate-in fade-in">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <div className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6 animate-in fade-in">
+            <h2 className="text-xl sm:text-2xl font-light text-white tracking-wide">
               What is your company or user workforce scale?
             </h2>
 
@@ -220,14 +216,14 @@ export default function ServiceFinderPage() {
                   key={s.id}
                   type="button"
                   onClick={() => setSize(s.id)}
-                  className={`p-5 rounded-2xl text-left transition-all ${
+                  className={`p-5 rounded-2xl text-left transition-all border ${
                     size === s.id
-                      ? "bg-zinc-800 ring-2 ring-brand-red text-white"
-                      : "bg-zinc-900/60 text-zinc-300 hover:bg-zinc-800/80 hover:text-white"
+                      ? "bg-zinc-900 border-rose-500/80 shadow-[0_0_20px_rgba(225,29,72,0.2)] text-white"
+                      : "bg-zinc-900/60 border-white/[0.06] text-zinc-400 hover:bg-zinc-850 hover:text-white"
                   }`}
                 >
-                  <h3 className="text-base font-semibold text-white mb-1">{s.title}</h3>
-                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{s.desc}</p>
+                  <h3 className="text-base font-light text-white tracking-wide mb-1">{s.title}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">{s.desc}</p>
                 </button>
               ))}
             </div>
@@ -236,7 +232,7 @@ export default function ServiceFinderPage() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold flex items-center gap-2"
+                className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium flex items-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" /> Back
               </button>
@@ -244,7 +240,7 @@ export default function ServiceFinderPage() {
                 type="button"
                 disabled={!size}
                 onClick={() => setStep(3)}
-                className="px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-red-hover disabled:opacity-40 text-white font-semibold text-sm flex items-center gap-2 transition-all"
+                className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
                 Continue to Platform Stack <ArrowRight className="w-4 h-4" />
               </button>
@@ -254,8 +250,8 @@ export default function ServiceFinderPage() {
 
         {/* Step 3: Tech */}
         {step === 3 && (
-          <div className="p-8 rounded-2xl bg-zinc-900/40 space-y-6 animate-in fade-in">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <div className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6 animate-in fade-in">
+            <h2 className="text-xl sm:text-2xl font-light text-white tracking-wide">
               What is your primary platform or cloud estate?
             </h2>
 
@@ -265,14 +261,14 @@ export default function ServiceFinderPage() {
                   key={t.id}
                   type="button"
                   onClick={() => setTech(t.id)}
-                  className={`p-5 rounded-2xl text-left transition-all ${
+                  className={`p-5 rounded-2xl text-left transition-all border ${
                     tech === t.id
-                      ? "bg-zinc-800 ring-2 ring-brand-red text-white"
-                      : "bg-zinc-900/60 text-zinc-300 hover:bg-zinc-800/80 hover:text-white"
+                      ? "bg-zinc-900 border-rose-500/80 shadow-[0_0_20px_rgba(225,29,72,0.2)] text-white"
+                      : "bg-zinc-900/60 border-white/[0.06] text-zinc-400 hover:bg-zinc-850 hover:text-white"
                   }`}
                 >
-                  <h3 className="text-base font-semibold text-white mb-1">{t.title}</h3>
-                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{t.desc}</p>
+                  <h3 className="text-base font-light text-white tracking-wide mb-1">{t.title}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">{t.desc}</p>
                 </button>
               ))}
             </div>
@@ -281,7 +277,7 @@ export default function ServiceFinderPage() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold flex items-center gap-2"
+                className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium flex items-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" /> Back
               </button>
@@ -289,7 +285,7 @@ export default function ServiceFinderPage() {
                 type="button"
                 disabled={!tech}
                 onClick={() => setStep(4)}
-                className="px-6 py-3 rounded-xl bg-brand-red hover:bg-brand-red-hover disabled:opacity-40 text-white font-semibold text-sm flex items-center gap-2 transition-all"
+                className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
                 Continue to Engagement Model <ArrowRight className="w-4 h-4" />
               </button>
@@ -299,8 +295,8 @@ export default function ServiceFinderPage() {
 
         {/* Step 4: Engagement Model */}
         {step === 4 && (
-          <div className="p-8 rounded-2xl bg-zinc-900/40 space-y-6 animate-in fade-in">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
+          <div className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6 animate-in fade-in">
+            <h2 className="text-xl sm:text-2xl font-light text-white tracking-wide">
               What support structure do you prefer?
             </h2>
 
@@ -310,14 +306,14 @@ export default function ServiceFinderPage() {
                   key={e.id}
                   type="button"
                   onClick={() => setEngagement(e.id)}
-                  className={`w-full p-5 rounded-2xl text-left transition-all ${
+                  className={`w-full p-5 rounded-2xl text-left transition-all border ${
                     engagement === e.id
-                      ? "bg-zinc-800 ring-2 ring-brand-red text-white"
-                      : "bg-zinc-900/60 text-zinc-300 hover:bg-zinc-800/80 hover:text-white"
+                      ? "bg-zinc-900 border-rose-500/80 shadow-[0_0_20px_rgba(225,29,72,0.2)] text-white"
+                      : "bg-zinc-900/60 border-white/[0.06] text-zinc-400 hover:bg-zinc-850 hover:text-white"
                   }`}
                 >
-                  <h3 className="text-base font-semibold text-white mb-1">{e.title}</h3>
-                  <p className="text-sm text-zinc-300 font-semibold leading-relaxed">{e.desc}</p>
+                  <h3 className="text-base font-light text-white tracking-wide mb-1">{e.title}</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">{e.desc}</p>
                 </button>
               ))}
             </div>
@@ -326,7 +322,7 @@ export default function ServiceFinderPage() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold flex items-center gap-2"
+                className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium flex items-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" /> Back
               </button>
@@ -334,7 +330,7 @@ export default function ServiceFinderPage() {
                 type="button"
                 disabled={!engagement}
                 onClick={() => setStep(5)}
-                className="px-8 py-3 rounded-xl bg-brand-red hover:bg-brand-red-hover disabled:opacity-40 text-white font-semibold text-sm flex items-center gap-2 transition-all"
+                className="px-8 py-3 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
                 View Recommendations <Sparkles className="w-4 h-4" />
               </button>
@@ -344,17 +340,17 @@ export default function ServiceFinderPage() {
 
         {/* Step 5: Results */}
         {step === 5 && (
-          <div className="p-8 rounded-2xl bg-zinc-900/40 space-y-8 animate-in fade-in">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-800/50">
+          <div className="p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-8 animate-in fade-in">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.06]">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                  Your Recommended Managed Services Package
+                <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
+                  Your Recommended <span className="font-normal text-rose-500">Managed Services Package</span>
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={reset}
-                className="text-sm font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                className="text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" /> Start Over
               </button>
@@ -364,41 +360,41 @@ export default function ServiceFinderPage() {
               {results.map((r, i) => (
                 <div
                   key={i}
-                  className="p-6 rounded-2xl bg-zinc-900/60 hover:bg-zinc-900/90 transition-all flex flex-col justify-between"
+                  className="p-6 rounded-2xl bg-zinc-950/80 border border-white/[0.08] hover:border-zinc-700/80 transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-brand-red/15 text-brand-red mb-3 inline-block">
+                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 mb-3 inline-block uppercase tracking-wider">
                       {r.badge}
                     </span>
-                    <h3 className="text-lg font-semibold text-white mb-2">{r.title}</h3>
-                    <p className="text-sm text-zinc-300 font-semibold leading-relaxed mb-6">{r.desc}</p>
+                    <h3 className="text-lg font-light text-white tracking-wide mb-2">{r.title}</h3>
+                    <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-6">{r.desc}</p>
                   </div>
 
                   <Link
                     href={r.href}
-                    className="text-sm font-semibold text-brand-red hover:text-brand-red-hover flex items-center gap-1.5"
+                    className="text-xs sm:text-sm font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors"
                   >
-                    Explore Service Details <ArrowRight className="w-4 h-4" />
+                    Explore Service Details <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ))}
             </div>
 
             {/* SLA & Engagement Summary */}
-            <div className="p-6 rounded-2xl bg-zinc-900/60 space-y-4">
-              <h4 className="text-base font-semibold text-white">Your Service Level Architecture</h4>
+            <div className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.06] space-y-4">
+              <h4 className="text-base font-light text-white tracking-wide">Your Service Level Architecture</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                 <div>
-                  <p className="text-zinc-300">Target Response SLA:</p>
-                  <p className="font-semibold text-brand-red mt-1">P1 &lt; 15 Minutes (24/7)</p>
+                  <p className="text-xs text-zinc-400 font-normal">Target Response SLA:</p>
+                  <p className="text-sm font-light text-rose-500 tracking-wide mt-1">P1 &lt; 15 Minutes (24/7)</p>
                 </div>
                 <div>
-                  <p className="text-zinc-300">Uptime Availability:</p>
-                  <p className="font-semibold text-white mt-1">99.99% Contractual SLA</p>
+                  <p className="text-xs text-zinc-400 font-normal">Uptime Availability:</p>
+                  <p className="text-sm font-light text-white tracking-wide mt-1">99.99% Contractual SLA</p>
                 </div>
                 <div>
-                  <p className="text-zinc-300">Onboarding Window:</p>
-                  <p className="font-semibold text-white mt-1">1 to 2 Weeks Zero-Disruption</p>
+                  <p className="text-xs text-zinc-400 font-normal">Onboarding Window:</p>
+                  <p className="text-sm font-light text-white tracking-wide mt-1">1 to 2 Weeks Zero-Disruption</p>
                 </div>
               </div>
             </div>
@@ -406,14 +402,14 @@ export default function ServiceFinderPage() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
               <Link
                 href="/request-consultation"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm font-semibold text-center transition-all"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold text-center shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
                 Schedule Consultation on This Solution
               </Link>
 
               <Link
                 href="/request-it-assessment"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold text-center transition-all"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white text-xs sm:text-sm font-medium text-center transition-all"
               >
                 Request Free Infrastructure Audit
               </Link>
