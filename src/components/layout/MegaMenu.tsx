@@ -448,19 +448,19 @@ export const industriesColumns: MegaMenuColumn[] = [
     items: [
       {
         name: "Banking & Financial Services",
-        href: "/case-studies",
+        href: "/industries/financial-services",
         description: "FCA compliance, PCI-DSS encryption, immutable logs & SOC surveillance.",
         icon: Landmark,
       },
       {
         name: "Legal & Professional Services",
-        href: "/case-studies",
+        href: "/industries/professional-services",
         description: "Confidential client data protection, document security & 99.99% uptime.",
         icon: Scale,
       },
       {
         name: "Government & Public Sector",
-        href: "/case-studies",
+        href: "/industries/professional-services",
         description: "Public Contracts Scotland compliance, sovereign cloud & Cyber Essentials.",
         icon: Building,
       },
@@ -472,19 +472,19 @@ export const industriesColumns: MegaMenuColumn[] = [
     items: [
       {
         name: "Healthcare & Life Sciences",
-        href: "/case-studies",
+        href: "/industries/healthcare",
         description: "Patient record privacy, NHS DSPT standards and HIPAA compliance.",
         icon: HeartPulse,
       },
       {
         name: "Technology & SaaS Scaleups",
-        href: "/case-studies",
+        href: "/industries/technology-software",
         description: "Cloud-native Kubernetes architecture, GitOps & auto-scaling reliability.",
         icon: Code2,
       },
       {
         name: "Retail & E-Commerce",
-        href: "/case-studies",
+        href: "/industries/retail-ecommerce",
         description: "High-traffic autoscaling for seasonal flash sales & payment gateways.",
         icon: ShoppingBag,
       },
@@ -496,19 +496,19 @@ export const industriesColumns: MegaMenuColumn[] = [
     items: [
       {
         name: "Manufacturing & Logistics",
-        href: "/case-studies",
+        href: "/industries/manufacturing",
         description: "Warehouse network uptime, IoT telemetry & ERP system reliability.",
         icon: Factory,
       },
       {
         name: "Education & Academia",
-        href: "/case-studies",
+        href: "/industries/education",
         description: "Campus networks, device lifecycle management & safe student access.",
         icon: GraduationCap,
       },
       {
         name: "Media, Telecom & Creative",
-        href: "/case-studies",
+        href: "/industries/technology-software",
         description: "High-speed storage pipelines, remote editing rigs & streaming uptime.",
         icon: Radio,
       },
@@ -522,8 +522,8 @@ export const industriesPromo: PromoPanelData = {
   image: "/webp/assets/wavebg/navbar/industriesdrop.webp",
   title: "Enterprise Industry Proof & Case Studies",
   description: "Discover how financial institutions, healthcare providers, and high-growth retail platforms maintain 99.99% uptime and bulletproof security.",
-  ctaText: "Browse Case Studies",
-  ctaHref: "/case-studies",
+  ctaText: "Explore All Industries",
+  ctaHref: "/industries",
   highlights: ["FCA & NHS DSPT compliant", "Zero-downtime migrations", "Real verified client metrics"],
 };
 
