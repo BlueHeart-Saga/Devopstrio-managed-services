@@ -57,7 +57,7 @@ export const SolutionsBySize: React.FC = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-16 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]">
+    <section className="py-12 sm:py-16 bg-black text-white relative overflow-hidden font-sans">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-white/[0.02] rounded-full blur-[160px] pointer-events-none" />
 

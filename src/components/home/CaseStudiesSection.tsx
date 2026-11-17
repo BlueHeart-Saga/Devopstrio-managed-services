@@ -93,7 +93,7 @@ export const CaseStudiesSection: React.FC = () => {
 
   return (
     <section 
-      className="py-14 sm:py-20 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]"
+      className="py-14 sm:py-20 bg-black text-white relative overflow-hidden font-sans"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

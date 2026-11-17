@@ -38,7 +38,7 @@ export const ManagedITSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-16 bg-black text-white border-t border-zinc-900 relative overflow-hidden">
+    <section className="py-12 sm:py-16 bg-black text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Description (5 Cols) */}

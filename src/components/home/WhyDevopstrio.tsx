@@ -43,7 +43,7 @@ export const WhyDevopstrio: React.FC = () => {
   ];
 
   return (
-    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black relative border-t border-white/[0.06]">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">

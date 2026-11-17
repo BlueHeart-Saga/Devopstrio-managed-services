@@ -116,7 +116,7 @@ export const IndustryGrid: React.FC = () => {
   const selectedIndustry = cards.find((c) => c.id === activeTab);
 
   return (
-    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black text-white relative overflow-hidden font-sans">
       {/* Background ambient lighting halo */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[1200px] h-[450px] bg-gradient-to-r from-red-600/[0.04] via-rose-500/[0.06] to-red-600/[0.04] rounded-full blur-[160px] pointer-events-none" />
 
