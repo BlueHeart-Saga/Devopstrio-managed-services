@@ -68,17 +68,13 @@ export const SolutionsBySize: React.FC = () => {
           {/* Row 1, Col 1: Section Heading */}
           <div className="p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-rose-500 block mb-3">
-                Tailored IT Operations
-              </span>
+              
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-[1.2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                 Solutions <br />
                 by <span className="font-normal text-rose-500">Scale</span>
               </h2>
             </div>
-            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed mt-4">
-              Right-sized managed engineering designed for each phase of growth.
-            </p>
+         
           </div>
 
           {/* Scale Cards */}
