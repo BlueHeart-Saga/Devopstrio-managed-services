@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
 import { servicesData } from "@/data/servicesData";
+import { ServiceHeroBackground } from "@/components/services/ServiceHeroBackground";
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -108,8 +109,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* 2. Hero Section */}
       <section className="relative py-16 md:py-24 bg-black overflow-hidden border-b border-white/[0.06]">
-        {/* Subtle red glow */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-rose-600/[0.03] rounded-full blur-[140px] pointer-events-none" />
+        {/* Dynamic Background: LightTunnel for Services Main Pages, Lightfall for Services Sub Pages */}
+        <ServiceHeroBackground slug={service.slug} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl space-y-6">

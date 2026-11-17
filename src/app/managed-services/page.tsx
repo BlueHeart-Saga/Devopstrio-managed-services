@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { servicesData } from "@/data/servicesData";
-import { ArrowRight, SlidersHorizontal, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ManagedServicesHero } from "@/components/services/ManagedServicesHero";
 
 export const metadata: Metadata = {
   title: "Managed Technology Services Catalogue | Devopstrio",
@@ -24,35 +25,11 @@ export default function ManagedServicesHubPage() {
   ];
 
   return (
-    <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Complete Managed <span className="font-normal text-rose-500">Services Portfolio</span>
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal max-w-2xl mx-auto">
-            Comprehensive suite of managed technology operations designed to keep your business secure, resilient, and optimized for scale.
-          </p>
+    <div className="bg-black min-h-screen text-white font-sans">
+      {/* 1. Main Services Page Hero with React Bits <DotField /> */}
+      <ManagedServicesHero />
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/service-finder"
-              className="px-6 py-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium border border-white/10 flex items-center gap-2 transition-all"
-            >
-              <SlidersHorizontal className="w-4 h-4 text-rose-500" />
-              Try Service Finder
-            </Link>
-            <Link
-              href="/request-it-assessment"
-              className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] flex items-center gap-2 transition-all"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              Request Free Assessment
-            </Link>
-          </div>
-        </div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-16">
         {/* Categories Sections */}
         <div className="space-y-16">
           {categories.map((cat) => {
