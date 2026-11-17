@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, DollarSign } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface CloudCard {
   id: string;
@@ -157,34 +157,7 @@ export const CloudManagementSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Highlight Banner: Managed FinOps & Cloud Savings */}
-        <div className="p-8 rounded-3xl bg-zinc-900/40 hover:bg-zinc-900/60 border border-zinc-800/80 transition-all flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-red/15 flex items-center justify-center shrink-0">
-              <DollarSign className="w-6 h-6 text-brand-red" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded font-semibold bg-emerald-500/15 text-emerald-400">
-                  Avg 35% Savings
-                </span>
-              </div>
-              <h4 className="text-xl font-bold text-white">
-                Managed FinOps: Eliminate Cloud Waste & Optimize Monthly Invoices
-              </h4>
-              <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mt-1 font-medium leading-relaxed">
-                Stop overpaying for idle virtual machines, forgotten snapshots, and unreserved compute capacity. Our FinOps practitioners analyze your cloud invoices monthly.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/managed-services/managed-finops"
-            className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-brand-red text-white text-sm sm:text-base font-semibold transition-all whitespace-nowrap shadow-sm border border-zinc-800 hover:border-brand-red"
-          >
-            Learn About Managed FinOps
-          </Link>
-        </div>
+       
       </div>
     </section>
   );
