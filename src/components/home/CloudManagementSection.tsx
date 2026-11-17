@@ -74,7 +74,7 @@ export const CloudManagementSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-24 bg-black text-white relative overflow-hidden font-sans">
+    <section className="py-12 sm:py-16 bg-black text-white relative overflow-hidden font-sans">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[1200px] h-[500px] bg-rose-600/[0.04] rounded-full blur-[160px] pointer-events-none" />
 

@@ -4,7 +4,7 @@ import React from "react";
 
 export const OurImpactSection: React.FC = () => {
   return (
-    <section className="w-full bg-black text-white pt-6 sm:pt-8 pb-16 sm:pb-24 relative overflow-hidden font-sans">
+    <section className="w-full bg-black text-white pt-4 sm:pt-6 pb-10 sm:pb-14 relative overflow-hidden font-sans">
       {/* Top Black Shadow Feel Transitioning In from Hero Section */}
       <div className="absolute inset-x-0 top-0 h-28 sm:h-36 bg-gradient-to-b from-black via-black/95 to-transparent pointer-events-none z-0" />
 

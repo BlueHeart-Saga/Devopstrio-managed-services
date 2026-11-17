@@ -59,7 +59,7 @@ export function BusinessPillars() {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section className="w-full pt-4 sm:pt-6 pb-16 sm:pb-20 bg-black text-white relative overflow-hidden border-b-0">
+    <section className="w-full pt-4 sm:pt-6 pb-10 sm:pb-12 bg-black text-white relative overflow-hidden border-b-0">
       {/* Top Ambient Blend with Previous Section Black Canvas */}
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/90 to-transparent pointer-events-none z-10" />
 

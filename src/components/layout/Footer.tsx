@@ -33,7 +33,7 @@ export function Footer() {
 
   return (
     <footer
-      className="w-full bg-[#030303] text-zinc-400 pb-12 relative font-sans mt-28 sm:mt-36"
+      className="w-full bg-[#030303] text-zinc-400 pb-12 relative font-sans mt-20 sm:mt-24"
       suppressHydrationWarning
     >
       {/* Premium Dual-Line White Top Border */}
