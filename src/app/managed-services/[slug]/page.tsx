@@ -9,9 +9,7 @@ import {
   CheckCircle2, 
   ShieldAlert, 
   ChevronRight, 
-  HelpCircle, 
-  Clock, 
-  Briefcase 
+  HelpCircle 
 } from "lucide-react";
 
 interface ServicePageProps {
@@ -108,52 +106,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </div>
 
       {/* 2. Hero Section */}
-      <section className="relative py-16 md:py-24 bg-black overflow-hidden border-b border-white/[0.06]">
+      <section className="relative min-h-[460px] sm:min-h-[520px] flex items-center justify-center bg-black overflow-hidden border-b border-white/[0.06]">
         {/* Dynamic Background: LightTunnel for Services Main Pages, Lightfall for Services Sub Pages */}
         <ServiceHeroBackground slug={service.slug} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl space-y-6">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 sm:py-28 flex flex-col items-center">
+          <div className="text-center max-w-5xl mx-auto pointer-events-none">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
               {service.heroHeadline}
             </h1>
-
-            <p className="text-base sm:text-lg md:text-xl text-zinc-400 leading-relaxed font-normal">
-              {service.heroSubheadline}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/request-consultation"
-                className="px-7 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all flex items-center gap-2 group"
-              >
-                Schedule Consultation
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                href="/request-it-assessment"
-                className="px-6 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium border border-white/10 transition-all"
-              >
-                Request Free Assessment
-              </Link>
-            </div>
-
-            {/* SLA Badge Strip */}
-            <div className="pt-4 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-zinc-400">
-              <span className="px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-white/[0.08] font-normal flex items-center gap-2">
-                <Clock className="w-4 h-4 text-rose-500" />
-                Guaranteed Response: &lt; 15 min P1
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-white/[0.08] font-normal flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-rose-500" />
-                Uptime Target: 99.99%
-              </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-white/[0.08] font-normal flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-rose-500" />
-                Assigned Technical Account Manager
-              </span>
-            </div>
           </div>
         </div>
       </section>
