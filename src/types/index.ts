@@ -62,6 +62,7 @@ export interface CaseStudy {
   companySize: string;
   challenge: string;
   solution: string;
+  image?: string;
   results: {
     metric: string;
     label: string;
