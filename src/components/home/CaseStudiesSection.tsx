@@ -50,7 +50,6 @@ export const CaseStudiesSection: React.FC = () => {
       if (!card) return;
       const cardWidth = card.offsetWidth + 24;
 
-      // When reaching or near the end, loop back to start
       if (scrollLeft + clientWidth >= scrollWidth - 20) {
         carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
       } else {
@@ -94,7 +93,7 @@ export const CaseStudiesSection: React.FC = () => {
 
   return (
     <section 
-      className="py-12 sm:py-16 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]"
+      className="py-14 sm:py-20 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -103,44 +102,44 @@ export const CaseStudiesSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Top Header Row: Title on Left, Carousel Controls on Right */}
+        {/* Top Header Row matching Image 1: Left Title, Right Navigation Buttons */}
         <div className="flex items-end justify-between mb-10 sm:mb-12">
           <div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+            <h2 className="text-3xl sm:text-5xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
               Our Managed Services <br />
               <span className="font-normal text-rose-500">in Action</span>
             </h2>
           </div>
 
-          {/* Carousel Arrow Controls */}
-          <div className="flex items-center gap-2.5">
+          {/* Navigation Arrow Buttons (Square, matching Image 1) */}
+          <div className="flex items-center gap-2">
             <button
               onClick={() => scroll("left")}
               aria-label="Previous slide"
-              className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border bg-zinc-950/70 hover:bg-zinc-900 border-white/20 text-white shadow-md active:scale-95"
+              className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 border border-zinc-700 bg-transparent text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => scroll("right")}
               aria-label="Next slide"
-              className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 border bg-zinc-900 hover:bg-zinc-800 border-white/20 text-white shadow-md active:scale-95"
+              className="w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700 active:scale-95 shadow-sm"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Carousel Track: Exactly 3 cards visible on desktop, no scrollbar kit */}
+        {/* Carousel Track: 3 cards on desktop with smooth peek, matching Image 1 */}
         <div
           ref={carouselRef}
-          className="flex gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory pb-2"
+          className="flex gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory pb-4"
         >
           {caseStudiesData.map((cs) => (
             <Link
               key={cs.id}
               href="/case-studies"
-              className="w-[85vw] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] shrink-0 snap-start rounded-2xl bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
+              className="w-[85vw] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] shrink-0 snap-start rounded-xl bg-zinc-950/80 hover:bg-zinc-900/70 border border-white/10 hover:border-zinc-700 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
             >
               {/* Card Image Banner */}
               <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-zinc-900">
@@ -153,25 +152,25 @@ export const CaseStudiesSection: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-60" />
               </div>
 
-              {/* Card Body */}
-              <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
+              {/* Card Body matching Image 1 */}
+              <div className="p-6 flex flex-col justify-between flex-1">
                 <div>
                   {/* Category / Sub-tag */}
-                  <span className="text-xs sm:text-[13px] font-medium text-zinc-400 block mb-2.5">
+                  <span className="text-xs font-medium text-zinc-400 block mb-2.5">
                     {cs.clientIndustry}
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-base sm:text-lg font-medium text-white group-hover:text-rose-400 transition-colors line-clamp-2 leading-snug mb-4">
+                  <h3 className="text-base sm:text-lg font-medium text-white group-hover:text-rose-400 transition-colors line-clamp-2 leading-snug mb-5">
                     {cs.title}
                   </h3>
                 </div>
 
-                {/* Bottom Action Link */}
-                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs sm:text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors">
+                {/* Bottom Action Link (Clean "Read Case Study ->" with no heavy divider, like Image 1) */}
+                <div className="pt-2 flex items-center text-xs sm:text-sm font-semibold text-zinc-300 group-hover:text-rose-400 transition-colors">
                   <span className="flex items-center gap-1.5">
                     Read Case Study
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
               </div>
@@ -179,7 +178,7 @@ export const CaseStudiesSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom Pagination Dots */}
+        {/* Bottom Pagination Dots matching Image 1 */}
         <div className="flex items-center justify-center gap-2 mt-8">
           {caseStudiesData.map((_, i) => (
             <button
