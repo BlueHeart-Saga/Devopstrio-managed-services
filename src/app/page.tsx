@@ -17,34 +17,54 @@ export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
       {/* 1. Hero with integrated Managed Services Technology Ecosystem */}
-      <HeroSection />
+      <section id="hero" className="snap-section w-full">
+        <HeroSection />
+      </section>
 
       {/* 2. Our Operational Impact Stats */}
-      <OurImpactSection />
+      <section id="impact" className="snap-section w-full">
+        <OurImpactSection />
+      </section>
 
       {/* 3. Three Business Pillars */}
-      <BusinessPillars />
+      <section id="pillars" className="snap-section w-full">
+        <BusinessPillars />
+      </section>
 
-      {/* 3. Managed IT & Workplace Support */}
-      <ManagedITSection />
+      {/* 4. Managed IT & Workplace Support */}
+      <section id="managed-it" className="snap-section w-full">
+        <ManagedITSection />
+      </section>
 
-      {/* 4. Cloud Operations (Azure, AWS, GCP, FinOps) */}
-      <CloudManagementSection />
+      {/* 5. Cloud Operations (Azure, AWS, GCP, FinOps) */}
+      <section id="cloud-operations" className="snap-section w-full">
+        <CloudManagementSection />
+      </section>
 
-      {/* 5. Solutions by Business Size */}
-      <SolutionsBySize />
+      {/* 6. Solutions by Business Size */}
+      <section id="solutions-by-scale" className="snap-section w-full">
+        <SolutionsBySize />
+      </section>
 
-      {/* 6. Industry Solutions */}
-      <IndustryGrid />
+      {/* 7. Industry Solutions */}
+      <section id="industries" className="snap-section w-full">
+        <IndustryGrid />
+      </section>
 
-      {/* 7. Why Devopstrio */}
-      <WhyDevopstrio />
+      {/* 8. Why Devopstrio */}
+      <section id="why-devopstrio" className="snap-section w-full">
+        <WhyDevopstrio />
+      </section>
 
-      {/* 8. Client Case Studies & Operational Metrics */}
-      <CaseStudiesSection />
+      {/* 9. Client Case Studies & Operational Metrics */}
+      <section id="case-studies" className="snap-section w-full">
+        <CaseStudiesSection />
+      </section>
 
-      {/* 9. Final High-Impact Conversion CTA */}
-      <FinalCTA />
+      {/* 10. Final High-Impact Conversion CTA */}
+      <section id="get-started" className="snap-section w-full">
+        <FinalCTA />
+      </section>
     </div>
   );
 }
