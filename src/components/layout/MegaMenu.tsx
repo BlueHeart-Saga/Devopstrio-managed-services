@@ -752,8 +752,8 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   } else if (type === "industries") {
     columns = industriesColumns;
     promo = industriesPromo;
-    allServicesLink = "/case-studies";
-    allServicesText = "Explore All Case Studies & Results";
+    allServicesLink = "/industries";
+    allServicesText = "Explore All Industry Sectors & Compliance Frameworks";
   } else if (type === "resources") {
     columns = resourcesColumns;
     promo = resourcesPromo;

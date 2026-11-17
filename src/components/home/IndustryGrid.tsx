@@ -306,6 +306,17 @@ export const IndustryGrid: React.FC = () => {
           </div>
         )}
 
+        {/* Bottom Link to Main Industries Page */}
+        <div className="mt-10 sm:mt-12 text-center">
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors group px-5 py-2.5 rounded-full bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08]"
+          >
+            <span>Explore all industry sector frameworks & compliance architectures</span>
+            <ArrowRight className="w-3.5 h-3.5 text-rose-500 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
       </div>
     </section>
   );

@@ -159,7 +159,9 @@ export function Footer() {
           {/* Col 4: Industries (Real Navbar Links) */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Industries
+              <Link href="/industries" className="hover:text-rose-400 transition-colors">
+                Industries
+              </Link>
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
               <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking & Finance</Link></li>
@@ -170,6 +172,12 @@ export function Footer() {
               <li><Link href="/industries/technology-software" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology & SaaS</Link></li>
               <li><Link href="/industries/logistics-transportation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Logistics & Supply Chain</Link></li>
               <li><Link href="/industries/education" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Education & EdTech</Link></li>
+              <li className="pt-1">
+                <Link href="/industries" className="text-rose-400 font-medium hover:text-rose-300 hover:translate-x-1 inline-flex items-center gap-1 transition-all duration-300 text-sm">
+                  <span>View All Industries</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

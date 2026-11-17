@@ -264,6 +264,8 @@ export const industryLinks = [
   { name: "Manufacturing & Logistics", href: "/industries/manufacturing", desc: "Industrial IoT & supply chain network uptime." },
   { name: "Professional Services", href: "/industries/professional-services", desc: "Legal & accounting confidential data protection." },
   { name: "Technology & SaaS", href: "/industries/technology-software", desc: "Scalable cloud-native platforms & DevSecOps." },
+  { name: "Logistics & Supply Chain", href: "/industries/logistics-transportation", desc: "Warehouse networks & real-time dispatch uptime." },
+  { name: "Education & Academia", href: "/industries/education", desc: "Campus networks, student device MDM & safe access." },
 ];
 
 export const solutionsBySizeLinks = [

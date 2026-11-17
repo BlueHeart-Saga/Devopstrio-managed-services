@@ -567,6 +567,16 @@ export default function Header() {
               </button>
               {mobileExpanded === "industries" && (
                 <div className="pt-2 pb-3 space-y-4 pl-2">
+                  <div className="pb-1 border-b border-white/[0.08]">
+                    <Link
+                      href="/industries"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors"
+                    >
+                      <span>Explore All Industries</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                   {industriesColumns.map((col, idx) => (
                     <div key={idx}>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
