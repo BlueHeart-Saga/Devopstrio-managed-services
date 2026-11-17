@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, LayoutGrid } from "lucide-react";
+import { ArrowRight, CheckCircle2, LayoutGrid, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface IndustryCard {
   id: string;
@@ -15,11 +15,11 @@ interface IndustryCard {
   highlights: string[];
   slaTag: string;
   glowColor: string;
-  isWide?: boolean;
 }
 
 export const IndustryGrid: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>("all");
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const categories = [
     { id: "all", label: "All Industries" },
@@ -42,7 +42,6 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["PCI-DSS Level 1", "FCA Regulatory Audits", "Sub-ms Latency", "Immutable Vaults"],
       slaTag: "99.999% Banking SLA",
       glowColor: "from-rose-600/15 via-red-500/5 to-transparent",
-      isWide: true,
     },
     {
       id: "healthcare",
@@ -54,7 +53,6 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["HIPAA & NHS DSPT", "Confidential Compute", "Caldicott Ready", "Air-Gapped Backups"],
       slaTag: "100% Encrypted",
       glowColor: "from-sky-600/15 via-blue-500/5 to-transparent",
-      isWide: false,
     },
     {
       id: "retail",
@@ -66,7 +64,6 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["Sub-second Auto-scale", "Multi-Region DB", "Global Edge CDN", "FinOps Savings"],
       slaTag: "Zero Downtime Peak",
       glowColor: "from-amber-600/15 via-orange-500/5 to-transparent",
-      isWide: false,
     },
     {
       id: "legal",
@@ -78,7 +75,6 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["Cyber Essentials Plus", "Matter Isolation", "Automated DLP", "SRA Compliant"],
       slaTag: "Zero-Trust Access",
       glowColor: "from-indigo-600/15 via-purple-500/5 to-transparent",
-      isWide: false,
     },
     {
       id: "manufacturing",
@@ -90,7 +86,6 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["IEC 62443 Security", "Edge IoT Ingestion", "Air-Gapped Networks", "24/7 OT Monitoring"],
       slaTag: "24/7 Factory Uptime",
       glowColor: "from-rose-600/15 via-red-500/5 to-transparent",
-      isWide: false,
     },
     {
       id: "tech",
@@ -102,9 +97,20 @@ export const IndustryGrid: React.FC = () => {
       highlights: ["Kubernetes Platform", "ArgoCD GitOps", "Multi-Cloud FinOps", "24/7 SRE Coverage"],
       slaTag: "99.999% SLA",
       glowColor: "from-emerald-600/15 via-teal-500/5 to-transparent",
-      isWide: true,
     },
   ];
+
+  const scroll = (direction: "left" | "right") => {
+    if (!carouselRef.current) return;
+    const card = carouselRef.current.firstElementChild as HTMLElement;
+    const scrollAmount = (card?.offsetWidth || 300) + 20;
+
+    if (direction === "right") {
+      carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    } else {
+      carouselRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+    }
+  };
 
   // Selected single industry card when a specific tab is active
   const selectedIndustry = cards.find((c) => c.id === activeTab);
@@ -116,11 +122,33 @@ export const IndustryGrid: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Heading: "Managed Services for Every Industry" */}
-        <div className="max-w-4xl mb-6">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Managed Services <span className="font-normal text-rose-500">for Every Industry</span>
-          </h2>
+        {/* Section Heading & Controls Row */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+              Managed Services <span className="font-normal text-rose-500">for Every Industry</span>
+            </h2>
+          </div>
+
+          {/* Navigation Controls for Single Row View */}
+          {activeTab === "all" && (
+            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 pb-1">
+              <button
+                onClick={() => scroll("left")}
+                aria-label="Previous industries"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md flex items-center justify-center transition-all duration-200 border border-zinc-700 bg-transparent text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => scroll("right")}
+                aria-label="Next industries"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md flex items-center justify-center transition-all duration-200 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700 active:scale-95 shadow-sm cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Tab List: All Industries has icon, all individual industry tabs have no icon */}
@@ -131,7 +159,7 @@ export const IndustryGrid: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveTab(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-300 flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? "bg-rose-600 text-white shadow-[0_0_20px_rgba(225,29,72,0.4)] border border-rose-500/80"
                     : "bg-zinc-950/60 text-zinc-400 hover:text-white hover:bg-zinc-900 border border-white/[0.08] backdrop-blur-md"
@@ -146,7 +174,7 @@ export const IndustryGrid: React.FC = () => {
           })}
         </div>
 
-        {/* Dynamic Display: Single Big Card OR Bento Grid */}
+        {/* Dynamic Display: Single Big Card OR Single Row Carousel of All Industries */}
         {activeTab !== "all" && selectedIndustry ? (
           /* ========================================================= */
           /* SINGLE BIG FEATURED CARD VIEW                             */
@@ -199,7 +227,7 @@ export const IndustryGrid: React.FC = () => {
 
                     <button
                       onClick={() => setActiveTab("all")}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white text-xs sm:text-sm font-medium border border-white/[0.08] transition-all"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white text-xs sm:text-sm font-medium border border-white/[0.08] transition-all cursor-pointer"
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
                       <span>View All Industries</span>
@@ -230,96 +258,51 @@ export const IndustryGrid: React.FC = () => {
           </div>
         ) : (
           /* ========================================================= */
-          /* ALL INDUSTRIES GLASSIC BENTO GRID VIEW                    */
+          /* ALL INDUSTRIES SINGLE ROW VIEW                            */
           /* ========================================================= */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {cards.map((card) => {
-              if (card.isWide) {
-                return (
-                  <Link
-                    key={card.id}
-                    href={card.href}
-                    className="lg:col-span-2 rounded-[28px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden p-6 sm:p-7 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer flex flex-col justify-between"
-                  >
-                    {/* Subtle ambient card glow */}
-                    <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${card.glowColor} rounded-full blur-3xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity`} />
+          <div
+            ref={carouselRef}
+            className="flex gap-5 sm:gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory pb-4 pt-1"
+          >
+            {cards.map((card) => (
+              <Link
+                key={card.id}
+                href={card.href}
+                className="w-[78vw] sm:w-[280px] md:w-[300px] lg:w-[320px] shrink-0 snap-start rounded-[24px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden flex flex-col justify-between p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
+              >
+                {/* Subtle ambient card glow */}
+                <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${card.glowColor} rounded-full blur-2xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity`} />
 
-                    {/* Dedicated 2-Column Split: Text in Col 1, Vertically Rectangle Image in Col 2 */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch relative z-10 h-full">
-                      
-                      {/* Left: Title & Bottom CTA (No red tag, no sub-text) */}
-                      <div className="sm:col-span-7 flex flex-col justify-between h-full py-1">
-                        <div>
-                          <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
-                            {card.title}
-                          </h3>
-                        </div>
+                {/* Top Text Content: Title only (No red tag, no sub text) */}
+                <div className="relative z-10 mb-2">
+                  <h3 className="text-base sm:text-lg font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors line-clamp-2">
+                    {card.title}
+                  </h3>
+                </div>
 
-                        {/* Bottom CTA Action */}
-                        <div className="pt-4 mt-6 border-t border-white/[0.06] flex items-center justify-between">
-                          <span className="text-xs sm:text-sm font-semibold text-rose-500 group-hover:text-rose-400 flex items-center gap-1.5 transition-colors">
-                            <span>{card.btnText}</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
-                          </span>
-                          <span className="text-[10px] text-zinc-400 font-medium px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
-                            {card.slaTag}
-                          </span>
-                        </div>
-                      </div>
+                {/* Middle Image Preview Container (Vertical Rectangle) */}
+                <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden my-3 border border-white/[0.06] opacity-90 group-hover:opacity-100 transition-all duration-500">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-all duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                </div>
 
-                      {/* Right: Vertically Rectangle Image Container (Standing tall in portrait orientation) */}
-                      <div className="sm:col-span-5 relative w-full h-44 sm:h-full min-h-[180px] sm:min-h-[200px] rounded-2xl overflow-hidden shadow-xl border border-white/[0.08] group-hover:border-zinc-700/80 transition-all">
-                        <Image
-                          src={card.image}
-                          alt={card.title}
-                          fill
-                          className="object-cover object-center group-hover:scale-105 transition-all duration-700"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                      </div>
-
-                    </div>
-                  </Link>
-                );
-              }
-
-              return (
-                <Link
-                  key={card.id}
-                  href={card.href}
-                  className="lg:col-span-1 rounded-[28px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden flex flex-col justify-between p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
-                >
-                  {/* Subtle ambient card glow */}
-                  <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${card.glowColor} rounded-full blur-2xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity`} />
-
-                  {/* Top Text Content: Title only (No red tag, no sub text) */}
-                  <div className="relative z-10 mb-3">
-                    <h3 className="text-base sm:text-lg font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
-                      {card.title}
-                    </h3>
-                  </div>
-
-                  {/* Middle Image Preview Container */}
-                  <div className="relative w-full h-32 sm:h-36 rounded-xl overflow-hidden my-2 border border-white/[0.06] opacity-90 group-hover:opacity-100 transition-all duration-500">
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-all duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  </div>
-
-                  {/* Bottom CTA Action */}
-                  <div className="relative z-10 pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                    <span className="text-xs font-semibold text-rose-500 group-hover:text-rose-400 flex items-center gap-1.5 transition-colors">
-                      <span>{card.btnText}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+                {/* Bottom CTA Action */}
+                <div className="relative z-10 pt-3 border-t border-white/[0.06] flex items-center justify-between">
+                  <span className="text-xs font-semibold text-rose-500 group-hover:text-rose-400 flex items-center gap-1.5 transition-colors">
+                    <span>{card.btnText}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+                  </span>
+                  <span className="text-[10px] text-zinc-400 font-medium px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
+                    {card.slaTag}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         )}
 
