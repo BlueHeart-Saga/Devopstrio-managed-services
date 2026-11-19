@@ -36,6 +36,37 @@ jobs:
         run: |
           zip -qq -r deploy.zip . -x "*.git*" "deploy.zip"
 
+      - name: Purge stale Azure Web App build cache
+        env:
+          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+        run: |
+          python3 -c "
+          import xml.etree.ElementTree as ET, urllib.request, base64, json, os
+          xml_str = os.environ.get('PROFILE', '')
+          if not xml_str:
+              print('No profile found')
+              exit(0)
+          root = ET.fromstring(xml_str)
+          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
+          user = prof.attrib['userName']
+          pwd = prof.attrib['userPWD']
+          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
+          base_kudu = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net'
+
+          for cmd in ['rm -rf /home/site/wwwroot/.next', 'rm -rf /home/site/wwwroot/.next_cache']:
+              try:
+                  cmd_req = urllib.request.Request(
+                      f'{base_kudu}/api/command',
+                      data=json.dumps({'command': cmd, 'dir': '/home/site/wwwroot'}).encode('utf-8'),
+                      headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
+                      method='POST'
+                  )
+                  with urllib.request.urlopen(cmd_req, timeout=15) as cr:
+                      print(f'Purge command [{cmd}] result:', cr.read().decode('utf-8'))
+              except Exception as e:
+                  print(f'Purge command [{cmd}] note:', e)
+          "
+
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
@@ -140,7 +171,15 @@ jobs:
               req_site = urllib.request.Request(probe_url)
               with urllib.request.urlopen(req_site, timeout=30) as sr:
                   html = sr.read().decode('utf-8', errors='ignore')
-                  print('Direct site status:', sr.status, 'Length:', len(html), 'Has tech-logos:', 'tech-logos' in html, 'Has animate-marquee:', 'animate-marquee' in html)
+                  print('Direct site status:', sr.status, 'Length:', len(html), 'Has tech-logos:', 'tech-logos' in html)
+
+              # Probe service sub-page to confirm old navbar is gone
+              sub_url = f'https://devopstrio-managed-services-a7gtcxf0ameneneb.southindia-01.azurewebsites.net/managed-services/managed-it-services?warmup={time.time()}'
+              req_sub = urllib.request.Request(sub_url)
+              with urllib.request.urlopen(req_sub, timeout=30) as subr:
+                  sub_html = subr.read().decode('utf-8', errors='ignore')
+                  has_old_nav = 'text-xs text-zinc-400 py-2 px-4' in sub_html
+                  print('Subpage /managed-it-services status:', subr.status, 'Length:', len(sub_html), 'Has old top bar:', has_old_nav)
           except Exception as se:
               print('Direct site probe result:', se)
           "

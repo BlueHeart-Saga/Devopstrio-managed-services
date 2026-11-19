@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function SLAPage() {
   return (
     <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">

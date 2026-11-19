@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function ManagedServicesHubPage() {
   const categories = [
     { id: "it-management", name: "Workplace IT & Support", tagline: "End-to-end device management, 10-minute helpdesk SLAs, and user onboarding." },
