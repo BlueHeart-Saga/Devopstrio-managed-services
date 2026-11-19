@@ -47,9 +47,9 @@ export default function PremiumContactSection() {
   };
 
   return (
-    <div className="w-full relative rounded-3xl bg-[#090a0c] border border-white/[0.08] text-white p-8 sm:p-12 md:p-16 lg:p-20 shadow-2xl overflow-hidden">
+    <div className="w-full relative bg-transparent text-white py-8 sm:py-12 md:py-16 overflow-hidden">
       {/* Subtle ambient lighting */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-rose-500/[0.02] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-rose-500/[0.03] rounded-full blur-3xl pointer-events-none" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* LEFT COLUMN: Editorial Typography & Modernist Geometry */}

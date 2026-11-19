@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
+import { AboutAchievements } from "@/components/about/AboutAchievements";
 import { 
   MapPin, 
   ShieldCheck, 
@@ -433,72 +434,10 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 07: Trust, Compliance & Final Partnership CTA
+          SECTION 07: Trust, Certifications & Final Partnership CTA
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-        {/* Compliance and Partner Badges */}
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto">
-            <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-              Accreditations &amp; <span className="font-normal text-rose-500">Ecosystem Partnerships</span>
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal">
-              Independently verified standards and formal technology ecosystem certifications.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {companyData.certifications.map((cert, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-2 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-rose-500 uppercase tracking-wider">
-                      {cert.badge}
-                    </span>
-                    <ShieldCheck className="w-4 h-4 text-rose-500" />
-                  </div>
-                  <h4 className="text-base font-light text-white tracking-wide">{cert.name}</h4>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal leading-relaxed">
-                    {cert.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Final Conversion CTA Banner */}
-        <div className="p-10 sm:p-14 md:p-16 rounded-3xl bg-gradient-to-b from-zinc-950 via-zinc-900 to-black border border-white/[0.1] text-center space-y-6 relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 max-w-3xl mx-auto space-y-5">
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-tight">
-              Let&apos;s Build a More <span className="font-normal text-rose-500">Resilient Technology Future</span>.
-            </h3>
-            <p className="text-base sm:text-lg text-zinc-300 max-w-xl mx-auto font-normal leading-relaxed">
-              Talk to our technology architects about how Devopstrio can transform your IT operations, multi-cloud platforms, and cybersecurity posture.
-            </p>
-
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/request-consultation"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] flex items-center justify-center gap-2 transition-all group"
-              >
-                Schedule a Consultation
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium border border-white/10 transition-all shadow-md backdrop-blur-sm"
-              >
-                Contact Global Offices
-              </Link>
-            </div>
-          </div>
-        </div>
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <AboutAchievements />
       </section>
 
     </div>
