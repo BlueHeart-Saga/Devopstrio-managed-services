@@ -5,9 +5,6 @@ import Footer from "@/components/layout/Footer";
 import { companyData } from "@/data/companyData";
 import GlobalDotGridBg from "@/components/layout/GlobalDotGridBg";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export const metadata: Metadata = {
   title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
   description:

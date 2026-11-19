@@ -1,214 +1,196 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { companyData } from "@/data/companyData";
+import EditorialContactScreen from "@/components/contact/EditorialContactScreen";
 import { 
   MapPin, 
   Phone, 
   Mail, 
   MessageSquare, 
   ExternalLink, 
-  Send, 
-  CheckCircle2 
+  Clock, 
+  ShieldCheck, 
+  Globe 
 } from "lucide-react";
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    office: "London (Head Office)",
-    message: "",
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
-    <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Contact <span className="font-normal text-rose-500">Devopstrio</span>
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal">
-            Reach our regional operations teams across the United Kingdom, United States, and India.
+    <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white">
+      {/* SECTION 01: EDITORIAL CONTACT SCREEN (Matches requested luxury UI) */}
+      <section className="pt-8 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <EditorialContactScreen />
+      </section>
+
+      {/* SECTION 02: ALL REGIONAL OPERATIONS CENTERS */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
+              <Globe className="w-4 h-4" />
+              <span>Worldwide Presence</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
+              Global Operations <span className="font-normal text-rose-500">Centers</span>
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-400 max-w-md font-normal leading-relaxed">
+            Follow-the-sun managed services engineering and direct on-site support dispatch across the United Kingdom, United States, and India.
           </p>
         </div>
 
-        {/* Global Offices Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {companyData.offices.map((office, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all flex flex-col justify-between"
+              className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 hover:bg-zinc-900/40 transition-all flex flex-col justify-between group"
             >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-lg font-light text-white flex items-center gap-2 tracking-wide">
-                    <MapPin className="w-5 h-5 text-rose-500" />
-                    {office.city}
-                  </h3>
-                  {office.isHeadquarters && (
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
-                      Head Office
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500 group-hover:bg-rose-500 group-hover:text-white transition-colors">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-lg font-light text-white tracking-wide">
+                      {office.city}
+                    </h3>
+                  </div>
+                  {office.isHeadquarters ? (
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                      Headquarters
+                    </span>
+                  ) : (
+                    <span className="text-[11px] font-mono text-zinc-500">
+                      {office.country}
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs font-semibold text-rose-500 uppercase tracking-wider mb-2">{office.role}</p>
-
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed mb-4 whitespace-pre-line">
-                  {office.address}
-                </p>
+                <div>
+                  <p className="text-xs font-semibold text-rose-500 uppercase tracking-wider mb-2">
+                    {office.role}
+                  </p>
+                  <p className="text-sm text-zinc-300 font-normal leading-relaxed whitespace-pre-line">
+                    {office.address}
+                  </p>
+                </div>
 
                 {office.phone && (
-                  <p className="text-sm text-zinc-400 font-normal mb-1 flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-rose-500" />
-                    <span>{office.phone}</span>
+                  <p className="text-xs text-zinc-400 font-mono flex items-center gap-2 pt-2">
+                    <Phone className="w-3.5 h-3.5 text-rose-500" />
+                    <a href={`tel:${office.phone}`} className="hover:text-white transition-colors">
+                      {office.phone}
+                    </a>
                   </p>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-white/[0.06] mt-4">
+              <div className="pt-6 border-t border-white/[0.06] mt-6 flex items-center justify-between">
                 <a
                   href={office.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
                 >
-                  Open in Google Maps <ExternalLink className="w-3.5 h-3.5 text-rose-500" />
+                  View on Google Maps <ExternalLink className="w-3.5 h-3.5 text-rose-500" />
                 </a>
               </div>
             </div>
           ))}
         </div>
+      </section>
 
-        {/* Quick Contact & Direct Inquiry */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Direct channels (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-              Immediate Assistance <span className="font-normal text-rose-500">Channels</span>
-            </h2>
-
-            <div className="space-y-4">
-              <div className="p-5 rounded-2xl bg-zinc-950/70 border border-white/[0.08] flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 shrink-0">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-base font-light text-white tracking-wide mb-0.5">Telephone</h4>
-                  <p className="text-xs text-zinc-400 mb-1 font-normal">Direct inquiries & support line</p>
-                  <a href={`tel:${companyData.phone}`} className="text-rose-500 font-semibold text-sm hover:underline">
-                    {companyData.phoneDisplay}
-                  </a>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-zinc-950/70 border border-white/[0.08] flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 shrink-0">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-base font-light text-white tracking-wide mb-0.5">Email</h4>
-                  <p className="text-xs text-zinc-400 mb-1 font-normal">Managed services & partnerships</p>
-                  <a href={`mailto:${companyData.email}`} className="text-rose-500 font-semibold text-sm hover:underline">
-                    {companyData.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-zinc-950/70 border border-white/[0.08] flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-base font-light text-white tracking-wide mb-0.5">WhatsApp Business</h4>
-                  <p className="text-xs text-zinc-400 mb-1 font-normal">Rapid message dispatch</p>
-                  <a href={companyData.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-semibold text-sm hover:underline">
-                    {companyData.whatsapp}
-                  </a>
-                </div>
-              </div>
+      {/* SECTION 03: IMMEDIATE ASSISTANCE & SLA COMMITMENTS */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] space-y-12 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Channel 1: Telephone */}
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
+              <Phone className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-light text-white tracking-wide">
+              Direct Telephone
+            </h3>
+            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+              Immediate connection to our senior operations dispatch desk and escalation engineers.
+            </p>
+            <div className="pt-2">
+              <a
+                href={`tel:${companyData.phone}`}
+                className="text-lg font-mono font-medium text-rose-400 hover:text-rose-300 hover:underline"
+              >
+                {companyData.phoneDisplay}
+              </a>
             </div>
           </div>
 
-          {/* Quick Contact Form (7 cols) */}
-          <div className="lg:col-span-7 p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08]">
-            {submitted ? (
-              <div className="text-center py-10 space-y-4">
-                <CheckCircle2 className="w-12 h-12 text-rose-500 mx-auto" />
-                <h3 className="text-xl font-light text-white tracking-wide">Message Dispatched</h3>
-                <p className="text-sm text-zinc-400 max-w-sm mx-auto font-normal">
-                  Thank you, <strong className="text-white font-medium">{formData.name}</strong>. An engineer will follow up shortly.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="text-xl font-light text-white tracking-wide pb-3 border-b border-white/[0.06]">
-                  Send a Direct Message
-                </h3>
+          {/* Channel 2: Email */}
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
+              <Mail className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-light text-white tracking-wide">
+              Managed Operations Email
+            </h3>
+            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+              For contract onboarding, SLA inquiries, architecture audits, and enterprise proposals.
+            </p>
+            <div className="pt-2">
+              <a
+                href={`mailto:${companyData.email}`}
+                className="text-lg font-mono font-medium text-rose-400 hover:text-rose-300 hover:underline"
+              >
+                {companyData.email}
+              </a>
+            </div>
+          </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-medium text-zinc-400 block mb-1.5">Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Your Name"
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/[0.08] text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs font-medium text-zinc-400 block mb-1.5">Email Address</label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="name@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/[0.08] text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-xs font-medium text-zinc-400 block mb-1.5">Message</label>
-                  <textarea
-                    name="message"
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="How can Devopstrio assist your technology operations?"
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/[0.08] text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 px-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all flex items-center justify-center gap-2 active:scale-98"
-                >
-                  <Send className="w-4 h-4" /> Send Message
-                </button>
-              </form>
-            )}
+          {/* Channel 3: WhatsApp Dispatch */}
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+              <MessageSquare className="w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-light text-white tracking-wide">
+              WhatsApp Business Dispatch
+            </h3>
+            <p className="text-sm text-zinc-400 font-normal leading-relaxed">
+              Rapid direct messaging for active clients, emergency notifications, and on-call routing.
+            </p>
+            <div className="pt-2">
+              <a
+                href={companyData.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg font-mono font-medium text-emerald-400 hover:text-emerald-300 hover:underline"
+              >
+                {companyData.whatsapp}
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+
+        {/* SLA Guarantee Strip */}
+        <div className="p-8 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 flex items-center justify-center text-rose-500 shrink-0">
+              <Clock className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-base font-medium text-white tracking-wide">
+                Contractual 15-Minute Critical Incident Response
+              </h4>
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Every enterprise contract backed by strict financial-grade SLAs and ISO 27001 aligned processes.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
+              <ShieldCheck className="w-4 h-4 text-rose-500" /> Verified Uptime: 99.99%
+            </span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

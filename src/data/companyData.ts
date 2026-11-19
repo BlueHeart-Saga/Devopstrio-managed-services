@@ -101,6 +101,14 @@ export const companyData = {
       phone: "+91 44 4000 0192",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Primus+Building+Guindy+Industrial+Estate+Chennai+600032",
     },
+    {
+      city: "Thoothukudi",
+      role: "Innovation & Engineering Hub",
+      address: "Harbor View Tech Park, Express Highway, Thoothukudi, Tamil Nadu 628001",
+      country: "India",
+      phone: "+91 461 400 0192",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Thoothukudi+Tamil+Nadu",
+    },
   ] as GlobalOffice[],
   certifications: [
     {
