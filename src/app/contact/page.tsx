@@ -2,7 +2,7 @@
 
 import React from "react";
 import { companyData } from "@/data/companyData";
-import EditorialContactScreen from "@/components/contact/EditorialContactScreen";
+import PremiumContactSection from "@/components/contact/PremiumContactSection";
 import { 
   MapPin, 
   Phone, 
@@ -17,9 +17,9 @@ import {
 export default function ContactPage() {
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white">
-      {/* SECTION 01: EDITORIAL CONTACT SCREEN (Matches requested luxury UI) */}
+      {/* SECTION 01: PREMIUM ARCHITECTURAL CONTACT SECTION (LET'S GET IN TOUCH) */}
       <section className="pt-8 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <EditorialContactScreen />
+        <PremiumContactSection />
       </section>
 
       {/* SECTION 02: ALL REGIONAL OPERATIONS CENTERS */}
