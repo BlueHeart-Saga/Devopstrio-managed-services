@@ -49,14 +49,14 @@ export function AboutAchievements() {
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <Award className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
+            <Award className="w-5 h-5" />
             <span>Verified Credentials</span>
           </div>
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
             Our <span className="font-normal text-rose-500">Certifications</span>
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal">
+          <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
             Continuous engineering credentials across major cloud, DevOps, and enterprise software ecosystems.
           </p>
         </div>
@@ -90,14 +90,14 @@ export function AboutAchievements() {
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
+            <ShieldCheck className="w-5 h-5" />
             <span>Governance &amp; Trust</span>
           </div>
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
             Compliance <span className="font-normal text-rose-500">Frameworks</span>
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal">
+          <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
             Strict adherence to international data privacy, information security, and regulatory mandates.
           </p>
         </div>
@@ -131,7 +131,7 @@ export function AboutAchievements() {
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-rose-500 font-semibold block">
+          <span className="text-sm sm:text-base font-mono uppercase tracking-widest text-rose-500 font-semibold block">
             Awards &amp; Recognition
           </span>
           <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide">
@@ -155,13 +155,13 @@ export function AboutAchievements() {
                 />
               </div>
               <div className="p-7 space-y-3">
-                <span className="text-[11px] font-mono tracking-widest uppercase text-rose-400 font-semibold block">
+                <span className="text-xs sm:text-sm font-mono tracking-widest uppercase text-rose-400 font-semibold block">
                   {item.tag}
                 </span>
-                <h4 className="text-lg font-light text-white tracking-wide group-hover:text-rose-300 transition-colors">
+                <h4 className="text-xl sm:text-2xl font-light text-white tracking-wide group-hover:text-rose-300 transition-colors">
                   {item.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -174,11 +174,11 @@ export function AboutAchievements() {
           4th Segment: Verified Standards & Cloud Partnerships
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-8 pt-6 border-t border-white/[0.06]">
-        <div className="text-center max-w-2xl mx-auto">
-          <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide">
             Accreditations &amp; <span className="font-normal text-rose-500">Cloud Partnerships</span>
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal">
+          <p className="text-sm sm:text-base text-zinc-300 mt-2 font-normal leading-relaxed">
             Formally certified competencies and international information security standards.
           </p>
         </div>
@@ -187,17 +187,17 @@ export function AboutAchievements() {
           {companyData.certifications.map((cert, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all flex flex-col justify-between"
+              className="p-7 rounded-2xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-rose-500 uppercase tracking-wider">
+                  <span className="text-sm font-semibold text-rose-500 uppercase tracking-wider">
                     {cert.badge}
                   </span>
-                  <ShieldCheck className="w-4 h-4 text-rose-500" />
+                  <ShieldCheck className="w-5 h-5 text-rose-500" />
                 </div>
-                <h4 className="text-base font-light text-white tracking-wide">{cert.name}</h4>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal leading-relaxed">
+                <h4 className="text-lg sm:text-xl font-normal text-white tracking-wide">{cert.name}</h4>
+                <p className="text-sm sm:text-base text-zinc-300 mt-2 font-normal leading-relaxed">
                   {cert.description}
                 </p>
               </div>
@@ -216,21 +216,21 @@ export function AboutAchievements() {
           <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-tight">
             Let&apos;s Build a More <span className="font-normal text-rose-500">Resilient Technology Future</span>.
           </h3>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-xl mx-auto font-normal leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-zinc-200 max-w-xl mx-auto font-normal leading-relaxed">
             Talk to our senior technology architects about how Devopstrio can transform your IT operations, multi-cloud platforms, and cybersecurity posture.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/request-consultation"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] flex items-center justify-center gap-2 transition-all group"
+              className="w-full sm:w-auto px-9 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm sm:text-base font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] flex items-center justify-center gap-2 transition-all group"
             >
               Schedule a Consultation
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/contact"
-              className="w-full sm:w-auto px-7 py-4 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium border border-white/10 transition-all shadow-md backdrop-blur-sm"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white text-sm sm:text-base font-medium border border-white/10 transition-all shadow-md backdrop-blur-sm"
             >
               Contact Global Offices
             </Link>

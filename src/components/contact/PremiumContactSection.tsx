@@ -80,8 +80,8 @@ export default function PremiumContactSection() {
             </div>
           </div>
 
-          <p className="mt-8 text-xs sm:text-sm font-mono uppercase tracking-widest text-zinc-500 max-w-sm">
-            Continuous Senior-Level Technology Stewardship &bull; 24/7/365 Global SLA
+          <p className="mt-8 text-sm sm:text-base text-zinc-300 max-w-md font-normal leading-relaxed">
+            Continuous Senior-Level Technology Stewardship &bull; Contractual 24/7/365 Global SLAs
           </p>
         </div>
 
@@ -91,11 +91,11 @@ export default function PremiumContactSection() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Field 1: FULL NAME */}
               <div className="space-y-1 border-b border-white/20 focus-within:border-white transition-colors pb-2">
-                <div className="flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-400">
+                <div className="flex items-center justify-between text-xs sm:text-sm font-mono tracking-wider uppercase text-zinc-300 font-medium">
                   <label htmlFor="name" className="cursor-pointer">
                     FULL NAME
                   </label>
-                  <span className="text-zinc-500">*</span>
+                  <span className="text-rose-500 font-bold">*</span>
                 </div>
                 <input
                   id="name"
@@ -105,7 +105,7 @@ export default function PremiumContactSection() {
                   onChange={handleChange}
                   placeholder=""
                   autoComplete="name"
-                  className="w-full bg-transparent text-white text-base sm:text-lg focus:outline-none font-light tracking-wide pt-1"
+                  className="w-full bg-transparent text-white text-lg sm:text-xl focus:outline-none font-light tracking-wide pt-1"
                 />
               </div>
 
@@ -113,11 +113,11 @@ export default function PremiumContactSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {/* EMAIL */}
                 <div className="space-y-1 border-b border-white/20 focus-within:border-white transition-colors pb-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-400">
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-mono tracking-wider uppercase text-zinc-300 font-medium">
                     <label htmlFor="email" className="cursor-pointer">
                       EMAIL
                     </label>
-                    <span className="text-zinc-500">*</span>
+                    <span className="text-rose-500 font-bold">*</span>
                   </div>
                   <input
                     id="email"
@@ -127,17 +127,17 @@ export default function PremiumContactSection() {
                     onChange={handleChange}
                     placeholder=""
                     autoComplete="email"
-                    className="w-full bg-transparent text-white text-base sm:text-lg focus:outline-none font-light tracking-wide pt-1"
+                    className="w-full bg-transparent text-white text-lg sm:text-xl focus:outline-none font-light tracking-wide pt-1"
                   />
                 </div>
 
                 {/* PHONE */}
                 <div className="space-y-1 border-b border-white/20 focus-within:border-white transition-colors pb-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-400">
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-mono tracking-wider uppercase text-zinc-300 font-medium">
                     <label htmlFor="phone" className="cursor-pointer">
                       PHONE
                     </label>
-                    <span className="text-zinc-500">*</span>
+                    <span className="text-zinc-500 font-normal">(Optional)</span>
                   </div>
                   <input
                     id="phone"
@@ -147,18 +147,18 @@ export default function PremiumContactSection() {
                     onChange={handleChange}
                     placeholder=""
                     autoComplete="tel"
-                    className="w-full bg-transparent text-white text-base sm:text-lg focus:outline-none font-light tracking-wide pt-1"
+                    className="w-full bg-transparent text-white text-lg sm:text-xl focus:outline-none font-light tracking-wide pt-1"
                   />
                 </div>
               </div>
 
               {/* Field 3: MESSAGE */}
               <div className="space-y-1 border-b border-white/20 focus-within:border-white transition-colors pb-2">
-                <div className="flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-zinc-400">
+                <div className="flex items-center justify-between text-xs sm:text-sm font-mono tracking-wider uppercase text-zinc-300 font-medium">
                   <label htmlFor="message" className="cursor-pointer">
                     MESSAGE
                   </label>
-                  <span className="text-zinc-500">*</span>
+                  <span className="text-rose-500 font-bold">*</span>
                 </div>
                 <textarea
                   id="message"
@@ -167,13 +167,13 @@ export default function PremiumContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder=""
-                  className="w-full bg-transparent text-white text-base sm:text-lg focus:outline-none font-light tracking-wide pt-1 resize-none"
+                  className="w-full bg-transparent text-white text-lg sm:text-xl focus:outline-none font-light tracking-wide pt-1 resize-none"
                 />
               </div>
 
               {/* Error message if any */}
               {errorMsg && (
-                <p className="text-xs font-mono text-rose-400 tracking-wide">
+                <p className="text-sm font-mono text-rose-400 tracking-wide">
                   {errorMsg}
                 </p>
               )}
@@ -185,7 +185,7 @@ export default function PremiumContactSection() {
                   aria-label="Send message"
                   className="group flex items-center gap-3 text-white focus:outline-none cursor-pointer"
                 >
-                  <span className="text-xs font-mono tracking-widest uppercase text-zinc-400 group-hover:text-white transition-colors">
+                  <span className="text-sm sm:text-base font-mono tracking-wider uppercase text-zinc-300 group-hover:text-white transition-colors font-medium">
                     Submit
                   </span>
                   <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:border-rose-500 group-hover:bg-rose-500 transition-all shadow-md">
@@ -199,10 +199,10 @@ export default function PremiumContactSection() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-8 h-8 text-rose-500 shrink-0" />
                 <div>
-                  <h4 className="text-lg font-light text-white tracking-wide">
+                  <h4 className="text-xl font-light text-white tracking-wide">
                     Inquiry Dispatched
                   </h4>
-                  <p className="text-xs sm:text-sm text-zinc-400 font-normal">
+                  <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed mt-1">
                     Thank you, <strong className="text-white font-medium">{formData.name}</strong>. Our senior engineers will follow up within 15 minutes.
                   </p>
                 </div>
@@ -210,7 +210,7 @@ export default function PremiumContactSection() {
               <div className="pt-2 flex justify-end">
                 <button
                   onClick={resetForm}
-                  className="text-xs font-mono text-rose-400 hover:text-rose-300 underline cursor-pointer"
+                  className="text-sm font-mono text-rose-400 hover:text-rose-300 underline cursor-pointer"
                 >
                   Send another inquiry &rarr;
                 </button>
@@ -222,15 +222,15 @@ export default function PremiumContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-white/[0.08]">
             {/* Location 1: London HQ */}
             <div className="space-y-2">
-              <h4 className="text-[11px] font-mono tracking-widest uppercase text-white font-semibold">
-                LONDON
+              <h4 className="text-sm sm:text-base font-mono tracking-wider uppercase text-white font-semibold">
+                LONDON (HEADQUARTERS)
               </h4>
-              <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider leading-relaxed space-y-0.5">
+              <div className="text-xs sm:text-sm font-mono text-zinc-300 uppercase tracking-wider leading-relaxed space-y-0.5">
                 <p>128 CITY ROAD | EC1V 2NX</p>
                 <p>UNITED KINGDOM</p>
                 <a
                   href={`tel:${companyData.phone}`}
-                  className="text-zinc-400 hover:text-rose-400 transition-colors block pt-1"
+                  className="text-zinc-200 hover:text-rose-400 transition-colors block pt-1 font-semibold"
                 >
                   {companyData.phoneDisplay}
                 </a>
@@ -239,15 +239,15 @@ export default function PremiumContactSection() {
 
             {/* Location 2: Americas & Global Operations */}
             <div className="space-y-2">
-              <h4 className="text-[11px] font-mono tracking-widest uppercase text-white font-semibold">
+              <h4 className="text-sm sm:text-base font-mono tracking-wider uppercase text-white font-semibold">
                 AMERICAS &amp; INDIA
               </h4>
-              <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider leading-relaxed space-y-0.5">
+              <div className="text-xs sm:text-sm font-mono text-zinc-300 uppercase tracking-wider leading-relaxed space-y-0.5">
                 <p>522 AVENTURA DR | TN 37122</p>
                 <p>EMBASSY GOLF LINKS | BLR 560071</p>
                 <a
                   href={`mailto:${companyData.email}`}
-                  className="text-zinc-400 hover:text-rose-400 transition-colors block pt-1"
+                  className="text-zinc-200 hover:text-rose-400 transition-colors block pt-1 font-semibold"
                 >
                   {companyData.email}
                 </a>
