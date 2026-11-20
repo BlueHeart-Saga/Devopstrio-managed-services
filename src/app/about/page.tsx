@@ -281,7 +281,7 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* 1 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-computer-support-100.png"
@@ -298,7 +298,7 @@ export default function AboutPage() {
           </div>
 
           {/* 2 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-json-100.png"
@@ -315,7 +315,7 @@ export default function AboutPage() {
           </div>
 
           {/* 3 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-calendar-50.png"
@@ -332,7 +332,7 @@ export default function AboutPage() {
           </div>
 
           {/* 4 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-sleep-mode-100.png"
@@ -349,7 +349,7 @@ export default function AboutPage() {
           </div>
 
           {/* 5 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-automation-100.png"
@@ -366,7 +366,7 @@ export default function AboutPage() {
           </div>
 
           {/* 6 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
             <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
               <Image
                 src="/assets/icon/icons8-nas-100.png"

@@ -37,6 +37,15 @@ const PRIMARY_HUBS: Record<string, HubDetail> = {
     phone: "+1 615 555 0198",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=522+Aventura+Dr,+Mt+Juliet,+Tennessee+37122+United+States",
   },
+  germany: {
+    id: "germany",
+    country: "Germany",
+    city: "Frankfurt",
+    role: "Central European Operations & Enterprise Delivery",
+    address: "Mainzer Landstraße 180, Frankfurt am Main, 60327 Germany",
+    phone: "+49 69 5050 0192",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Frankfurt+am+Main+Germany",
+  },
   india: {
     id: "india",
     country: "India",
@@ -52,20 +61,20 @@ export const GlobalPresenceMap: React.FC = () => {
   const [activeHub, setActiveHub] = useState<HubDetail | null>(null);
 
   return (
-    <div className="relative rounded-3xl bg-zinc-950/80 border border-white/[0.08] overflow-hidden p-4 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-xl">
+    <div className="relative w-full overflow-hidden py-2 sm:py-6 bg-black">
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* World Map Container (Preserves 735:433 aspect ratio) */}
-      <div className="relative w-full max-w-[1000px] mx-auto aspect-[735/433]">
+      {/* World Map Container (Large expanded size, Preserves 735:433 aspect ratio) */}
+      <div className="relative w-full max-w-[1240px] mx-auto aspect-[735/433]">
         {/* Dotted Red Map Image */}
         <Image
           src="/assets/world-map-red-dots.jpg"
           alt="Devopstrio Global Operations Footprint"
           fill
           priority
-          sizes="(max-width: 1024px) 100vw, 1000px"
-          className="object-contain select-none pointer-events-none filter drop-shadow-[0_0_20px_rgba(225,29,72,0.2)]"
+          sizes="(max-width: 1280px) 100vw, 1240px"
+          className="object-contain select-none pointer-events-none filter drop-shadow-[0_0_25px_rgba(225,29,72,0.25)]"
         />
 
         {/* SVG Interactive Overlay Layer for Precision Connector Lines and Pins */}
@@ -109,18 +118,28 @@ export const GlobalPresenceMap: React.FC = () => {
             className="opacity-90"
           />
 
-          {/* ─── 2. UNITED KINGDOM (London Global HQ) ─── */}
-          {/* Connector Line: from dot (385, 99) -> vertical straight up to (385, 58) */}
+          {/* ─── 2. GERMANY (Central Europe Delivery, matching reference image) ─── */}
+          {/* Connector Line: from dot (408, 115) -> straight up to (408, 70) */}
           <path
-            d="M 385 99 L 385 64"
+            d="M 408 115 L 408 72"
             fill="none"
             stroke="url(#cyanLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 3. INDIA (Chennai & Bengaluru Operations) ─── */}
-          {/* Connector Line: from dot (532, 222) -> right to (568, 222) -> down to (580, 234) */}
+          {/* ─── 3. UNITED KINGDOM (London Global HQ) ─── */}
+          {/* Connector Line: from dot (382, 102) -> angled up-left to (355, 82) -> (335, 82) */}
+          <path
+            d="M 382 102 L 362 84 L 340 84"
+            fill="none"
+            stroke="url(#cyanLine)"
+            strokeWidth="1.5"
+            className="opacity-90"
+          />
+
+          {/* ─── 4. INDIA (Chennai & Bengaluru Operations) ─── */}
+          {/* Connector Line: from dot (532, 222) -> right to (565, 222) -> down to (578, 234) -> (600, 234) */}
           <path
             d="M 532 222 L 565 222 L 578 234 L 600 234"
             fill="none"
@@ -159,12 +178,12 @@ export const GlobalPresenceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. UNITED KINGDOM (London Global HQ) */}
-        {/* Dot at (385/735 = 52.38%, 99/433 = 22.86%) */}
+        {/* 2. GERMANY (Central Europe Delivery - matches reference image) */}
+        {/* Dot at (408/735 = 55.51%, 115/433 = 26.56%) */}
         <div
-          style={{ left: "52.38%", top: "22.86%" }}
+          style={{ left: "55.51%", top: "26.56%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
-          onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
+          onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
         >
           <span className="relative flex h-4 w-4 sm:h-5 sm:w-5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -174,20 +193,47 @@ export const GlobalPresenceMap: React.FC = () => {
           </span>
         </div>
 
-        {/* United Kingdom Floating Pill Badge */}
+        {/* Germany Floating Pill Badge */}
         <div
-          style={{ left: "52.38%", top: "14.5%" }}
-          onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
+          style={{ left: "55.51%", top: "14.8%" }}
+          onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
           <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span>United Kingdom</span>
-            <span className="hidden sm:inline text-[9px] text-cyan-300/80 font-normal ml-0.5">HQ</span>
+            <span>Germany</span>
           </div>
         </div>
 
-        {/* 3. INDIA (Chennai & Bengaluru) */}
+        {/* 3. UNITED KINGDOM (London Global HQ) */}
+        {/* Dot at (382/735 = 51.97%, 102/433 = 23.55%) */}
+        <div
+          style={{ left: "51.97%", top: "23.55%" }}
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
+          onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
+        >
+          <span className="relative flex h-3.5 w-3.5 sm:h-4 sm:w-4">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-cyan-500/30 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            </span>
+          </span>
+        </div>
+
+        {/* United Kingdom Floating Pill Badge */}
+        <div
+          style={{ left: "43.5%", top: "18.5%" }}
+          onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
+        >
+          <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[9px] sm:text-[11px] font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+            <span>UK</span>
+            <span className="text-[8px] sm:text-[9px] text-cyan-300/80 font-normal">HQ</span>
+          </div>
+        </div>
+
+        {/* 4. INDIA (Chennai & Bengaluru Operations) */}
         {/* Dot at (532/735 = 72.38%, 222/433 = 51.27%) */}
         <div
           style={{ left: "72.38%", top: "51.27%" }}
@@ -216,19 +262,6 @@ export const GlobalPresenceMap: React.FC = () => {
         </div>
 
         {/* ─── SECONDARY PRESENCE PINS (Global Coverage nodes matching reference) ─── */}
-
-        {/* Germany / Central Europe: (405, 115) -> (55.1%, 26.56%) */}
-        <div
-          style={{ left: "55.1%", top: "26.56%" }}
-          title="Central European Delivery"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
-            </span>
-          </span>
-        </div>
 
         {/* UAE / Middle East: (465, 175) -> (63.27%, 40.42%) */}
         <div
@@ -296,19 +329,19 @@ export const GlobalPresenceMap: React.FC = () => {
         </div>
 
         {/* ─── FLOATING METRIC (Left side, matching reference image) ─── */}
-        <div className="absolute left-2 sm:left-6 bottom-2 sm:bottom-6 z-20 pointer-events-none select-none">
-          <p className="text-2xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight drop-shadow-md">
-            24/7<span className="text-rose-500 font-normal">/365</span>
+        <div className="absolute left-3 sm:left-6 md:left-8 bottom-3 sm:bottom-6 md:bottom-8 z-20 pointer-events-none select-none">
+          <p className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight drop-shadow-md">
+            60<span className="text-cyan-400 font-normal">+</span>
           </p>
-          <p className="text-[11px] sm:text-xs md:text-sm text-zinc-400 font-normal mt-0.5 max-w-[140px] sm:max-w-[200px] leading-tight">
-            Follow-the-Sun Operations &amp; SRE Coverage
+          <p className="text-xs sm:text-sm md:text-base text-zinc-300 font-normal mt-0.5 sm:mt-1 leading-tight">
+            Global Business Partners
           </p>
         </div>
 
         {/* ─── LEGEND (Bottom Right, matching reference image) ─── */}
-        <div className="absolute right-2 sm:right-6 bottom-2 sm:bottom-6 z-20 pointer-events-none select-none flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/75 border border-white/[0.1] backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full border border-cyan-400 bg-cyan-400/30 animate-pulse shadow-[0_0_8px_#38bdf8]" />
-          <span className="text-[10px] sm:text-xs text-zinc-300 font-medium">Global presence</span>
+        <div className="absolute right-3 sm:right-6 md:right-8 bottom-3 sm:bottom-6 md:bottom-8 z-20 pointer-events-none select-none flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/80 border border-white/[0.08] backdrop-blur-md">
+          <span className="w-2.5 h-2.5 rounded-full border border-cyan-400 bg-cyan-400/30 animate-pulse shadow-[0_0_8px_#38bdf8]" />
+          <span className="text-[10px] sm:text-xs text-zinc-300 font-medium tracking-wide">Global presence</span>
         </div>
       </div>
 

@@ -112,16 +112,19 @@ export const SpecializedPortfolio: React.FC = () => {
       </div>
 
       {/* 3. Wide Premium Container (Floating Red Card + 3D Visual) */}
-      <div className="relative rounded-3xl bg-zinc-950/80 border border-white/[0.08] overflow-hidden p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-xl">
+      <div className="relative rounded-3xl bg-zinc-950/80 border border-white/[0.08] p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-xl mb-16 sm:mb-24 lg:mb-52">
         {/* Subtle background ambient radial glow */}
         <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Floating Vibrant Red Card */}
-          <div className="lg:col-span-5 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[380px] lg:min-h-[440px]">
+          {/* Spacer for desktop so right column stays aligned */}
+          <div className="hidden lg:block lg:col-span-5 pointer-events-none" />
+
+          {/* Floating Vibrant Red Card (Half inside, half outside bottom on desktop) */}
+          <div className="lg:absolute lg:left-8 xl:left-12 lg:bottom-0 lg:translate-y-1/2 lg:w-[420px] xl:w-[470px] z-20 w-full">
             <div
               key={`card-${current.id}`}
-              className="rounded-2xl bg-gradient-to-br from-[#c81e3a] via-[#e11d48] to-[#9f1239] text-white p-7 sm:p-9 shadow-[0_20px_50px_rgba(225,29,72,0.4)] flex flex-col justify-between space-y-6 animate-in fade-in zoom-in-95 duration-300 min-h-[300px] sm:min-h-[340px]"
+              className="rounded-3xl bg-gradient-to-br from-[#c81e3a] via-[#e11d48] to-[#9f1239] text-white p-7 sm:p-9 shadow-[0_30px_70px_rgba(225,29,72,0.45),0_15px_30px_rgba(0,0,0,0.8)] flex flex-col justify-between space-y-6 animate-in fade-in zoom-in-95 duration-300 min-h-[300px] sm:min-h-[340px] transition-all"
             >
               <div className="space-y-4">
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-white leading-snug">
