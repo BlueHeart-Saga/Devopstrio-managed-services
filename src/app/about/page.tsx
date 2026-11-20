@@ -55,7 +55,7 @@ export default function AboutPage() {
               99.99%
             </p>
             <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
-              Contractual platform uptime SLA backed by automated self-healing SRE pods.
+              Uptime SLA backed by self-healing systems
             </p>
           </div>
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
               &lt; 15 min
             </p>
             <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
-              P1 critical incident triage SLA delivered by senior engineers, not junior bots.
+              Rapid incident triage by senior engineers
             </p>
           </div>
 
@@ -75,28 +75,28 @@ export default function AboutPage() {
               40%+
             </p>
             <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
-              OPEX and multi-cloud bill reduction delivered without compromising quality or speed.
+              OPEX and multi-cloud cost reduction
             </p>
           </div>
 
           {/* Stat 4: Featured Red Gradient Card */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-rose-600 via-red-600 to-rose-950 text-white shadow-[0_20px_50px_rgba(225,29,72,0.35)] flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+          <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-rose-600 via-red-600 to-rose-950 text-white shadow-[0_20px_50px_rgba(225,29,72,0.35)] flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
             <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight relative z-10">
+            <p className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight relative z-10">
               24/7/365
             </p>
             <p className="text-sm sm:text-base text-white/95 font-medium mt-4 leading-relaxed relative z-10">
-              Specialized senior engineers operating follow-the-sun across UK, USA &amp; India.
+              Global follow-the-sun operations worldwide
             </p>
           </div>
         </div>
 
-        {/* Bottom: Feel-Good Heading & Vision Statement */}
-        <div className="space-y-4 pt-2 sm:pt-4">
+        {/* Bottom: Feel-Good Heading & Vision Statement (Centered) */}
+        <div className="text-center max-w-4xl mx-auto space-y-4 pt-4 sm:pt-6">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight leading-tight">
             Shaping the future of managed cloud and enterprise IT
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-zinc-300 font-light leading-relaxed max-w-4xl">
+          <p className="text-base sm:text-lg lg:text-xl text-zinc-300 font-light leading-relaxed mx-auto">
             Become more agile and innovative with Devopstrio as your dedicated technology operations partner. Our goal — keep your organization one jump ahead in the market.
           </p>
         </div>
