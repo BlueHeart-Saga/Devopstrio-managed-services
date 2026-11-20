@@ -459,10 +459,391 @@ export const servicesData: ServiceItem[] = [
     badge: "24/7 Rapid Helpdesk",
     iconName: "Headphones",
     shortDescription:
-      "Rapid-response multi-tier IT support, helpdesk ticketing, remote desktop troubleshooting, and scheduled onsite dispatch.",
+      "Rapid-response multi-tier IT support, helpdesk ticketing, remote desktop troubleshooting, and scheduled onsite dispatch backed by guaranteed SLAs.",
+    slaTier: "IT Support SLA - P1 < 15 min",
+
+    // SEO and Hero
+    seoTitle: "IT Support Services & 24/7 Rapid Helpdesk | Devopstrio",
+    seoDescription:
+      "Responsive multi-tier IT support services, Tier 1–3 helpdesk, rapid remote troubleshooting, and scheduled onsite dispatch backed by guaranteed SLA response times.",
     heroHeadline: "Responsive IT Support Services Backed by Strict SLAs",
     heroSubheadline:
       "Fast, dependable technical assistance for your workforce. Solve computer glitches, software errors, and network issues with dedicated certified technicians.",
+    heroCtas: {
+      primary: { label: "Get IT Support", href: "/request-consultation" },
+      secondary: { label: "Explore SLA Guarantees", href: "/service-level-agreements" },
+    },
+    claims: [
+      {
+        value: "< 15 min",
+        label: "P1 Incident Triage SLA",
+        classification: "contractual",
+        disclaimer: "Contractual commitment under signed Enterprise SLA agreement.",
+        approved: true,
+      },
+      {
+        value: "85%+",
+        label: "First-Contact Resolution",
+        classification: "operational",
+        disclaimer: "Measured across verified remote desktop troubleshooting tickets.",
+        approved: true,
+      },
+      {
+        value: "24/7/365",
+        label: "Follow-The-Sun Coverage",
+        classification: "operational",
+        disclaimer: "Live shift rotation across London, US, and India support hubs.",
+        approved: true,
+      },
+      {
+        value: "100%",
+        label: "Audit Trail Transparency",
+        classification: "operational",
+        disclaimer: "Full ticket logging, SLA metrics, and screen recording compliance.",
+        approved: true,
+      },
+    ],
+
+    // Overview
+    overviewParagraphs: [
+      "When technology stumbles, employee productivity grinds to a halt. Traditional corporate support models rely on rigid, unresponsive ticket queues where simple permission requests take days and critical workstation glitches stall revenue-generating work.",
+      "Devopstrio delivers rapid-response, multi-tiered IT support designed to eliminate workplace friction. With guaranteed sub-15-minute response times for critical incidents, direct integration into Slack and Microsoft Teams, and certified senior engineers available 24/7/365, we resolve issues at the root rather than patching over symptoms.",
+    ],
+    challenges: [
+      "Frustrated staff waiting hours or days for internal tickets to be addressed by overworked internal staff.",
+      "Lost productivity and missed client deadlines due to recurring application crashes and VPN failures.",
+      "Complete lack of after-hours and weekend emergency support for distributed international teams.",
+      "Unclear ticket ownership and zero visibility into incident escalation paths or SLA compliance.",
+    ],
+    solutionHeading: "Rapid-Response Multi-Tier IT Support",
+    solutionDescription:
+      "Devopstrio provides instant access to certified technical engineers through phone, email, live chat, and internal messaging channels. With structured Tier 1 to Tier 3 escalation trees, we resolve 85%+ of tickets on first contact.",
+    differentiatorBullets: [
+      "Direct Slack & Microsoft Teams support channels with no bureaucratic web portal friction",
+      "Certified senior escalation engineers on call 24/7/365 across London, USA, and India",
+      "Guaranteed contractual financial-backed SLAs with under 15-minute P1 incident triage",
+      "End-to-end transparent ticket telemetry and quarterly service desk CSAT audits",
+    ],
+
+    // Capabilities (6 Technical Workstreams)
+    capabilities: [
+      {
+        number: "01",
+        title: "Tier 1 to Tier 3 Multi-Tier Helpdesk",
+        description:
+          "Comprehensive end-user technical assistance covering operating system glitches, software suite troubleshooting, VPN configurations, and peripheral diagnostics.",
+        deliverables: [
+          "Direct Slack, Teams, phone, and email ingestion",
+          "Structured P1 to P4 priority classification",
+          "Dedicated senior escalation engineers (no junior triagers)",
+        ],
+        iconType: "helpdesk",
+      },
+      {
+        number: "02",
+        title: "Rapid Encrypted Remote Screen Troubleshooting",
+        description:
+          "Zero-latency encrypted remote-control sessions to diagnose and resolve endpoint issues on the spot without requiring onsite physical intervention.",
+        deliverables: [
+          "End-to-end TLS 1.3 encrypted remote desktop sessions",
+          "Privilege elevation and registry/kernel troubleshooting",
+          "Client-consented session logging and audit recording",
+        ],
+        iconType: "endpoint",
+      },
+      {
+        number: "03",
+        title: "Scheduled & Emergency Onsite Field Dispatch",
+        description:
+          "Rapid onsite engineer deployment across Greater London and regional business hubs for physical hardware replacements, network cabling, and server rack fixes.",
+        deliverables: [
+          "Guaranteed 4-hour onsite dispatch for critical outages",
+          "Scheduled recurring desk-side engineer visits",
+          "Hardware swap-outs and peripheral cable remediation",
+        ],
+        iconType: "lifecycle",
+      },
+      {
+        number: "04",
+        title: "SLA Incident Management & Priority Escalation",
+        description:
+          "Rigorous ITIL-aligned incident management workflows that route mission-critical issues directly to subject matter experts with financial penalty guarantees.",
+        deliverables: [
+          "Contractual under-15-minute response on P1 incidents",
+          "Automated supervisor escalation when SLAs approach thresholds",
+          "Post-incident Root Cause Analysis (RCA) reporting",
+        ],
+        iconType: "patching",
+      },
+      {
+        number: "05",
+        title: "VIP Executive & C-Suite White-Glove Care",
+        description:
+          "Dedicated priority routing, private communication channels, and expedited resolution for executive leadership, boardrooms, and high-stakes meetings.",
+        deliverables: [
+          "Bypass standard queues directly to principal engineers",
+          "Boardroom AV and video conference pre-flight checks",
+          "Home-office executive network security & performance tuning",
+        ],
+        iconType: "security",
+      },
+      {
+        number: "06",
+        title: "Service Desk Telemetry & CSAT Reporting",
+        description:
+          "Live executive reporting dashboards displaying ticket velocity, first-touch resolution rates, mean time to repair (MTTR), and satisfaction feedback.",
+        deliverables: [
+          "Real-time ticket volume and SLA telemetry dashboard",
+          "Quarterly CSAT reviews and trend analyses",
+          "Identification of recurring technical debt and training gaps",
+        ],
+        iconType: "identity",
+      },
+    ],
+
+    // Inclusions
+    inclusions: [
+      {
+        title: "Helpdesk & Remote Engineering",
+        description: "Direct, multi-channel technical assistance for your global workforce.",
+        items: [
+          "24/7/365 follow-the-sun engineer coverage across UK, USA, and India",
+          "Direct Slack and Microsoft Teams helpdesk channels",
+          "Contractual under-15-minute P1 critical triage SLA",
+          "Encrypted remote screen sharing with full session audit logging",
+          "Unlimited remote support tickets with zero per-ticket billing surprises",
+        ],
+      },
+      {
+        title: "Field Engineering & Onsite Dispatch",
+        description: "Hands-on physical IT remediation for office and network environments.",
+        items: [
+          "Scheduled onsite desk-side visits across Greater London",
+          "Emergency 4-hour onsite dispatch for catastrophic outages",
+          "Meeting room AV, Polycom, and Microsoft Teams Rooms maintenance",
+          "Network cabinet cleanup, patch panel tracing, and switch replacements",
+          "Hardware hot-swap management from local emergency inventory pools",
+        ],
+      },
+      {
+        title: "Incident Governance & Service Reporting",
+        description: "ITIL-standard operational rigor and transparent accountability.",
+        items: [
+          "Dedicated Service Delivery Manager (SDM) point of contact",
+          "Automated monthly SLA compliance and MTTR reporting",
+          "Post-incident Root Cause Analysis (RCA) documentation",
+          "Employee onboarding & offboarding ticket automation",
+          "Ongoing user satisfaction (CSAT) scoring and feedback tracking",
+        ],
+      },
+    ],
+
+    // Lifecycle
+    lifecycleSteps: [
+      {
+        step: "01",
+        title: "Multi-Channel Ingestion",
+        description:
+          "Users submit requests seamlessly via Slack, Teams, email, phone, or desktop system tray widget without portal logins.",
+        outcome: "Instant Ticket Creation & Acknowledgment",
+      },
+      {
+        step: "02",
+        title: "Priority Classification",
+        description:
+          "Automated AI routing and engineer triage categorizes tickets into P1 (Critical Outage) through P4 (General Request).",
+        outcome: "SLA Clock Engagement & Skill Matching",
+      },
+      {
+        step: "03",
+        title: "Rapid Diagnostics & Triage",
+        description:
+          "First-contact certified engineer initiates remote diagnostics or telephone consultation within guaranteed response targets.",
+        outcome: "85%+ First-Contact Issue Resolution",
+      },
+      {
+        step: "04",
+        title: "Senior Escalation & Dispatch",
+        description:
+          "Complex network, directory, or physical hardware issues escalate immediately to Tier 3 architects or onsite field dispatch.",
+        outcome: "Senior Technical Remediation Path",
+      },
+      {
+        step: "05",
+        title: "User Verification & Close",
+        description:
+          "Tickets are verified directly with the employee before closure to guarantee the problem is completely solved.",
+        outcome: "Verified End-User Satisfaction",
+      },
+      {
+        step: "06",
+        title: "Root Cause RCA & Auditing",
+        description:
+          "Underlying software or infrastructure bugs are logged for permanent remediation to prevent recurrence across the company.",
+        outcome: "Continuous Reduction in Ticket Volume",
+      },
+    ],
+
+    // Technology
+    techGroups: [
+      {
+        groupName: "Service Desk & ITSM",
+        technologies: ["Zendesk Enterprise", "Jira Service Management", "ServiceNow", "Freshservice"],
+      },
+      {
+        groupName: "Remote Access & Diagnostics",
+        technologies: ["TeamViewer Tensor", "NinjaRemote", "Splashtop Enterprise", "AnyDesk"],
+      },
+      {
+        groupName: "Workplace Ecosystems",
+        technologies: ["Microsoft 365", "Google Workspace", "Microsoft Teams", "Slack Enterprise"],
+      },
+      {
+        groupName: "Diagnostic Telemetry",
+        technologies: ["NinjaOne RMM", "Sysinternals Suite", "PowerShell Automation", "Wireshark"],
+      },
+    ],
+
+    // Benefits
+    benefits: [
+      {
+        metric: "< 15 min",
+        label: "P1 Incident Triage",
+        description:
+          "Contractual financial SLA commitment connecting users to senior engineers during critical outages.",
+        classification: "contractual",
+      },
+      {
+        metric: "85%+",
+        label: "First-Contact Resolution",
+        description:
+          "Most software errors and workplace requests resolved on first touch without frustrating handoffs.",
+        classification: "operational",
+      },
+      {
+        metric: "24/7/365",
+        label: "Global Engineering Desk",
+        description:
+          "Round-the-clock support shifts spanning London, US, and India with zero holiday or weekend gaps.",
+        classification: "operational",
+      },
+      {
+        metric: "99.4%",
+        label: "Client CSAT Rating",
+        description:
+          "High user satisfaction reported consistently across thousands of annual corporate support tickets.",
+        classification: "operational",
+      },
+    ],
+
+    // Industries
+    industries: [
+      {
+        name: "Financial Services & FinTech",
+        slug: "financial-services",
+        description:
+          "Fast-paced trading and fintech environments where seconds of workstation lag impact financial transactions.",
+        complianceTags: ["FCA Aligned", "Fast Triage", "Audit Logged"],
+        iconType: "finance",
+      },
+      {
+        name: "Healthcare & Life Sciences",
+        slug: "healthcare",
+        description:
+          "Uninterrupted clinical workstation and telehealth availability with strict adherence to patient privacy standards.",
+        complianceTags: ["24/7 Desk", "NHS / HIPAA Aligned", "Zero-Downtime"],
+        iconType: "healthcare",
+      },
+      {
+        name: "Legal & Professional Services",
+        slug: "professional-services",
+        description:
+          "Mission-critical support for fee-earners, partner document preparation, and courtroom AV connections.",
+        complianceTags: ["Confidentiality", "Executive VIP", "Rapid Dispatch"],
+        iconType: "legal",
+      },
+      {
+        name: "High-Growth Tech & SaaS",
+        slug: "technology-software",
+        description:
+          "Developer-friendly support integrated into Slack for international engineering teams across multiple time zones.",
+        complianceTags: ["Slack Native", "Developer Tooling", "Follow-The-Sun"],
+        iconType: "tech",
+      },
+    ],
+
+    // Case study (P0 Content Governance compliant: representative operational blueprint)
+    caseStudy: {
+      type: "representative",
+      industry: "Professional Services & Corporate Law",
+      clientProfile: "Representative Operational Blueprint (180 Fee-Earners across London & Manchester)",
+      challenge:
+        "The firm was plagued by a sluggish outsourced helpdesk with 4-hour initial response times, causing partners and associates to miss court filing deadlines and lose billable hours due to VPN and document formatting crashes.",
+      solution:
+        "Devopstrio deployed our direct Microsoft Teams support desk, established a contractual 15-minute P1 critical triage SLA, and assigned dedicated senior engineers to handle all legal software suites and mobile email syncing.",
+      outcomes: [
+        {
+          stat: "< 12 Min",
+          label: "Average critical incident resolution response time achieved across all UK offices",
+        },
+        {
+          stat: "88%",
+          label: "First-contact ticket resolution rate achieved on software and printer issues",
+        },
+        {
+          stat: "99.6%",
+          label: "Positive user satisfaction rating scored across quarterly partner surveys",
+        },
+      ],
+      authorizationVerified: false,
+    },
+
+    // FAQs
+    faqs: [
+      {
+        question: "How do our employees submit IT support tickets?",
+        answer:
+          "Employees can reach support through multiple friction-free channels: calling our direct telephone desk, messaging our bot in Slack or Microsoft Teams, emailing the helpdesk, or clicking the desktop system tray icon to launch an instant chat.",
+      },
+      {
+        question: "What is your contractual response time for critical issues?",
+        answer:
+          "Our enterprise agreement guarantees initial triage by a certified engineer in under 15 minutes for Priority 1 (business-halting) issues, backed by financial service credits. Routine requests are triaged under transparent SLA targets.",
+      },
+      {
+        question: "Can you provide onsite engineer support if remote fix fails?",
+        answer:
+          "Yes. We provide scheduled and emergency onsite dispatch across Greater London and regional hubs. When hardware replacement, network cabling, or physical diagnostics are required, our field engineers deploy directly to your facility.",
+      },
+      {
+        question: "Do you offer genuine 24/7 coverage for overseas staff?",
+        answer:
+          "Yes. Devopstrio operates true 24/7/365 follow-the-sun operations centers with certified staff in London, the United States, and India. Your international employees receive native support regardless of time zone.",
+      },
+      {
+        question: "Will our staff speak with junior triagers who just log tickets?",
+        answer:
+          "No. We eliminate junior tier-1 call loggers. When your staff contact Devopstrio, they are connected directly to qualified technical engineers who have the permissions and tools to troubleshoot and resolve issues immediately.",
+      },
+      {
+        question: "How do you handle executive or VIP support requests?",
+        answer:
+          "We offer dedicated executive white-glove routing. C-suite leaders and designated executive assistants bypass general ticket queues and connect directly to senior principal engineers via private channels.",
+      },
+    ],
+
+    // Conversion
+    finalCta: {
+      heading: "Ready to Eliminate IT Friction with Responsive IT Support?",
+      description:
+        "Schedule an obligation-free 30-minute discovery call with our London-based engineering leadership or test our response SLAs today.",
+      primaryLabel: "Get IT Support",
+      primaryHref: "/request-consultation",
+      secondaryLabel: "Explore SLA Guarantees",
+      secondaryHref: "/service-level-agreements",
+    },
+
+    // Base catalogue fields
     businessChallenges: [
       "Frustrated staff waiting hours or days for internal tickets to be addressed.",
       "Lost productivity and missed deadlines due to recurring software errors.",
@@ -477,16 +858,12 @@ export const servicesData: ServiceItem[] = [
       { title: "Scheduled & Emergency Onsite Dispatch", description: "Field engineers available across Greater London and regional hubs for hands-on repairs." },
       { title: "VIP Executive Support", description: "Dedicated priority routing and white-glove assistance for C-suite leaders and urgent business operations." },
     ],
-    keyCapabilities: ["Under 2-Minute Phone Pickup", "85%+ First-Contact Resolution", "24/7/365 On-Call Coverage", "Encrypted Remote Access"],
+    keyCapabilities: ["Under 15-Minute P1 SLA Triage", "85%+ First-Contact Resolution", "24/7/365 On-Call Coverage", "Encrypted Remote Access"],
     technologies: ["TeamViewer Tensor", "NinjaOne", "Zendesk", "Microsoft 365", "Apple Business Manager"],
     businessBenefits: [
-      { metric: "< 2m", label: "Phone Response", description: "Direct connection to a human technician without endless automated menus." },
+      { metric: "< 15 min", label: "P1 Incident Triage", description: "Contractual commitment under signed Enterprise SLA agreement." },
       { metric: "85%+", label: "First Contact Fix", description: "Most common desktop and software issues resolved immediately." },
       { metric: "99.4%", label: "User CSAT Score", description: "Exceptional user satisfaction reported across thousands of tickets." },
-    ],
-    slaTier: "IT Support SLA - P1 < 15m",
-    faqs: [
-      { question: "How do employees submit support requests?", answer: "Users can call our dedicated support phone line, send an email to our helpdesk, or click our desktop tray icon to open a secure chat session." },
     ],
   },
   {
@@ -498,9 +875,390 @@ export const servicesData: ServiceItem[] = [
     iconName: "Users",
     shortDescription:
       "Complete outsourced technology department including helpdesk, infrastructure administration, cybersecurity, and vCIO leadership.",
+    slaTier: "Full Outsourced SLA - P1 < 15 min",
+
+    // SEO and Hero
+    seoTitle: "Outsourced IT Support & Virtual CIO Services | Devopstrio",
+    seoDescription:
+      "Full-scale outsourced IT department for growing companies: strategic vCIO leadership, predictable flat monthly retainers, 24/7 infrastructure care, and vendor governance.",
     heroHeadline: "Complete Outsourced IT Department for Ambitious Companies",
     heroSubheadline:
       "Gain the capabilities of an enterprise IT director, security officer, and technical team for a fraction of the cost of in-house hiring.",
+    heroCtas: {
+      primary: { label: "Outsource Your IT", href: "/request-it-assessment" },
+      secondary: { label: "Schedule 30-Min vCIO Discovery", href: "/request-consultation" },
+    },
+    claims: [
+      {
+        value: "Flat-Fee",
+        label: "Predictable Monthly Retainer",
+        classification: "contractual",
+        disclaimer: "All-inclusive management covering helpdesk, infrastructure, and vCIO.",
+        approved: true,
+      },
+      {
+        value: "Zero",
+        label: "Staff Turnover Exposure",
+        classification: "operational",
+        disclaimer: "Multi-engineer pod coverage ensures zero vacation or sickness gaps.",
+        approved: true,
+      },
+      {
+        value: "Quarterly",
+        label: "vCIO Technology Roadmaps",
+        classification: "operational",
+        disclaimer: "Regular strategic reviews, IT budgeting, and architecture alignment.",
+        approved: true,
+      },
+      {
+        value: "100%",
+        label: "Client Root Sovereignty",
+        classification: "operational",
+        disclaimer: "Client retains direct ownership of all software licenses and cloud accounts.",
+        approved: true,
+      },
+    ],
+
+    // Overview
+    overviewParagraphs: [
+      "Hiring an internal IT department is costly and risky. Employing a qualified IT Director, a Systems Administrator, and a Security Analyst quickly exceeds £250,000 in annual payroll alone—yet leaves you vulnerable whenever a key engineer is on leave, falls ill, or resigns.",
+      "Devopstrio delivers an all-inclusive outsourced IT department. You receive senior strategic direction from an assigned Virtual CIO (vCIO), ongoing multi-tier workplace support, cloud infrastructure administration, and 24/7 cybersecurity monitoring under a single, transparent, and predictable monthly agreement.",
+    ],
+    challenges: [
+      "Prohibitive costs of hiring full-time IT managers, network engineers, and security analysts in competitive job markets.",
+      "Critical operational exposure and key-person dependency whenever a sole internal IT technician takes leave or resigns.",
+      "Lack of executive strategic technology planning, leading to reactive patchwork fixes, security vulnerabilities, and technical debt.",
+      "Runaway SaaS license sprawl and uncoordinated technology spending across fragmented departments.",
+    ],
+    solutionHeading: "Your Complete External Technology Department",
+    solutionDescription:
+      "Devopstrio acts as your full outsourced technology wing. You receive a dedicated Virtual CIO (vCIO) for strategy and budgeting, an assigned technical account manager, and access to our entire global pool of certified specialists.",
+    differentiatorBullets: [
+      "Dedicated Virtual CIO (vCIO) leadership without executive full-time payroll overhead",
+      "Predictable, transparent flat monthly retainers covering unlimited support and maintenance",
+      "Elimination of single-point-of-failure and employee turnover vulnerabilities",
+      "Comprehensive technology lifecycle stewardship spanning cloud, security, and hardware",
+    ],
+
+    // Capabilities (6 Technical Workstreams)
+    capabilities: [
+      {
+        number: "01",
+        title: "Dedicated Virtual CIO (vCIO) Leadership",
+        description:
+          "Executive technology advisory, annual IT budgeting, digital transformation roadmaps, and alignment of IT investments with company growth milestones.",
+        deliverables: [
+          "Quarterly Business Reviews (QBRs) and executive roadmaps",
+          "3-year capital expenditure (CapEx) and OpEx budget forecasting",
+          "Board-level technology presentation and governance reporting",
+        ],
+        iconType: "identity",
+      },
+      {
+        number: "02",
+        title: "End-to-End Workplace User & Helpdesk Care",
+        description:
+          "Unlimited 24/7 support for all your staff, handling laptop issues, email permissions, cloud access, and application errors without per-ticket fees.",
+        deliverables: [
+          "Direct Slack, Teams, and phone engineer access",
+          "Comprehensive employee onboarding and offboarding workflows",
+          "Mobile Device Management (Intune/Jamf) policy administration",
+        ],
+        iconType: "helpdesk",
+      },
+      {
+        number: "03",
+        title: "Proactive Cloud & Infrastructure Stewardship",
+        description:
+          "Continuous health monitoring, capacity planning, automated patching, and management of Microsoft 365, Azure, AWS, and on-premises server infrastructure.",
+        deliverables: [
+          "24/7 follow-the-sun monitoring and automated alerting",
+          "Silent out-of-hours OS and application patch deployments",
+          "High-availability architecture and failover governance",
+        ],
+        iconType: "endpoint",
+      },
+      {
+        number: "04",
+        title: "Software License & SaaS Cost Governance",
+        description:
+          "Continuous discovery and auditing of software subscriptions to eliminate unused licenses, consolidate shadow IT, and optimize vendor contracts.",
+        deliverables: [
+          "Quarterly SaaS license utilization audits",
+          "Consolidation of overlapping tools and productivity suites",
+          "Negotiation support on enterprise software renewals",
+        ],
+        iconType: "patching",
+      },
+      {
+        number: "05",
+        title: "Hardware Procurement & Logistics Management",
+        description:
+          "End-to-end device procurement, asset tagging, secure courier delivery, and certified end-of-life disposal for laptops, workstations, and network gear.",
+        deliverables: [
+          "Pre-configured zero-touch laptop shipments to employees",
+          "Asset inventory tracking and warranty lifecycle management",
+          "Certified WEEE data destruction and disposal documentation",
+        ],
+        iconType: "lifecycle",
+      },
+      {
+        number: "06",
+        title: "Cybersecurity & Compliance Standardization",
+        description:
+          "Implementation and ongoing enforcement of enterprise security baselines, multi-factor authentication, endpoint protection, and audit readiness.",
+        deliverables: [
+          "Zero-Trust identity and Conditional Access enforcement",
+          "Cyber Essentials and Cyber Essentials Plus alignment",
+          "Automated vulnerability scanning and security health reporting",
+        ],
+        iconType: "security",
+      },
+    ],
+
+    // Inclusions
+    inclusions: [
+      {
+        title: "Executive Leadership & vCIO Advisory",
+        description: "Strategic technology stewardship and long-term planning.",
+        items: [
+          "Dedicated senior Virtual CIO assigned to your leadership team",
+          "Quarterly Business Reviews (QBRs) and technology roadmap alignment",
+          "Annual IT operational budget and hardware replacement planning",
+          "Software vendor governance, negotiations, and contract reviews",
+          "Regulatory compliance alignment (Cyber Essentials, ISO 27001 practices)",
+        ],
+      },
+      {
+        title: "Complete Workplace & User Management",
+        description: "Day-to-day operations supporting your entire team.",
+        items: [
+          "Unlimited 24/7/365 multi-tier helpdesk assistance for all staff",
+          "Zero-touch employee onboarding and automated account deprovisioning",
+          "Unified Endpoint Management across Windows, macOS, iOS, and Android",
+          "Microsoft 365 and Google Workspace administration and security",
+          "Scheduled onsite desk-side visits and emergency engineer dispatch",
+        ],
+      },
+      {
+        title: "Infrastructure, Cloud & Security Governance",
+        description: "Robust foundation keeping your systems secure and online.",
+        items: [
+          "Proactive multi-cloud (Azure/AWS) and server infrastructure management",
+          "Silent out-of-hours operating system and application security patching",
+          "Automated cloud backup verification and annual disaster recovery tests",
+          "Endpoint Detection and Response (EDR) managed threat containment",
+          "100% Client Sovereignty: You retain direct root ownership of all accounts",
+        ],
+      },
+    ],
+
+    // Lifecycle
+    lifecycleSteps: [
+      {
+        step: "01",
+        title: "Comprehensive IT Discovery & Audit",
+        description:
+          "Complete discovery audit of all hardware assets, cloud subscriptions, network topology, security posture, and software licensing.",
+        outcome: "Baseline Architecture & Vulnerability Audit Report",
+      },
+      {
+        step: "02",
+        title: "Strategic vCIO Roadmapping",
+        description:
+          "Collaboration with your executive team to identify operational bottlenecks, eliminate redundant tools, and formulate an annual IT budget.",
+        outcome: "Approved 12-Month IT Strategic Roadmap",
+      },
+      {
+        step: "03",
+        title: "Environment Stabilization & Hardening",
+        description:
+          "Implementation of standardized MDM policies, Multi-Factor Authentication enforcement, silent patching automation, and documentation capture.",
+        outcome: "Hardened, Standardized Technology Environment",
+      },
+      {
+        step: "04",
+        title: "Seamless Operational Transition",
+        description:
+          "Staff are onboarded into dedicated Slack and Teams helpdesk channels with clear escalation paths and zero operational disruption.",
+        outcome: "100% Departmental Handover & Runbook Library",
+      },
+      {
+        step: "05",
+        title: "24/7 Managed Operations",
+        description:
+          "Continuous follow-the-sun monitoring, rapid incident response, proactive maintenance, and monthly service performance reporting.",
+        outcome: "Guaranteed SLA Uptime & Frictionless Support",
+      },
+      {
+        step: "06",
+        title: "Quarterly Strategic Evolution",
+        description:
+          "Regular executive QBRs to review emerging technology, optimize cloud spend, update hardware refreshes, and scale IT alongside business growth.",
+        outcome: "Continuous Innovation & Technical Debt Reduction",
+      },
+    ],
+
+    // Technology
+    techGroups: [
+      {
+        groupName: "Cloud & Productivity",
+        technologies: ["Microsoft 365 E5", "Microsoft Azure", "Amazon Web Services", "Google Workspace"],
+      },
+      {
+        groupName: "Endpoint & Identity",
+        technologies: ["Microsoft Intune", "Microsoft Entra ID", "Jamf Pro", "Okta Identity"],
+      },
+      {
+        groupName: "Cybersecurity & Defense",
+        technologies: ["SentinelOne Complete", "CrowdStrike Falcon", "Cisco Meraki", "BitLocker / FileVault"],
+      },
+      {
+        groupName: "Management & Telemetry",
+        technologies: ["NinjaOne RMM", "IT Glue Documentation", "Zendesk Enterprise", "PowerBI Reporting"],
+      },
+    ],
+
+    // Benefits
+    benefits: [
+      {
+        metric: "Flat-Fee",
+        label: "Predictable IT Investment",
+        description:
+          "All-inclusive monthly retainer eliminating unexpected repair bills and costly contractor rates.",
+        classification: "contractual",
+      },
+      {
+        metric: "Zero",
+        label: "Key-Person Dependency",
+        description:
+          "Eliminate business vulnerability when solo internal IT staff fall ill, take leave, or resign.",
+        classification: "operational",
+      },
+      {
+        metric: "Quarterly",
+        label: "vCIO Strategic Advisory",
+        description:
+          "Executive technology planning and budget forecasting aligned with your commercial growth.",
+        classification: "operational",
+      },
+      {
+        metric: "100%",
+        label: "Client Root Sovereignty",
+        description:
+          "You retain root ownership of all hardware, licenses, and directories with zero proprietary lock-in.",
+        classification: "operational",
+      },
+    ],
+
+    // Industries
+    industries: [
+      {
+        name: "Financial Services & FinTech",
+        slug: "financial-services",
+        description:
+          "High-growth financial firms needing enterprise IT governance, FCA audit trails, and strict data confidentiality.",
+        complianceTags: ["FCA Governance", "Cyber Essentials", "Audit Trail"],
+        iconType: "finance",
+      },
+      {
+        name: "Healthcare & Life Sciences",
+        slug: "healthcare",
+        description:
+          "Medical practices and biotechnology companies requiring complete outsourced compliance and 24/7 system reliability.",
+        complianceTags: ["Data Privacy", "HIPAA Aligned", "Zero-Downtime"],
+        iconType: "healthcare",
+      },
+      {
+        name: "Legal & Professional Services",
+        slug: "professional-services",
+        description:
+          "Law firms and consultancies requiring round-the-clock partner support, secure document vaults, and vCIO guidance.",
+        complianceTags: ["Client Confidentiality", "vCIO Roadmaps", "24/7 Desk"],
+        iconType: "legal",
+      },
+      {
+        name: "High-Growth Tech & SaaS",
+        slug: "technology-software",
+        description:
+          "Scale-ups that prefer to invest capital in product engineers rather than managing internal corporate IT departments.",
+        complianceTags: ["Zero Overhead", "Fast Scaling", "Developer First"],
+        iconType: "tech",
+      },
+    ],
+
+    // Case study (P0 Content Governance compliant: representative operational blueprint)
+    caseStudy: {
+      type: "representative",
+      industry: "High-Growth FinTech Scale-Up",
+      clientProfile: "Representative Operational Blueprint (120 Employees across London & Remote)",
+      challenge:
+        "The company had grown from 20 to 120 employees without an internal IT team. The COO and lead developers were losing hours each week setting up laptops and managing SaaS licenses, while experiencing frequent email synchronization errors and unpatched laptops.",
+      solution:
+        "Devopstrio stepped in as their complete outsourced IT department. We deployed automated Microsoft Intune MDM, conducted a comprehensive SaaS license audit, and assigned a dedicated Virtual CIO who established a 3-year technology roadmap.",
+      outcomes: [
+        {
+          stat: "100%",
+          label: "Executive time recovered from routine IT firefighting and device onboarding",
+        },
+        {
+          stat: "24/7/365",
+          label: "Full operational helpdesk and infrastructure coverage established with zero hiring overhead",
+        },
+        {
+          stat: "Zero",
+          label: "Key-person dependency risk achieved through dedicated multi-engineer pod support",
+        },
+      ],
+      authorizationVerified: false,
+    },
+
+    // FAQs
+    faqs: [
+      {
+        question: "How does outsourced IT support compare to hiring an internal team?",
+        answer:
+          "Hiring an internal team requires recruiting an IT Director (£90k+), a Systems Administrator (£50k+), and a Helpdesk Technician (£35k+), plus recruitment fees, pensions, and equipment. Outsourcing to Devopstrio gives you an entire multi-disciplinary team, an executive vCIO, and 24/7 coverage for a predictable monthly fraction of that cost, with zero turnover risk.",
+      },
+      {
+        question: "Can we transition from our current local IT provider easily?",
+        answer:
+          "Yes. Devopstrio executes a non-disruptive 30-day onboarding protocol. We perform a complete audit of your systems, safely capture administrative credentials, document network topology, and stage support channels with zero downtime or business disruption.",
+      },
+      {
+        question: "Do we retain ownership of all our software licenses and cloud accounts?",
+        answer:
+          "Yes, 100%. Devopstrio operates under a strict principle of client root sovereignty. You retain primary billing and owner access to all your Microsoft 365, Azure, AWS, and domain registrar accounts. We manage your environment via delegated least-privilege administrative roles with zero vendor lock-in.",
+      },
+      {
+        question: "What is the role of the Virtual CIO (vCIO)?",
+        answer:
+          "Your assigned vCIO serves as your executive technology advisor. They attend quarterly strategy reviews, evaluate emerging technologies, conduct SaaS spend audits, prepare annual IT budgets, and ensure your infrastructure complies with regulatory frameworks like Cyber Essentials.",
+      },
+      {
+        question: "What happens if our company experiences sudden rapid growth?",
+        answer:
+          "Our outsourced model is completely elastic. Whether you hire 10 remote employees next month or open an overseas branch, your support model scales seamlessly. New user onboarding, hardware procurement, and security profiles deploy automatically without needing to recruit more internal staff.",
+      },
+      {
+        question: "Is emergency onsite support included across the UK?",
+        answer:
+          "Yes. While 95%+ of issues are resolved immediately through our high-speed remote engineering desk, our agreement includes scheduled onsite maintenance and emergency engineer dispatch across Greater London and regional hubs.",
+      },
+    ],
+
+    // Conversion
+    finalCta: {
+      heading: "Ready to Modernize Your Business with Outsourced IT Support?",
+      description:
+        "Schedule an obligation-free 30-minute architecture review with our London-based principal engineers or request an IT infrastructure audit.",
+      primaryLabel: "Outsource Your IT",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Schedule 30-Min vCIO Discovery",
+      secondaryHref: "/request-consultation",
+    },
+
+    // Base catalogue fields
     businessChallenges: [
       "Prohibitive costs of hiring full-time IT managers, network engineers, and security analysts.",
       "Operational vulnerability when a single in-house IT employee takes leave or resigns.",
@@ -516,13 +1274,9 @@ export const servicesData: ServiceItem[] = [
     keyCapabilities: ["Dedicated Virtual CIO", "Predictable Flat Monthly Retainer", "Zero Staff Turnover Risk", "Annual Technology Roadmaps"],
     technologies: ["Microsoft 365", "Azure", "AWS", "SentinelOne", "Cisco Meraki"],
     businessBenefits: [
-      { metric: "60%", label: "Cost Savings vs Internal Team", description: "Enterprise capability without the salaries, benefits, and training overhead." },
-      { metric: "100%", label: "Operational Continuity", description: "Never leave your business exposed when staff are sick or on vacation." },
-      { metric: "Strategic", label: "Quarterly vCIO Reviews", description: "Align technology investments directly with business growth goals." },
-    ],
-    slaTier: "Full Outsourced SLA - P1 < 15m",
-    faqs: [
-      { question: "Can we transition from our current local IT provider easily?", answer: "Yes. Our team manages the entire transition seamlessly, auditing your documentation, resetting master credentials securely, and communicating clearly with your staff." },
+      { metric: "Flat-Fee", label: "Predictable Cost", description: "Enterprise capability without the salaries, benefits, and training overhead." },
+      { metric: "Zero", label: "Key-Person Risk", description: "Never leave your business exposed when staff are sick or on vacation." },
+      { metric: "Quarterly", label: "vCIO Reviews", description: "Align technology investments directly with business growth goals." },
     ],
   },
   {
@@ -1233,9 +1987,390 @@ export const servicesData: ServiceItem[] = [
     iconName: "Laptop",
     shortDescription:
       "Hardware procurement, zero-touch Windows & Mac imaging, MDM enrollment, ongoing asset tracking, and secure certified disposal.",
+    slaTier: "Device SLA - Next Business Day Dispatch",
+
+    // SEO and Hero
+    seoTitle: "Device Lifecycle Management & Zero-Touch MDM | Devopstrio",
+    seoDescription:
+      "Automate your workplace hardware lifecycle: zero-touch Windows Autopilot & Apple Business Manager provisioning, Microsoft Intune MDM, and WEEE-certified secure disposal.",
     heroHeadline: "Complete Workplace Device Lifecycle Management",
     heroSubheadline:
-      "Streamline laptop provisioning for remote and hybrid teams. Deliver pre-configured, encrypted, and compliant laptops straight to employee doorsteps.",
+      "Streamline laptop provisioning for remote and hybrid teams. Deliver pre-configured, encrypted, and compliant laptops straight to employee doorsteps worldwide.",
+    heroCtas: {
+      primary: { label: "Manage Your Devices", href: "/request-it-assessment" },
+      secondary: { label: "Schedule Fleet Discovery", href: "/request-consultation" },
+    },
+    claims: [
+      {
+        value: "Zero-Touch",
+        label: "Automated Device Enrollment",
+        classification: "contractual",
+        disclaimer: "Laptops ship direct from distributor and auto-configure on first employee login.",
+        approved: true,
+      },
+      {
+        value: "100%",
+        label: "Mandatory Full-Disk Encryption",
+        classification: "contractual",
+        disclaimer: "BitLocker and FileVault cryptographic keys escrowed securely in cloud MDM.",
+        approved: true,
+      },
+      {
+        value: "Certified",
+        label: "WEEE & NIST 800-88 Disposal",
+        classification: "operational",
+        disclaimer: "Serialized data sanitization certificates provided for all retired storage media.",
+        approved: true,
+      },
+      {
+        value: "Real-Time",
+        label: "Asset Inventory Telemetry",
+        classification: "operational",
+        disclaimer: "Continuous automated hardware health, warranty, and configuration tracking.",
+        approved: true,
+      },
+    ],
+
+    // Overview
+    overviewParagraphs: [
+      "In modern hybrid organizations, deploying and retrieving physical laptops is one of the most time-consuming and error-prone operational bottlenecks. Internal IT technicians spend hours manually downloading software, setting up user profiles, and taping shipping boxes, only to discover weeks later that departing employees never returned company hardware.",
+      "Devopstrio transforms device logistics into an automated, zero-touch workflow. Leveraging Windows Autopilot, Apple Business Manager, and cloud Mobile Device Management (Intune & Jamf), factory-sealed laptops ship directly to employee doorsteps anywhere in the world and automatically configure with corporate security policies upon first power-on.",
+    ],
+    challenges: [
+      "Hours of manual technician time spent installing applications, imaging drives, and setting up individual laptops.",
+      "Lengthy onboarding delays where remote new hires wait up to a week for functioning corporate hardware.",
+      "Loss of tracking and inventory visibility over remote equipment when staff leave or relocate across different cities.",
+      "Failure to securely erase retired hard drives, creating catastrophic GDPR data leak liabilities and regulatory fines.",
+    ],
+    solutionHeading: "End-to-End Automated Device Logistics",
+    solutionDescription:
+      "Devopstrio automates the entire device journey from factory procurement to certified decommissioning. Using Windows Autopilot and Apple Business Manager, enterprise hardware is pre-enrolled and delivered straight to employee doorsteps, configuring automatically in minutes.",
+    differentiatorBullets: [
+      "True zero-touch provisioning: factory-sealed boxes ship directly to employee doorsteps",
+      "Unified multi-platform MDM policy enforcement across Windows, macOS, iOS, and Android",
+      "Proactive automated hardware refresh cycles eliminating out-of-warranty technical failures",
+      "Certified WEEE and NIST 800-88 data sanitization with serialized destruction certificates",
+    ],
+
+    // Capabilities (6 Technical Workstreams)
+    capabilities: [
+      {
+        number: "01",
+        title: "Zero-Touch Provisioning (Autopilot & ABM)",
+        description:
+          "Pre-registration of hardware serial numbers into Windows Autopilot and Apple Business Manager so machines self-configure upon unboxing and Wi-Fi connection.",
+        deliverables: [
+          "Direct distributor-to-doorstep international delivery",
+          "Automated corporate identity and Wi-Fi profile enrollment",
+          "Silent installation of enterprise application stacks",
+        ],
+        iconType: "lifecycle",
+      },
+      {
+        number: "02",
+        title: "Unified Mobile Device Management (MDM)",
+        description:
+          "Centralized policy enforcement across Windows and macOS fleets using Microsoft Intune and Jamf Pro. Standardized configurations and continuous compliance auditing.",
+        deliverables: [
+          "Mandatory BitLocker and FileVault full-disk encryption",
+          "Conditional Access restrictions for non-compliant endpoints",
+          "Silent operating system and application update rings",
+        ],
+        iconType: "endpoint",
+      },
+      {
+        number: "03",
+        title: "Hardware Procurement & Staged Warehousing",
+        description:
+          "Tier-1 vendor procurement with bulk purchasing discounts, pre-configuration asset tagging, and secure buffer stock warehousing for emergency next-day dispatch.",
+        deliverables: [
+          "Standardized enterprise hardware catalogs (Dell, Lenovo, Apple)",
+          "Pre-etched corporate asset tags and barcode integration",
+          "Emergency loaner pool storage and rapid swap-out dispatch",
+        ],
+        iconType: "helpdesk",
+      },
+      {
+        number: "04",
+        title: "Continuous Endpoint Telemetry & Asset Tracking",
+        description:
+          "Automated live inventory tracking documenting serial numbers, assigned users, physical locations, warranty expiry dates, and battery health metrics.",
+        deliverables: [
+          "Real-time asset registry synchronized with Active Directory",
+          "Proactive warranty expiration and hardware refresh alerts",
+          "Software license entitlement and shadow IT detection",
+        ],
+        iconType: "identity",
+      },
+      {
+        number: "05",
+        title: "Secure Remote Cryptographic Wipe & Locking",
+        description:
+          "Emergency response capabilities to instantly isolate, remotely lock, or cryptographically wipe compromised, lost, or stolen mobile devices anywhere on earth.",
+        deliverables: [
+          "Instant remote cryptographic sanitize commands via MDM",
+          "Automated device quarantine upon failed login thresholds",
+          "Audit logs confirming cryptographic erasure compliance",
+        ],
+        iconType: "security",
+      },
+      {
+        number: "06",
+        title: "Certified WEEE & NIST 800-88 Decommissioning",
+        description:
+          "Environmentally responsible, WEEE-compliant equipment collection, secure multi-pass disk erasure, and certified recycling with legal destruction documentation.",
+        deliverables: [
+          "Insured prepaid courier collection boxes for remote offboarders",
+          "NIST 800-88 compliant multi-pass data sanitization",
+          "Serialized certificates of destruction for regulatory audits",
+        ],
+        iconType: "patching",
+      },
+    ],
+
+    // Inclusions
+    inclusions: [
+      {
+        title: "Procurement & Zero-Touch Deployment",
+        description: "Frictionless hardware logistics from factory to employee.",
+        items: [
+          "Standardized device catalog curation (Apple, Dell, Lenovo, HP)",
+          "Direct distributor enrollment into Windows Autopilot and Apple Business Manager",
+          "Insured domestic and international courier delivery direct to employee doorsteps",
+          "Zero-touch employee self-setup completed in under 30 minutes on first boot",
+          "Asset tagging, serial recording, and automated directory assignment",
+        ],
+      },
+      {
+        title: "Fleet Management & Security Compliance",
+        description: "Continuous operational stewardship throughout the hardware lifespan.",
+        items: [
+          "Unified Endpoint Management via Microsoft Intune and Jamf Pro",
+          "Mandatory full-disk encryption enforcement (BitLocker & FileVault)",
+          "Automated out-of-hours security patching and application updates",
+          "Live hardware health telemetry, battery diagnostics, and warranty tracking",
+          "Remote emergency cryptographic locking and wiping for lost or stolen laptops",
+        ],
+      },
+      {
+        title: "Offboarding, Refresh & Certified Disposal",
+        description: "Safe equipment recovery and environmentally compliant retirement.",
+        items: [
+          "Automated prepaid courier collection boxes dispatched to departing employees",
+          "Complete hardware testing, cosmetic grading, and secure storage in loaner pool",
+          "3-year rolling hardware refresh roadmaps to prevent technical obsolescence",
+          "NIST 800-88 multi-pass data sanitization and physical shredding",
+          "Serialized WEEE recycling documentation and GDPR destruction certificates",
+        ],
+      },
+    ],
+
+    // Lifecycle
+    lifecycleSteps: [
+      {
+        step: "01",
+        title: "Standardization & Catalog Curation",
+        description:
+          "Definition of approved role-based laptop models, peripherals, and base software configurations across your entire workforce.",
+        outcome: "Approved Enterprise Hardware Catalog",
+      },
+      {
+        step: "02",
+        title: "MDM Profile Engineering",
+        description:
+          "Configuration of cloud management policies in Microsoft Intune and Apple Business Manager, ensuring Zero-Trust security compliance.",
+        outcome: "Automated Cloud Enrollment Blueprint",
+      },
+      {
+        step: "03",
+        title: "Distributor Staging & Pre-Enrollment",
+        description:
+          "Hardware serial numbers are registered into your corporate tenant before leaving the factory warehouse with zero technician touch.",
+        outcome: "Pre-Configured Global Hardware Pipeline",
+      },
+      {
+        step: "04",
+        title: "Direct Doorstep Courier Delivery",
+        description:
+          "Factory-sealed laptops ship directly to employee doorsteps. Upon first login with corporate credentials, corporate profiles install automatically.",
+        outcome: "Day-One Productive Remote Employees",
+      },
+      {
+        step: "05",
+        title: "Active Asset Telemetry & Support",
+        description:
+          "Continuous tracking of device health, warranty status, disk encryption, and automated patch rollouts throughout the hardware lifecycle.",
+        outcome: "100% Compliant Active Device Fleet",
+      },
+      {
+        step: "06",
+        title: "Secure Recovery & Certified Sanitization",
+        description:
+          "Prepaid insured return logistics collect hardware upon offboarding. Retired drives undergo NIST 800-88 sanitization with serialized destruction certificates.",
+        outcome: "GDPR Compliant Asset Decommissioning",
+      },
+    ],
+
+    // Technology
+    techGroups: [
+      {
+        groupName: "Zero-Touch Provisioning",
+        technologies: ["Windows Autopilot", "Apple Business Manager", "Dell ProDeploy", "Lenovo AutoPilot"],
+      },
+      {
+        groupName: "Unified Endpoint MDM",
+        technologies: ["Microsoft Intune", "Jamf Pro", "Microsoft Entra ID", "VMware Workspace ONE"],
+      },
+      {
+        groupName: "Security & Encryption",
+        technologies: ["BitLocker Drive Encryption", "Apple FileVault", "SentinelOne EDR", "TPM 2.0 Attestation"],
+      },
+      {
+        groupName: "Asset Tracking & Disposal",
+        technologies: ["NinjaOne Asset Intelligence", "Blancco Certified Erasure", "WEEE Recycling", "Snipe-IT"],
+      },
+    ],
+
+    // Benefits
+    benefits: [
+      {
+        metric: "Zero-Touch",
+        label: "Rapid Onboarding Setup",
+        description:
+          "Contractual deployment workflow auto-configuring laptops on first login without internal IT touch.",
+        classification: "contractual",
+      },
+      {
+        metric: "100%",
+        label: "Mandatory Encryption",
+        description:
+          "Enforced BitLocker and FileVault encryption with keys escrowed in cloud directories.",
+        classification: "contractual",
+      },
+      {
+        metric: "Real-Time",
+        label: "Automated Asset Tracking",
+        description:
+          "Continuous visibility over all remote hardware, warranty dates, and assigned employee profiles.",
+        classification: "operational",
+      },
+      {
+        metric: "Certified",
+        label: "WEEE & NIST Disposal",
+        description:
+          "Serialized proof of data sanitization eliminating GDPR regulatory data leakage penalties.",
+        classification: "operational",
+      },
+    ],
+
+    // Industries
+    industries: [
+      {
+        name: "Financial Services & FinTech",
+        slug: "financial-services",
+        description:
+          "Mandatory disk encryption, tamper-resistant TPM chips, and strict asset tracking for regulatory compliance.",
+        complianceTags: ["FCA Compliant", "BitLocker Enforced", "Audit Trail"],
+        iconType: "finance",
+      },
+      {
+        name: "Healthcare & Life Sciences",
+        slug: "healthcare",
+        description:
+          "Secure remote wiping and certified disk sanitization protecting clinical patient confidentiality.",
+        complianceTags: ["GDPR / HIPAA", "Cryptographic Wipe", "WEEE Certified"],
+        iconType: "healthcare",
+      },
+      {
+        name: "Legal & Professional Services",
+        slug: "professional-services",
+        description:
+          "Guaranteed loaner pools and next-business-day swap-outs keeping fee-earners productive anywhere.",
+        complianceTags: ["Next-Day Swap", "Zero-Touch", "Confidentiality"],
+        iconType: "legal",
+      },
+      {
+        name: "High-Growth Tech & SaaS",
+        slug: "technology-software",
+        description:
+          "Global laptop courier delivery for international remote developers without office staging delays.",
+        complianceTags: ["Global Delivery", "Mac & PC MDM", "Fast Scaling"],
+        iconType: "tech",
+      },
+    ],
+
+    // Case study (P0 Content Governance compliant: representative operational blueprint)
+    caseStudy: {
+      type: "representative",
+      industry: "International SaaS Organization",
+      clientProfile: "Representative Operational Blueprint (350 Laptops across UK, EU, and US)",
+      challenge:
+        "The company was hiring 15-20 remote engineers per month across 6 countries. The London office had become a shipping room with technicians manually unboxing laptops, imaging drives for 4 hours each, and incurring high courier delays that left new hires idle on their first week.",
+      solution:
+        "Devopstrio deployed Windows Autopilot and Apple Business Manager integrated with Microsoft Intune. Factory-sealed laptops now ship directly from regional distributors to employee doorsteps, configuring in under 30 minutes with corporate security baselines.",
+      outcomes: [
+        {
+          stat: "25 Min",
+          label: "Average employee self-onboarding time achieved from unboxing to full productive setup",
+        },
+        {
+          stat: "100%",
+          label: "Remote workstation fleet compliance with full-disk encryption and automated security baselines",
+        },
+        {
+          stat: "Zero",
+          label: "Technician hours spent unboxing, manual imaging, or handling physical courier boxes in-house",
+        },
+      ],
+      authorizationVerified: false,
+    },
+
+    // FAQs
+    faqs: [
+      {
+        question: "How does zero-touch provisioning work in practice?",
+        answer:
+          "When you order hardware through Devopstrio, the manufacturer or distributor registers the hardware serial numbers into your Windows Autopilot or Apple Business Manager account before shipping. The sealed box delivers directly to the employee. When they power it on and connect to Wi-Fi, it recognizes your company, requires their corporate login, and automatically downloads approved applications and security policies.",
+      },
+      {
+        question: "Can we support both Windows PCs and Apple Macs?",
+        answer:
+          "Yes. We operate unified multi-platform MDM using Microsoft Intune for Windows and Jamf Pro for macOS. This ensures identical Zero-Trust security baselines, disk encryption, and compliance monitoring across your entire heterogeneous fleet.",
+      },
+      {
+        question: "How do you handle hardware returns when remote employees leave?",
+        answer:
+          "We manage the entire offboarding return process. We dispatch an insured, custom-padded return box with prepaid courier labels directly to the departing employee's residence. Upon collection, hardware returns to our secure facility for diagnostics, cosmetic grading, and data sanitization.",
+      },
+      {
+        question: "What happens if an employee loses a laptop or it gets stolen?",
+        answer:
+          "Because all managed devices have BitLocker or FileVault full-disk encryption enforced with keys stored in cloud MDM, the physical storage is unreadable without authorization. Our team can immediately issue an emergency remote cryptographic wipe or lock command the moment the loss is reported.",
+      },
+      {
+        question: "Do you provide proof of data destruction for retired hardware?",
+        answer:
+          "Yes. All decommissioned storage drives undergo NIST 800-88 compliant multi-pass software sanitization or physical degaussing and shredding. We issue serialized destruction certificates for every individual drive to satisfy GDPR, ISO 27001, and external auditor requirements.",
+      },
+      {
+        question: "Can we purchase hardware through Devopstrio or use our existing vendors?",
+        answer:
+          "You can do both. You can leverage Devopstrio's bulk tier-1 distributor agreements with Dell, Lenovo, HP, and Apple for discounted pricing, or we can integrate zero-touch enrollment directly into your existing hardware purchasing channels.",
+      },
+    ],
+
+    // Conversion
+    finalCta: {
+      heading: "Ready to Streamline Your Hardware Operations with Device Lifecycle Management?",
+      description:
+        "Schedule an obligation-free 30-minute architecture review with our London-based principal engineers or request a workplace fleet audit.",
+      primaryLabel: "Manage Your Devices",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Schedule Fleet Discovery",
+      secondaryHref: "/request-consultation",
+    },
+
+    // Base catalogue fields
     businessChallenges: [
       "Hours of manual technician time spent installing software and configuring individual laptops.",
       "Loss of tracking and inventory visibility over remote equipment when staff leave the company.",
@@ -1249,14 +2384,11 @@ export const servicesData: ServiceItem[] = [
       { title: "Offboarding & Certified Data Sanitization", description: "Secure equipment collection, remote cryptographic wipe, and WEEE certified hardware disposal." },
     ],
     keyCapabilities: ["Windows Autopilot & Apple Business Manager", "BitLocker & FileVault Encryption Enforced", "Certified WEEE Data Destruction (GDPR)", "Automated Live Hardware Inventory Tracking"],
-    technologies: ["Microsoft Intune", "Apple Business Manager", "Jamf", "Dell ProDeploy", "Lenovo AutoPilot"],
+    technologies: ["Microsoft Intune", "Apple Business Manager", "Jamf Pro", "Dell ProDeploy", "Lenovo AutoPilot"],
     businessBenefits: [
-      { metric: "90%", label: "Faster Onboarding Time", description: "Employees enter email on unboxing and laptop automatically configures itself." },
+      { metric: "Zero-Touch", label: "Automated Onboarding", description: "Employees enter email on unboxing and laptop automatically configures itself." },
       { metric: "100%", label: "GDPR Compliance", description: "Serialized destruction certificates provided for all decommissioned storage." },
-    ],
-    slaTier: "Device SLA - Next Business Day Dispatch",
-    faqs: [
-      { question: "Can we support both Windows PCs and Apple Macs?", answer: "Yes. We operate unified multi-platform MDM using Microsoft Intune and Jamf to ensure identical security policies across Mac and PC fleets." },
+      { metric: "Real-Time", label: "Asset Visibility", description: "Continuous tracking of remote device health, warranty, and location." },
     ],
   },
   {

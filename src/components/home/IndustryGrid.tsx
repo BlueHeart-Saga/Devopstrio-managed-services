@@ -1,322 +1,191 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, LayoutGrid, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-interface IndustryCard {
+interface IndustryItem {
   id: string;
-  category: string;
-  title: string;
-  btnText: string;
+  name: string;
+  heading: string;
+  description: string;
   href: string;
   image: string;
-  highlights: string[];
-  slaTag: string;
-  glowColor: string;
 }
 
+const industries: IndustryItem[] = [
+  {
+    id: "banking",
+    name: "Banking & Finance",
+    heading: "Banking & Finance",
+    description:
+      "Execute mission-critical transactions with sub-millisecond reliability and institutional-grade cyber resilience. Built for FCA scrutiny and PCI-DSS Level 1 compliance, our specialized FinTech engineers keep your core banking infrastructure perpetually available and impenetrable.",
+    href: "/industries/financial-services",
+    image: "/assets/industries/glassic-banking.jpg",
+  },
+  {
+    id: "professional-services",
+    name: "Professional Services",
+    heading: "Professional Services",
+    description:
+      "Protect privileged client communications and billable partner uptime with zero-trust workplace architecture, automated data loss prevention, and ISO 27001-certified governance.",
+    href: "/industries/professional-services",
+    image: "/assets/industries/glassic-legal.jpg",
+  },
+  {
+    id: "public-sector",
+    name: "Public Sector",
+    heading: "Public Sector",
+    description:
+      "Deliver resilient digital citizen services with sovereign cloud hosting, Cyber Essentials Plus alignment, and high-availability infrastructure engineered to withstand extreme public scrutiny.",
+    href: "/industries/professional-services",
+    image: "/assets/industries/glassic-public-sector.jpg",
+  },
+  {
+    id: "healthcare",
+    name: "Healthcare",
+    heading: "Healthcare & Life Sciences",
+    description:
+      "Fast-track clinical research timelines and improve patient outcomes with future-ready digital platforms. Sovereign architectures engineered for total privacy, NHS DSPT readiness, and zero clinical disruption.",
+    href: "/industries/healthcare",
+    image: "/assets/industries/glassic-red-capsule.jpg",
+  },
+  {
+    id: "technology",
+    name: "Technology",
+    heading: "Technology & Software",
+    description:
+      "Supercharge engineering velocity with self-healing Kubernetes clusters, automated GitOps CI/CD pipelines, and 99.999% SLA availability. Devopstrio handles 24/7 SRE alerts so your developers can focus on shipping products users love.",
+    href: "/industries/technology-software",
+    image: "/assets/industries/glassic-tech.jpg",
+  },
+  {
+    id: "retail",
+    name: "Retail & E-Commerce",
+    heading: "Retail & E-Commerce",
+    description:
+      "Handle record peak-season surges without a second of latency or inventory downtime. Intelligent cloud auto-scaling and global edge caching empower consumer brands to deliver flawless shopping journeys.",
+    href: "/industries/retail-ecommerce",
+    image: "/assets/industries/glassic-retail.jpg",
+  },
+  {
+    id: "manufacturing",
+    name: "Manufacturing",
+    heading: "Manufacturing & Industrial",
+    description:
+      "Bridge shop-floor operational technology with resilient cloud intelligence. We protect air-gapped industrial control systems and orchestrate predictive telemetry for uninterrupted supply chains.",
+    href: "/industries/manufacturing",
+    image: "/assets/industries/glassic-manufacturing.jpg",
+  },
+  {
+    id: "education",
+    name: "Education",
+    heading: "Education & Research",
+    description:
+      "Empower digital learning, research computing clusters, and student data protection across multi-campus networks with 24/7 proactive security and scalable academic cloud operations.",
+    href: "/industries/education",
+    image: "/assets/industries/glassic-education.jpg",
+  },
+  {
+    id: "media",
+    name: "Media & Creative",
+    heading: "Media & Creative",
+    description:
+      "Stream high-definition experiences and scale massive concurrency at global volume. Our ultra-low latency edge architectures handle sudden audience spikes seamlessly.",
+    href: "/industries/technology-software",
+    image: "/assets/industries/glassic-media.jpg",
+  },
+];
+
 export const IndustryGrid: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>("all");
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeId, setActiveId] = useState<string>("healthcare");
 
-  const categories = [
-    { id: "all", label: "All Industries" },
-    { id: "financial", label: "Financial Services" },
-    { id: "healthcare", label: "Healthcare" },
-    { id: "retail", label: "Retail & E-commerce" },
-    { id: "legal", label: "Legal & Professional" },
-    { id: "manufacturing", label: "Manufacturing" },
-    { id: "tech", label: "Technology & SaaS" },
-  ];
-
-  const cards: IndustryCard[] = [
-    {
-      id: "financial",
-      category: "FINANCIAL SERVICES",
-      title: "Banking & Financial Services",
-      btnText: "Explore Banking",
-      href: "/industries/financial-services",
-      image: "/assets/industries/Banking-and-Finance.webp",
-      highlights: ["PCI-DSS Level 1", "FCA Regulatory Audits", "Sub-ms Latency", "Immutable Vaults"],
-      slaTag: "99.999% Banking SLA",
-      glowColor: "from-rose-600/15 via-red-500/5 to-transparent",
-    },
-    {
-      id: "healthcare",
-      category: "HEALTHCARE & LIFE SCIENCES",
-      title: "Healthcare & Life Sciences",
-      btnText: "Explore Healthcare",
-      href: "/industries/healthcare",
-      image: "/assets/industries/Healthcare-and-Life-Sciences.webp",
-      highlights: ["HIPAA & NHS DSPT", "Confidential Compute", "Caldicott Ready", "Air-Gapped Backups"],
-      slaTag: "100% Encrypted",
-      glowColor: "from-sky-600/15 via-blue-500/5 to-transparent",
-    },
-    {
-      id: "retail",
-      category: "RETAIL & E-COMMERCE",
-      title: "Retail & E-Commerce",
-      btnText: "Explore Retail",
-      href: "/industries/retail-ecommerce",
-      image: "/assets/industries/Retail-and-E-Commerce.webp",
-      highlights: ["Sub-second Auto-scale", "Multi-Region DB", "Global Edge CDN", "FinOps Savings"],
-      slaTag: "Zero Downtime Peak",
-      glowColor: "from-amber-600/15 via-orange-500/5 to-transparent",
-    },
-    {
-      id: "legal",
-      category: "LEGAL & PROFESSIONAL",
-      title: "Legal & Professional Services",
-      btnText: "Explore Legal IT",
-      href: "/industries/professional-services",
-      image: "/assets/industries/Government-and-Public-Sector.webp",
-      highlights: ["Cyber Essentials Plus", "Matter Isolation", "Automated DLP", "SRA Compliant"],
-      slaTag: "Zero-Trust Access",
-      glowColor: "from-indigo-600/15 via-purple-500/5 to-transparent",
-    },
-    {
-      id: "manufacturing",
-      category: "MANUFACTURING & OT",
-      title: "Manufacturing & Industrial OT",
-      btnText: "Explore Manufacturing",
-      href: "/industries/manufacturing",
-      image: "/assets/industries/Manufacturing.webp",
-      highlights: ["IEC 62443 Security", "Edge IoT Ingestion", "Air-Gapped Networks", "24/7 OT Monitoring"],
-      slaTag: "24/7 Factory Uptime",
-      glowColor: "from-rose-600/15 via-red-500/5 to-transparent",
-    },
-    {
-      id: "tech",
-      category: "TECHNOLOGY & SAAS",
-      title: "Technology, SaaS & Software",
-      btnText: "Explore SaaS Ops",
-      href: "/industries/technology-software",
-      image: "/assets/industries/Telecommunications.webp",
-      highlights: ["Kubernetes Platform", "ArgoCD GitOps", "Multi-Cloud FinOps", "24/7 SRE Coverage"],
-      slaTag: "99.999% SLA",
-      glowColor: "from-emerald-600/15 via-teal-500/5 to-transparent",
-    },
-  ];
-
-  const scroll = (direction: "left" | "right") => {
-    if (!carouselRef.current) return;
-    const card = carouselRef.current.firstElementChild as HTMLElement;
-    const scrollAmount = (card?.offsetWidth || 300) + 20;
-
-    if (direction === "right") {
-      carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    } else {
-      carouselRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-    }
-  };
-
-  // Selected single industry card when a specific tab is active
-  const selectedIndustry = cards.find((c) => c.id === activeTab);
+  const current =
+    industries.find((item) => item.id === activeId) || industries[3];
 
   return (
-    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black text-white relative overflow-hidden font-sans">
-      {/* Background ambient lighting halo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[1200px] h-[450px] bg-gradient-to-r from-red-600/[0.04] via-rose-500/[0.06] to-red-600/[0.04] rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Heading & Controls Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              Managed Services <span className="font-normal text-rose-500">for Every Industry</span>
-            </h2>
-          </div>
-
-          {/* Navigation Controls for Single Row View */}
-          {activeTab === "all" && (
-            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 pb-1">
-              <button
-                onClick={() => scroll("left")}
-                aria-label="Previous industries"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md flex items-center justify-center transition-all duration-200 border border-zinc-700 bg-transparent text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => scroll("right")}
-                aria-label="Next industries"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md flex items-center justify-center transition-all duration-200 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700 active:scale-95 shadow-sm cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+    <section className="pt-10 sm:pt-14 pb-20 sm:pb-24 bg-black text-white relative font-sans overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Single-Line Quote Feel-Good Heading */}
+        <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            “Experts who understand your industry from the inside”
+          </h2>
         </div>
 
-        {/* Tab List: All Industries has icon, all individual industry tabs have no icon */}
-        <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-3 mb-8 no-scrollbar border-b border-white/[0.06]">
-          {categories.map((cat) => {
-            const isActive = activeTab === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveTab(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
-                  isActive
-                    ? "bg-rose-600 text-white shadow-[0_0_20px_rgba(225,29,72,0.4)] border border-rose-500/80"
-                    : "bg-zinc-950/60 text-zinc-400 hover:text-white hover:bg-zinc-900 border border-white/[0.08] backdrop-blur-md"
-                }`}
-              >
-                {cat.id === "all" && (
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                )}
-                <span>{cat.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* 3-Column Seamless Layout on Black Background (No Box UI) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Requested 9 Industry Names (Short Text, No Dot UI) */}
+          <div className="lg:col-span-4 flex flex-col space-y-2.5 sm:space-y-3.5">
+            {industries.map((industry) => {
+              const isActive = industry.id === activeId;
+              return (
+                <button
+                  key={industry.id}
+                  onClick={() => setActiveId(industry.id)}
+                  onMouseEnter={() => setActiveId(industry.id)}
+                  className={`text-left text-base sm:text-lg lg:text-xl transition-all duration-200 cursor-pointer select-none ${
+                    isActive
+                      ? "text-rose-500 font-semibold translate-x-1"
+                      : "text-zinc-400 hover:text-white font-normal"
+                  }`}
+                  aria-pressed={isActive}
+                >
+                  {industry.name}
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Dynamic Display: Single Big Card OR Single Row Carousel of All Industries */}
-        {activeTab !== "all" && selectedIndustry ? (
-          /* ========================================================= */
-          /* SINGLE BIG FEATURED CARD VIEW                             */
-          /* ========================================================= */
-          <div className="w-full relative group">
-            {/* Subtle glow behind card */}
-            <div className={`absolute -inset-0.5 bg-gradient-to-r ${selectedIndustry.glowColor} rounded-[32px] blur-xl opacity-60 group-hover:opacity-100 transition duration-700`} />
+          {/* Center Column: Unique Red Glassic 3D Render on Solid Black */}
+          <div className="lg:col-span-4 flex items-center justify-center relative py-4 lg:py-0">
+            {/* Subtle atmospheric glow behind image */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-rose-600/[0.08] blur-3xl" />
+            </div>
 
-            <div className="relative rounded-[28px] bg-zinc-950/85 backdrop-blur-2xl border border-white/[0.1] hover:border-zinc-700/80 p-6 sm:p-8 shadow-2xl transition-all duration-300 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                
-                {/* Left Side: Content without red tag and simplified */}
-                <div className="lg:col-span-7 flex flex-col justify-between">
-                  <div>
-                    {/* SLA Badge only (No top red tag) */}
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-medium text-zinc-300 bg-white/[0.04] border border-white/[0.08]">
-                        {selectedIndustry.slaTag}
-                      </span>
-                    </div>
-
-                    {/* Headline */}
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-wide leading-snug">
-                      {selectedIndustry.title}
-                    </h3>
-
-                    {/* Feature Highlights Pills */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
-                      {selectedIndustry.highlights.map((highlight, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs font-medium text-zinc-200"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-rose-500 flex-shrink-0" />
-                          <span>{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-4 mt-8 pt-5 border-t border-white/[0.06]">
-                    <Link
-                      href={selectedIndustry.href}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all duration-300 hover:scale-[1.02]"
-                    >
-                      <span>{selectedIndustry.btnText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-
-                    <button
-                      onClick={() => setActiveTab("all")}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white text-xs sm:text-sm font-medium border border-white/[0.08] transition-all cursor-pointer"
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5" />
-                      <span>View All Industries</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Right Side: Vertically rectangular image container */}
-                <div className="lg:col-span-5 relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden border border-white/[0.08] shadow-2xl group-hover:border-zinc-700/80 transition-all duration-500">
-                  <Image
-                    src={selectedIndustry.image}
-                    alt={selectedIndustry.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-all duration-700"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Floating Corner Overlay */}
-                  <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-white">Dedicated Pods</span>
-                    <span className="text-xs font-bold text-rose-400">24/7/365 SRE</span>
-                  </div>
-                </div>
-
-              </div>
+            <div className="relative w-full max-w-[300px] sm:max-w-[340px] aspect-square flex items-center justify-center">
+              <Image
+                key={current.image}
+                src={current.image}
+                alt={`${current.heading} 3D Glassic Element`}
+                width={480}
+                height={480}
+                priority
+                className="w-full h-auto object-contain transition-all duration-500 hover:scale-105 select-none animate-in fade-in zoom-in-95"
+              />
             </div>
           </div>
-        ) : (
-          /* ========================================================= */
-          /* ALL INDUSTRIES SINGLE ROW VIEW                            */
-          /* ========================================================= */
-          <div
-            ref={carouselRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth snap-x snap-mandatory pb-4 pt-1"
-          >
-            {cards.map((card) => (
+
+          {/* Right Column: Industry Content with Natural Content-Based Height Adjust */}
+          <div className="lg:col-span-4 flex flex-col justify-center space-y-5 lg:pl-4 transition-all duration-300">
+            <div>
+              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight leading-tight">
+                {current.heading}
+              </h3>
+            </div>
+
+            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+              {current.description}
+            </p>
+
+            {/* Reference-Style Dual Action Button */}
+            <div className="pt-2 flex items-center gap-2">
               <Link
-                key={card.id}
-                href={card.href}
-                className="w-[78vw] sm:w-[280px] md:w-[300px] lg:w-[320px] shrink-0 snap-start rounded-[24px] bg-zinc-950/70 hover:bg-zinc-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-zinc-700/80 relative overflow-hidden flex flex-col justify-between p-5 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
+                href={current.href}
+                className="inline-flex items-center gap-3 group"
               >
-                {/* Subtle ambient card glow */}
-                <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${card.glowColor} rounded-full blur-2xl pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity`} />
-
-                {/* Top Text Content: Title only (No red tag, no sub text) */}
-                <div className="relative z-10 mb-2">
-                  <h3 className="text-base sm:text-lg font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors line-clamp-2">
-                    {card.title}
-                  </h3>
-                </div>
-
-                {/* Middle Image Preview Container (Vertical Rectangle) */}
-                <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden my-3 border border-white/[0.06] opacity-90 group-hover:opacity-100 transition-all duration-500">
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-all duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                </div>
-
-                {/* Bottom CTA Action */}
-                <div className="relative z-10 pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-rose-500 group-hover:text-rose-400 flex items-center gap-1.5 transition-colors">
-                    <span>{card.btnText}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
-                  </span>
-                  <span className="text-[10px] text-zinc-400 font-medium px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
-                    {card.slaTag}
-                  </span>
-                </div>
+                <span className="px-6 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white border border-white/10 text-sm font-medium transition-all">
+                  Learn more
+                </span>
+                <span className="w-10 h-10 rounded-full border border-rose-500/40 group-hover:border-rose-500 flex items-center justify-center text-rose-400 group-hover:text-white group-hover:bg-rose-600 transition-all shadow-sm">
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </Link>
-            ))}
+            </div>
           </div>
-        )}
-
-        {/* Bottom Link to Main Industries Page */}
-        <div className="mt-10 sm:mt-12 text-center">
-          <Link
-            href="/industries"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition-colors group px-5 py-2.5 rounded-full bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08]"
-          >
-            <span>Explore all industry sector frameworks & compliance architectures</span>
-            <ArrowRight className="w-3.5 h-3.5 text-rose-500 group-hover:translate-x-1 transition-transform" />
-          </Link>
         </div>
-
       </div>
     </section>
   );

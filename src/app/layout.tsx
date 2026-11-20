@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SupportWidget from "@/components/layout/SupportWidget";
 import { companyData } from "@/data/companyData";
-import GlobalDotGridBg from "@/components/layout/GlobalDotGridBg";
 
 export const metadata: Metadata = {
   title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
@@ -116,11 +116,10 @@ export default function RootLayout({
         />
       </head>
       <body className="overflow-x-clip w-full min-h-screen relative bg-black text-white antialiased flex flex-col selection:bg-brand-red selection:text-white">
-        {/* Global DotGrid background — fixed behind everything including navbar */}
-        <GlobalDotGridBg />
         <Header />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
+        <SupportWidget />
       </body>
     </html>
   );

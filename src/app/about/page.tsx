@@ -4,6 +4,8 @@ import { Metadata } from "next";
 import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutAchievements } from "@/components/about/AboutAchievements";
+import { SpecializedPortfolio } from "@/components/about/SpecializedPortfolio";
+import StarBorder from "@/components/ui/StarBorder";
 import { 
   MapPin, 
   ShieldCheck, 
@@ -42,38 +44,61 @@ export default function AboutPage() {
       <AboutHero />
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 02: Company at a Glance (Verified Metrics)
+          SECTION 02: Stats Showcase & Brand Vision (Premium Reference UI)
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="p-8 sm:p-12 rounded-3xl bg-zinc-950/70 border border-white/[0.08] backdrop-blur-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">99.99%</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">Platform Uptime SLA</p>
-            </div>
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight">&lt; 15 min</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">P1 Incident Triage</p>
-            </div>
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">24/7/365</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">Follow-the-Sun SRE</p>
-            </div>
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight">40%+</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">Avg. Cloud Cost Saved</p>
-            </div>
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">6 Hubs</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">UK, USA &amp; India</p>
-            </div>
-            <div className="pt-4 sm:pt-0 sm:px-4 text-center">
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight">100%</p>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 font-medium">Client Sovereignty</p>
-            </div>
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 sm:space-y-16">
+        {/* Top: 4 Stats Columns (3 Line-Framed + 1 Highlighted Red Gradient Card) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-stretch">
+          {/* Stat 1 */}
+          <div className="flex flex-col justify-between border-t border-b border-rose-500/30 py-5 sm:py-6">
+            <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight">
+              99.99%
+            </p>
+            <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
+              Contractual platform uptime SLA backed by automated self-healing SRE pods.
+            </p>
           </div>
+
+          {/* Stat 2 */}
+          <div className="flex flex-col justify-between border-t border-b border-rose-500/30 py-5 sm:py-6">
+            <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight">
+              &lt; 15 min
+            </p>
+            <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
+              P1 critical incident triage SLA delivered by senior engineers, not junior bots.
+            </p>
+          </div>
+
+          {/* Stat 3 */}
+          <div className="flex flex-col justify-between border-t border-b border-rose-500/30 py-5 sm:py-6">
+            <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight">
+              40%+
+            </p>
+            <p className="text-sm sm:text-base text-zinc-300 font-light mt-4 leading-relaxed">
+              OPEX and multi-cloud bill reduction delivered without compromising quality or speed.
+            </p>
+          </div>
+
+          {/* Stat 4: Featured Red Gradient Card */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-rose-600 via-red-600 to-rose-950 text-white shadow-[0_20px_50px_rgba(225,29,72,0.35)] flex flex-col justify-between relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+            <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+            <p className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight relative z-10">
+              24/7/365
+            </p>
+            <p className="text-sm sm:text-base text-white/95 font-medium mt-4 leading-relaxed relative z-10">
+              Specialized senior engineers operating follow-the-sun across UK, USA &amp; India.
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom: Feel-Good Heading & Vision Statement */}
+        <div className="space-y-4 pt-2 sm:pt-4">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight leading-tight">
+            Shaping the future of managed cloud and enterprise IT
+          </h2>
+          <p className="text-base sm:text-lg lg:text-xl text-zinc-300 font-light leading-relaxed max-w-4xl">
+            Become more agile and innovative with Devopstrio as your dedicated technology operations partner. Our goal — keep your organization one jump ahead in the market.
+          </p>
         </div>
       </section>
 
@@ -97,31 +122,61 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Right: Mission & Vision */}
+          {/* Right: Mission & Vision with StarBorder UI (No Icons) */}
           <div className="space-y-6 lg:pl-6">
-            <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                  <Zap className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-light text-white tracking-wide">Our Mission</h3>
-              </div>
+            <StarBorder
+              as="div"
+              color="#e11d48"
+              trailColor="#fb7185"
+              duration={5}
+              direction="clockwise"
+              stars={1}
+              trailLength={0.3}
+              thickness={1.5}
+              radius={24}
+              glow={0.7}
+              hover="lap"
+              sparkle={true}
+              clickPulse
+              theme="dark"
+              backgroundColor="rgba(12, 12, 15, 0.75)"
+              borderColor="rgba(255, 255, 255, 0.08)"
+              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default"
+            >
+              <h3 className="text-2xl font-light text-white tracking-wide">
+                Our Mission
+              </h3>
               <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
                 To liberate ambitious businesses from operational technology friction by delivering uncompromising reliability, sovereign cloud governance, and 24/7 security protection.
               </p>
-            </div>
+            </StarBorder>
 
-            <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                  <Globe className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-light text-white tracking-wide">Our Vision</h3>
-              </div>
+            <StarBorder
+              as="div"
+              color="#e11d48"
+              trailColor="#fb7185"
+              duration={5}
+              direction="clockwise"
+              stars={1}
+              trailLength={0.3}
+              thickness={1.5}
+              radius={24}
+              glow={0.7}
+              hover="lap"
+              sparkle={true}
+              clickPulse
+              theme="dark"
+              backgroundColor="rgba(12, 12, 15, 0.75)"
+              borderColor="rgba(255, 255, 255, 0.08)"
+              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default"
+            >
+              <h3 className="text-2xl font-light text-white tracking-wide">
+                Our Vision
+              </h3>
               <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
                 To be the global benchmark for modern managed services—where engineering excellence, zero lock-in, and contractual accountability define every client partnership.
               </p>
-            </div>
+            </StarBorder>
           </div>
         </div>
 
@@ -178,115 +233,9 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 04: What We Do – Core Managed Capabilities
+          SECTION 04: Specialized Portfolio – Tech Capabilities
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
-            <span>Specialized Portfolio</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Four Core <span className="font-normal text-rose-500">Managed Capabilities</span>
-          </h2>
-          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-            Designed to support growing enterprises across every phase of their technology and cloud maturity.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* 1. Workplace IT */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 transition-all flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Server className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
-                Managed IT &amp; Workplace Support
-              </h3>
-              <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-                Comprehensive endpoint fleet monitoring, rapid remote helpdesk, Microsoft 365 / Google Workspace administration, hardware lifecycle procurement, and user onboarding with guaranteed response SLAs.
-              </p>
-            </div>
-            <div className="pt-6">
-              <Link
-                href="/managed-services/managed-it-services"
-                className="text-sm sm:text-base font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors"
-              >
-                Learn More About Workplace IT <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 2. Cloud & Infrastructure */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 transition-all flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Cloud className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
-                Multi-Cloud &amp; FinOps Governance
-              </h3>
-              <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-                Unified multi-cloud architecture and operations across Microsoft Azure, AWS, and Google Cloud. Continuous 24/7 telemetry, Well-Architected governance, automated backups, and 30%+ FinOps cost reduction.
-              </p>
-            </div>
-            <div className="pt-6">
-              <Link
-                href="/managed-services/managed-cloud"
-                className="text-sm sm:text-base font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors"
-              >
-                Learn More About Cloud Operations <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 3. Cybersecurity */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 transition-all flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Lock className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
-                Managed Cybersecurity &amp; 24/7 SOC
-              </h3>
-              <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-                Round-the-clock Managed Detection &amp; Response (MDR), SIEM telemetry, vulnerability management, zero-trust network access, and Cyber Essentials / ISO 27001 regulatory compliance hardening.
-              </p>
-            </div>
-            <div className="pt-6">
-              <Link
-                href="/managed-services/managed-cybersecurity"
-                className="text-sm sm:text-base font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors"
-              >
-                Learn More About Cybersecurity <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 4. DevOps & SRE */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 transition-all flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Terminal className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
-                DevOps Automation &amp; Kubernetes SRE
-              </h3>
-              <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-                Automated Infrastructure as Code (Terraform), robust GitHub Actions / GitLab CI/CD pipelines, production Kubernetes orchestration (EKS, AKS, GKE), and dedicated Site Reliability Engineering (SRE) pods.
-              </p>
-            </div>
-            <div className="pt-6">
-              <Link
-                href="/managed-services/managed-devops"
-                className="text-sm sm:text-base font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors"
-              >
-                Learn More About DevOps &amp; SRE <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SpecializedPortfolio />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 05: Why Choose Devopstrio (Six Differentiators)

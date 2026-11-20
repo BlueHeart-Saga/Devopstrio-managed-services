@@ -16,12 +16,36 @@ export const metadata: Metadata = {
 
 export default function ManagedServicesHubPage() {
   const categories = [
-    { id: "it-management", name: "Workplace IT & Support", tagline: "End-to-end device management, 10-minute helpdesk SLAs, and user onboarding." },
-    { id: "cloud", name: "Multi-Cloud & FinOps Operations", tagline: "Certified Azure, AWS, and GCP cloud architecture, telemetry, and 30%+ cost optimization." },
-    { id: "cybersecurity", name: "Managed Cybersecurity & SOC", tagline: "24/7 human-led SOC surveillance, MDR containment, and UK Cyber Essentials certification." },
-    { id: "devops", name: "DevOps, Containers & SRE", tagline: "Platform engineering, automated GitOps CI/CD pipelines, Kubernetes, and 99.99% uptime." },
-    { id: "infrastructure", name: "Infrastructure & Business Continuity", tagline: "Resilient server fleets, SD-WAN networks, 24/7 DBAs, and immutable cloud disaster recovery." },
-    { id: "ai-ops", name: "Managed AI & Automation Ops", tagline: "Operational excellence for enterprise LLMs, GPU clusters, vector databases, and guardrails." },
+    {
+      id: "it-management",
+      name: "Managed IT & Workplace",
+      tagline: "Proactive workstation fleets, automated MDM, user onboarding, and enterprise helpdesk operations.",
+    },
+    {
+      id: "cloud",
+      name: "Cloud & FinOps",
+      tagline: "Certified Azure, AWS, and GCP cloud architecture, 24/7 telemetry, and continuous FinOps optimization.",
+    },
+    {
+      id: "cybersecurity",
+      name: "Cybersecurity & SOC",
+      tagline: "24/7 human-led SOC surveillance, MDR containment, and Cyber Essentials / ISO alignment.",
+    },
+    {
+      id: "devops",
+      name: "DevOps & Platform Engineering",
+      tagline: "Platform engineering, automated GitOps CI/CD pipelines, Kubernetes, and 99.99% availability.",
+    },
+    {
+      id: "infrastructure",
+      name: "Infrastructure & Business Continuity",
+      tagline: "Resilient server fleets, SD-WAN networks, 24/7 DBAs, and immutable disaster recovery.",
+    },
+    {
+      id: "ai-ops",
+      name: "AI & Automation Operations",
+      tagline: "Operational excellence for enterprise LLMs, GPU clusters, vector databases, and guardrails.",
+    },
   ];
 
   return (
@@ -37,7 +61,7 @@ export default function ManagedServicesHubPage() {
             if (items.length === 0) return null;
 
             return (
-              <div key={cat.id} className="space-y-6">
+              <div key={cat.id} id={cat.id} className="space-y-6 scroll-mt-28">
                 <div className="border-b border-white/[0.08] pb-4">
                   <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide flex items-center gap-2.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />

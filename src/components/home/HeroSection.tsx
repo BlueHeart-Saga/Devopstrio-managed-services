@@ -9,32 +9,39 @@ const DotGrid = dynamic(() => import("@/components/ui/DotGrid"), {
 });
 
 export const HeroSection: React.FC = () => {
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <section className="relative overflow-hidden w-full bg-black pt-24 sm:pt-32 md:pt-36 pb-8 sm:pb-12">
       {/* Interactive DotGrid Background covering the entire unified Hero and Ecosystem section */}
       <div className="absolute inset-0 w-full h-full">
-        <DotGrid
-          baseColor="#3f3f46"
-          activeColor="#ffffff"
-          shape="circle"
-          dotSize={3}
-          gap={22}
-          proximity={150}
-          strength={1.2}
-          bounce={0.6}
-          tension={0.4}
-          returnDuration={0.8}
-          shockRadius={320}
-          shockStrength={5}
-          swell={0.8}
-          stretch={0.4}
-          glow={0.6}
-          fade={0}
-          opacity={0.95}
-          intro={true}
-          mouseInteraction={true}
-          clickShock={true}
-        />
+        {mounted && (
+          <DotGrid
+            baseColor="#3f3f46"
+            activeColor="#ffffff"
+            shape="circle"
+            dotSize={3}
+            gap={22}
+            proximity={150}
+            strength={1.2}
+            bounce={0.6}
+            tension={0.4}
+            returnDuration={0.8}
+            shockRadius={320}
+            shockStrength={5}
+            swell={0.8}
+            stretch={0.4}
+            glow={0.6}
+            fade={0}
+            opacity={0.95}
+            intro={true}
+            mouseInteraction={true}
+            clickShock={true}
+          />
+        )}
       </div>
 
       {/* Subtle Central Glow Behind Headline and Logos */}

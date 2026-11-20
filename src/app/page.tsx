@@ -9,9 +9,6 @@ import { WhyDevopstrio } from "@/components/home/WhyDevopstrio";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { OurImpactSection } from "@/components/home/OurImpactSection";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full">

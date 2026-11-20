@@ -6,17 +6,23 @@ import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 
 export function Footer() {
+  const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 400);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [mounted]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -30,6 +36,8 @@ export function Footer() {
       setEmail("");
     }
   };
+
+  if (!mounted) return null;
 
   return (
     <footer
@@ -349,17 +357,17 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Floating Scroll to Top Button */}
+      {/* Floating Scroll to Top Button (Positioned comfortably above bottom-right Support Widget) */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-0 right-0 z-50 p-3.5 rounded-tl-[1.5rem] bg-zinc-900/40 backdrop-blur-xl border-t border-l border-white/[0.08] text-zinc-400 hover:text-white hover:bg-zinc-800/60 transition-all duration-500 shadow-[-10px_-10px_30px_rgba(0,0,0,0.5)] ${
+        className={`fixed bottom-24 right-6 z-40 p-3 rounded-full bg-zinc-900/80 backdrop-blur-xl border border-white/10 text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-all duration-300 shadow-lg ${
           showScrollTop
             ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none translate-y-full"
+            : "opacity-0 pointer-events-none translate-y-4"
         }`}
         aria-label="Scroll to top"
       >
-        <ArrowUp size={22} strokeWidth={2} />
+        <ArrowUp size={20} strokeWidth={2} />
       </button>
     </footer>
   );
