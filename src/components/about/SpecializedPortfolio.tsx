@@ -151,7 +151,7 @@ export const SpecializedPortfolio: React.FC = () => {
         </div>
 
         {/* Desktop / Laptop View: Floating Overlapping Red Card extending half outside bottom (>= md) */}
-        <div className="hidden md:flex relative w-full rounded-3xl bg-zinc-950 border border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.8)] min-h-[340px] lg:min-h-[400px] flex items-center mb-28">
+        <div className="hidden md:flex relative w-full rounded-3xl bg-zinc-950 border border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.8)] min-h-[340px] lg:min-h-[400px] flex items-center mb-36 lg:mb-44">
           {/* Background Full Banner Image Container */}
           <div className="absolute inset-0 rounded-3xl overflow-hidden">
             <img

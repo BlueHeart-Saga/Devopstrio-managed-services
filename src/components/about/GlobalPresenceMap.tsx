@@ -84,15 +84,11 @@ export const GlobalPresenceMap: React.FC = () => {
         >
           <defs>
             <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.4" />
-            </linearGradient>
-            <linearGradient id="roseLine" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#fb7185" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#e11d48" stopOpacity="0.5" />
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.5" />
             </linearGradient>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -100,230 +96,240 @@ export const GlobalPresenceMap: React.FC = () => {
             </filter>
           </defs>
 
-          {/* ─── 1. UNITED STATES (Tennessee / Americas Hub) ─── */}
-          {/* Connector Line: from dot (178, 158) -> right to (230, 158) -> angle up to (250, 142) */}
+          {/* ─── 1. UNITED STATES (Connector line: pin (176, 150) -> right (228, 150) -> angle (246, 138) -> (270, 138)) ─── */}
           <path
-            d="M 178 158 L 230 158"
+            d="M 176 150 L 228 150 L 246 138 L 270 138"
             fill="none"
             stroke="url(#cyanLine)"
             strokeWidth="1.5"
-            strokeDasharray="2 2"
+            className="opacity-90"
+          />
+
+          {/* ─── 2. GERMANY (Connector line: pin (409, 126) -> vertical up to (409, 74)) ─── */}
+          <path
+            d="M 409 126 L 409 74"
+            fill="none"
+            stroke="url(#cyanLine)"
+            strokeWidth="1.5"
+            className="opacity-90"
+          />
+
+          {/* ─── 3. UNITED KINGDOM (Connector line: pin (388, 94) -> up-left (364, 76) -> (340, 76)) ─── */}
+          <path
+            d="M 388 94 L 364 76 L 340 76"
+            fill="none"
+            stroke="url(#cyanLine)"
+            strokeWidth="1.5"
+            className="opacity-90"
+          />
+
+          {/* ─── 4. INDIA (Connector line: pin (535, 210) -> right (568, 210) -> down-right (582, 224) -> (604, 224)) ─── */}
+          <path
+            d="M 535 210 L 568 210 L 582 224 L 604 224"
+            fill="none"
+            stroke="url(#cyanLine)"
+            strokeWidth="1.5"
+            className="opacity-90"
+          />
+
+          {/* ─── 5. JAPAN (Connector line: pin (643, 144) -> right (668, 144) -> up-right (680, 132) -> (696, 132)) ─── */}
+          <path
+            d="M 643 144 L 668 144 L 680 132 L 696 132"
+            fill="none"
+            stroke="url(#cyanLine)"
+            strokeWidth="1.5"
             className="opacity-80"
-          />
-          <path
-            d="M 230 158 L 244 146 L 272 146"
-            fill="none"
-            stroke="url(#cyanLine)"
-            strokeWidth="1.5"
-            className="opacity-90"
-          />
-
-          {/* ─── 2. GERMANY (Central Europe Delivery, matching reference image) ─── */}
-          {/* Connector Line: from dot (408, 115) -> straight up to (408, 70) */}
-          <path
-            d="M 408 115 L 408 72"
-            fill="none"
-            stroke="url(#cyanLine)"
-            strokeWidth="1.5"
-            className="opacity-90"
-          />
-
-          {/* ─── 3. UNITED KINGDOM (London Global HQ) ─── */}
-          {/* Connector Line: from dot (382, 102) -> angled up-left to (355, 82) -> (335, 82) */}
-          <path
-            d="M 382 102 L 362 84 L 340 84"
-            fill="none"
-            stroke="url(#cyanLine)"
-            strokeWidth="1.5"
-            className="opacity-90"
-          />
-
-          {/* ─── 4. INDIA (Chennai & Bengaluru Operations) ─── */}
-          {/* Connector Line: from dot (532, 222) -> right to (565, 222) -> down to (578, 234) -> (600, 234) */}
-          <path
-            d="M 532 222 L 565 222 L 578 234 L 600 234"
-            fill="none"
-            stroke="url(#cyanLine)"
-            strokeWidth="1.5"
-            className="opacity-90"
           />
         </svg>
 
-        {/* ─── PIN MARKERS & PILL BADGES (HTML Overlay positioned via percentages) ─── */}
+        {/* ─── PIN MARKERS & PILL BADGES (Positioned exactly on landmass coordinates) ─── */}
 
         {/* 1. UNITED STATES */}
-        {/* Dot at (178/735 = 24.22%, 158/433 = 36.49%) */}
+        {/* Dot at (176/735 = 23.95%, 150/433 = 34.64%) */}
         <div
-          style={{ left: "24.22%", top: "36.49%" }}
+          style={{ left: "23.95%", top: "34.64%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
         >
           <span className="relative flex h-4 w-4 sm:h-5 sm:w-5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-500/30 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-950/60 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
             </span>
           </span>
         </div>
 
         {/* United States Floating Pill Badge */}
         <div
-          style={{ left: "37.5%", top: "33.7%" }}
+          style={{ left: "37.2%", top: "31.9%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
-          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/50 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-white shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] backdrop-blur-md transition-all">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span>United States</span>
           </div>
         </div>
 
         {/* 2. GERMANY (Central Europe Delivery - matches reference image) */}
-        {/* Dot at (408/735 = 55.51%, 115/433 = 26.56%) */}
+        {/* Dot at (409/735 = 55.65%, 126/433 = 29.10%) */}
         <div
-          style={{ left: "55.51%", top: "26.56%" }}
+          style={{ left: "55.65%", top: "29.10%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
         >
           <span className="relative flex h-4 w-4 sm:h-5 sm:w-5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-500/30 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-950/60 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
             </span>
           </span>
         </div>
 
         {/* Germany Floating Pill Badge */}
         <div
-          style={{ left: "55.51%", top: "14.8%" }}
+          style={{ left: "55.65%", top: "15.2%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
-          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all whitespace-nowrap">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/50 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-white shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] backdrop-blur-md transition-all whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span>Germany</span>
           </div>
         </div>
 
         {/* 3. UNITED KINGDOM (London Global HQ) */}
-        {/* Dot at (382/735 = 51.97%, 102/433 = 23.55%) */}
+        {/* Dot at (388/735 = 52.79%, 94/433 = 21.71%) */}
         <div
-          style={{ left: "51.97%", top: "23.55%" }}
+          style={{ left: "52.79%", top: "21.71%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
         >
           <span className="relative flex h-3.5 w-3.5 sm:h-4 sm:w-4">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-cyan-500/30 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-cyan-950/60 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
             </span>
           </span>
         </div>
 
         {/* United Kingdom Floating Pill Badge */}
         <div
-          style={{ left: "43.5%", top: "18.5%" }}
+          style={{ left: "43.5%", top: "16.8%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
-          <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[9px] sm:text-[11px] font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all whitespace-nowrap">
+          <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-zinc-950/90 border border-cyan-400/50 hover:border-cyan-300 text-[9px] sm:text-[11px] font-medium text-white shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] backdrop-blur-md transition-all whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span>UK</span>
-            <span className="text-[8px] sm:text-[9px] text-cyan-300/80 font-normal">HQ</span>
+            <span className="text-[8px] sm:text-[9px] text-cyan-300/90 font-normal">HQ</span>
           </div>
         </div>
 
         {/* 4. INDIA (Chennai & Bengaluru Operations) */}
-        {/* Dot at (532/735 = 72.38%, 222/433 = 51.27%) */}
+        {/* Dot at (535/735 = 72.79%, 210/433 = 48.50%) */}
         <div
-          style={{ left: "72.38%", top: "51.27%" }}
+          style={{ left: "72.79%", top: "48.50%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
         >
           <span className="relative flex h-4 w-4 sm:h-5 sm:w-5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-500/30 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-cyan-950/60 border-2 border-cyan-400 items-center justify-center shadow-[0_0_14px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
             </span>
           </span>
         </div>
 
         {/* India Floating Pill Badge */}
         <div
-          style={{ left: "82.5%", top: "54%" }}
+          style={{ left: "82.8%", top: "51.7%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
-          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/40 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-cyan-200 shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] backdrop-blur-md transition-all whitespace-nowrap">
+          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-zinc-950/90 border border-cyan-400/50 hover:border-cyan-300 text-[10px] sm:text-xs font-medium text-white shadow-[0_4px_16px_rgba(6,182,212,0.25)] hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] backdrop-blur-md transition-all whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span>India</span>
-            <span className="hidden sm:inline text-[9px] text-cyan-300/80 font-normal ml-0.5">24/7 SOC</span>
+            <span className="hidden sm:inline text-[9px] text-cyan-300/90 font-normal ml-0.5">24/7 SOC</span>
           </div>
         </div>
 
         {/* ─── SECONDARY PRESENCE PINS (Global Coverage nodes matching reference) ─── */}
 
-        {/* UAE / Middle East: (465, 175) -> (63.27%, 40.42%) */}
+        {/* South America (Brazil): (220/735 = 29.93%, 286/433 = 66.05%) */}
         <div
-          style={{ left: "63.27%", top: "40.42%" }}
-          title="Middle East Enterprise Node"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
-            </span>
-          </span>
-        </div>
-
-        {/* Japan / APAC: (648, 148) -> (88.16%, 34.18%) */}
-        <div
-          style={{ left: "88.16%", top: "34.18%" }}
-          title="East Asia Telemetry Node"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
-            </span>
-          </span>
-        </div>
-
-        {/* Australia: (600, 310) -> (81.63%, 71.59%) */}
-        <div
-          style={{ left: "81.63%", top: "71.59%" }}
-          title="Oceania Partner Hub"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
-            </span>
-          </span>
-        </div>
-
-        {/* South America (Brazil): (265, 285) -> (36.05%, 65.82%) */}
-        <div
-          style={{ left: "36.05%", top: "65.82%" }}
+          style={{ left: "29.93%", top: "66.05%" }}
           title="South America LatAm Coverage"
           className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
         >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
             </span>
           </span>
         </div>
 
-        {/* South Africa: (405, 300) -> (55.1%, 69.28%) */}
+        {/* South Africa: (410/735 = 55.78%, 296/433 = 68.36%) */}
         <div
-          style={{ left: "55.1%", top: "69.28%" }}
+          style={{ left: "55.78%", top: "68.36%" }}
           title="EMEA South Node"
           className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
         >
-          <span className="relative flex h-3 w-3">
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400/20 border border-cyan-400/80 items-center justify-center shadow-[0_0_8px_#38bdf8]">
-              <span className="w-1 h-1 rounded-full bg-cyan-200" />
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
+            </span>
+          </span>
+        </div>
+
+        {/* UAE / Middle East: (470/735 = 63.95%, 182/433 = 42.03%) */}
+        <div
+          style={{ left: "63.95%", top: "42.03%" }}
+          title="Middle East Enterprise Node"
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
+        >
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
+            </span>
+          </span>
+        </div>
+
+        {/* East Asia / China: (582/735 = 79.18%, 158/433 = 36.49%) */}
+        <div
+          style={{ left: "79.18%", top: "36.49%" }}
+          title="East Asia Telemetry Node"
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
+        >
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
+            </span>
+          </span>
+        </div>
+
+        {/* Japan: (643/735 = 87.48%, 144/433 = 33.26%) */}
+        <div
+          style={{ left: "87.48%", top: "33.26%" }}
+          title="Japan Asia-Pacific Point of Presence"
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
+        >
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
+            </span>
+          </span>
+        </div>
+
+        {/* Australia: (604/735 = 82.18%, 308/433 = 71.13%) */}
+        <div
+          style={{ left: "82.18%", top: "71.13%" }}
+          title="Oceania Partner Hub"
+          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
+        >
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-cyan-950/60 border border-cyan-400 items-center justify-center shadow-[0_0_10px_#38bdf8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
             </span>
           </span>
         </div>
