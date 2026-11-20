@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
@@ -127,22 +128,22 @@ export default function AboutPage() {
           <div className="space-y-6 lg:pl-6">
             <StarBorder
               as="div"
-              color="#e11d48"
+              color="#ff2d55"
               trailColor="#fb7185"
-              duration={5}
+              duration={4}
               direction="clockwise"
               stars={1}
               trailLength={0.3}
-              thickness={1.5}
+              thickness={2}
               radius={24}
-              glow={0.7}
-              hover="lap"
+              glow={0.9}
+              hover="brighten"
               sparkle={true}
               clickPulse
               theme="dark"
-              backgroundColor="rgba(12, 12, 15, 0.75)"
-              borderColor="rgba(255, 255, 255, 0.08)"
-              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default"
+              backgroundColor="rgba(12, 12, 15, 0.85)"
+              borderColor="rgba(244, 63, 94, 0.3)"
+              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             >
               <h3 className="text-2xl font-light text-white tracking-wide">
                 Our Mission
@@ -154,22 +155,22 @@ export default function AboutPage() {
 
             <StarBorder
               as="div"
-              color="#e11d48"
+              color="#ff2d55"
               trailColor="#fb7185"
-              duration={5}
+              duration={4}
               direction="clockwise"
               stars={1}
               trailLength={0.3}
-              thickness={1.5}
+              thickness={2}
               radius={24}
-              glow={0.7}
-              hover="lap"
+              glow={0.9}
+              hover="brighten"
               sparkle={true}
               clickPulse
               theme="dark"
-              backgroundColor="rgba(12, 12, 15, 0.75)"
-              borderColor="rgba(255, 255, 255, 0.08)"
-              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default"
+              backgroundColor="rgba(12, 12, 15, 0.85)"
+              borderColor="rgba(244, 63, 94, 0.3)"
+              className="w-full p-8 sm:p-10 rounded-3xl space-y-3 cursor-default shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             >
               <h3 className="text-2xl font-light text-white tracking-wide">
                 Our Vision
@@ -190,9 +191,15 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Award className="w-6 h-6" />
+            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+                <Image
+                  src="/assets/icon/icons8-technology-100.png"
+                  alt="Engineering Excellence"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
               <h4 className="text-xl font-normal text-white tracking-wide">Engineering Excellence</h4>
               <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -200,9 +207,15 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+                <Image
+                  src="/assets/icon/icons8-nas-100.png"
+                  alt="Complete Sovereignty"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
               <h4 className="text-xl font-normal text-white tracking-wide">Complete Sovereignty</h4>
               <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -210,9 +223,15 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Users className="w-6 h-6" />
+            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+                <Image
+                  src="/assets/icon/icons8-comments-100.png"
+                  alt="Total Transparency"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
               <h4 className="text-xl font-normal text-white tracking-wide">Total Transparency</h4>
               <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -220,9 +239,15 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-                <Clock className="w-6 h-6" />
+            <div className="p-7 sm:p-8 rounded-2xl bg-zinc-950/60 space-y-4 group hover:bg-zinc-900/40 transition-colors">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+                <Image
+                  src="/assets/icon/icons8-sleep-mode-100.png"
+                  alt="Relentless Reliability"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
               <h4 className="text-xl font-normal text-white tracking-wide">Relentless Reliability</h4>
               <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -256,9 +281,15 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* 1 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Cpu className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-computer-support-100.png"
+                alt="Principal-Led Engineering"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">1. Principal-Led Engineering</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -267,9 +298,15 @@ export default function AboutPage() {
           </div>
 
           {/* 2 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <ShieldCheck className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-json-100.png"
+                alt="Complete Client Sovereignty"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">2. Complete Client Sovereignty</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -278,9 +315,15 @@ export default function AboutPage() {
           </div>
 
           {/* 3 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Clock className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-calendar-50.png"
+                alt="Contractually Backed SLAs"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">3. Contractually Backed SLAs</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -289,9 +332,15 @@ export default function AboutPage() {
           </div>
 
           {/* 4 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Globe className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-sleep-mode-100.png"
+                alt="24/7 Follow-the-Sun SRE"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">4. 24/7 Follow-the-Sun SRE</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -300,9 +349,15 @@ export default function AboutPage() {
           </div>
 
           {/* 5 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <TrendingDown className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-automation-100.png"
+                alt="Continuous FinOps Governance"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">5. Continuous FinOps Governance</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -311,9 +366,15 @@ export default function AboutPage() {
           </div>
 
           {/* 6 */}
-          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <CheckCircle2 className="w-5 h-5" />
+          <div className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4 group hover:border-zinc-700/80 transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-nas-100.png"
+                alt="Security-First Foundations"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
             <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">6. Security-First Foundations</h3>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">

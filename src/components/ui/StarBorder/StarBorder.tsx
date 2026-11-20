@@ -644,7 +644,9 @@ export const StarBorder: React.FC<StarBorderProps> = ({
       {...rest}
     >
       <canvas ref={canvasRef} className="star-border__light" aria-hidden="true" />
-      {children}
+      <div className="star-border__content">
+        {children}
+      </div>
     </Component>
   );
 };
