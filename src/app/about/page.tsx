@@ -5,6 +5,7 @@ import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutAchievements } from "@/components/about/AboutAchievements";
 import { SpecializedPortfolio } from "@/components/about/SpecializedPortfolio";
+import { GlobalPresenceMap } from "@/components/about/GlobalPresenceMap";
 import StarBorder from "@/components/ui/StarBorder";
 import { 
   MapPin, 
@@ -337,6 +338,9 @@ export default function AboutPage() {
             Our follow-the-sun operational footprint guarantees round-the-clock proactive monitoring, SRE telemetry, and rapid emergency incident triage across all global timezones.
           </p>
         </div>
+
+        {/* Interactive World Map with Pins (Reference UI) */}
+        <GlobalPresenceMap />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {companyData.offices.map((office, idx) => (
