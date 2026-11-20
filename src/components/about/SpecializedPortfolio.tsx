@@ -16,54 +16,54 @@ interface CapabilityItem {
 
 const capabilities: CapabilityItem[] = [
   {
-    id: "workplace",
-    tabLabel: "Managed IT & Workplace",
-    title: "Managed IT & Workplace Support",
+    id: "it",
+    tabLabel: "Managed IT",
+    title: "Managed IT & Modern Workplace",
     description:
       "You're under pressure to eliminate employee ticket backlogs and keep hybrid teams productive. We deliver 24/7 proactive fleet monitoring, automated zero-touch MDM, rapid onboarding, and instant engineer escalation with guaranteed sub-15 min SLAs.",
     href: "/managed-services/managed-it-services",
-    image: "/assets/industries/glassic-tech.jpg",
+    image: "/assets/portfolio-it-particles.jpg",
   },
   {
     id: "cloud",
-    tabLabel: "Cloud & FinOps",
-    title: "Multi-Cloud & FinOps Governance",
+    tabLabel: "Managed Cloud",
+    title: "Multi-Cloud & FinOps Architecture",
     description:
       "You're under pressure to cut runaway cloud spend while scaling multi-region agility. We architect and operate AWS, Azure, and Google Cloud environments with automated 24/7 telemetry, Well-Architected governance, and proven 30%+ cost reduction.",
     href: "/managed-services/managed-cloud",
-    image: "/assets/industries/glassic-banking.jpg",
+    image: "/assets/portfolio-cloud-particles.jpg",
   },
   {
     id: "cybersecurity",
-    tabLabel: "Cybersecurity & SOC",
-    title: "Cybersecurity & 24/7 SOC",
+    tabLabel: "Cybersecurity",
+    title: "Cybersecurity & 24/7 SOC Operations",
     description:
       "You're under pressure to satisfy stringent regulatory compliance and protect client trust. Our UK and global security operations center provides continuous threat hunting, automated MDR containment, vulnerability scanning, and Cyber Essentials Plus alignment.",
     href: "/managed-services/managed-cybersecurity",
-    image: "/assets/industries/glassic-public-sector.jpg",
+    image: "/assets/portfolio-shield-particles.jpg",
   },
   {
     id: "devops",
-    tabLabel: "DevOps & Platforms",
+    tabLabel: "DevOps",
     title: "DevOps & Platform Engineering",
     description:
       "You're under pressure to accelerate release cycles without risking production downtime. We build self-healing Kubernetes clusters, automate GitOps CI/CD pipelines, and implement resilient IaC on Terraform to maximize developer velocity.",
     href: "/managed-services/managed-devops",
-    image: "/assets/industries/glassic-manufacturing.jpg",
+    image: "/assets/portfolio-devops-particles.jpg",
   },
   {
     id: "infrastructure",
-    tabLabel: "Infrastructure & BCDR",
-    title: "Infrastructure & Business Continuity",
+    tabLabel: "Infrastructure",
+    title: "Enterprise Infrastructure & BCDR",
     description:
       "You're under pressure to ensure zero data loss and uninterrupted operations during unexpected outages. We manage mission-critical server estates, enterprise SD-WAN networks, and multi-region immutable backup disaster recovery plans.",
     href: "/managed-services/server-management",
-    image: "/assets/industries/glassic-legal.jpg",
+    image: "/assets/portfolio-infrastructure-particles.jpg",
   },
   {
     id: "automation",
-    tabLabel: "Intelligent Automation",
-    title: "Intelligent automation",
+    tabLabel: "Automation",
+    title: "Intelligent Automation & SRE",
     description:
       "You're under pressure to reduce costs and refine service quality. We automate processes across development, testing, and operations. RPA solutions for back-office efficiency. DevOps pipelines for continuous delivery. Test automation for faster releases.",
     href: "/managed-services/sre-observability",
@@ -77,36 +77,38 @@ export const SpecializedPortfolio: React.FC = () => {
   const current = capabilities.find((c) => c.id === activeId) || capabilities[0];
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10 sm:space-y-12 font-sans">
-      {/* 1. Header with Single-Line Feel-Good Quote */}
+    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 sm:space-y-10 font-sans">
+      {/* 1. Centered Header */}
       <div className="text-center max-w-4xl mx-auto space-y-3">
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight leading-tight">
           Tech capabilities that drive your business forward
         </h2>
       </div>
 
-      {/* 2. Horizontal Navbar-Relevant Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 lg:gap-10 border-b border-white/[0.08] pb-4">
-        {capabilities.map((item) => {
-          const isActive = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveId(item.id)}
-              className={`text-sm sm:text-base lg:text-lg transition-all duration-200 cursor-pointer pb-2 relative font-medium select-none ${
-                isActive
-                  ? "text-rose-500 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-              aria-pressed={isActive}
-            >
-              {item.tabLabel}
-              {isActive && (
-                <span className="absolute bottom-0 inset-x-0 h-0.5 bg-rose-500 rounded-full animate-in fade-in" />
-              )}
-            </button>
-          );
-        })}
+      {/* 2. Single-Row Navigation Tabs with Horizontal Scroll fallback */}
+      <div className="w-full overflow-x-auto no-scrollbar border-b border-white/[0.08] pb-3">
+        <div className="flex items-center justify-start md:justify-center gap-6 sm:gap-8 lg:gap-10 flex-nowrap whitespace-nowrap min-w-max md:min-w-0 px-2">
+          {capabilities.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveId(item.id)}
+                className={`text-sm sm:text-base lg:text-lg transition-all duration-200 cursor-pointer pb-2 relative font-medium select-none flex-shrink-0 ${
+                  isActive
+                    ? "text-rose-500 font-semibold"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+                aria-pressed={isActive}
+              >
+                {item.tabLabel}
+                {isActive && (
+                  <span className="absolute bottom-0 inset-x-0 h-0.5 bg-rose-500 rounded-full shadow-[0_0_12px_rgba(244,63,94,0.8)] animate-in fade-in" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* 3. Wide Premium Container (Floating Red Card + 3D Visual) */}
@@ -117,7 +119,10 @@ export const SpecializedPortfolio: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Floating Vibrant Red Card */}
           <div className="lg:col-span-5 relative z-10">
-            <div className="rounded-2xl bg-gradient-to-br from-[#c81e3a] via-[#e11d48] to-[#9f1239] text-white p-7 sm:p-9 shadow-[0_20px_50px_rgba(225,29,72,0.4)] flex flex-col justify-between space-y-6 animate-in fade-in zoom-in-95 duration-300">
+            <div
+              key={`card-${current.id}`}
+              className="rounded-2xl bg-gradient-to-br from-[#c81e3a] via-[#e11d48] to-[#9f1239] text-white p-7 sm:p-9 shadow-[0_20px_50px_rgba(225,29,72,0.4)] flex flex-col justify-between space-y-6 animate-in fade-in zoom-in-95 duration-300 min-h-[300px] sm:min-h-[340px]"
+            >
               <div className="space-y-4">
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-white leading-snug">
                   {current.title}
@@ -141,9 +146,9 @@ export const SpecializedPortfolio: React.FC = () => {
 
           {/* Right Column: 3D Visual Object */}
           <div className="lg:col-span-7 flex items-center justify-center relative min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
-            <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+            <div className="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
               <Image
-                key={current.image}
+                key={`img-${current.image}`}
                 src={current.image}
                 alt={`${current.title} 3D Visual`}
                 width={500}
