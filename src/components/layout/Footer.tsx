@@ -122,41 +122,37 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Col 2: Services (Real Navbar Links) */}
+          {/* Col 2: Services */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
               Services
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT Services</Link></li>
-              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud Services</Link></li>
-              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity & 24/7 SOC</Link></li>
-              <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps & CI/CD Pipelines</Link></li>
-              <li><Link href="/managed-services/kubernetes-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes & Containers</Link></li>
-              <li><Link href="/managed-services/it-support-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Helpdesk & Support</Link></li>
-              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Outsourced IT Support</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed FinOps</Link></li>
+              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
+              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
+              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
+              <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps &amp; CI/CD</Link></li>
+              <li><Link href="/managed-services/kubernetes-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes</Link></li>
+              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Solutions (Real Navbar Links) */}
+          {/* Col 3: Solutions */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
               Solutions
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Startups & Scaleups</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Small & Mid Businesses</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mid-Market Enterprise</Link></li>
-              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Complete IT Outsourcing</Link></li>
-              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Co-Managed IT Operations</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Cost Optimization</Link></li>
-              <li><Link href="/managed-services/microsoft-365-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Zero-Trust Workplace</Link></li>
-              <li><Link href="/managed-services/sre-observability" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">High-Availability 99.99%</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Startups</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SMBs</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mid-Market</Link></li>
+              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Outsourcing</Link></li>
+              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Co-Managed IT</Link></li>
+              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Optimization</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Industries (Real Navbar Links) */}
+          {/* Col 4: Industries */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
               <Link href="/industries" className="hover:text-rose-400 transition-colors">
@@ -164,37 +160,27 @@ export function Footer() {
               </Link>
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking & Finance</Link></li>
-              <li><Link href="/industries/healthcare" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare & NHS</Link></li>
-              <li><Link href="/industries/retail-ecommerce" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail & E-Commerce</Link></li>
-              <li><Link href="/industries/manufacturing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing & Logistics</Link></li>
-              <li><Link href="/industries/professional-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Legal & Professional</Link></li>
-              <li><Link href="/industries/technology-software" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology & SaaS</Link></li>
-              <li><Link href="/industries/logistics-transportation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Logistics & Supply Chain</Link></li>
-              <li><Link href="/industries/education" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Education & EdTech</Link></li>
-              <li className="pt-1">
-                <Link href="/industries" className="text-rose-400 font-medium hover:text-rose-300 hover:translate-x-1 inline-flex items-center gap-1 transition-all duration-300 text-sm">
-                  <span>View All Industries</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </li>
+              <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking &amp; Finance</Link></li>
+              <li><Link href="/industries/healthcare" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare</Link></li>
+              <li><Link href="/industries/retail-ecommerce" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail &amp; E-Commerce</Link></li>
+              <li><Link href="/industries/manufacturing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing</Link></li>
+              <li><Link href="/industries/professional-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Professional Services</Link></li>
+              <li><Link href="/industries/technology-software" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology</Link></li>
             </ul>
           </div>
 
-          {/* Col 5: Resources (Real Navbar Links) */}
+          {/* Col 5: Resources */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
               Resources
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Free IT Health Audit</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Interactive Service Finder</Link></li>
-              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Level Agreements</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">7-Stage Delivery Method</Link></li>
-              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Client Case Studies</Link></li>
-              <li><Link href="/managed-services/cyber-essentials-certification" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cyber Essentials Hardening</Link></li>
-              <li><Link href="/managed-services/backup-disaster-recovery" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Disaster Recovery (BCDR)</Link></li>
-              <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Architecture Consultation</Link></li>
+              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Health Audit</Link></li>
+              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Finder</Link></li>
+              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLAs</Link></li>
+              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Our Method</Link></li>
+              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Case Studies</Link></li>
+              <li><Link href="/managed-services/cyber-essentials-certification" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cyber Hardening</Link></li>
             </ul>
           </div>
 
@@ -204,13 +190,10 @@ export function Footer() {
               Company
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/about" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Company Overview</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">How We Work</Link></li>
-              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Level Agreements</Link></li>
-              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Client Case Studies</Link></li>
-              <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Request Consultation</Link></li>
-              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Free IT Assessment</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">UK Headquarters & NOC</Link></li>
+              <li><Link href="/about" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">About Us</Link></li>
+              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Our Approach</Link></li>
+              <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Consultation</Link></li>
+              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Assessment</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact Us</Link></li>
             </ul>
           </div>
@@ -298,13 +281,13 @@ export function Footer() {
           <div className="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-2 text-xs md:text-sm font-semibold tracking-wide text-zinc-400">
             <Link href="/about" className="hover:text-white transition-colors duration-300">Disclaimer</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Privacy Policy</Link>
+            <Link href="/about" className="hover:text-white transition-colors duration-300">Privacy</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Terms of Service</Link>
+            <Link href="/about" className="hover:text-white transition-colors duration-300">Terms</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Cookie Policy</Link>
+            <Link href="/about" className="hover:text-white transition-colors duration-300">Cookies</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">GDPR Compliance</Link>
+            <Link href="/about" className="hover:text-white transition-colors duration-300">GDPR</Link>
             <span className="text-zinc-800">•</span>
             <Link href="/sitemap.xml" className="hover:text-white transition-colors duration-300">Sitemap</Link>
           </div>

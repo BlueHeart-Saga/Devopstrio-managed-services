@@ -92,35 +92,35 @@ export interface ServiceCategoryWithLinks {
   links: { name: string; href: string }[];
 }
 
-// Column 1: 01. Managed IT Services
+// Column 1: 01. Managed IT
 export const servicesCol1: ServiceCategoryWithLinks = {
   number: "01",
-  title: "Managed IT Services",
+  title: "Managed IT",
   href: "/managed-services/managed-it-services",
   icon: MonitorCheck,
   links: [
-    { name: "IT Helpdesk & Support", href: "/managed-services/it-support-services" },
+    { name: "IT Helpdesk", href: "/managed-services/it-support-services" },
     { name: "Outsourced IT", href: "/managed-services/outsourced-it-support" },
     { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
-    { name: "Infrastructure Management", href: "/managed-services/server-management" },
-    { name: "Endpoint & Device Care", href: "/managed-services/device-lifecycle-management" },
-    { name: "User Onboarding & Identity", href: "/managed-services/device-lifecycle-management" },
+    { name: "Infrastructure", href: "/managed-services/server-management" },
+    { name: "Endpoint Management", href: "/managed-services/device-lifecycle-management" },
+    { name: "User Onboarding", href: "/managed-services/device-lifecycle-management" },
   ],
 };
 
-// Column 2: 02. Managed Cloud Services
+// Column 2: 02. Managed Cloud
 export const servicesCol2: ServiceCategoryWithLinks = {
   number: "02",
-  title: "Managed Cloud Services",
+  title: "Managed Cloud",
   href: "/managed-services/managed-cloud",
   icon: Cloud,
   links: [
-    { name: "Microsoft Azure", href: "/managed-services/azure-managed-services" },
-    { name: "Amazon Web Services (AWS)", href: "/managed-services/aws-managed-services" },
-    { name: "Google Cloud Platform", href: "/managed-services/google-cloud-managed-services" },
-    { name: "Multi-Cloud Architecture", href: "/managed-services/managed-cloud" },
+    { name: "Azure", href: "/managed-services/azure-managed-services" },
+    { name: "AWS", href: "/managed-services/aws-managed-services" },
+    { name: "Google Cloud", href: "/managed-services/google-cloud-managed-services" },
+    { name: "Multi-Cloud", href: "/managed-services/managed-cloud" },
     { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
-    { name: "FinOps & Cost Control", href: "/managed-services/managed-finops" },
+    { name: "FinOps", href: "/managed-services/managed-finops" },
   ],
 };
 
@@ -133,42 +133,42 @@ export const servicesCol3: {
   items: [
     {
       number: "03",
-      title: "Cybersecurity & 24/7 SOC",
+      title: "Cybersecurity",
       description: "SOC, MDR, EDR and threat protection.",
       href: "/managed-services/managed-cybersecurity",
       icon: ShieldCheck,
     },
     {
       number: "04",
-      title: "Network & Firewalls",
+      title: "Network Management",
       description: "Network, firewall and connectivity management.",
       href: "/managed-services/network-management",
       icon: Globe,
     },
     {
       number: "05",
-      title: "Servers & Virtualisation",
+      title: "Server Management",
       description: "Servers, storage and virtualisation.",
       href: "/managed-services/server-management",
       icon: Server,
     },
     {
       number: "06",
-      title: "Microsoft 365 Workplace",
+      title: "Microsoft 365",
       description: "Microsoft 365 and workplace management.",
       href: "/managed-services/microsoft-365-management",
       icon: Laptop,
     },
     {
       number: "07",
-      title: "Endpoint Protection (EDR)",
+      title: "Endpoint Security",
       description: "Comprehensive endpoint threat defense.",
       href: "/managed-services/device-lifecycle-management",
       icon: ShieldCheck,
     },
     {
       number: "08",
-      title: "Zero-Trust Security",
+      title: "Zero-Trust",
       description: "Identity and perimeter-free access control.",
       href: "/managed-services/managed-cybersecurity",
       icon: ShieldCheck,
@@ -185,42 +185,42 @@ export const servicesCol4: {
   items: [
     {
       number: "09",
-      title: "DevOps & CI/CD Pipelines",
+      title: "DevOps & CI/CD",
       description: "CI/CD, automation and release management.",
       href: "/managed-services/managed-devops",
       icon: Terminal,
     },
     {
       number: "10",
-      title: "Kubernetes & Containers",
+      title: "Kubernetes",
       description: "Kubernetes, Docker and platform engineering.",
       href: "/managed-services/kubernetes-management",
       icon: Boxes,
     },
     {
       number: "11",
-      title: "Monitoring & Observability",
+      title: "Observability",
       description: "Performance, logs and incident monitoring.",
       href: "/managed-services/sre-observability",
       icon: Activity,
     },
     {
       number: "12",
-      title: "Backup & Disaster Recovery",
+      title: "Disaster Recovery",
       description: "Backup, recovery and business continuity.",
       href: "/managed-services/backup-disaster-recovery",
       icon: LifeBuoy,
     },
     {
       number: "13",
-      title: "Hardware & Asset Lifecycle",
+      title: "Device Lifecycle",
       description: "Hardware lifecycle and asset management.",
       href: "/managed-services/device-lifecycle-management",
       icon: Cpu,
     },
     {
       number: "14",
-      title: "Compliance & IT Governance",
+      title: "Compliance & Audits",
       description: "Compliance, audits and risk management.",
       href: "/managed-services/cyber-essentials-certification",
       icon: CheckCircle2,
@@ -276,17 +276,17 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Stage & Growth Tier",
     col3Links: [
-      { name: "Startups & Scaleups", href: "/service-finder" },
-      { name: "Small & Mid-Sized Businesses", href: "/service-finder" },
-      { name: "Mid-Market Enterprise", href: "/service-finder" },
-      { name: "Global Operations", href: "/service-finder" },
+      { name: "Startups", href: "/service-finder" },
+      { name: "SMBs", href: "/service-finder" },
+      { name: "Mid-Market", href: "/service-finder" },
+      { name: "Enterprise", href: "/service-finder" },
     ],
     col4Title: "Operational Model",
     col4Links: [
-      { name: "Complete IT Outsourcing", href: "/managed-services/outsourced-it-support" },
+      { name: "IT Outsourcing", href: "/managed-services/outsourced-it-support" },
       { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
       { name: "24/7 Dedicated NOC & SOC", href: "/managed-services/sre-observability" },
-      { name: "Device & Fleet Support", href: "/managed-services/device-lifecycle-management" },
+      { name: "Device Management", href: "/managed-services/device-lifecycle-management" },
     ],
   },
   {
@@ -295,17 +295,17 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Cloud & Infrastructure",
     col3Links: [
-      { name: "Cloud Cost Optimization", href: "/managed-services/managed-finops" },
+      { name: "Cloud Optimization", href: "/managed-services/managed-finops" },
       { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
       { name: "Zero-Trust Workplace", href: "/managed-services/microsoft-365-management" },
-      { name: "High-Availability 99.99% Uptime", href: "/managed-services/sre-observability" },
+      { name: "High-Availability 99.99%", href: "/managed-services/sre-observability" },
     ],
     col4Title: "Security & Platforms",
     col4Links: [
-      { name: "DevOps & CI/CD Pipelines", href: "/managed-services/managed-devops" },
-      { name: "Kubernetes & Containers", href: "/managed-services/kubernetes-management" },
-      { name: "Backup & Disaster Recovery", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Cyber Essentials Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "DevOps & CI/CD", href: "/managed-services/managed-devops" },
+      { name: "Kubernetes", href: "/managed-services/kubernetes-management" },
+      { name: "Disaster Recovery", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Cyber Hardening", href: "/managed-services/cyber-essentials-certification" },
     ],
   },
   {
@@ -314,15 +314,15 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Operational Standards",
     col3Links: [
-      { name: "7-Stage Delivery Method", href: "/how-we-work" },
-      { name: "Service Level Agreements (SLAs)", href: "/service-level-agreements" },
-      { name: "15-Minute Emergency Response", href: "/service-level-agreements" },
+      { name: "Our Method", href: "/how-we-work" },
+      { name: "SLAs", href: "/service-level-agreements" },
+      { name: "15-Minute SLA Response", href: "/service-level-agreements" },
     ],
     col4Title: "Proof & Advisory",
     col4Links: [
-      { name: "Client Case Studies", href: "/case-studies" },
-      { name: "Free 360° IT Health Audit", href: "/request-it-assessment" },
-      { name: "Executive Architecture Review", href: "/request-consultation" },
+      { name: "Case Studies", href: "/case-studies" },
+      { name: "IT Health Audit", href: "/request-it-assessment" },
+      { name: "Consultation", href: "/request-consultation" },
     ],
   },
   {
@@ -343,26 +343,26 @@ export const solutionsColumns: MegaMenuColumn[] = [
     subtitle: "Tailored to your operational scale",
     items: [
       {
-        name: "Startups & High-Growth",
+        name: "Startups",
         href: "/service-finder",
         description: "Lean, agile cloud foundations and security guardrails without heavy overhead.",
         icon: Zap,
         badge: "Agile",
       },
       {
-        name: "Small & Medium Businesses",
+        name: "SMBs",
         href: "/service-finder",
         description: "Complete outsourced IT management, device support & enterprise security.",
         icon: Building2,
       },
       {
-        name: "Mid-Market Scale",
+        name: "Mid-Market",
         href: "/service-finder",
         description: "Co-managed IT augmenting your internal team with 24/7 Tier 3 escalation.",
         icon: Workflow,
       },
       {
-        name: "Global Enterprises",
+        name: "Enterprise",
         href: "/service-finder",
         description: "Dedicated multi-region SRE pods, multi-cloud governance & 24/7 SOC.",
         icon: Globe,
@@ -374,25 +374,25 @@ export const solutionsColumns: MegaMenuColumn[] = [
     subtitle: "Solving high-impact IT challenges",
     items: [
       {
-        name: "Cloud Cost Optimization (FinOps)",
+        name: "Cloud Optimization",
         href: "/managed-services/managed-finops",
         description: "Eliminate architectural waste, right-size instances & cut bills by 30%+.",
         icon: Coins,
       },
       {
-        name: "Modern Workplace & Remote",
+        name: "Zero-Trust Workplace",
         href: "/managed-services/microsoft-365-management",
         description: "Zero-Trust endpoint protection, Intune MDM, and secure hybrid access.",
         icon: Laptop,
       },
       {
-        name: "High-Availability 99.99% Uptime",
+        name: "High-Availability 99.99%",
         href: "/managed-services/sre-observability",
         description: "Eliminate unplanned downtime with automated failover & SRE runbooks.",
         icon: Activity,
       },
       {
-        name: "Compliance & Security Hardening",
+        name: "Cyber Hardening",
         href: "/managed-services/cyber-essentials-certification",
         description: "UK Cyber Essentials Plus, ISO 27001 readiness & supply-chain audits.",
         icon: ShieldCheck,
@@ -404,21 +404,21 @@ export const solutionsColumns: MegaMenuColumn[] = [
     subtitle: "Proven operational methodology",
     items: [
       {
-        name: "7-Stage Managed Methodology",
+        name: "Our Method",
         href: "/how-we-work",
         description: "Discover, assess, stabilize, automate, secure, scale and continuously optimize.",
         icon: Boxes,
         badge: "Framework",
       },
       {
-        name: "Service Level Agreements (SLAs)",
+        name: "SLAs",
         href: "/service-level-agreements",
         description: "Financially backed 15-minute emergency response and 99.99% uptime guarantees.",
         icon: Clock,
         badge: "15-Min SLA",
       },
       {
-        name: "Client Case Studies",
+        name: "Case Studies",
         href: "/case-studies",
         description: "Quantitative business outcomes, cost savings, and successful migrations.",
         icon: Briefcase,
@@ -447,19 +447,19 @@ export const industriesColumns: MegaMenuColumn[] = [
     subtitle: "High-compliance, audited environments",
     items: [
       {
-        name: "Banking & Financial Services",
+        name: "Banking & Finance",
         href: "/industries/financial-services",
         description: "FCA compliance, PCI-DSS encryption, immutable logs & SOC surveillance.",
         icon: Landmark,
       },
       {
-        name: "Legal & Professional Services",
+        name: "Professional Services",
         href: "/industries/professional-services",
         description: "Confidential client data protection, document security & 99.99% uptime.",
         icon: Scale,
       },
       {
-        name: "Government & Public Sector",
+        name: "Public Sector",
         href: "/industries/professional-services",
         description: "Public Contracts Scotland compliance, sovereign cloud & Cyber Essentials.",
         icon: Building,
@@ -471,13 +471,13 @@ export const industriesColumns: MegaMenuColumn[] = [
     subtitle: "High-scale, 24/7 digital platforms",
     items: [
       {
-        name: "Healthcare & Life Sciences",
+        name: "Healthcare",
         href: "/industries/healthcare",
         description: "Patient record privacy, NHS DSPT standards and HIPAA compliance.",
         icon: HeartPulse,
       },
       {
-        name: "Technology & SaaS Scaleups",
+        name: "Technology",
         href: "/industries/technology-software",
         description: "Cloud-native Kubernetes architecture, GitOps & auto-scaling reliability.",
         icon: Code2,
@@ -495,19 +495,19 @@ export const industriesColumns: MegaMenuColumn[] = [
     subtitle: "Mission-critical uptime & connectivity",
     items: [
       {
-        name: "Manufacturing & Logistics",
+        name: "Manufacturing",
         href: "/industries/manufacturing",
         description: "Warehouse network uptime, IoT telemetry & ERP system reliability.",
         icon: Factory,
       },
       {
-        name: "Education & Academia",
+        name: "Education",
         href: "/industries/education",
         description: "Campus networks, device lifecycle management & safe student access.",
         icon: GraduationCap,
       },
       {
-        name: "Media, Telecom & Creative",
+        name: "Media & Creative",
         href: "/industries/technology-software",
         description: "High-speed storage pipelines, remote editing rigs & streaming uptime.",
         icon: Radio,
@@ -570,17 +570,17 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Technical Diagnostics",
     col3Links: [
-      { name: "Free IT Health Audit", href: "/request-it-assessment" },
-      { name: "Interactive Service Finder", href: "/service-finder" },
-      { name: "Cloud Cost Diagnostic", href: "/managed-services/managed-finops" },
+      { name: "IT Health Audit", href: "/request-it-assessment" },
+      { name: "Service Finder", href: "/service-finder" },
+      { name: "FinOps Diagnostic", href: "/managed-services/managed-finops" },
       { name: "Infrastructure Audit", href: "/managed-services/server-management" },
     ],
     col4Title: "Advisory & Reviews",
     col4Links: [
-      { name: "Architecture Consultation", href: "/request-consultation" },
-      { name: "SLA Response Qualifier", href: "/service-level-agreements" },
-      { name: "Security Posture Audit", href: "/managed-services/cyber-essentials-certification" },
-      { name: "Cloud Readiness Review", href: "/managed-services/managed-cloud" },
+      { name: "Consultation", href: "/request-consultation" },
+      { name: "SLA Qualifier", href: "/service-level-agreements" },
+      { name: "Security Audit", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Cloud Readiness", href: "/managed-services/managed-cloud" },
     ],
   },
   {
@@ -589,17 +589,17 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Operational Standards",
     col3Links: [
-      { name: "Service Level Agreements", href: "/service-level-agreements" },
-      { name: "15-Minute Response SLA", href: "/service-level-agreements" },
-      { name: "7-Stage Delivery Method", href: "/how-we-work" },
-      { name: "ITIL & ISO Frameworks", href: "/how-we-work" },
+      { name: "SLAs", href: "/service-level-agreements" },
+      { name: "15-Minute SLA", href: "/service-level-agreements" },
+      { name: "Our Method", href: "/how-we-work" },
+      { name: "ITIL Frameworks", href: "/how-we-work" },
     ],
     col4Title: "Proof & Resilience",
     col4Links: [
-      { name: "Client Case Studies", href: "/case-studies" },
-      { name: "Cyber Essentials Hardening", href: "/managed-services/cyber-essentials-certification" },
-      { name: "Disaster Recovery (BCDR)", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Compliance & Audit Proof", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Case Studies", href: "/case-studies" },
+      { name: "Cyber Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Disaster Recovery", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Compliance Proof", href: "/managed-services/cyber-essentials-certification" },
     ],
   },
   {
@@ -608,17 +608,17 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Leadership & Trust",
     col3Links: [
-      { name: "About Devopstrio", href: "/about" },
+      { name: "About Us", href: "/about" },
       { name: "Principal Architects", href: "/about" },
-      { name: "UK Headquarters & NOC", href: "/contact" },
+      { name: "UK Headquarters", href: "/contact" },
       { name: "Partner Ecosystem", href: "/about" },
     ],
     col4Title: "Contact & Support",
     col4Links: [
-      { name: "UK NOC Dispatch", href: "/contact" },
-      { name: "24/7 Incident Escalation", href: "/contact" },
-      { name: "Client Onboarding Guide", href: "/how-we-work" },
-      { name: "Frequently Asked Questions", href: "/#faq" },
+      { name: "NOC Dispatch", href: "/contact" },
+      { name: "Incident Escalation", href: "/contact" },
+      { name: "Onboarding Guide", href: "/how-we-work" },
+      { name: "FAQs", href: "/#faq" },
     ],
   },
   {
@@ -639,20 +639,20 @@ export const resourcesColumns: MegaMenuColumn[] = [
     subtitle: "Direct technical tools & diagnostics",
     items: [
       {
-        name: "Free IT Health Assessment",
+        name: "IT Health Audit",
         href: "/request-it-assessment",
         description: "Comprehensive 360° audit of your devices, cloud spend & security posture.",
         icon: ShieldCheck,
         badge: "Free",
       },
       {
-        name: "Interactive Service Finder",
+        name: "Service Finder",
         href: "/service-finder",
         description: "60-second questionnaire matching your tech stack with the right MSP tier.",
         icon: Sliders,
       },
       {
-        name: "Request Architecture Consultation",
+        name: "Consultation",
         href: "/request-consultation",
         description: "Schedule a 30-minute technical roadmap call with a lead cloud architect.",
         icon: PhoneCall,
@@ -664,20 +664,20 @@ export const resourcesColumns: MegaMenuColumn[] = [
     subtitle: "Transparency, methodology & SLAs",
     items: [
       {
-        name: "Service Level Agreements (SLAs)",
+        name: "SLAs",
         href: "/service-level-agreements",
         description: "Financially guaranteed 15-minute emergency response & 99.99% uptime.",
         icon: Clock,
         badge: "Guaranteed",
       },
       {
-        name: "How We Work (7-Stage Process)",
+        name: "Our Method",
         href: "/how-we-work",
         description: "Our battle-tested methodology for onboarding, automation & governance.",
         icon: Workflow,
       },
       {
-        name: "Client Case Studies & Proof",
+        name: "Case Studies",
         href: "/case-studies",
         description: "Quantitative operational outcomes and transformation metrics.",
         icon: Briefcase,
@@ -689,19 +689,19 @@ export const resourcesColumns: MegaMenuColumn[] = [
     subtitle: "Leadership, accreditation & headquarters",
     items: [
       {
-        name: "About Devopstrio",
+        name: "About Us",
         href: "/about",
         description: "Principal-led managed services provider with UK, USA & global NOCs.",
         icon: Building2,
       },
       {
-        name: "Direct Contact & UK NOC",
+        name: "Contact Us",
         href: "/contact",
         description: "London headquarters, 24/7 emergency dispatch and ticketing support.",
         icon: Mail,
       },
       {
-        name: "Frequently Asked Questions",
+        name: "FAQs",
         href: "/#faq",
         description: "Common questions regarding onboarding, contracts, and migration.",
         icon: HelpCircle,
