@@ -131,7 +131,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const heroHeadline = service.heroHeadline;
   const heroSubheadline = service.heroSubheadline;
 
-  const claims = service.claims || [
+  const rawClaims = service.claims || [
     {
       value: "< 15 min",
       label: "P1 Incident Triage SLA",
@@ -161,6 +161,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       approved: true,
     },
   ];
+  // P0 Content Governance: Only approved claims are allowed to render in production
+  const claims = rawClaims.filter((c) => c.approved);
 
   const overviewParagraphs = service.overviewParagraphs || [service.devopstrioSolution];
   const challenges = service.challenges || service.businessChallenges || [];

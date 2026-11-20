@@ -124,32 +124,34 @@ export const ServiceHero: React.FC<ServiceHeroProps> = ({
           </div>
         </div>
 
-        {/* Verified Claim & Operational Guarantees Strip */}
-        <div className="pt-8 border-t border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-6">
-          {approvedClaims.slice(0, 4).map((claim, idx) => (
-            <div key={idx} className="flex items-start gap-3">
-              {getClaimIcon(idx, claim.classification)}
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <p className="text-sm sm:text-base font-medium text-white">{claim.value}</p>
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded border uppercase ${
-                      claim.classification === "contractual"
-                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
-                        : "bg-blue-500/10 text-blue-400 border-blue-500/25"
-                    }`}
-                  >
-                    {claim.classification === "contractual" ? "Contract SLA" : "Baseline"}
-                  </span>
+        {/* Verified Claim & Operational Guarantees Strip (Only render if approved claims exist) */}
+        {approvedClaims.length > 0 && (
+          <div className="pt-8 border-t border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-6">
+            {approvedClaims.slice(0, 4).map((claim, idx) => (
+              <div key={idx} className="flex items-start gap-3">
+                {getClaimIcon(idx, claim.classification)}
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-sm sm:text-base font-medium text-white">{claim.value}</p>
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded border uppercase ${
+                        claim.classification === "contractual"
+                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/25"
+                          : "bg-blue-500/10 text-blue-400 border-blue-500/25"
+                      }`}
+                    >
+                      {claim.classification === "contractual" ? "Contract SLA" : "Baseline"}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-400 mt-0.5 leading-snug">{claim.label}</p>
+                  {claim.disclaimer && (
+                    <p className="text-[10px] text-zinc-500 italic mt-0.5">{claim.disclaimer}</p>
+                  )}
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-0.5 leading-snug">{claim.label}</p>
-                {claim.disclaimer && (
-                  <p className="text-[10px] text-zinc-500 italic mt-0.5">{claim.disclaimer}</p>
-                )}
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
