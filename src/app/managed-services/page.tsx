@@ -56,7 +56,7 @@ export default function ManagedServicesHubPage() {
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-300 border border-white/[0.06]">
-                            {service.slaTier.split(" - ")[0]}
+                            {(service.slaTier || "Enterprise SLA").split(" - ")[0]}
                           </span>
                           {service.badge && (
                             <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">

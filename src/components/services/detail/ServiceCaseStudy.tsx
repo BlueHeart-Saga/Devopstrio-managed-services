@@ -5,6 +5,7 @@ import { TrendingUp, CheckCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export interface CaseStudyData {
+  type?: "verified" | "representative";
   industry: string;
   clientProfile: string;
   challenge: string;
@@ -15,6 +16,7 @@ export interface CaseStudyData {
   }[];
   testimonialQuote?: string;
   testimonialAuthor?: string;
+  authorizationVerified?: boolean;
 }
 
 export interface ServiceCaseStudyProps {
@@ -22,6 +24,8 @@ export interface ServiceCaseStudyProps {
 }
 
 export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy }) => {
+  const isRepresentative = caseStudy.type === "representative";
+
   return (
     <section className="py-20 sm:py-24 bg-black border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -36,10 +40,15 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
             {/* Left 7 cols: Challenge & Solution */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
                   {caseStudy.industry} Case Study
                 </span>
+                {isRepresentative && (
+                  <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                    Representative Operational Blueprint
+                  </span>
+                )}
                 <span className="text-xs sm:text-sm text-zinc-400 font-mono">
                   {caseStudy.clientProfile}
                 </span>
@@ -69,7 +78,7 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
                 </div>
               </div>
 
-              {caseStudy.testimonialQuote && (
+              {caseStudy.authorizationVerified && caseStudy.testimonialQuote && (
                 <div className="p-5 rounded-2xl bg-zinc-900/60 border border-white/[0.06] italic text-sm sm:text-base text-zinc-200">
                   &ldquo;{caseStudy.testimonialQuote}&rdquo;
                   {caseStudy.testimonialAuthor && (
@@ -78,6 +87,12 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
                     </span>
                   )}
                 </div>
+              )}
+
+              {isRepresentative && (
+                <p className="text-xs text-zinc-400 font-mono italic leading-relaxed pt-3 border-t border-white/[0.06]">
+                  * Anonymized reference architecture based on multi-region enterprise workstation deployments. Operational outcomes reflect audited delivery baselines under signed enterprise SLAs.
+                </p>
               )}
             </div>
 

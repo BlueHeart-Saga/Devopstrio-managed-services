@@ -3,10 +3,13 @@
 import React from "react";
 import { Award } from "lucide-react";
 
+import { ClaimClassification } from "@/types";
+
 export interface BenefitItem {
   metric: string;
   label: string;
   description: string;
+  classification?: ClaimClassification;
 }
 
 export interface ServiceBenefitsProps {
@@ -45,6 +48,22 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
               className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/50 transition-all flex flex-col justify-between text-center space-y-4 group"
             >
               <div>
+                {benefit.classification === "contractual" && (
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+                    Contractual Target
+                  </span>
+                )}
+                {benefit.classification === "operational" && (
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-3">
+                    Operational Baseline
+                  </span>
+                )}
+                {benefit.classification === "representative" && (
+                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
+                    Audit Benchmark
+                  </span>
+                )}
+
                 <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight leading-none mb-3">
                   {benefit.metric}
                 </p>

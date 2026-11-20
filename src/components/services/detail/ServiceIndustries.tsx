@@ -6,10 +6,11 @@ import Link from "next/link";
 
 export interface IndustryApplication {
   name: string;
-  slug: string;
+  slug?: string;
+  href?: string;
   description: string;
-  complianceTags: string[];
-  iconType: "finance" | "healthcare" | "legal" | "tech";
+  complianceTags?: string[];
+  iconType?: "finance" | "healthcare" | "legal" | "tech";
 }
 
 export interface ServiceIndustriesProps {
@@ -23,7 +24,7 @@ export const ServiceIndustries: React.FC<ServiceIndustriesProps> = ({
   subheading = "Every sector requires distinct security baselines, regulatory compliance, and workplace operational workflows.",
   industries,
 }) => {
-  const getIcon = (type: string) => {
+  const getIcon = (type?: string) => {
     switch (type) {
       case "finance":
         return <Building2 className="w-5 h-5 text-rose-500" />;
@@ -77,19 +78,21 @@ export const ServiceIndustries: React.FC<ServiceIndustriesProps> = ({
               </div>
 
               <div className="space-y-4 pt-4 border-t border-white/[0.06]">
-                <div className="flex flex-wrap gap-1.5">
-                  {ind.complianceTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded bg-white/[0.04] text-[11px] font-mono text-zinc-400 border border-white/[0.06]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                {ind.complianceTags && ind.complianceTags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {ind.complianceTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded bg-white/[0.04] text-[11px] font-mono text-zinc-400 border border-white/[0.06]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <Link
-                  href={`/industries/${ind.slug}`}
+                  href={ind.href || (ind.slug ? `/industries/${ind.slug}` : "/industries")}
                   className="text-xs sm:text-sm font-semibold text-rose-500 hover:text-rose-400 flex items-center gap-1.5 transition-colors pt-2"
                 >
                   <span>Industry Solutions</span>

@@ -1,15 +1,139 @@
 export type BusinessSize = 'startup' | 'sme' | 'mid-market' | 'enterprise';
 
+export type ServiceCategory =
+  | "it-management"
+  | "cloud"
+  | "cybersecurity"
+  | "devops"
+  | "infrastructure"
+  | "ai-ops";
+
+export type ClaimClassification =
+  | "contractual"
+  | "operational"
+  | "representative";
+
+export interface ServiceClaim {
+  value: string;
+  label: string;
+  classification: ClaimClassification;
+  disclaimer?: string;
+  approved: boolean;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
   title: string;
-  category: 'it-management' | 'cloud' | 'cybersecurity' | 'devops' | 'infrastructure' | 'ai-ops';
+  category: ServiceCategory;
+  badge?: string;
+  iconName?: string;
   shortDescription: string;
+  slaTier?: string;
+
+  // SEO and Hero
+  seoTitle?: string;
+  seoDescription?: string;
   heroHeadline: string;
   heroSubheadline: string;
-  badge?: string;
-  iconName: string;
+  heroImage?: string;
+  heroCtas?: {
+    primary: { label: string; href: string };
+    secondary: { label: string; href: string };
+  };
+  claims?: ServiceClaim[];
+
+  // Overview
+  overviewParagraphs?: string[];
+  challenges?: string[];
+  solutionHeading?: string;
+  solutionDescription?: string;
+  differentiatorBullets?: string[];
+
+  // Capabilities
+  capabilities?: {
+    number: string;
+    title: string;
+    description: string;
+    deliverables: string[];
+    iconType?: "helpdesk" | "endpoint" | "identity" | "patching" | "security" | "lifecycle" | "default";
+  }[];
+
+  // Inclusions
+  inclusions?: {
+    title: string;
+    description: string;
+    items: string[];
+  }[];
+
+  // Lifecycle
+  lifecycleSteps?: {
+    step: string;
+    title: string;
+    description: string;
+    outcome: string;
+  }[];
+
+  // Technology
+  techGroups?: {
+    groupName: string;
+    technologies: string[];
+  }[];
+
+  // Benefits
+  benefits?: {
+    metric: string;
+    label: string;
+    description: string;
+    classification: ClaimClassification;
+  }[];
+
+  // Industries
+  industries?: {
+    name: string;
+    slug?: string;
+    description: string;
+    complianceTags?: string[];
+    href?: string;
+    iconType?: "finance" | "healthcare" | "legal" | "tech";
+  }[];
+
+  // Case study
+  caseStudy?: {
+    type: "verified" | "representative";
+    industry: string;
+    clientProfile: string;
+    challenge: string;
+    solution: string;
+    outcomes: {
+      stat: string;
+      label: string;
+    }[];
+    testimonialQuote?: string;
+    testimonialAuthor?: string;
+    authorizationVerified?: boolean;
+  };
+
+  // FAQs
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
+
+  // Related services
+  relatedServices?: string[];
+
+  // Conversion
+  finalCta?: {
+    heading: string;
+    description: string;
+    primaryLabel: string;
+    primaryHref: string;
+    secondaryLabel?: string;
+    secondaryHref?: string;
+  };
+
+  // Base / catalogue fields
   businessChallenges: string[];
   devopstrioSolution: string;
   scopeOfServices: {
@@ -22,11 +146,6 @@ export interface ServiceItem {
     metric: string;
     label: string;
     description: string;
-  }[];
-  slaTier: string;
-  faqs: {
-    question: string;
-    answer: string;
   }[];
 }
 
@@ -55,14 +174,20 @@ export interface GlobalOffice {
   isHeadquarters?: boolean;
 }
 
+export interface FAQItem {
+  question: string;
+  answer: string;
+  category?: string;
+}
+
 export interface CaseStudy {
   id: string;
   title: string;
   clientIndustry: string;
   companySize: string;
+  image?: string;
   challenge: string;
   solution: string;
-  image?: string;
   results: {
     metric: string;
     label: string;
@@ -72,18 +197,4 @@ export interface CaseStudy {
     author: string;
     role: string;
   };
-}
-
-export interface FAQItem {
-  question: string;
-  answer: string;
-  category: 'general' | 'onboarding' | 'slas' | 'security' | 'pricing';
-}
-
-export interface ServiceFinderOption {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  recommendedServices: string[];
 }
