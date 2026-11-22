@@ -32,7 +32,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
       },
       {
         name: "IT Helpdesk Support",
-        href: "/managed-services/it-helpdesk-support",
+        href: "/managed-services/it-support-services",
         description: "Multi-tier L1-L3 remote user troubleshooting & ticket resolution.",
       },
       {
@@ -108,7 +108,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
       },
       {
         name: "Security Audit & Assessment",
-        href: "/consulting/cybersecurity-audit",
+        href: "/request-it-assessment",
         description: "Independent IT posture review, penetration testing & compliance gaps.",
       },
     ],
@@ -184,12 +184,12 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
       },
       {
         name: "AI Infrastructure Management",
-        href: "/managed-services/ai-infrastructure",
+        href: "/managed-services/managed-ai-operations",
         description: "GPU cluster provisioning, vector database scaling & high-throughput IO.",
       },
       {
         name: "AI Model Monitoring",
-        href: "/managed-services/ai-model-monitoring",
+        href: "/managed-services/managed-ai-operations",
         description: "Drift detection, latency observability & guardrail telemetry.",
       },
     ],
@@ -199,32 +199,32 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
 export const consultingLinks = [
   {
     name: "Cloud Strategy & Architecture",
-    href: "/consulting/cloud-strategy-architecture",
+    href: "/managed-services/managed-cloud",
     description: "Multi-cloud roadmaps, modernization & cloud migration planning.",
   },
   {
     name: "IT Infrastructure Assessment",
-    href: "/consulting/it-infrastructure-assessment",
+    href: "/request-it-assessment",
     description: "Holistic health audit of your servers, networks & endpoints.",
   },
   {
     name: "DevOps Transformation",
-    href: "/consulting/devops-transformation",
+    href: "/managed-services/managed-devops",
     description: "Accelerate software delivery with modern engineering culture & tooling.",
   },
   {
     name: "Cybersecurity & Risk Audit",
-    href: "/consulting/cybersecurity-audit",
+    href: "/request-it-assessment",
     description: "Identify compliance gaps, threat vulnerabilities & defense roadmap.",
   },
   {
     name: "Cloud Cost Optimization (FinOps)",
-    href: "/consulting/cloud-cost-optimization",
+    href: "/managed-services/managed-finops",
     description: "Pinpoint architectural waste and renegotiate cloud commitments.",
   },
   {
     name: "Virtual CIO (vCIO) & Strategy",
-    href: "/consulting/it-strategy-advisory",
+    href: "/request-consultation",
     description: "Executive technology leadership and digital transformation guidance.",
   },
 ];
@@ -232,27 +232,27 @@ export const consultingLinks = [
 export const supportLinks = [
   {
     name: "Technical Support Overview",
-    href: "/technical-support",
+    href: "/managed-services/it-support-services",
     description: "Overview of tier 1 through tier 4 managed technical support services.",
   },
   {
     name: "24/7 Remote Technical Support",
-    href: "/technical-support/remote-support",
+    href: "/managed-services/it-support-services",
     description: "Immediate global remote support via encrypted agent connections.",
   },
   {
     name: "Onsite Technical Support",
-    href: "/technical-support/onsite-support",
+    href: "/managed-services/outsourced-it-support",
     description: "Scheduled and emergency field engineers across London and regional UK.",
   },
   {
     name: "Incident & Outage Management",
-    href: "/technical-support/incident-management",
+    href: "/managed-services/sre-observability",
     description: "Structured P1-P4 triage, root-cause analysis & blameless postmortems.",
   },
   {
     name: "Patching & Fleet Maintenance",
-    href: "/technical-support/maintenance-patching",
+    href: "/managed-services/server-management",
     description: "Automated out-of-hours operating system & third-party vulnerability patching.",
   },
 ];
@@ -269,8 +269,8 @@ export const industryLinks = [
 ];
 
 export const solutionsBySizeLinks = [
-  { name: "Startups", href: "/solutions-by-business-size/startups", desc: "Lean, secure cloud foundations without heavy overhead." },
-  { name: "SMEs", href: "/solutions-by-business-size/smes", desc: "Complete outsourced IT & cloud management for growing teams." },
-  { name: "Mid-Market", href: "/solutions-by-business-size/mid-market", desc: "Co-managed IT augmenting your internal technical team." },
-  { name: "Enterprise", href: "/solutions-by-business-size/enterprise", desc: "Dedicated global SRE pods, multi-cloud & 24/7 SOC." },
+  { name: "Startups", href: "/service-finder?tier=startup", desc: "Lean, secure cloud foundations without heavy overhead." },
+  { name: "SMEs", href: "/service-finder?tier=sme", desc: "Complete outsourced IT & cloud management for growing teams." },
+  { name: "Mid-Market", href: "/service-finder?tier=mid-market", desc: "Co-managed IT augmenting your internal technical team." },
+  { name: "Enterprise", href: "/service-finder?tier=enterprise", desc: "Dedicated global SRE pods, multi-cloud & 24/7 SOC." },
 ];
