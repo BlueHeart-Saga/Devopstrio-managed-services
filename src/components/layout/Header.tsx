@@ -294,7 +294,27 @@ export default function Header() {
               </button>
             </div>
 
-            {/* 5. About Us (Direct Link) */}
+            {/* 5. Pricing (Direct Link) */}
+            <Link
+              href="/pricing"
+              onClick={() => setActiveMenu(null)}
+              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                pathname === "/pricing" || pathname.startsWith("/pricing/")
+                  ? "text-white font-medium"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+            >
+              <span>Pricing</span>
+              <span
+                className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                  pathname === "/pricing" || pathname.startsWith("/pricing/")
+                    ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                    : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                }`}
+              />
+            </Link>
+
+            {/* 6. About Us (Direct Link) */}
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
@@ -652,6 +672,15 @@ export default function Header() {
             </div>
 
             {/* Direct Links */}
+            <div className="py-2.5">
+              <Link
+                href="/pricing"
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 text-base font-bold text-white hover:text-red-400"
+              >
+                Pricing Guide
+              </Link>
+            </div>
             <div className="py-2.5">
               <Link
                 href="/about"

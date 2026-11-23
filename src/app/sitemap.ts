@@ -8,9 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = [
     "",
+    "/pricing",
+    "/pricing/it-support-london-pricing",
     "/managed-services",
     "/industries",
-    "/pricing/it-support-london-pricing",
     "/service-finder",
     "/request-consultation",
     "/request-it-assessment",
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    priority: route === "" ? 1.0 : route === "/pricing" ? 0.95 : 0.8,
   }));
 
   const servicePages = servicesData.map((service) => ({

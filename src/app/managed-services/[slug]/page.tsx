@@ -17,6 +17,7 @@ import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceRelated } from "@/components/services/detail/ServiceRelated";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { ServiceStickyCta } from "@/components/services/detail/ServiceStickyCta";
+import { AzureSubServicesShowcase } from "@/components/services/detail/AzureSubServicesShowcase";
 
 interface ServicePageProps {
   params: Promise<{
@@ -357,6 +358,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         differentiatorBullets={differentiatorBullets}
       />
 
+      {/* SPECIALIZED AZURE PRACTICE ECOSYSTEM SHOWCASE (For Azure Core & Sub-Services) */}
+      {service.slug === "azure-managed-services" && (
+        <AzureSubServicesShowcase currentSlug={service.slug} isParentPage={true} />
+      )}
+
       {/* SECTION 03: OUR SERVICE CAPABILITIES (6 Technical Workstreams) */}
       <ServiceCapabilities
         eyebrow="Specialized Capabilities"
@@ -405,6 +411,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* SECTION 10: HIGH-INTENT OPERATIONAL FAQS */}
       <ServiceFaq serviceTitle={service.title} faqs={faqs} />
+
+      {/* SISTER AZURE PRACTICES SHOWCASE */}
+      {service.slug.startsWith("azure-") && service.slug !== "azure-managed-services" && (
+        <AzureSubServicesShowcase currentSlug={service.slug} isParentPage={false} />
+      )}
 
       {/* SECTION 11: RELATED MANAGED SERVICES (Cross-Linking) */}
       <ServiceRelated

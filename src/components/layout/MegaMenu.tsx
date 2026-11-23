@@ -115,12 +115,15 @@ export const servicesCol2: ServiceCategoryWithLinks = {
   href: "/managed-services/managed-cloud",
   icon: Cloud,
   links: [
-    { name: "Azure", href: "/managed-services/azure-managed-services" },
-    { name: "AWS", href: "/managed-services/aws-managed-services" },
+    { name: "Azure Overview", href: "/managed-services/azure-managed-services" },
+    { name: "Azure Virtual Desktop", href: "/managed-services/azure-virtual-desktop" },
+    { name: "Azure Migration", href: "/managed-services/azure-cloud-migration" },
+    { name: "Azure Consulting", href: "/managed-services/azure-consulting-services" },
+    { name: "Azure FinOps", href: "/managed-services/azure-finops-optimization" },
+    { name: "Azure Kubernetes (AKS)", href: "/managed-services/azure-kubernetes-aks" },
+    { name: "Azure Security & Sentinel", href: "/managed-services/azure-security-governance" },
+    { name: "AWS MSP", href: "/managed-services/aws-managed-services" },
     { name: "Google Cloud", href: "/managed-services/google-cloud-managed-services" },
-    { name: "Multi-Cloud", href: "/managed-services/managed-cloud" },
-    { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
-    { name: "FinOps", href: "/managed-services/managed-finops" },
   ],
 };
 
@@ -570,8 +573,9 @@ export const resourcesTabsData: ResourceTabItem[] = [
     hasSubmenu: true,
     col3Title: "Technical Diagnostics",
     col3Links: [
+      { name: "2026 MSP Pricing Guide", href: "/pricing" },
+      { name: "London Support Pricing", href: "/pricing/it-support-london-pricing" },
       { name: "IT Health Audit", href: "/request-it-assessment" },
-      { name: "London Pricing Guide", href: "/pricing/it-support-london-pricing" },
       { name: "Service Finder", href: "/service-finder" },
       { name: "FinOps Diagnostic", href: "/managed-services/managed-finops" },
     ],
