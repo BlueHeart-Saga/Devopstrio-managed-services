@@ -102,7 +102,7 @@ export const CloudManagementSection: React.FC = () => {
                 className={`absolute -top-16 -right-16 w-44 h-44 rounded-full bg-gradient-to-br ${card.glowColor} blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
               />
 
-              {/* Top Row: Large Borderless Logo + Minimal Badge */}
+              {/* Top Row: Large Borderless Logo + Minimal Badge (shows only on hover) */}
               <div className="flex items-center justify-between gap-4 relative z-10 mb-8">
                 {/* Borderless Large Logo */}
                 <div className="h-12 sm:h-14 flex items-center shrink-0">
@@ -115,21 +115,21 @@ export const CloudManagementSection: React.FC = () => {
                   />
                 </div>
 
-                {/* Badge Pill */}
-                <span className="text-[11px] sm:text-xs font-medium px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 tracking-wide group-hover:border-white/[0.16] transition-colors">
+                {/* Badge Pill Tag - Hover only show */}
+                <span className="text-xs font-normal px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.12] text-zinc-200 tracking-wider uppercase opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-1 group-hover:translate-x-0">
                   {card.badge}
                 </span>
               </div>
 
-              {/* Center Title (Clean, no redundant sub-descriptions) */}
+              {/* Center Title (Clean, elegant thin font) */}
               <div className="my-auto relative z-10">
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug group-hover:text-rose-400 transition-colors">
+                <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide leading-snug group-hover:text-rose-400 transition-colors">
                   {card.title}
                 </h3>
               </div>
 
               {/* Bottom Clean Action */}
-              <div className="pt-5 mt-6 border-t border-white/[0.06] flex items-center justify-between relative z-10 text-xs sm:text-sm font-semibold text-rose-500 group-hover:text-rose-400 transition-colors">
+              <div className="pt-5 mt-6 border-t border-white/[0.06] flex items-center justify-between relative z-10 text-xs sm:text-sm font-normal text-rose-500 group-hover:text-rose-400 transition-colors tracking-wide uppercase">
                 <span className="flex items-center gap-1.5">
                   Explore Architecture
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />

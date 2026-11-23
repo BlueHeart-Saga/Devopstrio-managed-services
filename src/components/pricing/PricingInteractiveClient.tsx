@@ -134,9 +134,14 @@ export function PricingInteractiveClient() {
           {(activePart === "ai" ? FREE_SERVICES_AI : FREE_SERVICES_MSP).map((svc) => (
             <div
               key={svc.title}
-              className="rounded-2xl bg-zinc-950/80 border border-zinc-800/80 p-7 flex flex-col justify-between hover:border-rose-500/40 hover:bg-zinc-900/30 transition-all duration-300"
+              className="group relative overflow-hidden rounded-2xl bg-zinc-950/80 border border-zinc-800/80 p-7 flex flex-col justify-between hover:border-rose-500/40 hover:bg-zinc-900/30 transition-all duration-300"
             >
-              <div>
+              {/* Subtle top-right ambient glow on hover */}
+              <div
+                className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-gradient-to-br from-rose-600/20 via-rose-500/10 to-transparent blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              />
+
+              <div className="relative z-10">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-normal uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20">
                     {svc.badge}
@@ -317,19 +322,24 @@ export function PricingInteractiveClient() {
               {activeCategoryData.plans.map((plan) => (
                 <div
                   key={plan.name}
-                  className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                  className={`group relative overflow-hidden rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                     plan.isPopular
-                      ? "bg-gradient-to-b from-zinc-950 to-black border-2 border-rose-500/80 shadow-[0_0_35px_rgba(244,63,94,0.25)] relative"
+                      ? "bg-gradient-to-b from-zinc-950 to-black border-2 border-rose-500/80 shadow-[0_0_35px_rgba(244,63,94,0.25)]"
                       : "bg-zinc-950/80 border border-zinc-800/80 hover:border-zinc-700"
                   }`}
                 >
+                  {/* Subtle top-right corner ambient brand glow on hover */}
+                  <div
+                    className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-gradient-to-br from-rose-600/25 via-rose-500/10 to-transparent blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  />
+
                   {plan.badge && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-normal uppercase tracking-wider shadow-md">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-normal uppercase tracking-wider shadow-md z-10">
                       {plan.badge}
                     </div>
                   )}
 
-                  <div>
+                  <div className="relative z-10">
                     <h4 className="text-2xl font-light tracking-wide text-white mb-2">{plan.name}</h4>
                     <p className="text-sm font-light text-zinc-300 mb-6 min-h-[44px] leading-relaxed">
                       {plan.description}
