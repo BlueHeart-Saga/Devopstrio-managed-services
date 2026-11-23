@@ -1,12 +1,16 @@
 import { MetadataRoute } from "next";
 import { servicesData } from "@/data/servicesData";
+import { industriesData } from "@/data/industriesData";
+import { locationsData } from "@/data/locationsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://msp.devopstrio.co.uk";
+  const baseUrl = "https://devopstrio.co.uk";
 
   const staticPages = [
     "",
     "/managed-services",
+    "/industries",
+    "/pricing/it-support-london-pricing",
     "/service-finder",
     "/request-consultation",
     "/request-it-assessment",
@@ -29,5 +33,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...servicePages];
+  const industryPages = industriesData.map((ind) => ({
+    url: `${baseUrl}/industries/${ind.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
+  const locationPages = locationsData.map((loc) => ({
+    url: `${baseUrl}/locations/${loc.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: loc.slug === "it-support-london" ? 0.95 : 0.85,
+  }));
+
+  return [...staticPages, ...servicePages, ...industryPages, ...locationPages];
 }

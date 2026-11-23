@@ -13,9 +13,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Enterprise IT - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "Managed IT Services for Modern Businesses | Devopstrio",
+    seoTitle: "Managed IT Services London | Fully Managed IT Services Provider UK | Devopstrio",
     seoDescription:
-      "Proactive managed IT services, 24/7 technical helpdesk, Microsoft Intune endpoint management, and seamless onboarding backed by London-based principal engineers.",
+      "Award-winning managed IT services London and UK-wide. Proactive 24/7 fully managed IT support, helpdesk support, Microsoft Intune endpoint management, and seamless onboarding backed by London-based principal engineers.",
     heroHeadline: "Managed IT Services for Modern Businesses",
     heroSubheadline:
       "Proactive IT management, secure workplace operations, and reliable 24/7 technical support backed by London-based principal engineers.",
@@ -463,9 +463,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "IT Support SLA - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "IT Support Services & 24/7 Rapid Helpdesk | Devopstrio",
+    seoTitle: "IT Support Services London | 24/7 IT Helpdesk Support & Rapid SLA | Devopstrio",
     seoDescription:
-      "Responsive multi-tier IT support services, Tier 1–3 helpdesk, rapid remote troubleshooting, and scheduled onsite dispatch backed by guaranteed SLA response times.",
+      "Responsive IT support services in London. 24/7 IT helpdesk support, Tier 1–3 troubleshooting, remote desktop assistance, and fast London onsite dispatch backed by guaranteed SLAs.",
     heroHeadline: "Responsive IT Support Services Backed by Strict SLAs",
     heroSubheadline:
       "Fast, dependable technical assistance for your workforce. Solve computer glitches, software errors, and network issues with dedicated certified technicians.",
@@ -878,9 +878,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Full Outsourced SLA - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "Outsourced IT Support & Virtual CIO Services | Devopstrio",
+    seoTitle: "Outsourced IT Support London | Small Business IT Support Services | Devopstrio",
     seoDescription:
-      "Full-scale outsourced IT department for growing companies: strategic vCIO leadership, predictable flat monthly retainers, 24/7 infrastructure care, and vendor governance.",
+      "Comprehensive outsourced IT support London. Complete IT department replacement for small business and mid-market firms: vCIO advisory, 24/7 helpdesk, flat-fee billing, and 15-min SLAs.",
     heroHeadline: "Complete Outsourced IT Department for Ambitious Companies",
     heroSubheadline:
       "Gain the capabilities of an enterprise IT director, security officer, and technical team for a fraction of the cost of in-house hiring.",
@@ -1288,6 +1288,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cloud",
     shortDescription:
       "Unified multi-cloud operations across Microsoft Azure, Amazon Web Services, and Google Cloud with 24/7 telemetry and FinOps governance.",
+    seoTitle: "Cloud and Infrastructure Services | Managed Cloud Services London & UK | Devopstrio",
+    seoDescription:
+      "Enterprise cloud and infrastructure services across AWS, Azure, and Google Cloud. Multi-cloud architecture, 24/7 telemetry, and continuous FinOps optimization.",
     heroHeadline: "Unified Multi-Cloud Managed Services",
     heroSubheadline:
       "Eliminate multi-cloud complexity. Devopstrio standardizes your cloud infrastructure, guarantees 99.99% uptime, and continuously slashes unnecessary cloud spend.",
@@ -1324,6 +1327,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cloud",
     shortDescription:
       "Certified Azure cloud management, infrastructure architecture, 24/7 telemetry monitoring, automated backups, and FinOps cost optimization.",
+    seoTitle: "Azure Managed Services UK | Certified Microsoft Azure MSP Partner | Devopstrio",
+    seoDescription:
+      "Certified Azure managed services provider. Microsoft Azure architecture, 24/7 telemetry, Well-Architected Framework, and continuous cloud cost optimization.",
     heroHeadline: "Enterprise Microsoft Azure Managed Cloud Services",
     heroSubheadline:
       "Maximize the performance, security, and cost efficiency of your Microsoft Azure estate with certified cloud architects and 24/7 dedicated SRE operations.",
@@ -1365,6 +1371,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Full-lifecycle Amazon Web Services infrastructure management, EKS container operations, serverless tuning, and 24/7 infrastructure observability.",
+    seoTitle: "AWS Managed Services UK | AWS MSP & Cloud Architecture Partner | Devopstrio",
+    seoDescription:
+      "Enterprise AWS managed services and AWS MSP partner. 24/7 telemetry, Well-Architected reviews, cloud cost optimization, and automated infrastructure as code.",
     heroHeadline: "High-Availability AWS Managed Services & Cloud Operations",
     heroSubheadline:
       "Run your AWS workloads on resilient, auto-scaling, and secure architecture designed and monitored around the clock by AWS certified cloud engineers.",
@@ -1440,6 +1449,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "MonitorCheck",
     shortDescription:
       "Comprehensive Microsoft 365 administration, Exchange Online, SharePoint, Teams governance, Intune MDM, and Microsoft Entra ID Zero-Trust security.",
+    seoTitle: "Microsoft 365 Managed Services London & UK | Entra ID & Intune | Devopstrio",
+    seoDescription:
+      "Complete Microsoft 365 managed services in London and UK. Intune device management, Entra ID zero-trust security, anti-phishing, and 24/7 administration.",
     heroHeadline: "Complete Microsoft 365 Administration & Enterprise Security",
     heroSubheadline:
       "Unlock the full power of Microsoft 365. Protect business emails against phishing, manage mobile devices with Intune, and maintain seamless collaboration.",
@@ -1658,6 +1670,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "ShieldAlert",
     shortDescription:
       "Enterprise security operations center (SOC), 24/7 managed detection and response (MDR), endpoint defense, and Cyber Essentials certification readiness.",
+    seoTitle: "Managed Cybersecurity Services UK | Cyber Security Services & AI Defense | Devopstrio",
+    seoDescription:
+      "Comprehensive managed cybersecurity services in the UK and London. 24/7 SOC telemetry, MDR, AI in cybersecurity threat prevention, and Cyber Essentials.",
     heroHeadline: "Proactive Managed Cybersecurity & 24/7 SOC Services",
     heroSubheadline:
       "Protect your business data, users, and infrastructure with multi-layered Zero-Trust cybersecurity, real-time threat hunting, and rapid incident containment.",
@@ -1698,6 +1713,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Eye",
     shortDescription:
       "Continuous threat hunting, real-time behavioral endpoint telemetry, AI correlation, and rapid incident containment under 15 minutes.",
+    seoTitle: "MDR Services London | 24/7 Managed Detection and Response SOC | Devopstrio",
+    seoDescription:
+      "Enterprise MDR services in London. 24/7 threat hunting, SentinelOne and CrowdStrike EDR telemetry, and under 15-minute incident containment by UK analysts.",
     heroHeadline: "24/7 Managed Detection & Response (MDR)",
     heroSubheadline:
       "Stop modern attackers before they move laterally. Devopstrio combines behavioral EDR telemetry with 24/7 human security analysts to isolate threats instantly.",
@@ -1806,6 +1824,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Proactive Linux and Windows server fleet administration, kernel updates, security hardening, automated backups, and 24/7 uptime monitoring.",
+    seoTitle: "Managed Server Services & IT Infrastructure Services UK | Devopstrio",
+    seoDescription:
+      "Comprehensive managed server services and IT infrastructure services. 24/7 Linux and Windows server administration, patching, hardening, and monitoring.",
     heroHeadline: "Enterprise Linux & Windows Server Management",
     heroSubheadline:
       "Keep your server fleet running at peak efficiency, fully patched, and protected against outages with round-the-clock systems administration.",
@@ -2424,6 +2445,49 @@ export const servicesData: ServiceItem[] = [
     slaTier: "AI Ops - 24/7 Production SLAs",
     faqs: [
       { question: "Can you help us run open-source models privately inside our own cloud?", answer: "Yes. We deploy and manage self-hosted open models (Llama 3, Mistral, DeepSeek) inside your private Azure or AWS VPC with zero data leaving your perimeter." },
+    ],
+  },
+  {
+    id: "managed-hosting",
+    slug: "managed-hosting",
+    title: "Managed Hosting Services",
+    category: "infrastructure",
+    badge: "UK Tier III+ Data Centres",
+    iconName: "Server",
+    shortDescription:
+      "Enterprise managed hosting services, dedicated physical bare metal, private cloud clusters, and high-availability colocation in certified UK data centres with 99.999% uptime.",
+    seoTitle: "Managed Hosting Services UK | Enterprise Dedicated Hosting & Cloud | Devopstrio",
+    seoDescription:
+      "Enterprise managed hosting provider in the UK. High-performance dedicated servers, private cloud hosting, PCI-DSS compliant infrastructure, and 24/7 UK engineering support.",
+    heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",
+    heroSubheadline:
+      "Ultra-low latency, 99.999% guaranteed power & network uptime, and 24/7/365 hands-on UK engineering. Dedicated bare metal, private cloud, and high-availability clustered hosting.",
+    businessChallenges: [
+      "Public cloud noisy neighbor contention, volatile I/O latency, and unpredictable monthly egress bills.",
+      "Legacy on-premise server rooms vulnerable to power cuts, cooling failures, and unmonitored physical security.",
+      "Strict data sovereignty, PCI-DSS, or government regulations demanding UK-hosted infrastructure.",
+      "Lack of 24/7 physical hands-and-eyes engineering to resolve hardware faults during off-hours.",
+    ],
+    devopstrioSolution:
+      "Devopstrio Managed Hosting delivers enterprise dedicated servers and private cloud clusters hosted in carrier-neutral Tier III+ UK data centres (London and Slough). Our senior engineers manage physical hardware, redundant network switches, hypervisors, and storage arrays with guaranteed 99.999% availability and proactive hardware replacement.",
+    scopeOfServices: [
+      { title: "Dedicated Bare Metal Server Management", description: "Custom-configured enterprise Dell PowerEdge and HPE ProLiant servers with hardware RAID and dual redundant power supplies." },
+      { title: "Private Cloud & Virtual Data Centre (VDC)", description: "Isolated VMware ESXi and Proxmox VE private clusters with dedicated SAN storage and micro-segmentation." },
+      { title: "E-Commerce & High-Traffic Magento Hosting", description: "PCI-DSS Level 1 compliant hosting with Cloudflare Magic Transit DDoS shielding, capable of absorbing massive traffic spikes." },
+      { title: "UK Data Centre Colocation & 24/7 Remote Hands", description: "Physical rack space, secure biometric cages, and certified UK engineers on site 24/7 for hardware triage." },
+    ],
+    keyCapabilities: ["Tier III+ London & Slough Facilities", "99.999% Power & Network Availability SLA", "< 15 Min Critical Hardware Replacement", "PCI-DSS Level 1 & ISO 27001 Certified Facilities", "Direct LINX / LONAP 10Gbps Peering", "24/7/365 UK-Based Network Operations (NOC)"],
+    technologies: ["Dell PowerEdge", "HPE ProLiant", "VMware ESXi", "Proxmox VE", "Cisco Nexus", "Pure Storage", "Cloudflare Magic Transit", "Veeam Enterprise"],
+    businessBenefits: [
+      { metric: "99.999%", label: "Power & Network Uptime", description: "Redundant A+B power feeds and multi-homed BGP network routes." },
+      { metric: "< 15 min", label: "Hardware Replacement", description: "On-site hot spare components swapped immediately upon telemetry alert." },
+      { metric: "35%+", label: "TCO Savings vs Public Cloud", description: "Zero variable bandwidth fees and predictable flat-rate monthly hosting." },
+    ],
+    slaTier: "Enterprise Hosting - 99.999% SLA",
+    faqs: [
+      { question: "Where are your data centres located?", answer: "Our primary facilities are carrier-neutral Tier III+ data centres located in London Docklands and Slough, offering ultra-low latency connections to the City of London and Europe." },
+      { question: "Is your managed hosting compliant with PCI-DSS?", answer: "Yes. Our physical data centres, network infrastructure, and virtualization platforms comply with PCI-DSS Level 1, ISO 27001, and Cyber Essentials Plus." },
+      { question: "How does managed hosting compare with AWS or Azure for high-throughput applications?", answer: "For predictable, data-heavy workloads and database clusters, dedicated bare-metal hosting eliminates virtual noisy-neighbor contention and cuts bandwidth egress costs by up to 50% compared to public hyperscalers." },
     ],
   },
 ];

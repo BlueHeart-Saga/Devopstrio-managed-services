@@ -147,9 +147,9 @@ export const servicesCol3: {
     },
     {
       number: "05",
-      title: "Server Management",
-      description: "Servers, storage and virtualisation.",
-      href: "/managed-services/server-management",
+      title: "Managed Hosting",
+      description: "UK data centres, bare metal & dedicated hosting.",
+      href: "/managed-services/managed-hosting",
       icon: Server,
     },
     {
@@ -571,9 +571,9 @@ export const resourcesTabsData: ResourceTabItem[] = [
     col3Title: "Technical Diagnostics",
     col3Links: [
       { name: "IT Health Audit", href: "/request-it-assessment" },
+      { name: "London Pricing Guide", href: "/pricing/it-support-london-pricing" },
       { name: "Service Finder", href: "/service-finder" },
       { name: "FinOps Diagnostic", href: "/managed-services/managed-finops" },
-      { name: "Infrastructure Audit", href: "/managed-services/server-management" },
     ],
     col4Title: "Advisory & Reviews",
     col4Links: [
@@ -609,7 +609,7 @@ export const resourcesTabsData: ResourceTabItem[] = [
     col3Title: "Leadership & Trust",
     col3Links: [
       { name: "About Us", href: "/about" },
-      { name: "Principal Architects", href: "/about" },
+      { name: "London Locations", href: "/locations/it-support-london" },
       { name: "UK Headquarters", href: "/contact" },
       { name: "Partner Ecosystem", href: "/about" },
     ],

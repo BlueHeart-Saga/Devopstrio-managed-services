@@ -138,9 +138,9 @@ export function Footer() {
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
               <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
               <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
+              <li><Link href="/managed-services/managed-hosting" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
               <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
               <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps &amp; CI/CD</Link></li>
-              <li><Link href="/managed-services/kubernetes-management" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes</Link></li>
               <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
             </ul>
           </div>
@@ -183,12 +183,12 @@ export function Footer() {
               Resources
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/pricing/it-support-london-pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Pricing Guide</Link></li>
+              <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Locations</Link></li>
               <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Health Audit</Link></li>
               <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Finder</Link></li>
               <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLAs</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Our Method</Link></li>
               <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Case Studies</Link></li>
-              <li><Link href="/managed-services/cyber-essentials-certification" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cyber Hardening</Link></li>
             </ul>
           </div>
 
@@ -215,7 +215,7 @@ export function Footer() {
           {/* Col 2: UK Key Delivery Hubs */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">London</Link></li>
+              <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">London (12 Hubs)</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manchester</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Birmingham</Link></li>
               <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cambridge</Link></li>
