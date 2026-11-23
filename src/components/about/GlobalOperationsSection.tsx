@@ -39,8 +39,8 @@ export const GlobalOperationsSection: React.FC = () => {
         </h2>
       </div>
 
-      {/* Interactive World Map with Pins (Pure Black background, no red lights) */}
-      <div className="bg-black rounded-3xl overflow-hidden border border-zinc-900">
+      {/* World Map with Pins (Direct transparent image, no wrapper card or border) */}
+      <div className="w-full">
         <GlobalPresenceMap />
       </div>
 
