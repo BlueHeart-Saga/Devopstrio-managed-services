@@ -93,27 +93,27 @@ export const GlobalPresenceMap: React.FC = () => {
             </filter>
           </defs>
 
-          {/* ─── 1. UNITED STATES (Tennessee: Pin moved down to (205, 170) -> (245, 170) -> (265, 154) -> (295, 154)) ─── */}
+          {/* ─── 1. UNITED STATES (Tennessee: Pin (205, 170) -> (235, 170) -> (255, 186) -> (285, 186)) ─── */}
           <path
-            d="M 205 170 L 245 170 L 265 154 L 295 154"
+            d="M 205 170 L 235 170 L 255 186 L 285 186"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 2. UNITED KINGDOM (London: Pin moved down to (384, 108) -> (354, 78) -> (305, 78)) ─── */}
+          {/* ─── 2. UNITED KINGDOM (London: Pin (358, 166) -> up-left (336, 122) -> (295, 122)) ─── */}
           <path
-            d="M 384 108 L 354 78 L 305 78"
+            d="M 358 166 L 336 122 L 295 122"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 3. INDIA (Chennai & Bengaluru: Pin moved left to (514, 236) -> (555, 236) -> (575, 252) -> (605, 252)) ─── */}
+          {/* ─── 3. INDIA (Chennai & Bengaluru: Pin (535, 238) -> (565, 238) -> (585, 252) -> (610, 252)) ─── */}
           <path
-            d="M 514 236 L 555 236 L 575 252 L 605 252"
+            d="M 535 238 L 565 238 L 585 252 L 610 252"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
@@ -123,7 +123,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* ─── PIN MARKERS & PILL BADGES (Only UK, US, India) ─── */}
 
-        {/* 1. UNITED STATES (Tennessee - Moved Down) */}
+        {/* 1. UNITED STATES (Tennessee) */}
         {/* Dot at (205/735 = 27.89%, 170/433 = 39.26%) */}
         <div
           style={{ left: "27.89%", top: "39.26%" }}
@@ -140,7 +140,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United States Floating Pill Badge */}
         <div
-          style={{ left: "40.14%", top: "35.57%" }}
+          style={{ left: "38.78%", top: "42.96%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -150,10 +150,10 @@ export const GlobalPresenceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. UNITED KINGDOM (London Global HQ - Moved Down) */}
-        {/* Dot at (384/735 = 52.24%, 108/433 = 24.94%) */}
+        {/* 2. UNITED KINGDOM (London Global HQ - Precisely on UK Landmass) */}
+        {/* Dot at (358/735 = 48.71%, 166/433 = 38.34%) */}
         <div
-          style={{ left: "52.24%", top: "24.94%" }}
+          style={{ left: "48.71%", top: "38.34%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
         >
@@ -167,7 +167,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United Kingdom Floating Pill Badge */}
         <div
-          style={{ left: "41.50%", top: "18.01%" }}
+          style={{ left: "40.14%", top: "28.18%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
           className="absolute -translate-x-full -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -178,10 +178,10 @@ export const GlobalPresenceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. INDIA (Chennai & Bengaluru - Moved Left) */}
-        {/* Dot at (514/735 = 69.93%, 236/433 = 54.50%) */}
+        {/* 3. INDIA (Chennai & Bengaluru - Geographically Aligned on Indian Peninsula) */}
+        {/* Dot at (535/735 = 72.79%, 238/433 = 54.97%) */}
         <div
-          style={{ left: "69.93%", top: "54.50%" }}
+          style={{ left: "72.79%", top: "54.97%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
         >
@@ -195,7 +195,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* India Floating Pill Badge */}
         <div
-          style={{ left: "82.31%", top: "58.20%" }}
+          style={{ left: "83.00%", top: "58.20%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
