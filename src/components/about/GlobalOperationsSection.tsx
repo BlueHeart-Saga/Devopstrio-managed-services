@@ -23,17 +23,17 @@ export const GlobalOperationsSection: React.FC = () => {
 
   const currentLabel =
     selectedOffice === "none"
-      ? "Hide Location Cards (Map Only)"
+      ? "Explore Our Office Addresses"
       : selectedOffice === "all"
-      ? "Show All Global Offices (3 Hubs)"
+      ? "All Office Addresses (UK, US, India)"
       : offices.find((o) =>
           o.city.toLowerCase().includes(selectedOffice.toLowerCase())
-        )?.city + " Office Details";
+        )?.city + " Office Address";
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10 bg-black text-white relative">
+    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4 bg-black text-white relative">
       {/* Heading only - Tag name removed */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
+      <div className="text-center max-w-3xl mx-auto space-y-1">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
           Global Operations <span className="font-normal text-rose-500">Centers</span>
         </h2>
@@ -44,8 +44,8 @@ export const GlobalOperationsSection: React.FC = () => {
         <GlobalPresenceMap />
       </div>
 
-      {/* Dropdown Menu to Show / Hide Location Cards */}
-      <div className="flex flex-col items-center justify-center pt-2">
+      {/* Dropdown Menu to Explore Office Addresses */}
+      <div className="flex flex-col items-center justify-center pt-1">
         <div className="relative inline-block text-left z-20">
           <div className="flex items-center gap-3">
             <span className="text-xs uppercase tracking-widest text-zinc-400 font-light">
@@ -57,11 +57,7 @@ export const GlobalOperationsSection: React.FC = () => {
               className="inline-flex items-center justify-between gap-3 px-5 py-2.5 rounded-full bg-zinc-950 border border-zinc-800 text-sm font-light text-zinc-200 hover:text-white hover:border-zinc-700 transition-all shadow-md focus:outline-none"
             >
               <div className="flex items-center gap-2">
-                {selectedOffice === "none" ? (
-                  <EyeOff className="w-4 h-4 text-zinc-400" />
-                ) : (
-                  <Eye className="w-4 h-4 text-rose-500" />
-                )}
+                <Building2 className="w-4 h-4 text-rose-500" />
                 <span>{currentLabel}</span>
               </div>
               <ChevronDown
@@ -87,8 +83,8 @@ export const GlobalOperationsSection: React.FC = () => {
                     : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                 }`}
               >
-                <span>Hide Location Cards</span>
-                <EyeOff className="w-4 h-4" />
+                <span>Map Overview Only</span>
+                <MapPin className="w-4 h-4" />
               </button>
 
               <button
@@ -103,7 +99,7 @@ export const GlobalOperationsSection: React.FC = () => {
                     : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                 }`}
               >
-                <span>Show All Offices (3 Hubs)</span>
+                <span>All Office Addresses (3 Hubs)</span>
                 <Building2 className="w-4 h-4" />
               </button>
 

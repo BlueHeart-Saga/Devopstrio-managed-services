@@ -61,7 +61,7 @@ export const GlobalPresenceMap: React.FC = () => {
   const [activeHub, setActiveHub] = useState<HubDetail | null>(null);
 
   return (
-    <div className="relative w-full overflow-hidden py-2 sm:py-6 bg-black">
+    <div className="relative w-full overflow-hidden py-0 bg-black">
       {/* World Map Container (735:433 aspect ratio, pure transparent map, no wrapper borders or card) */}
       <div className="relative w-full max-w-[1240px] mx-auto aspect-[735/433]">
         {/* Dotted World Map Image with transparent background */}
@@ -74,7 +74,7 @@ export const GlobalPresenceMap: React.FC = () => {
           className="object-contain select-none pointer-events-none"
         />
 
-        {/* SVG Interactive Overlay Layer for Precision Connector Lines and Pins */}
+        {/* SVG Interactive Overlay Layer for Precision Connector Lines and Pins (UK, US, India Only) */}
         <svg
           viewBox="0 0 735 433"
           className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible"
@@ -93,36 +93,27 @@ export const GlobalPresenceMap: React.FC = () => {
             </filter>
           </defs>
 
-          {/* ─── 1. UNITED STATES (Tennessee: Pin (205, 156) -> (245, 156) -> (265, 140) -> (295, 140)) ─── */}
+          {/* ─── 1. UNITED STATES (Tennessee: Pin moved down to (205, 170) -> (245, 170) -> (265, 154) -> (295, 154)) ─── */}
           <path
-            d="M 205 156 L 245 156 L 265 140 L 295 140"
+            d="M 205 170 L 245 170 L 265 154 L 295 154"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 2. GERMANY (Frankfurt: Pin (403, 120) -> vertical up to (403, 72)) ─── */}
+          {/* ─── 2. UNITED KINGDOM (London: Pin moved down to (384, 108) -> (354, 78) -> (305, 78)) ─── */}
           <path
-            d="M 403 120 L 403 72"
+            d="M 384 108 L 354 78 L 305 78"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 3. UNITED KINGDOM (London: Pin (384, 94) -> up-left (354, 64) -> (305, 64)) ─── */}
+          {/* ─── 3. INDIA (Chennai & Bengaluru: Pin moved left to (514, 236) -> (555, 236) -> (575, 252) -> (605, 252)) ─── */}
           <path
-            d="M 384 94 L 354 64 L 305 64"
-            fill="none"
-            stroke="url(#whiteLine)"
-            strokeWidth="1.5"
-            className="opacity-90"
-          />
-
-          {/* ─── 4. INDIA (Chennai & Bengaluru: Pin (530, 236) -> (565, 236) -> (585, 252) -> (615, 252)) ─── */}
-          <path
-            d="M 530 236 L 565 236 L 585 252 L 615 252"
+            d="M 514 236 L 555 236 L 575 252 L 605 252"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
@@ -130,12 +121,12 @@ export const GlobalPresenceMap: React.FC = () => {
           />
         </svg>
 
-        {/* ─── PIN MARKERS & PILL BADGES (Positioned exactly on landmass coordinates) ─── */}
+        {/* ─── PIN MARKERS & PILL BADGES (Only UK, US, India) ─── */}
 
-        {/* 1. UNITED STATES (Tennessee) */}
-        {/* Dot at (205/735 = 27.89%, 156/433 = 36.03%) */}
+        {/* 1. UNITED STATES (Tennessee - Moved Down) */}
+        {/* Dot at (205/735 = 27.89%, 170/433 = 39.26%) */}
         <div
-          style={{ left: "27.89%", top: "36.03%" }}
+          style={{ left: "27.89%", top: "39.26%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
         >
@@ -149,7 +140,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United States Floating Pill Badge */}
         <div
-          style={{ left: "40.14%", top: "32.33%" }}
+          style={{ left: "40.14%", top: "35.57%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -159,37 +150,10 @@ export const GlobalPresenceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. GERMANY (Frankfurt / Central Europe) */}
-        {/* Dot at (403/735 = 54.83%, 120/433 = 27.71%) */}
+        {/* 2. UNITED KINGDOM (London Global HQ - Moved Down) */}
+        {/* Dot at (384/735 = 52.24%, 108/433 = 24.94%) */}
         <div
-          style={{ left: "54.83%", top: "27.71%" }}
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
-          onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
-        >
-          <span className="relative flex h-4 w-4 sm:h-5 sm:w-5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60" />
-            <span className="relative inline-flex rounded-full h-4 w-4 sm:h-5 sm:w-5 bg-black/80 border-2 border-white items-center justify-center shadow-[0_0_14px_rgba(255,255,255,0.9)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* Germany Floating Pill Badge */}
-        <div
-          style={{ left: "54.83%", top: "16.63%" }}
-          onClick={() => setActiveHub(PRIMARY_HUBS.germany)}
-          className="absolute -translate-x-1/2 -translate-y-full z-20 cursor-pointer pointer-events-auto select-none mb-1"
-        >
-          <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.2 rounded-full bg-black/90 border border-white/40 hover:border-white text-[10px] sm:text-xs font-light text-white shadow-[0_4px_16px_rgba(255,255,255,0.15)] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] backdrop-blur-md transition-all whitespace-nowrap">
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse shadow-[0_0_6px_#ffffff]" />
-            <span>Germany</span>
-          </div>
-        </div>
-
-        {/* 3. UNITED KINGDOM (London Global HQ) */}
-        {/* Dot at (384/735 = 52.24%, 94/433 = 21.71%) */}
-        <div
-          style={{ left: "52.24%", top: "21.71%" }}
+          style={{ left: "52.24%", top: "24.94%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
         >
@@ -203,7 +167,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United Kingdom Floating Pill Badge */}
         <div
-          style={{ left: "41.50%", top: "14.78%" }}
+          style={{ left: "41.50%", top: "18.01%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
           className="absolute -translate-x-full -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -214,10 +178,10 @@ export const GlobalPresenceMap: React.FC = () => {
           </div>
         </div>
 
-        {/* 4. INDIA (Chennai & Bengaluru Operations) */}
-        {/* Dot at (530/735 = 72.11%, 236/433 = 54.50%) */}
+        {/* 3. INDIA (Chennai & Bengaluru - Moved Left) */}
+        {/* Dot at (514/735 = 69.93%, 236/433 = 54.50%) */}
         <div
-          style={{ left: "72.11%", top: "54.50%" }}
+          style={{ left: "69.93%", top: "54.50%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
         >
@@ -231,7 +195,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* India Floating Pill Badge */}
         <div
-          style={{ left: "83.67%", top: "58.20%" }}
+          style={{ left: "82.31%", top: "58.20%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -240,86 +204,6 @@ export const GlobalPresenceMap: React.FC = () => {
             <span>India</span>
             <span className="hidden sm:inline text-[9px] text-zinc-300 font-normal ml-0.5">24/7 SOC</span>
           </div>
-        </div>
-
-        {/* ─── SECONDARY PRESENCE PINS (All in clean white dots) ─── */}
-
-        {/* South America (Brazil): (235, 275) */}
-        <div
-          style={{ left: "31.97%", top: "63.51%" }}
-          title="South America LatAm Coverage"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* South Africa: (412, 302) */}
-        <div
-          style={{ left: "56.05%", top: "69.75%" }}
-          title="EMEA South Node"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* UAE / Middle East: (472, 186) */}
-        <div
-          style={{ left: "64.22%", top: "42.96%" }}
-          title="Middle East Enterprise Node"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* East Asia / China: (575, 165) */}
-        <div
-          style={{ left: "78.23%", top: "38.11%" }}
-          title="East Asia Telemetry Node"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* Japan: (648, 148) */}
-        <div
-          style={{ left: "88.16%", top: "34.18%" }}
-          title="Japan Asia-Pacific Point of Presence"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
-        </div>
-
-        {/* Australia: (645, 328) */}
-        <div
-          style={{ left: "87.76%", top: "75.75%" }}
-          title="Oceania Partner Hub"
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-auto group"
-        >
-          <span className="relative flex h-3.5 w-3.5">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-black/80 border border-white/80 items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_4px_#ffffff]" />
-            </span>
-          </span>
         </div>
 
         {/* ─── FLOATING METRIC (Left side) ─── */}
