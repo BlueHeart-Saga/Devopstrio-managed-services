@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { companyData } from "@/data/companyData";
 
 export default function PremiumContactSection() {
@@ -12,6 +12,7 @@ export default function PremiumContactSection() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (
@@ -21,7 +22,7 @@ export default function PremiumContactSection() {
     if (errorMsg) setErrorMsg("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
       setErrorMsg("Please enter your full name.");
@@ -36,8 +37,34 @@ export default function PremiumContactSection() {
       return;
     }
 
-    setSubmitted(true);
-    setErrorMsg("");
+    try {
+      setLoading(true);
+      setErrorMsg("");
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          selectedServices: ["General Managed Services Inquiry"],
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to dispatch message. Please try again.");
+      }
+
+      setSubmitted(true);
+      setErrorMsg("");
+    } catch (err: any) {
+      setErrorMsg(err.message || "An unexpected error occurred while sending your inquiry.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resetForm = () => {
@@ -182,14 +209,19 @@ export default function PremiumContactSection() {
               <div className="flex items-center justify-end pt-2">
                 <button
                   type="submit"
+                  disabled={loading}
                   aria-label="Send message"
-                  className="group flex items-center gap-3 text-white focus:outline-none cursor-pointer"
+                  className="group flex items-center gap-3 text-white focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="text-sm sm:text-base font-mono tracking-wider uppercase text-zinc-300 group-hover:text-white transition-colors font-medium">
-                    Submit
+                    {loading ? "Dispatching..." : "Submit"}
                   </span>
                   <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:border-rose-500 group-hover:bg-rose-500 transition-all shadow-md">
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    {loading ? (
+                      <Loader2 className="w-5 h-5 animate-spin text-rose-500 group-hover:text-white" />
+                    ) : (
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    )}
                   </div>
                 </button>
               </div>

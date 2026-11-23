@@ -183,6 +183,7 @@ export function Footer() {
               Resources
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/insights" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Insights &amp; Articles</Link></li>
               <li><Link href="/pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Pricing Guide 2026</Link></li>
               <li><Link href="/pricing/it-support-london-pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Support Pricing</Link></li>
               <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Locations</Link></li>

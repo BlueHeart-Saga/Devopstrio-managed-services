@@ -314,7 +314,27 @@ export default function Header() {
               />
             </Link>
 
-            {/* 6. About Us (Direct Link) */}
+            {/* 6. Insights (Direct Link) */}
+            <Link
+              href="/insights"
+              onClick={() => setActiveMenu(null)}
+              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                pathname === "/insights" || pathname.startsWith("/insights/")
+                  ? "text-white font-medium"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+            >
+              <span>Insights</span>
+              <span
+                className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                  pathname === "/insights" || pathname.startsWith("/insights/")
+                    ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                    : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                }`}
+              />
+            </Link>
+
+            {/* 7. About Us (Direct Link) */}
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
@@ -679,6 +699,15 @@ export default function Header() {
                 className="block py-2 text-base font-bold text-white hover:text-red-400"
               >
                 Pricing Guide
+              </Link>
+            </div>
+            <div className="py-2.5">
+              <Link
+                href="/insights"
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 text-base font-bold text-white hover:text-red-400"
+              >
+                Insights
               </Link>
             </div>
             <div className="py-2.5">

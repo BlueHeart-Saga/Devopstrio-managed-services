@@ -11,6 +11,14 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "mediahub-backend-docker-hgh6hzgacraqbhb2.southindia-01.azurewebsites.net",
+      },
+      {
+        protocol: "https",
+        hostname: "marketingstorein.blob.core.windows.net",
+      },
     ],
   },
   async redirects() {
@@ -401,6 +409,15 @@ const nextConfig = {
         source: '/it-strategy-consulting-london',
         destination: '/request-consultation',
         permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    const backendUrl = (process.env.NEXT_PUBLIC_API_URL || "https://mediahub-backend-docker-hgh6hzgacraqbhb2.southindia-01.azurewebsites.net").replace(/\/$/, "");
+    return [
+      {
+        source: "/api/insights-proxy/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
       },
     ];
   },

@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/service-level-agreements",
     "/how-we-work",
     "/case-studies",
+    "/insights",
     "/about",
     "/contact",
   ].map((route) => ({

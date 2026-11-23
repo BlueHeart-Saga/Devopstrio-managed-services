@@ -24,7 +24,8 @@ import {
   Building2,
   Calendar,
   Layers,
-  Award
+  Award,
+  Loader2
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
 
@@ -48,6 +49,7 @@ const cloudPlatforms = [
 export default function RequestConsultationPage() {
   const [step, setStep] = useState<1 | 2>(1);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   const [formData, setFormData] = useState({
@@ -104,14 +106,49 @@ export default function RequestConsultationPage() {
     }
   };
 
-  const handleStep2Submit = (e: React.FormEvent) => {
+  const handleStep2Submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.selectedServices.length === 0) {
       setErrorMsg("Please select at least one service focus.");
       return;
     }
-    setSubmitted(true);
-    setErrorMsg("");
+
+    try {
+      setLoading(true);
+      setErrorMsg("");
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "consultation",
+          fullName: formData.fullName,
+          workEmail: formData.workEmail,
+          phone: formData.phone,
+          companyName: formData.companyName,
+          country: formData.country,
+          businessSize: formData.businessSize,
+          selectedServices: formData.selectedServices,
+          primaryCloud: formData.primaryCloud,
+          challenges: formData.challenges,
+          timeline: formData.timeline,
+          meetingPreference: formData.meetingPreference,
+          requestNda: formData.requestNda,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to dispatch consultation request. Please try again.");
+      }
+
+      setSubmitted(true);
+      setErrorMsg("");
+    } catch (err: any) {
+      setErrorMsg(err.message || "An error occurred while submitting your consultation request.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resetForm = () => {
@@ -527,10 +564,20 @@ export default function RequestConsultationPage() {
 
                     <button
                       type="submit"
-                      className="px-9 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] transition-all flex items-center gap-2 group cursor-pointer"
+                      disabled={loading}
+                      className="px-9 py-4 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] transition-all flex items-center gap-2 group cursor-pointer"
                     >
-                      Submit Consultation Request
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      {loading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Dispatching Consultation...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Submit Consultation Request</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>
