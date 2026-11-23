@@ -5,16 +5,16 @@ import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiv
 import { Sparkles, ShieldCheck, Clock, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Managed Services Pricing Guide 2026 | Transparent IT & Cloud Pricing | Devopstrio",
+  title: "Devopstrio Pricing Guide 2026 | Transparent Managed Services & Enterprise AI",
   description:
-    "Published, transparent prices for every Devopstrio managed service. Workplace IT from £25/user, 24/7 SOC from £12/user, Managed Cloud from 10%, FinOps cost reduction, and free architecture assessments.",
+    "Published, transparent prices for every Devopstrio service: managed IT, security, cloud, DevOps and FinOps from msp.devopstrio.co.uk, and AI strategy, solutions, agents, MLOps and products from ai.devopstrio.co.uk.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Managed Services Pricing Guide 2026 | Transparent IT & Cloud Pricing | Devopstrio",
+    title: "Devopstrio Pricing Guide 2026 | Flat, Transparent Pricing for Managed Services and Enterprise AI",
     description:
-      "Published, transparent prices for every Devopstrio managed service. Workplace IT, 24/7 SOC, Managed Cloud, FinOps, DevOps, and Free Assessments.",
+      "Every Devopstrio service and product with published prices: managed IT, security, cloud, DevOps, FinOps, and enterprise AI solutions.",
     url: "https://devopstrio.co.uk/pricing",
     type: "website",
   },
@@ -24,13 +24,13 @@ export default function PricingPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "PriceSpecification",
-    "name": "Devopstrio Managed Services Pricing 2026",
-    "description": "Published, transparent enterprise pricing for Workplace IT, Co-Managed IT, Cybersecurity SOC, Managed Cloud, FinOps, and SRE operations.",
+    "name": "Devopstrio Pricing Guide 2026",
+    "description": "Flat, transparent enterprise pricing for Managed Services and Enterprise AI.",
     "priceCurrency": "GBP",
     "minPrice": "0",
     "provider": {
       "@type": "Organization",
-      "name": "Devopstrio Managed Services",
+      "name": "Devopstrio",
       "url": "https://devopstrio.co.uk",
       "address": {
         "@type": "PostalAddress",
@@ -58,30 +58,33 @@ export default function PricingPage() {
         <nav className="flex items-center gap-2 text-xs text-zinc-400 mb-8">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
           <span>/</span>
-          <span className="text-zinc-200">Pricing</span>
+          <span className="text-zinc-200">Pricing Guide 2026</span>
         </nav>
 
-        {/* HERO SECTION */}
-        <div className="text-center max-w-4xl mx-auto mb-20">
+        {/* HERO SECTION - Matched to official Devopstrio Pricing Guide 2026 */}
+        <div className="text-center max-w-4xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold tracking-wider uppercase mb-5">
             <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-            <span>Official Managed Services Pricing Guide · 2026</span>
+            <span>Official Devopstrio Pricing Guide · November 2026</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
-            We Manage Your <span className="text-rose-500">Technology.</span><br />
-            You Focus on Growth.
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
+            Flat, Transparent Pricing for <span className="text-rose-500">Managed Services</span> and <span className="text-rose-500">Enterprise AI.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl mx-auto mb-8">
-            Published, transparent prices for every Devopstrio service: free assessments, workplace &amp; co-managed IT, Microsoft 365, 24/7 SOC, cloud architecture, Azure migration, managed cloud, Kubernetes, DevOps, FinOps, and AI operations.
+          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl mx-auto mb-4">
+            Every Devopstrio service and product with published prices: managed IT, security, cloud, DevOps and FinOps from <span className="text-white font-medium">msp.devopstrio.co.uk</span>, and AI strategy, solutions, agents, MLOps and products from <span className="text-white font-medium">ai.devopstrio.co.uk</span>.
+          </p>
+
+          <p className="text-xs text-zinc-500 mb-8">
+            All prices in GBP, excluding VAT, on a 12-month term unless stated · London · US · India
           </p>
 
           {/* Key Value Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-zinc-300">
             <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
               <CheckCircle2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>Published Rates Across All Tiers</span>
+              <span>100% Published Rates Online</span>
             </div>
             <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
               <Clock className="w-3.5 h-3.5 text-rose-400" />
@@ -93,12 +96,12 @@ export default function PricingPage() {
             </div>
             <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
               <CheckCircle2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>100% Client Root Ownership</span>
+              <span>100% Client Root Ownership (No Lock-In)</span>
             </div>
           </div>
         </div>
 
-        {/* INTERACTIVE PRICING CLIENT (Tabs, Calculator, Comparison & FAQs) */}
+        {/* INTERACTIVE PRICING CLIENT (Part Switcher, Calculator, Catalogue, Comparison & FAQs) */}
         <PricingInteractiveClient />
       </div>
     </div>

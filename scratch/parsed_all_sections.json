@@ -1,0 +1,1873 @@
+[
+  {
+    "id": "msp-free",
+    "tag": "Free services",
+    "title": "Start for free. No obligation, no sales pressure.",
+    "intro": "Every engagement starts with free, NDA-covered advice from senior engineers. You see the problems and the price before you sign anything.",
+    "cards": [
+      {
+        "name": "IT &amp; Cloud Assessment",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Vulnerability and risk audit (external perimeter scan)",
+          "FinOps cloud cost review, often finding 20–40% savings",
+          "Disaster recovery and ransomware readiness check",
+          "Executive report and fixed quote"
+        ]
+      },
+      {
+        "name": "Technical Consultation",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "A discovery session with certified cloud architects and SRE leads, not sales reps.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Honest scoping of your cloud, DevOps or security needs",
+          "Bottlenecks, blind spots and waste identified up front",
+          "Reply within 2 hours in business hours",
+          "Mutual NDA as standard"
+        ]
+      },
+      {
+        "name": "Service Finder",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "Answer four quick questions online and get a recommended service package for your size and challenge.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Helpdesk, cloud cost, security or DevOps challenges",
+          "Matched to your team size, from 1 to 500+ seats",
+          "Recommended plan and SLA in minutes",
+          "No sign-up needed"
+        ]
+      },
+      {
+        "name": "Fixed Quote &amp; Onboarding",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "A clear, fixed monthly price within 48 hours, and no onboarding fee on 12-month terms.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Fixed monthly quote in 48 hours",
+          "Onboarding fee waived on 12-month workplace plans",
+          "Handover from your current provider managed for you",
+          "No call-out or ticket fees, ever"
+        ]
+      }
+    ],
+    "tables": [],
+    "note": "Request a free assessment →"
+  },
+  {
+    "id": "msp-workplace",
+    "tag": "MODERN WORKPLACE &amp; IT SUPPORT",
+    "title": "Workplace IT: Your complete IT department, priced per user",
+    "intro": "Helpdesk, devices, patching, onboarding and office networks, fully managed. Microsoft 365, Google Workspace, Windows and Mac.",
+    "cards": [
+      {
+        "name": "Essentials",
+        "isPopular": false,
+        "desc": "Keep every device monitored, patched and protected, with a helpdesk when you need it.",
+        "price": "£25",
+        "billingUnit": "per user / month",
+        "features": [
+          "24/7 monitoring and alerting",
+          "Silent overnight patch management",
+          "Managed Microsoft Defender protection",
+          "Microsoft 365 / Google Workspace admin",
+          "Remote helpdesk, business hours"
+        ]
+      },
+      {
+        "name": "Business",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Unlimited support plus the security, backup and network care most businesses need.",
+        "price": "£35",
+        "billingUnit": "per user / month",
+        "leadFeature": "Everything in Essentials, plus:",
+        "features": [
+          "Unlimited remote support",
+          "Automated onboarding and offboarding",
+          "Email security and anti-phishing",
+          "Microsoft 365 / Workspace backup",
+          "Office network and Wi-Fi ops",
+          "Named account manager"
+        ]
+      },
+      {
+        "name": "Complete",
+        "isPopular": false,
+        "desc": "Your full IT department, with 24/7 helpdesk, device lifecycle and strategic advice.",
+        "price": "£44",
+        "billingUnit": "per user / month",
+        "leadFeature": "Everything in Business, plus:",
+        "features": [
+          "24/7 helpdesk with Tier 3 escalation",
+          "Zero-touch Intune / Jamf device lifecycle",
+          "On-site support, 1 visit a month",
+          "Quarterly vCIO review",
+          "Cyber Essentials certification support"
+        ]
+      },
+      {
+        "name": "Complete + SOC",
+        "isPopular": false,
+        "desc": "Everything in Complete, protected around the clock by our security operations centre.",
+        "price": "£59",
+        "billingUnit": "per user / month",
+        "leadFeature": "Everything in Complete, plus:",
+        "features": [
+          "24/7 SOC with managed detection and response",
+          "CrowdStrike or Defender for Endpoint",
+          "Security awareness training",
+          "Disaster recovery testing, twice a year"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Feature",
+          "Essentials£25",
+          "Business£35",
+          "Complete£44",
+          "Complete + SOC£59"
+        ],
+        [
+          "24/7 monitoring and alerting",
+          "✓",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Silent overnight patching",
+          "✓",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Managed endpoint protection",
+          "✓",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Microsoft 365 / Workspace admin",
+          "✓",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Helpdesk",
+          "Business hours",
+          "Unlimited",
+          "24/7",
+          "24/7"
+        ],
+        [
+          "Critical incident response",
+          "1 hour",
+          "30 min",
+          "15 min",
+          "15 min"
+        ],
+        [
+          "Automated onboarding and offboarding",
+          "—",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Email security and anti-phishing",
+          "—",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Microsoft 365 / Workspace backup",
+          "—",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Office network and Wi-Fi ops",
+          "—",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Named account manager",
+          "—",
+          "✓",
+          "✓",
+          "✓"
+        ],
+        [
+          "Intune / Jamf device lifecycle",
+          "—",
+          "—",
+          "✓",
+          "✓"
+        ],
+        [
+          "On-site support",
+          "Day rate",
+          "Day rate",
+          "1 visit / month",
+          "1 visit / month"
+        ],
+        [
+          "vCIO technology review",
+          "—",
+          "—",
+          "Quarterly",
+          "Quarterly"
+        ],
+        [
+          "Cyber Essentials certification support",
+          "—",
+          "—",
+          "✓",
+          "✓"
+        ],
+        [
+          "24/7 SOC managed detection and response",
+          "—",
+          "—",
+          "—",
+          "✓"
+        ],
+        [
+          "Security awareness training",
+          "—",
+          "—",
+          "—",
+          "✓"
+        ],
+        [
+          "Disaster recovery testing",
+          "—",
+          "—",
+          "—",
+          "Twice a year"
+        ]
+      ],
+      [
+        [
+          "Additional device (beyond 2 per user)",
+          "£8 per device / month"
+        ],
+        [
+          "On-premises server",
+          "£49 per server / month"
+        ],
+        [
+          "Firewall or Meraki / UniFi site management",
+          "£35 per site / month"
+        ],
+        [
+          "Microsoft 365 / Google Workspace licences",
+          "At list price"
+        ]
+      ]
+    ],
+    "note": "Per user, per month, excluding VAT. Minimum 5 users or £150 per month."
+  },
+  {
+    "id": "msp-comanaged",
+    "tag": "CO-MANAGED &amp; OUTSOURCED IT",
+    "title": "Co-Managed IT: Back up your in-house IT team, or replace the gaps",
+    "intro": "Keep your own IT people and add our tools, engineers and 24/7 cover around them. Or hand us the whole department.",
+    "cards": [
+      {
+        "name": "Co-Managed Tools",
+        "isPopular": false,
+        "desc": "Give your IT team our enterprise tool stack, fully maintained.",
+        "price": "£12",
+        "billingUnit": "per user / month",
+        "features": [
+          "Remote monitoring and management (RMM)",
+          "Automated patch management",
+          "Managed endpoint protection",
+          "Documentation and ticketing platform",
+          "Tool training for your team"
+        ]
+      },
+      {
+        "name": "Co-Managed Plus",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Our engineers work alongside yours for overflow, escalations and holidays.",
+        "price": "£22",
+        "billingUnit": "per user / month",
+        "leadFeature": "Everything in Co-Managed Tools, plus:",
+        "features": [
+          "Overflow helpdesk when your team is busy",
+          "Tier 3 escalation to senior engineers",
+          "Holiday and sickness cover",
+          "24/7 out-of-hours cover",
+          "2 project days per quarter"
+        ]
+      },
+      {
+        "name": "Fully Outsourced IT",
+        "isPopular": false,
+        "desc": "We become your IT department, on any of our Workplace IT plans.",
+        "from": "FROM",
+        "price": "£35",
+        "billingUnit": "per user / month",
+        "features": [
+          "Choose Business, Complete or Complete + SOC",
+          "Smooth handover from your current team or provider",
+          "Named account manager",
+          "Quarterly service reviews"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Dedicated on-site engineer",
+          "£650 per day"
+        ],
+        [
+          "Extra project days",
+          "£650 per day"
+        ],
+        [
+          "IT manager (fractional)",
+          "From £1,950 per month"
+        ]
+      ]
+    ],
+    "note": "Per user, per month, excluding VAT. Minimum 10 users for co-managed plans."
+  },
+  {
+    "id": "msp-security",
+    "tag": "MANAGED CYBERSECURITY &amp; SOC",
+    "title": "Cybersecurity &amp; SOC: 24/7 detection and response, without building a SOC",
+    "intro": "For organisations with their own IT team or another provider. Our SOC watches your endpoints, identities and email around the clock and acts within minutes.",
+    "cards": [
+      {
+        "name": "Protect",
+        "isPopular": false,
+        "desc": "Managed endpoint protection with 24/7 SOC monitoring and triage.",
+        "price": "£12",
+        "billingUnit": "per user / month",
+        "features": [
+          "Managed CrowdStrike or Defender EDR",
+          "24/7 SOC monitoring and alert triage",
+          "Quarterly vulnerability scanning",
+          "Monthly threat report"
+        ]
+      },
+      {
+        "name": "Detect &amp; Respond",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Full MDR with active containment across endpoints, identity and email.",
+        "price": "£22",
+        "billingUnit": "per user / month",
+        "leadFeature": "Everything in Protect, plus:",
+        "features": [
+          "24/7 MDR with active containment",
+          "Microsoft 365 and Entra ID threat detection",
+          "Monthly vulnerability scanning",
+          "Phishing simulation and awareness training",
+          "Sub-15-minute critical response"
+        ]
+      },
+      {
+        "name": "Enterprise SOC",
+        "isPopular": false,
+        "desc": "SIEM, privileged access and compliance evidence for regulated organisations.",
+        "price": "Custom",
+        "billingUnit": "",
+        "leadFeature": "Everything in Detect &amp; Respond, plus:",
+        "features": [
+          "Microsoft Sentinel SIEM / XDR",
+          "CyberArk privileged access management",
+          "ISO 27001 and NHS DSPT evidence packs",
+          "Incident response retainer",
+          "Dedicated security lead"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Server or cloud workload protection",
+          "£15 per server / month"
+        ],
+        [
+          "External penetration test",
+          "From £3,950"
+        ],
+        [
+          "Incident response retainer (standalone)",
+          "From £1,250 / month"
+        ],
+        [
+          "Dark web credential monitoring",
+          "£95 per domain / month"
+        ],
+        [
+          "Vulnerability management (standalone)",
+          "£3 per device / month"
+        ]
+      ]
+    ],
+    "note": "Per user, per month, excluding VAT. Minimum 10 users. Security tool licences included unless stated."
+  },
+  {
+    "id": "msp-infra",
+    "tag": "INFRASTRUCTURE MANAGEMENT",
+    "title": "Servers, Network &amp; Data: Servers, networks and databases, run like a data centre",
+    "intro": "Proactive 24/7 management for on-premises and cloud infrastructure, priced per item so you only pay for what you run.",
+    "cards": [
+      {
+        "name": "Server Management",
+        "isPopular": false,
+        "desc": "Windows and Linux servers monitored, patched and hardened, on-premises or in the cloud.",
+        "from": "FROM",
+        "price": "£49",
+        "billingUnit": "per server / month",
+        "features": [
+          "24/7 monitoring and alerting",
+          "OS and application patching",
+          "Security hardening (CIS baselines)",
+          "Backup job checks",
+          "Performance and capacity reports"
+        ]
+      },
+      {
+        "name": "Network Management",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Firewalls, switches and Wi-Fi from Cisco Meraki, Ubiquiti UniFi and Fortinet.",
+        "from": "FROM",
+        "price": "£35",
+        "billingUnit": "per site / month",
+        "features": [
+          "Up to 10 network devices per site",
+          "24/7 uptime and bandwidth monitoring",
+          "Firmware updates and config backups",
+          "Firewall rule management",
+          "Internet failover tuning"
+        ]
+      },
+      {
+        "name": "Database Management",
+        "isPopular": false,
+        "desc": "DBA cover for SQL Server, PostgreSQL, MySQL and cloud databases.",
+        "from": "FROM",
+        "price": "£295",
+        "billingUnit": "per instance / month",
+        "features": [
+          "Health, performance and query tuning",
+          "Patching and version upgrades",
+          "Backup and point-in-time restore tests",
+          "High availability and replication",
+          "Monthly DBA report"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Additional network device (beyond 10 per site)",
+          "£5 per device / month"
+        ],
+        [
+          "Microsoft 365 management (standalone)",
+          "£5 per user / month"
+        ],
+        [
+          "Device lifecycle and Intune / Jamf (standalone)",
+          "£6 per device / month"
+        ],
+        [
+          "Zero-touch device provisioning",
+          "£45 per device, one-off"
+        ],
+        [
+          "Vulnerability management (standalone)",
+          "£3 per device / month"
+        ]
+      ]
+    ],
+    "note": "Prices exclude VAT and hardware. Server and database prices are for standard workloads; clusters are quoted."
+  },
+  {
+    "id": "msp-cloud",
+    "tag": "24/7 MANAGED CLOUD SERVICES",
+    "title": "Managed Cloud: Azure, AWS, Google Cloud and hybrid, run for you 24/7",
+    "intro": "Priced as a percentage of your monthly cloud bill, so the fee scales with your estate. Every environment is managed as code, and you keep full root ownership.",
+    "cards": [
+      {
+        "name": "Cloud Essentials",
+        "isPopular": false,
+        "desc": "Monitoring, patching and backup for straightforward cloud estates.",
+        "price": "10%",
+        "billingUnit": "of monthly cloud spend",
+        "min": "Minimum £750 / month",
+        "features": [
+          "Azure, AWS or Google Cloud",
+          "Monitoring and alerting, 24/7",
+          "OS patching and backup management",
+          "Monthly cost and security posture report",
+          "Engineer support, business hours"
+        ]
+      },
+      {
+        "name": "Cloud Pro",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Follow-the-sun operations with financially backed SLAs.",
+        "price": "15%",
+        "billingUnit": "of monthly cloud spend",
+        "min": "Minimum £1,950 / month",
+        "leadFeature": "Everything in Essentials, plus:",
+        "features": [
+          "24/7 follow-the-sun engineers",
+          "99.99% availability SLA (multi-zone)",
+          "Sub-15-minute critical response",
+          "Terraform-managed infrastructure",
+          "SRE dashboards and observability",
+          "Quarterly Well-Architected review"
+        ]
+      },
+      {
+        "name": "Cloud Enterprise",
+        "isPopular": false,
+        "desc": "Multi-cloud, hybrid and Kubernetes platforms for complex or regulated estates.",
+        "from": "FROM",
+        "price": "£4,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in Cloud Pro, plus:",
+        "features": [
+          "Multi-cloud and hybrid (Red Hat, Nutanix, VMware)",
+          "Kubernetes platform ops with GitOps",
+          "Sovereign and regulated architectures",
+          "Dedicated principal architect and TAM"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Cloud assessment and migration plan",
+          "From £3,950"
+        ],
+        [
+          "Migration project",
+          "Fixed quote after assessment"
+        ],
+        [
+          "Managed Kubernetes cluster (on Cloud Pro)",
+          "£650 per cluster / month"
+        ]
+      ]
+    ],
+    "note": "Cloud consumption is billed by your provider, or through us at cost. Fees exclude VAT."
+  },
+  {
+    "id": "msp-platform",
+    "tag": "PLATFORM OPERATIONS",
+    "title": "Kubernetes &amp; SRE: Kubernetes, pipelines and observability, kept healthy 24/7",
+    "intro": "Zero-downtime GitOps for your clusters, reliable CI/CD, and SRE practices that catch problems before your customers do.",
+    "cards": [
+      {
+        "name": "CI/CD Pipeline Management",
+        "isPopular": false,
+        "desc": "Keep builds and releases fast, secure and green.",
+        "price": "£950",
+        "billingUnit": "per month",
+        "features": [
+          "Up to 20 pipelines",
+          "GitHub Actions, GitLab CI or Azure DevOps",
+          "Runner and agent management",
+          "Security and dependency scanning",
+          "Release support in business hours"
+        ]
+      },
+      {
+        "name": "SRE &amp; Observability",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "SLOs, dashboards and on-call so incidents are caught and fixed fast.",
+        "price": "£2,450",
+        "billingUnit": "per month",
+        "features": [
+          "Up to 10 services",
+          "SLOs and error budgets",
+          "Grafana, Prometheus or Datadog dashboards",
+          "Alert tuning to cut noise",
+          "24/7 on-call and blameless post-mortems"
+        ]
+      },
+      {
+        "name": "Kubernetes Management",
+        "isPopular": false,
+        "desc": "Production clusters on AKS, EKS, GKE or OpenShift, run with GitOps.",
+        "from": "FROM",
+        "price": "£1,250",
+        "billingUnit": "per cluster / month",
+        "features": [
+          "Zero-downtime version upgrades",
+          "GitOps with Argo CD or Flux",
+          "Policy, RBAC and image security",
+          "Autoscaling and cost tuning",
+          "24/7 monitoring and incident response"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Additional pipelines (blocks of 10)",
+          "£350 per month"
+        ],
+        [
+          "Additional services under SRE",
+          "£195 per service / month"
+        ],
+        [
+          "Kubernetes cluster on a Cloud Pro plan",
+          "£650 per cluster / month"
+        ],
+        [
+          "Observability tooling licences",
+          "At cost"
+        ]
+      ]
+    ],
+    "note": "Prices exclude VAT and cloud or tooling consumption."
+  },
+  {
+    "id": "msp-devops",
+    "tag": "DEVOPS &amp; PLATFORM ENGINEERING",
+    "title": "DevOps Engineering: Senior DevOps engineers on a monthly retainer",
+    "intro": "Ship faster with automated pipelines, Infrastructure as Code and production-grade Kubernetes, delivered by certified engineers without the hiring cost.",
+    "cards": [
+      {
+        "name": "Launch",
+        "isPopular": false,
+        "desc": "For teams that need pipelines and IaC set up properly and kept healthy.",
+        "price": "£2,950",
+        "billingUnit": "per month",
+        "features": [
+          "5 engineer days a month",
+          "CI/CD pipeline build and upkeep",
+          "Terraform / Ansible Infrastructure as Code",
+          "Pull request and security reviews",
+          "Shared Slack or Teams channel"
+        ]
+      },
+      {
+        "name": "Scale",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "A platform team for growing products running in production.",
+        "price": "£6,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in Launch, plus:",
+        "features": [
+          "12 engineer days a month",
+          "Kubernetes platform ops with GitOps",
+          "SRE observability and alerting",
+          "On-call for production pipelines",
+          "Monthly platform roadmap"
+        ]
+      },
+      {
+        "name": "Embedded",
+        "isPopular": false,
+        "desc": "A dedicated senior engineer inside your team, with principal oversight.",
+        "from": "FROM",
+        "price": "£11,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in Scale, plus:",
+        "features": [
+          "Full-time senior DevOps engineer",
+          "Principal architect oversight",
+          "24/7 on-call rota",
+          "Team coaching and handover"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Senior DevOps / platform engineer",
+          "£650 per day"
+        ],
+        [
+          "Principal architect / certified Kubernetes administrator",
+          "£950 per day"
+        ],
+        [
+          "Infrastructure as Code accelerator",
+          "From £7,500 fixed"
+        ]
+      ]
+    ],
+    "note": "Unused engineer days roll over for one month. Prices exclude VAT."
+  },
+  {
+    "id": "msp-finops",
+    "tag": "MANAGED FINOPS &amp; COST SAVINGS",
+    "title": "FinOps: Cut cloud waste, typically by 30% or more",
+    "intro": "We find and remove cloud waste, then keep it gone. Choose a one-off review, a managed service, or pay only from the savings we deliver.",
+    "cards": [
+      {
+        "name": "FinOps Review",
+        "isPopular": false,
+        "desc": "A two-week waste and rightsizing audit with a prioritised savings plan.",
+        "price": "£2,950",
+        "billingUnit": "one-off",
+        "features": [
+          "Idle and oversized resource audit",
+          "Reservation and savings plan analysis",
+          "Quick wins applied with your approval",
+          "Savings report with £ estimates",
+          "Fee credited if you join FinOps Managed"
+        ]
+      },
+      {
+        "name": "FinOps Managed",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Continuous cost optimisation, reporting and anomaly alerts.",
+        "price": "3%",
+        "billingUnit": "of monthly cloud spend",
+        "min": "Minimum £950 / month",
+        "leadFeature": "Everything in the Review, plus:",
+        "features": [
+          "Continuous rightsizing",
+          "Reservations and savings plans managed",
+          "Tagging, showback and budgets",
+          "Cost anomaly alerts",
+          "Monthly FinOps report"
+        ]
+      },
+      {
+        "name": "Gain Share",
+        "isPopular": false,
+        "desc": "No fixed fee. You pay only from the savings we prove.",
+        "price": "25%",
+        "billingUnit": "of verified savings",
+        "min": "For 12 months · cloud spend over £20k / month",
+        "features": [
+          "No savings, no fee",
+          "Savings verified against your baseline",
+          "Full FinOps Managed service included",
+          "Quarterly savings statement"
+        ]
+      }
+    ],
+    "tables": [],
+    "note": "Savings vary by estate. Prices exclude VAT."
+  },
+  {
+    "id": "msp-backup",
+    "tag": "BACKUP &amp; DISASTER RECOVERY",
+    "title": "Backup &amp; DR: Recover anything, from one mailbox to your whole estate",
+    "intro": "Veeam and Acronis backups with immutable off-site copies, plus documented and tested disaster recovery.",
+    "cards": [
+      {
+        "name": "SaaS Backup",
+        "isPopular": false,
+        "desc": "Microsoft 365 or Google Workspace backup with unlimited retention.",
+        "price": "£3",
+        "billingUnit": "per user / month",
+        "features": [
+          "Mail, OneDrive, SharePoint and Teams",
+          "Unlimited retention",
+          "Self-service and engineer restores",
+          "Daily backup reports"
+        ]
+      },
+      {
+        "name": "Server &amp; VM Backup",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Image-level backup for servers and cloud VMs with immutable copies.",
+        "price": "£25",
+        "billingUnit": "per server / month",
+        "features": [
+          "Veeam or Acronis, fully managed",
+          "Immutable off-site copy",
+          "Daily monitoring and failed-job fixes",
+          "Quarterly test restores"
+        ]
+      },
+      {
+        "name": "DR as a Service",
+        "isPopular": false,
+        "desc": "Fail over to the cloud and keep trading when your site goes down.",
+        "from": "FROM",
+        "price": "£65",
+        "billingUnit": "per protected VM / month",
+        "leadFeature": "Everything in Server &amp; VM Backup, plus:",
+        "features": [
+          "4-hour recovery time objective",
+          "Documented DR runbooks",
+          "Full failover tests twice a year",
+          "Board-ready DR test report"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Additional backup storage",
+          "£40 per TB / month"
+        ]
+      ]
+    ],
+    "note": "Prices exclude VAT. Backup storage up to 500 GB per server included."
+  },
+  {
+    "id": "msp-aiops",
+    "tag": "MANAGED AI OPERATIONS",
+    "title": "Managed AI Ops: MLOps and LLMOps for AI in production",
+    "intro": "Monitoring, drift detection, retraining, prompt governance and GPU cost control for your models and AI apps. Full AI pricing is at ai.devopstrio.co.uk.",
+    "cards": [
+      {
+        "name": "AI Ops Essentials",
+        "isPopular": false,
+        "desc": "Upkeep for teams running their first AI apps in production.",
+        "price": "£2,950",
+        "billingUnit": "per month",
+        "features": [
+          "Up to 3 models or AI apps",
+          "Drift and hallucination alerts",
+          "Monthly evaluation and tuning",
+          "Engineer support, business hours"
+        ]
+      },
+      {
+        "name": "AI Ops Pro",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Round-the-clock operations for business-critical AI.",
+        "price": "£6,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in Essentials, plus:",
+        "features": [
+          "Up to 10 models or AI apps",
+          "24/7 telemetry and incident response",
+          "Scheduled retraining",
+          "Prompt template governance",
+          "GPU and LLM cost optimisation"
+        ]
+      },
+      {
+        "name": "AI Ops Enterprise",
+        "isPopular": false,
+        "desc": "Dedicated reliability engineering for large and regulated AI estates.",
+        "from": "FROM",
+        "price": "£14,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in AI Ops Pro, plus:",
+        "features": [
+          "Unlimited models and AI apps",
+          "Self-hosted LLM and GPU cluster ops",
+          "Continuous compliance monitoring",
+          "Dedicated tier-3 AI reliability engineer"
+        ]
+      }
+    ],
+    "tables": [],
+    "note": "12-month term. Prices exclude VAT and GPU, LLM and cloud consumption."
+  },
+  {
+    "id": "msp-consulting",
+    "tag": "TECHNOLOGY CONSULTING",
+    "title": "Consulting: Fixed-price consulting, led by principal engineers",
+    "intro": "Clear scope, fixed fee, written deliverables. The IT &amp; Cloud Assessment is free. Paid audit fees are credited if you go on to a managed service within 90 days.",
+    "cards": [
+      {
+        "name": "IT &amp; Cloud Assessment",
+        "isPopular": false,
+        "desc": "Senior architects review your IT, cloud, security and costs, and send an executive report.",
+        "price": "Free",
+        "billingUnit": "no obligation",
+        "features": [
+          "Vulnerability and risk audit",
+          "FinOps cloud cost review",
+          "Disaster recovery readiness check",
+          "Executive report and fixed quote",
+          "NDA covered"
+        ]
+      },
+      {
+        "name": "Cyber Essentials",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "We get you ready, fix the gaps and handle the submission.",
+        "from": "FROM",
+        "price": "£1,495",
+        "billingUnit": "fixed fee",
+        "features": [
+          "Readiness assessment",
+          "Remediation support",
+          "Question set completed with you",
+          "Certification body fee at cost",
+          "Cyber Essentials Plus from £3,450"
+        ]
+      },
+      {
+        "name": "vCIO Advisory",
+        "isPopular": false,
+        "desc": "A part-time technology leader for strategy, budgets and board reporting.",
+        "from": "FROM",
+        "price": "£995",
+        "billingUnit": "per month",
+        "features": [
+          "2 days a month with a senior advisor",
+          "IT strategy and budget planning",
+          "Vendor and contract reviews",
+          "Board and audit reporting"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "In-depth on-site audit with remediation roadmap",
+          "From £2,950"
+        ],
+        [
+          "Gap audit (ISO 27001 / NHS DSPT)",
+          "From £4,500"
+        ],
+        [
+          "Infrastructure as Code accelerator",
+          "From £7,500"
+        ],
+        [
+          "Managed AI operations and strategy workshop",
+          "From £4,950"
+        ],
+        [
+          "Cloud migration",
+          "Fixed quote after assessment"
+        ]
+      ]
+    ],
+    "note": "Fixed fees exclude VAT and travel outside the M25."
+  },
+  {
+    "id": "msp-seat",
+    "tag": "Team size",
+    "title": "Seat-band pricing for per-user plans",
+    "intro": "Per-user prices fall as your team grows. 500+ seats: enterprise agreement with custom pricing.",
+    "cards": [],
+    "tables": [
+      [
+        [
+          "Service",
+          "Plan",
+          "1–25 seats",
+          "25–150 seats",
+          "150–500 seats"
+        ],
+        [
+          "Workplace IT",
+          "Essentials",
+          "£25",
+          "£23",
+          "£21"
+        ],
+        [
+          "Workplace IT",
+          "Business",
+          "£35",
+          "£32",
+          "£30"
+        ],
+        [
+          "Workplace IT",
+          "Complete",
+          "£44",
+          "£40",
+          "£37"
+        ],
+        [
+          "Workplace IT",
+          "Complete + SOC",
+          "£59",
+          "£54",
+          "£50"
+        ],
+        [
+          "Co-Managed IT",
+          "Co-Managed Tools",
+          "£12",
+          "£11",
+          "£10"
+        ],
+        [
+          "Co-Managed IT",
+          "Co-Managed Plus",
+          "£22",
+          "£20",
+          "£19"
+        ],
+        [
+          "Co-Managed IT",
+          "Fully Outsourced IT",
+          "£35",
+          "£32",
+          "£30"
+        ],
+        [
+          "Cybersecurity &amp; SOC",
+          "Protect",
+          "£12",
+          "£11",
+          "£10"
+        ],
+        [
+          "Cybersecurity &amp; SOC",
+          "Detect &amp; Respond",
+          "£22",
+          "£20",
+          "£19"
+        ],
+        [
+          "Backup &amp; DR",
+          "SaaS Backup",
+          "£3",
+          "£3",
+          "£3"
+        ]
+      ]
+    ],
+    "note": "Prices per user per month, excluding VAT."
+  },
+  {
+    "id": "msp-sla",
+    "tag": "Technical support",
+    "title": "Every plan is backed by the same SLAs",
+    "intro": "",
+    "cards": [],
+    "tables": [
+      [
+        [
+          "On-site field engineer",
+          "£650 per day · £350 half day"
+        ],
+        [
+          "Emergency on-site dispatch (4-hour arrival)",
+          "£195 per hour, 2-hour minimum"
+        ],
+        [
+          "Out-of-hours non-critical work",
+          "£95 per hour"
+        ],
+        [
+          "Projects outside your plan",
+          "Fixed-price quote"
+        ]
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "id": "ai-free",
+    "tag": "Free services",
+    "title": "Try before you commit",
+    "intro": "See our AI working, talk to engineers and scope your use case, all at no cost.",
+    "cards": [
+      {
+        "name": "AI Discovery Call",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "A 45-minute call with an AI engineer to scope your use case and give an honest view of what AI can and cannot do.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Use-case fit and feasibility check",
+          "Rough cost and timeline range",
+          "Data and compliance considerations",
+          "A personal reply from our AI engineers"
+        ]
+      },
+      {
+        "name": "Live Product Demos",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "A guided walkthrough of any Devopstrio AI product on realistic data.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Assistant AI, Document AI, DevOps Copilot and more",
+          "Brio AI, MailTab, Esigniva and AI Hire",
+          "Questions answered by product specialists",
+          "Custom walkthroughs on request"
+        ]
+      },
+      {
+        "name": "AI Demonstrations Lab",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "Explore live AI sandboxes from our Innovation Lab, any time.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Live model sandboxes",
+          "Low-latency voice AI demos",
+          "Agent coordination simulators",
+          "Computer vision inspection demos"
+        ]
+      },
+      {
+        "name": "Research &amp; Open Source",
+        "badge": "FREE",
+        "isPopular": false,
+        "desc": "Our research, publications and open-source projects, free for your team to use and learn from.",
+        "price": "£0",
+        "billingUnit": "no obligation",
+        "features": [
+          "Research reports and thought leadership",
+          "Open-source tools and examples",
+          "Webinars on compliance-native AI",
+          "Product roadmap previews"
+        ]
+      }
+    ],
+    "tables": [],
+    "note": "Contact AI engineers →"
+  },
+  {
+    "id": "ai-strategy",
+    "tag": "AI STRATEGY &amp; RESPONSIBLE AI",
+    "title": "Strategy &amp; Readiness: Know where AI pays off before you spend on it",
+    "intro": "Fixed-price advisory that maps your data and AI maturity, ranks use cases by return, and puts governance in place from day one.",
+    "cards": [
+      {
+        "name": "AI Readiness Assessment",
+        "isPopular": false,
+        "desc": "A two-week review of your data, platforms, skills and risk, with a ranked shortlist of use cases.",
+        "price": "£4,950",
+        "billingUnit": "fixed fee",
+        "features": [
+          "Data and AI maturity scorecard",
+          "Top 5 use cases with ROI estimates",
+          "Security and compliance gap check",
+          "Board-ready summary",
+          "Fee credited against a pilot"
+        ]
+      },
+      {
+        "name": "AI Strategy &amp; Roadmap",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "A four-week programme to build a costed 12-month AI roadmap your board can approve.",
+        "price": "£12,500",
+        "billingUnit": "fixed fee",
+        "leadFeature": "Everything in the Assessment, plus:",
+        "features": [
+          "Executive and team workshops",
+          "Target architecture (cloud, data, models)",
+          "Build vs buy vs partner decisions",
+          "Costed 12-month delivery roadmap",
+          "GPU and LLM cost model"
+        ]
+      },
+      {
+        "name": "Responsible AI &amp; Governance",
+        "isPopular": false,
+        "desc": "Policies, controls and evidence so you can scale AI safely in regulated sectors.",
+        "from": "FROM",
+        "price": "£8,950",
+        "billingUnit": "fixed fee",
+        "features": [
+          "AI policy and acceptable use",
+          "Model risk and explainability framework",
+          "EU AI Act and UK GDPR alignment",
+          "Human-in-the-loop and audit trail design",
+          "Compliance evidence pack"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Executive GenAI briefing (half day)",
+          "£1,950"
+        ],
+        [
+          "Use-case discovery workshop (1 day)",
+          "£2,950"
+        ],
+        [
+          "Team AI upskilling bootcamp (up to 15 people, 2 days)",
+          "£5,950"
+        ],
+        [
+          "AI Innovation Lab sprint (2-week prototype)",
+          "£9,950"
+        ],
+        [
+          "Innovation programme (ongoing R&amp;D and demos)",
+          "From £4,950 per month"
+        ]
+      ]
+    ],
+    "note": "Fixed fees exclude VAT and travel outside the M25."
+  },
+  {
+    "id": "ai-build",
+    "tag": "END-TO-END AI DELIVERY",
+    "title": "Pilots &amp; Builds: From prototype to production, at a fixed price",
+    "intro": "Generative AI, machine learning, computer vision and NLP solutions, scoped and priced up front. Production-ready pilots usually take 6 to 10 weeks.",
+    "cards": [
+      {
+        "name": "Proof of Concept",
+        "isPopular": false,
+        "desc": "Prove one use case works on your real data before you commit to a build.",
+        "price": "£14,950",
+        "billingUnit": "fixed · 4 weeks",
+        "features": [
+          "One use case, one data source",
+          "Working prototype on your cloud",
+          "Accuracy and cost benchmarks",
+          "Go / no-go report with build estimate"
+        ]
+      },
+      {
+        "name": "Production Pilot",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "A secure, monitored AI solution live with real users in one team or site.",
+        "from": "FROM",
+        "price": "£39,500",
+        "billingUnit": "fixed · 6–10 weeks",
+        "leadFeature": "Everything in Proof of Concept, plus:",
+        "features": [
+          "Integration with up to 3 systems",
+          "Security, guardrails and evaluation suite",
+          "MLOps / LLMOps pipeline",
+          "User training and adoption plan",
+          "30 days of hypercare"
+        ]
+      },
+      {
+        "name": "Enterprise Rollout",
+        "isPopular": false,
+        "desc": "Scale a proven solution across the organisation with full governance.",
+        "from": "FROM",
+        "price": "£95,000",
+        "billingUnit": "fixed or phased",
+        "leadFeature": "Everything in Production Pilot, plus:",
+        "features": [
+          "Multi-team, multi-region rollout",
+          "Sovereign or self-hosted LLM options",
+          "SSO, RBAC and full audit lineage",
+          "Change management and handover"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Computer vision / edge inspection pilot",
+          "From £49,500"
+        ],
+        [
+          "Predictive analytics and forecasting model",
+          "From £29,500"
+        ],
+        [
+          "Data lakehouse foundation for AI",
+          "From £34,500"
+        ],
+        [
+          "Legacy modernisation with TRIO Forge",
+          "Quoted per application"
+        ]
+      ]
+    ],
+    "note": "Fixed prices exclude VAT and LLM, GPU and cloud consumption, which are billed at cost."
+  },
+  {
+    "id": "ai-solutions",
+    "tag": "AI SOLUTIONS BY TEAM AND INDUSTRY",
+    "title": "AI Solutions: Proven AI solutions for the problems every enterprise has",
+    "intro": "Solutions built from our reusable assets and proven methods, delivered at a fixed price and running in production within weeks.",
+    "cards": [
+      {
+        "name": "AI Search &amp; Knowledge",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "One secure, permission-aware search across SharePoint, Confluence, Jira, drives and more.",
+        "from": "FROM",
+        "price": "£29,500",
+        "billingUnit": "fixed",
+        "features": [
+          "Retrieval-augmented generation (RAG)",
+          "Citation-backed answers",
+          "Respects existing permissions",
+          "Up to 5 data sources",
+          "Usage and accuracy dashboard"
+        ]
+      },
+      {
+        "name": "Intelligent Document Processing",
+        "isPopular": false,
+        "desc": "Read, extract and check contracts, invoices, forms and records automatically.",
+        "from": "FROM",
+        "price": "£24,500",
+        "billingUnit": "fixed",
+        "features": [
+          "PDFs, scans and handwriting",
+          "Up to 5 document types",
+          "Rules-based validation",
+          "Human review queue",
+          "ERP or workflow hand-off"
+        ]
+      },
+      {
+        "name": "Intelligent Automation",
+        "isPopular": false,
+        "desc": "Automate a multi-step business process end to end, with AI where judgement is needed.",
+        "from": "FROM",
+        "price": "£19,500",
+        "billingUnit": "fixed",
+        "features": [
+          "Process discovery and mapping",
+          "Up to 3 system integrations",
+          "AI decisions with approval steps",
+          "Exception handling",
+          "Savings report after 90 days"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Customer support and contact centre AI",
+          "From £39,500"
+        ],
+        [
+          "Sales intelligence and marketing AI",
+          "From £19,500"
+        ],
+        [
+          "Finance AI (close, reconciliation, forecasting)",
+          "From £29,500"
+        ],
+        [
+          "IT operations AI and DevOps AI",
+          "From £29,500"
+        ],
+        [
+          "Cybersecurity AI",
+          "From £34,500"
+        ],
+        [
+          "HR AI",
+          "From £19,500"
+        ],
+        [
+          "Industry solutions (healthcare, banking, legal, manufacturing, retail, education, government)",
+          "From £49,500"
+        ],
+        [
+          "Custom AI solutions",
+          "Fixed quote after discovery"
+        ]
+      ]
+    ],
+    "note": "Fixed prices exclude VAT and LLM, GPU and cloud consumption. Add Managed AI to keep solutions tuned after go-live."
+  },
+  {
+    "id": "ai-catalogue",
+    "tag": "READY-TO-DEPLOY AI AGENTS",
+    "title": "Agent Catalogue: Pick an agent from our catalogue, tuned to your business",
+    "intro": "Pre-built agents from our accelerator library, configured on your data, systems and policies. Faster and cheaper than a build from scratch, with the same guardrails and audit trail.",
+    "cards": [
+      {
+        "name": "Productivity Agents",
+        "isPopular": false,
+        "desc": "Agents that save every employee time, every day.",
+        "from": "FROM",
+        "price": "£9,950",
+        "billingUnit": "set-up",
+        "min": "Then £650 / month per agent",
+        "features": [
+          "Knowledge agent",
+          "Research agent",
+          "Document agent",
+          "Meeting agent",
+          "Email agent",
+          "Workflow agent"
+        ]
+      },
+      {
+        "name": "Business Agents",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Agents that take work off your business teams.",
+        "from": "FROM",
+        "price": "£14,950",
+        "billingUnit": "set-up",
+        "min": "Then £950 / month per agent",
+        "features": [
+          "HR and sales agents",
+          "Marketing agent",
+          "Customer support agent",
+          "Finance and procurement agents",
+          "Legal agent",
+          "Executive assistant agent"
+        ]
+      },
+      {
+        "name": "Engineering &amp; IT Agents",
+        "isPopular": false,
+        "desc": "Agents that run alongside your engineering and operations teams.",
+        "from": "FROM",
+        "price": "£19,950",
+        "billingUnit": "set-up",
+        "min": "Then £1,250 / month per agent",
+        "features": [
+          "DevOps agent",
+          "QA and testing agent",
+          "Software engineering agent",
+          "Cloud operations agent",
+          "Security operations agent",
+          "Database agent"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Industry agents (healthcare, banking, legal and more)",
+          "From £29,500 set-up"
+        ],
+        [
+          "Bundle of 3 catalogue agents",
+          "15% off set-up and monthly fees"
+        ],
+        [
+          "Custom agent built from scratch",
+          "See Agents &amp; Automation"
+        ],
+        [
+          "Agent platform for your own teams",
+          "From £120,000"
+        ]
+      ]
+    ],
+    "note": "Monthly fees cover hosting, monitoring, tuning and support. LLM usage billed at cost. Prices exclude VAT."
+  },
+  {
+    "id": "ai-agents",
+    "tag": "AUTONOMOUS AGENTS &amp; WORKFLOW AUTOMATION",
+    "title": "Agents &amp; Automation: AI agents that do the work, with humans in control",
+    "intro": "Rule-aware agents that read documents, take actions across your systems and escalate high-impact decisions for sign-off. One build fee, then a monthly run fee.",
+    "cards": [
+      {
+        "name": "Single Agent",
+        "isPopular": false,
+        "desc": "One agent automating one workflow, such as triage, document review or IT requests.",
+        "price": "£24,950",
+        "billingUnit": "build",
+        "min": "Then £1,450 / month to run and improve",
+        "features": [
+          "One workflow, up to 3 system integrations",
+          "Policy guardrails and approvals",
+          "Full audit trail for every action",
+          "Monthly accuracy and value report"
+        ]
+      },
+      {
+        "name": "Agent Suite",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Up to three coordinated agents across a business process from start to finish.",
+        "price": "£59,500",
+        "billingUnit": "build",
+        "min": "Then £3,950 / month to run and improve",
+        "leadFeature": "Everything in Single Agent, plus:",
+        "features": [
+          "Up to 3 agents working together",
+          "Up to 8 system integrations",
+          "Human-in-the-loop console",
+          "Anomaly and drift monitoring",
+          "Quarterly optimisation sprint"
+        ]
+      },
+      {
+        "name": "Agent Platform",
+        "isPopular": false,
+        "desc": "An enterprise agent platform your teams can build on safely.",
+        "from": "FROM",
+        "price": "£120,000",
+        "billingUnit": "build",
+        "min": "Run fee quoted on scope",
+        "leadFeature": "Everything in Agent Suite, plus:",
+        "features": [
+          "Central control layer for all AI",
+          "Reusable agent and tool catalogue",
+          "Sovereign deployment on your cloud",
+          "Enterprise SSO, RBAC and SIEM feeds"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Additional integration (ERP, CRM, ITSM, EHR)",
+          "From £2,950 each (see Integrations)"
+        ],
+        [
+          "Additional workflow on an existing agent",
+          "From £7,950"
+        ],
+        [
+          "Voice or chat channel (Teams, Slack, web, phone)",
+          "£2,950 per channel"
+        ]
+      ]
+    ],
+    "note": "Prices exclude VAT and LLM consumption, which is billed at cost."
+  },
+  {
+    "id": "ai-integrations",
+    "tag": "AI INTEGRATION SERVICES",
+    "title": "Integrations: Connect AI to the systems you already run",
+    "intro": "Secure, tested connectors between your AI and your productivity tools, CRM, ERP, databases, identity and DevOps platforms.",
+    "cards": [
+      {
+        "name": "Standard Connector",
+        "isPopular": true,
+        "desc": "Pre-built connectors for popular cloud tools.",
+        "price": "£2,950",
+        "billingUnit": "per connector",
+        "features": [
+          "Microsoft 365, Google Workspace, Slack, Teams",
+          "Salesforce and HubSpot",
+          "SharePoint, OneDrive, Google Drive, S3",
+          "GitHub, GitLab, Jira and Confluence",
+          "Tested and documented"
+        ]
+      },
+      {
+        "name": "Enterprise Connector",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Deep, secure integration with core enterprise systems.",
+        "from": "FROM",
+        "price": "£9,950",
+        "billingUnit": "per system",
+        "features": [
+          "SAP, Oracle, Workday, ServiceNow, Infor",
+          "EHR and clinical systems",
+          "Read and write with approval rules",
+          "SSO and fine-grained access",
+          "Full audit logging"
+        ]
+      },
+      {
+        "name": "AI Integration Hub",
+        "isPopular": false,
+        "desc": "One governed layer connecting all your AI to all your data.",
+        "from": "FROM",
+        "price": "£24,950",
+        "billingUnit": "fixed",
+        "features": [
+          "Up to 8 connectors included",
+          "Vector database set-up",
+          "Identity and authentication (Entra ID, Okta)",
+          "Multiple LLM providers behind one gateway",
+          "Cost and usage tracking"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Custom API integration",
+          "From £4,950"
+        ],
+        [
+          "Business intelligence connector (Power BI, Tableau, Looker)",
+          "£2,950"
+        ],
+        [
+          "Connector maintenance",
+          "£150 per connector / month"
+        ]
+      ]
+    ],
+    "note": "Prices exclude VAT and third-party licence fees."
+  },
+  {
+    "id": "ai-managed",
+    "tag": "MANAGED AI · MLOPS &amp; LLMOPS",
+    "title": "Managed AI: Keep every model accurate, secure and online",
+    "intro": "Full-lifecycle MLOps and LLMOps: 24/7 telemetry, drift detection and retraining, prompt governance, security patching and tier-3 reliability engineering.",
+    "cards": [
+      {
+        "name": "AI Ops Essentials",
+        "isPopular": false,
+        "desc": "Monitoring and upkeep for teams running their first AI apps in production.",
+        "price": "£2,950",
+        "billingUnit": "per month",
+        "features": [
+          "Up to 3 models or AI apps",
+          "Telemetry, drift and hallucination alerts",
+          "Monthly evaluation and tuning",
+          "Security patching",
+          "Engineer support, business hours"
+        ]
+      },
+      {
+        "name": "AI Ops Pro",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Round-the-clock operations for business-critical AI.",
+        "price": "£6,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in Essentials, plus:",
+        "features": [
+          "Up to 10 models or AI apps",
+          "24/7 telemetry and incident response",
+          "Scheduled retraining and evaluation",
+          "Prompt template governance",
+          "GPU and LLM cost optimisation",
+          "99.9% availability SLA"
+        ]
+      },
+      {
+        "name": "AI Ops Enterprise",
+        "isPopular": false,
+        "desc": "Dedicated reliability engineering for large and regulated AI estates.",
+        "from": "FROM",
+        "price": "£14,950",
+        "billingUnit": "per month",
+        "leadFeature": "Everything in AI Ops Pro, plus:",
+        "features": [
+          "Unlimited models and AI apps",
+          "Self-hosted LLM and GPU cluster ops",
+          "Continuous SOC 2, ISO 27001, GDPR monitoring",
+          "Dedicated tier-3 AI reliability engineer",
+          "Hybrid on-premises and cloud"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "Additional model or AI app",
+          "£450 per month"
+        ],
+        [
+          "Compliance managed service (SOC 2 / ISO 27001 / GDPR)",
+          "From £2,450 per month"
+        ],
+        [
+          "Data pipeline management",
+          "From £1,950 per month"
+        ]
+      ]
+    ],
+    "note": "12-month term. Prices exclude VAT and GPU, LLM and cloud consumption."
+  },
+  {
+    "id": "ai-team",
+    "tag": "GLOBAL DELIVERY CENTRES",
+    "title": "AI Engineering Teams: Elite AI and DevOps engineers, by the day or by the team",
+    "intro": "Add AI capacity to your own teams. Engineers from our London, US and India delivery centres, with principal oversight on every engagement.",
+    "cards": [
+      {
+        "name": "Day rates",
+        "isPopular": false,
+        "desc": "Flexible access to specialists for short or part-time work.",
+        "from": "FROM",
+        "price": "£750",
+        "billingUnit": "per day",
+        "features": [
+          "AI / ML engineer: £750 per day",
+          "Senior LLM / MLOps engineer: £950 per day",
+          "Principal AI architect: £1,250 per day",
+          "Data engineer: £700 per day",
+          "Minimum 5 days"
+        ]
+      },
+      {
+        "name": "AI Pod",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "A ready-made cross-functional team, working inside your sprints.",
+        "price": "£34,950",
+        "billingUnit": "per month",
+        "features": [
+          "1 principal architect (part-time)",
+          "2 senior AI / ML engineers",
+          "1 data or MLOps engineer",
+          "Delivery lead and weekly reporting",
+          "Knowledge transfer built in"
+        ]
+      },
+      {
+        "name": "Dedicated Centre",
+        "isPopular": false,
+        "desc": "A scaled, follow-the-sun AI team for enterprise programmes.",
+        "price": "Custom",
+        "billingUnit": "",
+        "features": [
+          "5+ engineers across time zones",
+          "Blended UK and offshore rates",
+          "24/7 coverage",
+          "Upskilling programme for your staff"
+        ]
+      }
+    ],
+    "tables": [],
+    "note": "Prices exclude VAT. 7% off with a 12-month commitment."
+  },
+  {
+    "id": "ai-products",
+    "tag": "READY-MADE AI PRODUCTS",
+    "title": "AI Products: Production AI you can switch on this month",
+    "intro": "Devopstrio products, hosted securely in the UK or deployed in your own cloud. Volume and enterprise pricing on request.",
+    "cards": [
+      {
+        "name": "Assistant AI",
+        "isPopular": false,
+        "desc": "A secure enterprise assistant trained on your own documents and systems.",
+        "price": "£19",
+        "billingUnit": "per user / month",
+        "min": "Minimum 25 users",
+        "features": [
+          "Answers grounded in your data",
+          "Microsoft 365, Google and SharePoint connectors",
+          "No training on your data",
+          "Admin controls and usage reports"
+        ]
+      },
+      {
+        "name": "Document AI",
+        "badge": "MOST POPULAR",
+        "isPopular": true,
+        "desc": "Turn contracts, invoices, records and scans into structured, checked data.",
+        "price": "£0.08",
+        "billingUnit": "per page",
+        "min": "From £499 / month (includes 6,000 pages)",
+        "features": [
+          "PDFs, scans and handwriting",
+          "Custom extraction templates",
+          "Validation against your rules",
+          "API and workflow integrations"
+        ]
+      },
+      {
+        "name": "DevOps Copilot",
+        "isPopular": false,
+        "desc": "AI for pipelines, incidents and infrastructure, built by DevOps engineers.",
+        "price": "£29",
+        "billingUnit": "per developer / month",
+        "min": "Minimum 10 developers",
+        "features": [
+          "Pipeline and IaC generation",
+          "Incident root-cause analysis",
+          "Pull request reviews",
+          "Works with GitHub, GitLab and Azure DevOps"
+        ]
+      }
+    ],
+    "tables": [
+      [
+        [
+          "AI Studio: build and test your own AI apps",
+          "£499 per workspace / month"
+        ],
+        [
+          "AI Hire: AI-assisted recruitment",
+          "£299 per month (up to 10 open roles)"
+        ],
+        [
+          "HumanEx AI: employee experience and HR AI",
+          "£6 per employee / month"
+        ],
+        [
+          "Esigniva: e-signatures and contract workflows",
+          "£12 per user / month"
+        ],
+        [
+          "Brio AI: enterprise knowledge and executive analytics",
+          "£24 per user / month (min 50 users)"
+        ],
+        [
+          "Knowledge AI: company knowledge assistant",
+          "£15 per user / month"
+        ],
+        [
+          "MailTab: email triage and drafting copilot",
+          "£9 per user / month"
+        ],
+        [
+          "Workflow AI: no-code AI workflows",
+          "£399 per month (up to 25 workflows)"
+        ],
+        [
+          "Sales AI: lead scoring and pipeline insights",
+          "£39 per user / month"
+        ],
+        [
+          "Marketing AI: content and campaign assistant",
+          "£299 per month"
+        ],
+        [
+          "Support AI: customer service automation",
+          "£0.40 per resolved chat (min £399 / month)"
+        ],
+        [
+          "Finance AI: invoice, spend and forecasting automation",
+          "£499 per month"
+        ],
+        [
+          "SafeSign AI: AI contract review for Esigniva",
+          "+£8 per user / month"
+        ],
+        [
+          "Private deployment in your own cloud",
+          "From £1,950 per month"
+        ]
+      ]
+    ],
+    "note": "Annual subscriptions. Prices exclude VAT."
+  },
+  {
+    "id": "ai-engage",
+    "tag": "How we engage",
+    "title": "Four ways to buy, one standard of delivery",
+    "intro": "",
+    "cards": [],
+    "tables": [],
+    "note": ""
+  }
+]
