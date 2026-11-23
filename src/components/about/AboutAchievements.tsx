@@ -137,6 +137,24 @@ export function AboutAchievements() {
               </div>
             </div>
           ))}
+
+          {/* 6th Card: Borderless Simple Text with Premium UI */}
+          <div className="p-7 rounded-2xl border-0 bg-transparent flex flex-col justify-center items-start relative overflow-hidden select-none group">
+            {/* Ambient subtle rose glow */}
+            <div className="absolute -top-10 -right-10 w-44 h-44 bg-rose-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-rose-500/15 transition-all" />
+
+            <div className="relative z-10 space-y-2">
+              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight drop-shadow-sm">
+                300<span className="font-normal text-rose-500">+</span>
+              </p>
+              <h4 className="text-xl sm:text-2xl font-light text-white tracking-wide">
+                Trusted Partnerships
+              </h4>
+              <p className="text-sm sm:text-base text-zinc-400 font-light leading-relaxed max-w-sm">
+                Global technology alliances and ecosystem integrations powering modern enterprise infrastructure.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
