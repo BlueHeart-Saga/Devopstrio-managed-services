@@ -115,16 +115,81 @@ export const servicesCol2: ServiceCategoryWithLinks = {
   href: "/managed-services/managed-cloud",
   icon: Cloud,
   links: [
-    { name: "Azure Overview", href: "/managed-services/azure-managed-services" },
-    { name: "Azure Virtual Desktop", href: "/managed-services/azure-virtual-desktop" },
-    { name: "Azure Migration", href: "/managed-services/azure-cloud-migration" },
-    { name: "Azure Consulting", href: "/managed-services/azure-consulting-services" },
-    { name: "Azure FinOps", href: "/managed-services/azure-finops-optimization" },
-    { name: "Azure Kubernetes (AKS)", href: "/managed-services/azure-kubernetes-aks" },
-    { name: "Azure Security & Sentinel", href: "/managed-services/azure-security-governance" },
-    { name: "AWS MSP", href: "/managed-services/aws-managed-services" },
-    { name: "Google Cloud", href: "/managed-services/google-cloud-managed-services" },
+    { name: "Azure Managed Services", href: "/azure/managed-services" },
+    { name: "Azure Consulting", href: "/azure/consulting-services" },
+    { name: "Azure Cost Optimization", href: "/azure/cost-optimization" },
+    { name: "AWS Managed Services", href: "/aws/managed-services" },
+    { name: "Google Cloud Platform", href: "/gcp/managed-services" },
+    { name: "Hybrid Cloud Operations", href: "/hybrid-cloud/managed-services" },
+    { name: "Multi-Cloud Governance", href: "/multi-cloud/managed-services" },
   ],
+};
+
+// -------------------------------------------------------------
+// DEDICATED CLOUD SERVICES MEGA MENU (4-COLUMN ENTERPRISE LAYOUT)
+// -------------------------------------------------------------
+export const cloudColAzure = {
+  title: "Microsoft Azure",
+  href: "/azure",
+  badge: "Azure MSP",
+  items: [
+    { name: "Azure Managed Services", href: "/azure/managed-services", desc: "24/7 VM fleet & cloud ops." },
+    { name: "Azure Consulting", href: "/azure/consulting-services", desc: "Strategy & WAF reviews." },
+    { name: "Azure Cost Optimization", href: "/azure/cost-optimization", desc: "FinOps, Spot & reservations." },
+    { name: "Azure Infrastructure", href: "/azure/infrastructure-management", desc: "VNets, Firewalls & ExpressRoute." },
+    { name: "Azure Cloud Migration", href: "/azure/cloud-migration", desc: "Zero-data-loss wave migration." },
+    { name: "Azure Security & Sentinel", href: "/azure/security-management", desc: "Defender for Cloud & SIEM." },
+    { name: "Azure DevOps & AKS", href: "/azure/kubernetes-management", desc: "Production Kubernetes & IaC." },
+  ],
+  viewAll: { name: "View All Azure Services", href: "/azure" },
+};
+
+export const cloudColAws = {
+  title: "Amazon Web Services",
+  href: "/aws",
+  badge: "AWS SysOps",
+  items: [
+    { name: "AWS Managed Services", href: "/aws/managed-services", desc: "24/7 SysOps & CloudWatch." },
+    { name: "AWS Consulting", href: "/aws/consulting-services", desc: "Well-Architected reviews." },
+    { name: "AWS Cost Optimization", href: "/aws/cost-optimization", desc: "Savings Plans & Graviton." },
+    { name: "AWS Infrastructure", href: "/aws/infrastructure-management", desc: "VPC, Transit Gateway & Route 53." },
+    { name: "AWS Cloud Migration", href: "/aws/cloud-migration", desc: "AWS MGN & DMS cutovers." },
+    { name: "AWS Security & GuardDuty", href: "/aws/security-management", desc: "Security Hub & WAF defense." },
+    { name: "Amazon EKS & Containers", href: "/aws/kubernetes-management", desc: "Karpenter autoscaling & SRE." },
+  ],
+  viewAll: { name: "View All AWS Services", href: "/aws" },
+};
+
+export const cloudColGcp = {
+  title: "Google Cloud Platform",
+  href: "/gcp",
+  badge: "GCP Operations",
+  items: [
+    { name: "Google Cloud Managed", href: "/gcp/managed-services", desc: "24/7 GCP SRE & Compute Engine." },
+    { name: "Google Cloud Consulting", href: "/gcp/consulting-services", desc: "Architecture Framework review." },
+    { name: "Google Cloud Cost Optimization", href: "/gcp/cost-optimization", desc: "CUDs & BigQuery tuning." },
+    { name: "Google Cloud Infrastructure", href: "/gcp/infrastructure-management", desc: "Shared VPC & Cloud Armor." },
+    { name: "Google Cloud Migration", href: "/gcp/cloud-migration", desc: "Migrate for Compute Engine." },
+    { name: "Google Security Command Center", href: "/gcp/security-management", desc: "SCC Premium & VPC controls." },
+    { name: "Google Kubernetes Engine (GKE)", href: "/gcp/kubernetes-management", desc: "Autopilot & GitOps SRE." },
+  ],
+  viewAll: { name: "View All Google Cloud Services", href: "/gcp" },
+};
+
+export const cloudColHybrid = {
+  title: "Hybrid & Multi-Cloud",
+  href: "/multi-cloud",
+  badge: "Cross-Cloud",
+  items: [
+    { name: "Hybrid Cloud Managed", href: "/hybrid-cloud/managed-services", desc: "Single pane on-prem & cloud." },
+    { name: "Hybrid Cloud Consulting", href: "/hybrid-cloud/consulting-services", desc: "Workload placement & TCO." },
+    { name: "Hybrid Infrastructure", href: "/hybrid-cloud/infrastructure-management", desc: "VMware & interconnects." },
+    { name: "Multi-Cloud Managed", href: "/multi-cloud/managed-services", desc: "Unified SRE across clouds." },
+    { name: "Multi-Cloud Consulting", href: "/multi-cloud/consulting-services", desc: "Vendor lock-in mitigation." },
+    { name: "Multi-Cloud FinOps", href: "/multi-cloud/cost-optimization", desc: "Cross-cloud billing analytics." },
+    { name: "Multi-Cloud Kubernetes", href: "/multi-cloud/kubernetes-management", desc: "AKS + EKS + GKE GitOps." },
+  ],
+  viewAll: { name: "View All Cloud Services", href: "/managed-services/managed-cloud" },
 };
 
 // Column 3: Security & Infrastructure
@@ -729,7 +794,7 @@ export const resourcesPromo: PromoPanelData = {
 // COMPONENT: MEGA MENU PANEL (SHARED FULL-WIDTH CONTAINER)
 // -------------------------------------------------------------
 interface MegaMenuProps {
-  type: "services" | "solutions" | "industries" | "resources";
+  type: "services" | "cloud" | "solutions" | "industries" | "resources";
   onClose: () => void;
 }
 
@@ -748,7 +813,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   let allServicesLink = "/managed-services";
   let allServicesText = "View all 24 Managed Services";
 
-  if (type === "solutions") {
+  if (type === "cloud") {
+    allServicesLink = "/managed-services/managed-cloud";
+    allServicesText = "Explore Enterprise Multi-Cloud & Hybrid Architecture";
+  } else if (type === "solutions") {
     columns = solutionsColumns;
     promo = solutionsPromo;
     allServicesLink = "/service-finder";
@@ -884,6 +952,179 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               </div>
             </div>
 
+          </div>
+        ) : type === "cloud" ? (
+          /* DEDICATED 4-COLUMN CLOUD SERVICES MEGA MENU */
+          <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-2">
+              {/* Col 1: Azure */}
+              <div className="flex flex-col">
+                <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                  <Link
+                    href={cloudColAzure.href}
+                    onClick={onClose}
+                    className="text-xs font-semibold uppercase tracking-wider text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{cloudColAzure.title}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-light">
+                    {cloudColAzure.badge}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  {cloudColAzure.items.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group py-1.5 px-2 rounded-lg hover:bg-white/[0.06] transition-all"
+                    >
+                      <span className="text-[14px] font-normal text-zinc-200 group-hover:text-white group-hover:translate-x-1 transition-all inline-block">
+                        {item.name}
+                      </span>
+                      <span className="block text-[11px] font-light text-zinc-400 truncate">
+                        {item.desc}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  href={cloudColAzure.viewAll.href}
+                  onClick={onClose}
+                  className="mt-3 pt-2 text-xs font-normal text-blue-400 hover:text-blue-300 flex items-center gap-1 border-t border-white/[0.04]"
+                >
+                  <span>{cloudColAzure.viewAll.name}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Col 2: AWS */}
+              <div className="flex flex-col">
+                <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                  <Link
+                    href={cloudColAws.href}
+                    onClick={onClose}
+                    className="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{cloudColAws.title}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-light">
+                    {cloudColAws.badge}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  {cloudColAws.items.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group py-1.5 px-2 rounded-lg hover:bg-white/[0.06] transition-all"
+                    >
+                      <span className="text-[14px] font-normal text-zinc-200 group-hover:text-white group-hover:translate-x-1 transition-all inline-block">
+                        {item.name}
+                      </span>
+                      <span className="block text-[11px] font-light text-zinc-400 truncate">
+                        {item.desc}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  href={cloudColAws.viewAll.href}
+                  onClick={onClose}
+                  className="mt-3 pt-2 text-xs font-normal text-amber-400 hover:text-amber-300 flex items-center gap-1 border-t border-white/[0.04]"
+                >
+                  <span>{cloudColAws.viewAll.name}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Col 3: Google Cloud */}
+              <div className="flex flex-col">
+                <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                  <Link
+                    href={cloudColGcp.href}
+                    onClick={onClose}
+                    className="text-xs font-semibold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{cloudColGcp.title}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 font-light">
+                    {cloudColGcp.badge}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  {cloudColGcp.items.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group py-1.5 px-2 rounded-lg hover:bg-white/[0.06] transition-all"
+                    >
+                      <span className="text-[14px] font-normal text-zinc-200 group-hover:text-white group-hover:translate-x-1 transition-all inline-block">
+                        {item.name}
+                      </span>
+                      <span className="block text-[11px] font-light text-zinc-400 truncate">
+                        {item.desc}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  href={cloudColGcp.viewAll.href}
+                  onClick={onClose}
+                  className="mt-3 pt-2 text-xs font-normal text-sky-400 hover:text-sky-300 flex items-center gap-1 border-t border-white/[0.04]"
+                >
+                  <span>{cloudColGcp.viewAll.name}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Col 4: Hybrid & Multi-Cloud */}
+              <div className="flex flex-col">
+                <div className="mb-3 pb-2 border-b border-white/[0.08] flex items-center justify-between">
+                  <Link
+                    href={cloudColHybrid.href}
+                    onClick={onClose}
+                    className="text-xs font-semibold uppercase tracking-wider text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{cloudColHybrid.title}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-light">
+                    {cloudColHybrid.badge}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  {cloudColHybrid.items.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={onClose}
+                      className="group py-1.5 px-2 rounded-lg hover:bg-white/[0.06] transition-all"
+                    >
+                      <span className="text-[14px] font-normal text-zinc-200 group-hover:text-white group-hover:translate-x-1 transition-all inline-block">
+                        {item.name}
+                      </span>
+                      <span className="block text-[11px] font-light text-zinc-400 truncate">
+                        {item.desc}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  href={cloudColHybrid.viewAll.href}
+                  onClick={onClose}
+                  className="mt-3 pt-2 text-xs font-normal text-purple-400 hover:text-purple-300 flex items-center gap-1 border-t border-white/[0.04]"
+                >
+                  <span>{cloudColHybrid.viewAll.name}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            </div>
           </div>
         ) : type === "solutions" ? (
           /* TCS-INSPIRED SOLUTIONS MEGA MENU (STRATEGIC HOOK + CATEGORY TABS + 2-COLUMN DYNAMIC LINKS) */

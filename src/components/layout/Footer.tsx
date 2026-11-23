@@ -145,18 +145,18 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Solutions */}
+          {/* Col 3: Cloud Practices */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Solutions
+              Cloud Practices
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Startups</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SMBs</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mid-Market</Link></li>
-              <li><Link href="/managed-services/outsourced-it-support" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Outsourcing</Link></li>
-              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Co-Managed IT</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Optimization</Link></li>
+              <li><Link href="/azure" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft Azure</Link></li>
+              <li><Link href="/aws" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Amazon Web Services</Link></li>
+              <li><Link href="/gcp" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Google Cloud Platform</Link></li>
+              <li><Link href="/hybrid-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hybrid Cloud</Link></li>
+              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud Operations</Link></li>
+              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">All Cloud Services</Link></li>
             </ul>
           </div>
 

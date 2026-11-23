@@ -33,7 +33,7 @@ import { companyData } from "@/data/companyData";
 export default function Header() {
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const [activeMenu, setActiveMenu] = useState<"services" | "solutions" | "industries" | "resources" | null>(null);
+  const [activeMenu, setActiveMenu] = useState<"services" | "cloud" | "solutions" | "industries" | "resources" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -86,7 +86,7 @@ export default function Header() {
   }, [mobileOpen]);
 
   // Smooth hover intent with debounce
-  const handleMouseEnter = (menu: "services" | "solutions" | "industries" | "resources") => {
+  const handleMouseEnter = (menu: "services" | "cloud" | "solutions" | "industries" | "resources") => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
@@ -198,7 +198,39 @@ export default function Header() {
               </button>
             </div>
 
-            {/* 2. Solutions */}
+            {/* 2. Cloud Services (Dedicated Multi-Provider Mega Menu) */}
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter("cloud")}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "cloud" ? null : "cloud")}
+                aria-expanded={activeMenu === "cloud"}
+                aria-haspopup="true"
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                  activeMenu === "cloud"
+                    ? "text-white"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                }`}
+              >
+                <span>Cloud Services</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    activeMenu === "cloud" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "cloud"
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                  }`}
+                />
+              </button>
+            </div>
+
+            {/* 3. Solutions */}
             <div
               className="relative"
               onMouseEnter={() => handleMouseEnter("solutions")}
@@ -538,13 +570,80 @@ export default function Header() {
                     onClick={() => setMobileOpen(false)}
                     className="block text-xs font-bold text-red-400 hover:text-red-300 pt-1"
                   >
-                    View All 24 Managed Services →
+                    View All Managed Services →
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* 2. Solutions Accordion */}
+            {/* 2. Cloud Services Accordion */}
+            <div className="py-2.5">
+              <button
+                type="button"
+                onClick={() => toggleMobileAccordion("cloud")}
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
+              >
+                <span>Cloud Services</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "cloud" ? "rotate-180 text-red-500" : ""
+                  }`}
+                />
+              </button>
+              {mobileExpanded === "cloud" && (
+                <div className="pt-2 pb-3 space-y-4 pl-2">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400 block mb-1.5">
+                      Microsoft Azure
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-blue-500/30">
+                      <Link href="/azure/managed-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Azure Managed Services</Link>
+                      <Link href="/azure/consulting-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Azure Consulting</Link>
+                      <Link href="/azure/cost-optimization" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Azure Cost Optimization</Link>
+                      <Link href="/azure" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-xs text-blue-400 font-medium">View All Azure Services →</Link>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-1.5">
+                      Amazon Web Services
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-amber-500/30">
+                      <Link href="/aws/managed-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">AWS Managed Services</Link>
+                      <Link href="/aws/consulting-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">AWS Consulting</Link>
+                      <Link href="/aws/cost-optimization" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">AWS Cost Optimization</Link>
+                      <Link href="/aws" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-xs text-amber-400 font-medium">View All AWS Services →</Link>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400 block mb-1.5">
+                      Google Cloud Platform
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-sky-500/30">
+                      <Link href="/gcp/managed-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Google Cloud Managed</Link>
+                      <Link href="/gcp/consulting-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Google Cloud Consulting</Link>
+                      <Link href="/gcp/cost-optimization" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Google Cloud Cost Optimization</Link>
+                      <Link href="/gcp" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-xs text-sky-400 font-medium">View All Google Cloud Services →</Link>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-400 block mb-1.5">
+                      Hybrid & Multi-Cloud
+                    </span>
+                    <div className="space-y-1 pl-2 border-l border-purple-500/30">
+                      <Link href="/hybrid-cloud/managed-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Hybrid Cloud Managed</Link>
+                      <Link href="/multi-cloud/managed-services" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Multi-Cloud Managed</Link>
+                      <Link href="/multi-cloud/cost-optimization" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-sm text-zinc-300 hover:text-white">Multi-Cloud FinOps</Link>
+                      <Link href="/managed-services/managed-cloud" onClick={() => setMobileOpen(false)} className="block py-1 px-2 text-xs text-purple-400 font-medium">View All Cloud Services →</Link>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 3. Solutions Accordion */}
             <div className="py-2.5">
               <button
                 type="button"

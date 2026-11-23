@@ -15,49 +15,105 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // ─── Provider Hub & Cloud Expansion 301 Redirects ───
+      {
+        source: '/managed-services/azure-managed-services',
+        destination: '/azure/managed-services',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-virtual-desktop',
+        destination: '/azure/virtual-desktop',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-cloud-migration',
+        destination: '/azure/cloud-migration',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-consulting-services',
+        destination: '/azure/consulting-services',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-finops-optimization',
+        destination: '/azure/cost-optimization',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-kubernetes-aks',
+        destination: '/azure/kubernetes-management',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/azure-security-governance',
+        destination: '/azure/security-management',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/aws-managed-services',
+        destination: '/aws/managed-services',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/google-cloud-managed-services',
+        destination: '/gcp/managed-services',
+        permanent: true,
+      },
       {
         source: '/managed-services/azure',
-        destination: '/managed-services/azure-managed-services',
+        destination: '/azure',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/aws',
+        destination: '/aws',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/gcp',
+        destination: '/gcp',
         permanent: true,
       },
       {
         source: '/managed-services/azure/virtual-desktop',
-        destination: '/managed-services/azure-virtual-desktop',
+        destination: '/azure/virtual-desktop',
         permanent: true,
       },
       {
         source: '/managed-services/azure/azure-virtual-desktop',
-        destination: '/managed-services/azure-virtual-desktop',
+        destination: '/azure/virtual-desktop',
         permanent: true,
       },
       {
         source: '/managed-services/azure/cloud-migration',
-        destination: '/managed-services/azure-cloud-migration',
+        destination: '/azure/cloud-migration',
         permanent: true,
       },
       {
         source: '/managed-services/azure/consulting',
-        destination: '/managed-services/azure-consulting-services',
+        destination: '/azure/consulting-services',
         permanent: true,
       },
       {
         source: '/managed-services/azure/azure-consulting-services',
-        destination: '/managed-services/azure-consulting-services',
+        destination: '/azure/consulting-services',
         permanent: true,
       },
       {
         source: '/managed-services/azure/finops',
-        destination: '/managed-services/azure-finops-optimization',
+        destination: '/azure/cost-optimization',
         permanent: true,
       },
       {
         source: '/managed-services/azure/aks',
-        destination: '/managed-services/azure-kubernetes-aks',
+        destination: '/azure/kubernetes-management',
         permanent: true,
       },
       {
         source: '/managed-services/azure/security',
-        destination: '/managed-services/azure-security-governance',
+        destination: '/azure/security-management',
         permanent: true,
       },
       {
