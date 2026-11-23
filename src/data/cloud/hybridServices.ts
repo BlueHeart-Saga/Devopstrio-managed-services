@@ -266,7 +266,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       secondary: { label: "Schedule Migration Strategy Session", href: "/request-consultation" },
     },
     claims: [
-      { value: "Zero", label: "Data Loss Guarantee", classification: "contractual", disclaimer: "Continuous block-level replication and pre-cutover validation.", approved: true },
+      { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Continuous block-level replication, pre-cutover validation, and rollback protection.", approved: true },
       { value: "100%", label: "Coexistence Support", classification: "operational", disclaimer: "Applications remain fully integrated during multi-month migration waves.", approved: true },
     ],
     overviewParagraphs: [

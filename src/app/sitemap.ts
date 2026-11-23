@@ -5,7 +5,7 @@ import { locationsData } from "@/data/locationsData";
 import { getAllCloudServices, supportedCloudProviders } from "@/data/cloud";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://devopstrio.co.uk";
+  const baseUrl = "https://msp.devopstrio.co.uk";
 
   const staticPages = [
     "",

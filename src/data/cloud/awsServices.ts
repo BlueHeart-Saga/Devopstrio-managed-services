@@ -14,9 +14,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise 24/7 Amazon Web Services infrastructure management, EC2 fleet operations, multi-AZ resilience, automated CloudWatch monitoring, and contractual financial SLAs.",
     slaTier: "Enterprise Cloud - P1 < 15 min",
-    seoTitle: "AWS Managed Services Provider UK | 24/7 Amazon Web Services MSP | Devopstrio",
+    seoTitle: "AWS Managed Services Provider UK | 24/7 AWS MSP | Devopstrio",
     seoDescription:
-      "Certified AWS managed services provider UK. 24/7 AWS SysOps, EC2 fleet administration, multi-AZ resilience, automated patch management, and contractual SLAs by certified AWS engineers.",
+      "Certified AWS managed services UK. 24/7 AWS SysOps, EC2 fleet administration, multi-AZ resilience, automated patching, and contractual financial SLAs.",
     heroHeadline: "Enterprise Amazon Web Services (AWS) Managed Operations",
     heroSubheadline:
       "Certified 24/7 AWS infrastructure management, high-availability architecture, and continuous platform stewardship delivered by principal AWS engineers.",
@@ -346,7 +346,7 @@ export const awsServices: CloudServiceItem[] = [
       { question: "Do you manage AWS Direct Connect and VPN connections?", answer: "Yes. We configure and manage AWS Direct Connect circuits, partner interconnects, and redundant IPsec VPN failovers." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
-    devopstrioSolution: "24/7 infrastructure and network operations engineered for 99.99% availability.",
+    devopstrioSolution: "24/7 AWS VPC, Direct Connect, Transit Gateway, and EC2 fleet operations engineered for 99.99% availability with CloudWatch and Systems Manager.",
     scopeOfServices: [{ title: "Network Operations", description: "VPC, Transit Gateway, and routing management." }],
     keyCapabilities: ["Amazon VPC", "Transit Gateway", "Application Load Balancer", "Route 53"],
     technologies: ["Amazon VPC", "Transit Gateway", "Route 53", "ALB"],
@@ -378,7 +378,7 @@ export const awsServices: CloudServiceItem[] = [
       secondary: { label: "Schedule Migration Strategy Session", href: "/request-consultation" },
     },
     claims: [
-      { value: "Zero", label: "Data Loss Guarantee", classification: "contractual", disclaimer: "Rigorous pre-cutover verification and automated continuous replication.", approved: true },
+      { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Continuous block-level replication, pre-cutover testing, and transactional rollback protection.", approved: true },
       { value: "< 2 hrs", label: "Average Cutover Window", classification: "representative", disclaimer: "Scheduled out-of-hours delta sync minimizing business interruption.", approved: true },
     ],
     overviewParagraphs: [
@@ -587,7 +587,7 @@ export const awsServices: CloudServiceItem[] = [
       { question: "Do you support GitHub Actions as well as native AWS CodePipeline?", answer: "Yes. We support both AWS native tools (CodePipeline, CodeBuild) and modern Git-native platforms like GitHub Actions and GitLab CI." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
-    devopstrioSolution: "Managed platform engineering delivering automated CI/CD and production-ready IaC.",
+    devopstrioSolution: "Managed platform engineering delivering automated AWS CodePipeline, GitHub Actions, and production-ready Terraform and AWS CDK IaC.",
     scopeOfServices: [{ title: "Pipeline Management", description: "CI/CD build and release automation." }],
     keyCapabilities: ["AWS CodePipeline", "GitHub Actions", "Terraform / CDK", "DevSecOps"],
     technologies: ["CodePipeline", "Terraform", "AWS CDK", "GitHub Actions"],

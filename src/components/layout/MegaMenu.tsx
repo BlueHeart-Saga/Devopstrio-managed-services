@@ -112,16 +112,15 @@ export const servicesCol1: ServiceCategoryWithLinks = {
 export const servicesCol2: ServiceCategoryWithLinks = {
   number: "02",
   title: "Managed Cloud",
-  href: "/managed-services/managed-cloud",
+  href: "/azure",
   icon: Cloud,
   links: [
-    { name: "Azure Managed Services", href: "/azure/managed-services" },
-    { name: "Azure Consulting", href: "/azure/consulting-services" },
-    { name: "Azure Cost Optimization", href: "/azure/cost-optimization" },
-    { name: "AWS Managed Services", href: "/aws/managed-services" },
-    { name: "Google Cloud Platform", href: "/gcp/managed-services" },
-    { name: "Hybrid Cloud Operations", href: "/hybrid-cloud/managed-services" },
-    { name: "Multi-Cloud Governance", href: "/multi-cloud/managed-services" },
+    { name: "Microsoft Azure", href: "/azure" },
+    { name: "Amazon Web Services (AWS)", href: "/aws" },
+    { name: "Google Cloud Platform (GCP)", href: "/gcp" },
+    { name: "Hybrid Cloud Infrastructure", href: "/hybrid-cloud" },
+    { name: "Multi-Cloud Operations", href: "/multi-cloud" },
+    { name: "Cloud Cost Optimization", href: "/azure/cost-optimization" },
   ],
 };
 

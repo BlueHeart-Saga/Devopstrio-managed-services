@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: AwsServicePageProps): Promise
     title,
     description,
     alternates: {
-      canonical: `/aws/${service.slug}`,
+      canonical: `https://msp.devopstrio.co.uk/aws/${service.slug}`,
     },
     openGraph: {
       title,

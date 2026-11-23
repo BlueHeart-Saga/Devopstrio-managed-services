@@ -17,6 +17,36 @@ const nextConfig = {
     return [
       // ─── Provider Hub & Cloud Expansion 301 Redirects ───
       {
+        source: '/managed-services/azure',
+        destination: '/azure',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/aws',
+        destination: '/aws',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/gcp',
+        destination: '/gcp',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/hybrid-cloud',
+        destination: '/hybrid-cloud',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/multi-cloud',
+        destination: '/multi-cloud',
+        permanent: true,
+      },
+      {
+        source: '/managed-services/managed-cloud',
+        destination: '/azure',
+        permanent: true,
+      },
+      {
         source: '/managed-services/azure-managed-services',
         destination: '/azure/managed-services',
         permanent: true,
@@ -118,22 +148,22 @@ const nextConfig = {
       },
       {
         source: '/cloud-services/azure',
-        destination: '/managed-services/azure-managed-services',
+        destination: '/azure/managed-services',
         permanent: true,
       },
       {
         source: '/cloud-services/azure/azure-virtual-desktop',
-        destination: '/managed-services/azure-virtual-desktop',
+        destination: '/azure/virtual-desktop',
         permanent: true,
       },
       {
         source: '/cloud-services/cloud-migration-services',
-        destination: '/managed-services/azure-cloud-migration',
+        destination: '/azure/cloud-migration',
         permanent: true,
       },
       {
         source: '/cloud-services/cloud-consulting-services',
-        destination: '/managed-services/azure-consulting-services',
+        destination: '/azure/consulting-services',
         permanent: true,
       },
       {
@@ -304,7 +334,7 @@ const nextConfig = {
       },
       {
         source: '/cloud-and-infrastructure-services',
-        destination: '/managed-services/managed-cloud',
+        destination: '/azure',
         permanent: true,
       },
       {

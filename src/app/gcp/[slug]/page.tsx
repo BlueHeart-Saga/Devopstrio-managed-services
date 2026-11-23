@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: GcpServicePageProps): Promise
     title,
     description,
     alternates: {
-      canonical: `/gcp/${service.slug}`,
+      canonical: `https://msp.devopstrio.co.uk/gcp/${service.slug}`,
     },
     openGraph: {
       title,

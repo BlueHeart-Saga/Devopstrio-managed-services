@@ -14,9 +14,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise 24/7 Microsoft Azure infrastructure management, virtual machine fleet operations, automated patching, subscription governance, and financial-backed SLAs.",
     slaTier: "Enterprise Cloud - P1 < 15 min",
-    seoTitle: "Microsoft Azure Managed Services Provider UK | 24/7 Azure MSP | Devopstrio",
+    seoTitle: "Azure Managed Services Provider UK | 24/7 Azure MSP | Devopstrio",
     seoDescription:
-      "Certified Microsoft Azure managed services provider UK. Proactive 24/7 Azure monitoring, VM fleet administration, automated patching, governance, and cloud operations with guaranteed SLAs.",
+      "Certified Azure managed services provider UK. Proactive 24/7 Azure monitoring, VM fleet operations, automated patching, governance, and SLA support.",
     heroHeadline: "Enterprise Microsoft Azure Managed Services",
     heroSubheadline:
       "Proactive 24/7 infrastructure administration, VM fleet management, and continuous optimization delivered by certified Microsoft Azure principal engineers.",
@@ -127,9 +127,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Strategic Azure architecture design, Cloud Adoption Framework (CAF) roadmaps, Well-Architected Framework reviews, and enterprise digital transformation advisory.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "Azure Consulting Services UK | Microsoft Cloud Strategy & Architecture | Devopstrio",
+    seoTitle: "Azure Consulting Services UK | Cloud Architecture | Devopstrio",
     seoDescription:
-      "Independent Microsoft Azure consulting services UK. Expert enterprise cloud strategy, Well-Architected reviews, migration planning, and infrastructure design by principal Azure architects.",
+      "Independent Microsoft Azure consulting UK. Expert enterprise cloud strategy, Well-Architected reviews, and landing zone roadmaps by principal Azure architects.",
     heroHeadline: "Microsoft Azure Consulting & Cloud Strategy",
     heroSubheadline:
       "Principal-led cloud architecture design, Well-Architected assessments, and Cloud Adoption Framework roadmaps tailored to your enterprise strategic objectives.",
@@ -238,7 +238,7 @@ export const azureServices: CloudServiceItem[] = [
     slaTier: "FinOps Optimization",
     seoTitle: "Azure Cost Optimization Services | Azure FinOps UK | Devopstrio",
     seoDescription:
-      "Reduce Microsoft Azure spending by 25-45% with Devopstrio's managed Azure FinOps services. Continuous resource rightsizing, reservation planning, and automated waste elimination.",
+      "Reduce Azure spending by 25-45% with Devopstrio's managed FinOps services. Continuous resource rightsizing, reservation planning, and automated waste reduction.",
     heroHeadline: "Microsoft Azure Cost Optimization & FinOps Services",
     heroSubheadline:
       "Eliminate cloud waste, optimize reservation commitments, and establish continuous financial governance across your Azure subscriptions.",
@@ -249,7 +249,7 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "25-45%", label: "Average Cost Reduction", classification: "representative", disclaimer: "Demonstrated across client production Azure environments.", approved: true },
       { value: "100%", label: "Zero Disruption", classification: "operational", disclaimer: "Optimization executed without impacting system performance or availability.", approved: true },
-      { value: "ROI in 30 Days", label: "Fast Payback", classification: "representative", disclaimer: "Identified savings typically exceed consulting costs in month one.", approved: true },
+      { value: "30 Days", label: "Average Payback Target", classification: "representative", disclaimer: "Identified waste reduction typically offsets advisory fees in month one.", approved: true },
     ],
     overviewParagraphs: [
       "As Azure environments expand, cloud waste accelerates. Over-provisioned virtual machines, orphaned disks, unutilized App Service plans, and neglected snapshot retention can rapidly inflate monthly expenditure without improving application performance.",
@@ -404,7 +404,7 @@ export const azureServices: CloudServiceItem[] = [
       { question: "Do you manage Azure ExpressRoute and hybrid connections?", answer: "Yes. We manage ExpressRoute circuits, partner interconnects, and redundant Site-to-Site VPN failover tunnels." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
-    devopstrioSolution: "24/7 infrastructure and network operations engineered for 99.99% availability.",
+    devopstrioSolution: "24/7 Azure Virtual Network, ExpressRoute, and compute operations engineered for 99.99% availability using Azure Monitor and Policy.",
     scopeOfServices: [{ title: "Network Operations", description: "VNet, firewall, and routing management." }],
     keyCapabilities: ["Hub-and-Spoke VNets", "Azure Firewall", "Private Endpoints"],
     technologies: ["Azure Virtual Network", "Azure Firewall", "Application Gateway"],
@@ -436,7 +436,7 @@ export const azureServices: CloudServiceItem[] = [
       secondary: { label: "Schedule Migration Strategy Session", href: "/request-consultation" },
     },
     claims: [
-      { value: "Zero", label: "Data Loss Guarantee", classification: "contractual", disclaimer: "Rigorous pre-cutover verification and automated continuous replication.", approved: true },
+      { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Rigorous pre-cutover verification, automated continuous replication, and transactional rollback protection.", approved: true },
       { value: "< 2 hrs", label: "Average Cutover Window", classification: "representative", disclaimer: "Scheduled out-of-hours delta sync minimizing business interruption.", approved: true },
     ],
     overviewParagraphs: [
@@ -645,7 +645,7 @@ export const azureServices: CloudServiceItem[] = [
       { question: "Do you support GitHub Actions as well as Azure DevOps?", answer: "Yes. We support both Azure DevOps Pipelines and GitHub Actions, including enterprise runner scaling and hybrid workflows." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
-    devopstrioSolution: "Managed platform engineering delivering automated CI/CD and production-ready IaC.",
+    devopstrioSolution: "Managed platform engineering delivering automated Azure DevOps Pipelines, GitHub Actions, and production-ready Bicep and Terraform IaC.",
     scopeOfServices: [{ title: "Pipeline Management", description: "CI/CD build and release automation." }],
     keyCapabilities: ["Azure Pipelines", "GitHub Actions", "Bicep / Terraform", "DevSecOps"],
     technologies: ["Azure DevOps", "GitHub", "Bicep", "Terraform"],

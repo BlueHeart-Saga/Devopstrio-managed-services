@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: MultiCloudServicePageProps): 
     title,
     description,
     alternates: {
-      canonical: `/multi-cloud/${service.slug}`,
+      canonical: `https://msp.devopstrio.co.uk/multi-cloud/${service.slug}`,
     },
     openGraph: {
       title,

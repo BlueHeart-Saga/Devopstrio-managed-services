@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: HybridCloudServicePageProps):
     title,
     description,
     alternates: {
-      canonical: `/hybrid-cloud/${service.slug}`,
+      canonical: `https://msp.devopstrio.co.uk/hybrid-cloud/${service.slug}`,
     },
     openGraph: {
       title,

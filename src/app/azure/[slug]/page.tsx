@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: AzureServicePageProps): Promi
     title,
     description,
     alternates: {
-      canonical: `/azure/${service.slug}`,
+      canonical: `https://msp.devopstrio.co.uk/azure/${service.slug}`,
     },
     openGraph: {
       title,

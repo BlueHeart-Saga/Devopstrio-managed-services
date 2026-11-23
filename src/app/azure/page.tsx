@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: "/azure",
+      canonical: "https://msp.devopstrio.co.uk/azure",
     },
     openGraph: {
       title,

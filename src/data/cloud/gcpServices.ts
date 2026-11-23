@@ -344,7 +344,7 @@ export const gcpServices: CloudServiceItem[] = [
       { question: "Do you manage Google Cloud Interconnect and VPN connections?", answer: "Yes. We configure and manage Dedicated/Partner Cloud Interconnect circuits, Cloud Routers, and redundant HA VPN failovers." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
-    devopstrioSolution: "24/7 infrastructure and network operations engineered for 99.99% availability.",
+    devopstrioSolution: "24/7 Google Cloud Shared VPC, Cloud Interconnect, and Compute Engine operations engineered for 99.99% availability with Cloud Monitoring.",
     scopeOfServices: [{ title: "Network Operations", description: "VPC, Interconnect, and routing management." }],
     keyCapabilities: ["Shared VPCs", "Cloud Interconnect", "Cloud Load Balancing", "Cloud Armor"],
     technologies: ["Google Cloud VPC", "Cloud Interconnect", "Cloud Armor", "Cloud DNS"],
@@ -376,7 +376,7 @@ export const gcpServices: CloudServiceItem[] = [
       secondary: { label: "Schedule Migration Strategy Session", href: "/request-consultation" },
     },
     claims: [
-      { value: "Zero", label: "Data Loss Guarantee", classification: "contractual", disclaimer: "Rigorous pre-cutover verification and automated continuous replication.", approved: true },
+      { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Rigorous pre-cutover verification, automated continuous replication, and transactional rollback protection.", approved: true },
       { value: "< 2 hrs", label: "Average Cutover Window", classification: "representative", disclaimer: "Scheduled out-of-hours delta sync minimizing business interruption.", approved: true },
     ],
     overviewParagraphs: [
@@ -585,7 +585,7 @@ export const gcpServices: CloudServiceItem[] = [
       { question: "Do you support GitHub Actions as well as native Google Cloud Build?", answer: "Yes. We support both Google native tools (Cloud Build, Cloud Deploy) and modern Git-native platforms like GitHub Actions and GitLab CI." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
-    devopstrioSolution: "Managed platform engineering delivering automated CI/CD and production-ready IaC.",
+    devopstrioSolution: "Managed platform engineering delivering automated Google Cloud Build, Cloud Deploy, and production-ready Terraform and Config Connector IaC.",
     scopeOfServices: [{ title: "Pipeline Management", description: "CI/CD build and release automation." }],
     keyCapabilities: ["Cloud Build", "GitHub Actions", "Terraform / Config Connector", "DevSecOps"],
     technologies: ["Cloud Build", "Terraform", "Artifact Registry", "GitHub Actions"],
