@@ -96,16 +96,16 @@ export function AzureSubServicesShowcase({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-normal tracking-widest uppercase mb-5">
             <Sparkles className="w-3.5 h-3.5 text-rose-400" />
             <span>Microsoft Solutions Partner Ecosystem</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-wide text-white mb-5 leading-tight">
             {isParentPage
               ? "Specialized Azure Managed Services & Consulting Practices"
               : "Explore Dedicated Azure Practices & Sub-Services"}
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed tracking-wide">
             {isParentPage
               ? "Devopstrio delivers end-to-end Microsoft Azure lifecycle engineering. Beyond general management, explore our specialized commercial practices designed for high-scale enterprise workloads."
               : "Seamlessly navigate our specialized Microsoft Azure practices, each supported by certified Solutions Architects, strict SLAs, and 24/7 follow-the-sun SRE operations."}
@@ -121,10 +121,10 @@ export function AzureSubServicesShowcase({
             return (
               <div
                 key={practice.slug}
-                className={`group relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                className={`group relative rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   isCurrent
-                    ? "bg-zinc-900/90 border-2 border-rose-500/80 shadow-[0_0_30px_rgba(244,63,94,0.2)]"
-                    : "bg-zinc-950/80 border border-zinc-800/80 hover:border-rose-500/40 hover:bg-zinc-900/50 hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+                    ? "bg-zinc-950/90 border-2 border-rose-500/80 shadow-[0_0_30px_rgba(244,63,94,0.2)]"
+                    : "bg-zinc-950/80 border border-zinc-800/80 hover:border-rose-500/40 hover:bg-zinc-900/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
                 }`}
               >
                 <div>
@@ -139,17 +139,17 @@ export function AzureSubServicesShowcase({
                     >
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:border-zinc-700">
+                    <span className="text-xs font-normal uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:border-zinc-700">
                       {practice.badge}
                     </span>
                   </div>
 
                   {/* Title & Tag */}
                   <div className="mb-3">
-                    <div className="text-xs font-medium text-rose-400 tracking-wide uppercase mb-1">
+                    <div className="text-xs font-normal text-rose-400 tracking-wider uppercase mb-1">
                       {practice.highlight}
                     </div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-rose-100 transition-colors">
+                    <h3 className="text-2xl font-light text-white tracking-wide group-hover:text-rose-100 transition-colors">
                       <Link
                         href={`/managed-services/${practice.slug}`}
                         className="hover:underline focus:outline-none"
@@ -160,18 +160,18 @@ export function AzureSubServicesShowcase({
                   </div>
 
                   {/* Description */}
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-6">
+                  <p className="text-zinc-300 text-sm font-light leading-relaxed mb-6">
                     {practice.shortDescription}
                   </p>
 
                   {/* Feature Tags */}
-                  <div className="space-y-2 mb-6">
+                  <div className="space-y-2.5 mb-8">
                     {practice.tags.map((tag) => (
                       <div
                         key={tag}
-                        className="flex items-center text-xs text-zinc-300 gap-2"
+                        className="flex items-center text-sm font-light text-zinc-300 gap-2.5"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-rose-400 flex-shrink-0" />
                         <span>{tag}</span>
                       </div>
                     ))}
@@ -179,20 +179,20 @@ export function AzureSubServicesShowcase({
                 </div>
 
                 {/* Card Footer CTA */}
-                <div className="pt-4 border-t border-zinc-800/80">
+                <div className="pt-5 border-t border-zinc-800/80">
                   {isCurrent ? (
-                    <div className="flex items-center justify-between text-xs font-semibold text-rose-400">
+                    <div className="flex items-center justify-between text-xs font-normal tracking-wide text-rose-400 uppercase">
                       <span>Currently Viewing Practice</span>
                       <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
                     </div>
                   ) : (
                     <Link
                       href={`/managed-services/${practice.slug}`}
-                      className="inline-flex items-center justify-between w-full text-xs font-semibold text-zinc-300 hover:text-white group/btn"
+                      className="inline-flex items-center justify-between w-full text-sm font-normal text-zinc-300 hover:text-white group/btn tracking-wide"
                     >
                       <span>Explore Azure Practice</span>
-                      <span className="w-7 h-7 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover/btn:bg-rose-500 group-hover/btn:text-white group-hover/btn:border-rose-400 transition-all duration-200">
-                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                      <span className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover/btn:bg-rose-500 group-hover/btn:text-white group-hover/btn:border-rose-400 transition-all duration-200">
+                        <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                       </span>
                     </Link>
                   )}

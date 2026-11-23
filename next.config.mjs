@@ -110,6 +110,212 @@ const nextConfig = {
         destination: '/managed-services/it-support-services',
         permanent: false,
       },
+      // SEO & Competitor Path Aliases
+      {
+        source: '/it-support-in-london',
+        destination: '/locations/it-support-london',
+        permanent: true,
+      },
+      {
+        source: '/it-support-london',
+        destination: '/locations/it-support-london',
+        permanent: true,
+      },
+      {
+        source: '/it-support-london-pricing',
+        destination: '/pricing/it-support-london-pricing',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-london-pricing',
+        destination: '/pricing/it-support-london-pricing',
+        permanent: true,
+      },
+      {
+        source: '/it-support-mayfair',
+        destination: '/locations/it-support-mayfair',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-mayfair',
+        destination: '/locations/it-support-mayfair',
+        permanent: true,
+      },
+      {
+        source: '/it-support-services-in-shoreditch',
+        destination: '/locations/it-support-shoreditch',
+        permanent: true,
+      },
+      {
+        source: '/it-support-shoreditch',
+        destination: '/locations/it-support-shoreditch',
+        permanent: true,
+      },
+      {
+        source: '/it-support-services-in-soho',
+        destination: '/locations/it-support-soho',
+        permanent: true,
+      },
+      {
+        source: '/it-support-soho',
+        destination: '/locations/it-support-soho',
+        permanent: true,
+      },
+      {
+        source: '/it-support-services-in-farringdon',
+        destination: '/locations/it-support-farringdon',
+        permanent: true,
+      },
+      {
+        source: '/it-support-farringdon',
+        destination: '/locations/it-support-farringdon',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-clerkenwell',
+        destination: '/locations/it-support-clerkenwell',
+        permanent: true,
+      },
+      {
+        source: '/it-support-clerkenwell',
+        destination: '/locations/it-support-clerkenwell',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-marylebone',
+        destination: '/locations/it-support-marylebone',
+        permanent: true,
+      },
+      {
+        source: '/it-support-marylebone',
+        destination: '/locations/it-support-marylebone',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-fitzrovia',
+        destination: '/locations/it-support-fitzrovia',
+        permanent: true,
+      },
+      {
+        source: '/it-support-fitzrovia',
+        destination: '/locations/it-support-fitzrovia',
+        permanent: true,
+      },
+      {
+        source: '/it-support-in-croydon',
+        destination: '/locations/it-support-croydon',
+        permanent: true,
+      },
+      {
+        source: '/it-support-croydon',
+        destination: '/locations/it-support-croydon',
+        permanent: true,
+      },
+      {
+        source: '/it-support-victoria',
+        destination: '/locations/it-support-victoria',
+        permanent: true,
+      },
+      {
+        source: '/it-support-hammersmith',
+        destination: '/locations/it-support-hammersmith',
+        permanent: true,
+      },
+      {
+        source: '/it-support-london-bridge',
+        destination: '/locations/it-support-london-bridge',
+        permanent: true,
+      },
+      {
+        source: '/managed-it-services',
+        destination: '/managed-services/managed-it-services',
+        permanent: true,
+      },
+      {
+        source: '/managed-it-support-services',
+        destination: '/managed-services/it-support-services',
+        permanent: true,
+      },
+      {
+        source: '/managed-server-services',
+        destination: '/managed-services/server-management',
+        permanent: true,
+      },
+      {
+        source: '/managed-infrastructure-services',
+        destination: '/managed-services/infrastructure-as-code',
+        permanent: true,
+      },
+      {
+        source: '/cloud-and-infrastructure-services',
+        destination: '/managed-services/managed-cloud',
+        permanent: true,
+      },
+      {
+        source: '/managed-cybersecurity-services',
+        destination: '/managed-services/managed-cybersecurity',
+        permanent: true,
+      },
+      {
+        source: '/managed-security-services-london',
+        destination: '/managed-services/managed-cybersecurity',
+        permanent: true,
+      },
+      {
+        source: '/managed-security-services-uk',
+        destination: '/managed-services/managed-cybersecurity',
+        permanent: true,
+      },
+      {
+        source: '/mdr-services-london',
+        destination: '/managed-services/managed-detection-response',
+        permanent: true,
+      },
+      {
+        source: '/cyber-security-services',
+        destination: '/managed-services/managed-cybersecurity',
+        permanent: true,
+      },
+      {
+        source: '/cyber-security-services-london',
+        destination: '/managed-services/managed-cybersecurity',
+        permanent: true,
+      },
+      {
+        source: '/cloud-services/managed-hosting',
+        destination: '/managed-services/managed-hosting',
+        permanent: true,
+      },
+      {
+        source: '/remote-it-support',
+        destination: '/managed-services/it-support-services',
+        permanent: true,
+      },
+      {
+        source: '/onsite-it-support',
+        destination: '/managed-services/it-support-services',
+        permanent: true,
+      },
+      {
+        source: '/co-managed-it-support',
+        destination: '/managed-services/it-support-services',
+        permanent: true,
+      },
+      {
+        source: '/it-helpdesk-services',
+        destination: '/managed-services/it-support-services',
+        permanent: true,
+      },
+      {
+        source: '/microsoft-365-managed-services',
+        destination: '/managed-services/microsoft-365-management',
+        permanent: true,
+      },
+      {
+        source: '/it-strategy-consulting-london',
+        destination: '/request-consultation',
+        permanent: true,
+      },
     ];
   },
 };

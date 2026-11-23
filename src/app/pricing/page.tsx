@@ -55,48 +55,51 @@ export default function PricingPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-zinc-400 mb-8">
+        <nav className="flex items-center gap-2 text-sm font-light tracking-wide text-zinc-400 mb-10">
           <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <span>/</span>
+          <span className="text-zinc-600">/</span>
           <span className="text-zinc-200">Pricing Guide 2026</span>
         </nav>
 
-        {/* HERO SECTION - Matched to official Devopstrio Pricing Guide 2026 */}
-        <div className="text-center max-w-4xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold tracking-wider uppercase mb-5">
+        {/* HERO SECTION - Elegant, Thin Font Matching Home Page */}
+        <div className="text-center max-w-4xl mx-auto mb-20">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-normal tracking-widest uppercase mb-6">
             <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-            <span>Official Devopstrio Pricing Guide · November 2026</span>
+            <span>Official Devopstrio Pricing Guide · 2026 Edition</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
-            Flat, Transparent Pricing for <span className="text-rose-500">Managed Services</span> and <span className="text-rose-500">Enterprise AI.</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wide leading-[1.2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] mb-6">
+            Flat, Transparent Pricing for{" "}
+            <span className="font-normal text-rose-500">Managed Services</span>{" "}
+            and{" "}
+            <span className="font-normal text-rose-500">Enterprise AI.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl mx-auto mb-4">
-            Every Devopstrio service and product with published prices: managed IT, security, cloud, DevOps and FinOps from <span className="text-white font-medium">msp.devopstrio.co.uk</span>, and AI strategy, solutions, agents, MLOps and products from <span className="text-white font-medium">ai.devopstrio.co.uk</span>.
+          <p className="text-base sm:text-lg md:text-xl text-zinc-300 font-light leading-relaxed tracking-wide max-w-3xl mx-auto mb-6">
+            Every service published with upfront, guaranteed rates. Zero hidden ticket fees, zero lock-in, and contractual senior-engineer response times.
           </p>
 
-          <p className="text-xs text-zinc-500 mb-8">
-            All prices in GBP, excluding VAT, on a 12-month term unless stated · London · US · India
+          <p className="text-sm font-light text-zinc-400 tracking-wide mb-10">
+            Published rates in GBP, ex-VAT, on 12-month rolling terms · Serving London, UK, US &amp; Global Enterprises
           </p>
 
-          {/* Key Value Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-zinc-300">
-            <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
-              <CheckCircle2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>100% Published Rates Online</span>
+          {/* Key Value Badges - Clean, Viewable, Thin Font */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-sm font-light text-zinc-200">
+            <div className="flex items-center gap-2 bg-zinc-950/80 px-4 py-2 rounded-full border border-zinc-800/80 shadow-sm">
+              <CheckCircle2 className="w-4 h-4 text-rose-400" />
+              <span>100% Published Rates</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
-              <Clock className="w-3.5 h-3.5 text-rose-400" />
-              <span>Contractual P1 &lt; 15 Min SLA</span>
+            <div className="flex items-center gap-2 bg-zinc-950/80 px-4 py-2 rounded-full border border-zinc-800/80 shadow-sm">
+              <Clock className="w-4 h-4 text-rose-400" />
+              <span>Contractual P1 &lt; 15m SLA</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
-              <ShieldCheck className="w-3.5 h-3.5 text-rose-400" />
+            <div className="flex items-center gap-2 bg-zinc-950/80 px-4 py-2 rounded-full border border-zinc-800/80 shadow-sm">
+              <ShieldCheck className="w-4 h-4 text-rose-400" />
               <span>Zero Ticket or Call-Out Fees</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-zinc-900/80 px-3.5 py-1.5 rounded-full border border-zinc-800">
-              <CheckCircle2 className="w-3.5 h-3.5 text-rose-400" />
-              <span>100% Client Root Ownership (No Lock-In)</span>
+            <div className="flex items-center gap-2 bg-zinc-950/80 px-4 py-2 rounded-full border border-zinc-800/80 shadow-sm">
+              <CheckCircle2 className="w-4 h-4 text-rose-400" />
+              <span>100% Client Root Ownership</span>
             </div>
           </div>
         </div>
