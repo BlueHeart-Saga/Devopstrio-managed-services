@@ -93,18 +93,18 @@ export const GlobalPresenceMap: React.FC = () => {
             </filter>
           </defs>
 
-          {/* ─── 1. UNITED STATES (Tennessee: Pin (205, 170) -> (235, 170) -> (255, 186) -> (285, 186)) ─── */}
+          {/* ─── 1. UNITED STATES (Tennessee: Pin (205, 170) -> (225, 170) -> (245, 190) -> (270, 190)) ─── */}
           <path
-            d="M 205 170 L 235 170 L 255 186 L 285 186"
+            d="M 205 170 L 225 170 L 245 190 L 270 190"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
             className="opacity-90"
           />
 
-          {/* ─── 2. UNITED KINGDOM (London: Pin (358, 166) -> up-left (336, 122) -> (295, 122)) ─── */}
+          {/* ─── 2. UNITED KINGDOM (London: Pin (358, 166) -> up-left (335, 145) -> (290, 145)) ─── */}
           <path
-            d="M 358 166 L 336 122 L 295 122"
+            d="M 358 166 L 335 145 L 290 145"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
@@ -140,7 +140,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United States Floating Pill Badge */}
         <div
-          style={{ left: "38.78%", top: "42.96%" }}
+          style={{ left: "36.73%", top: "43.88%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.us)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -167,7 +167,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* United Kingdom Floating Pill Badge */}
         <div
-          style={{ left: "40.14%", top: "28.18%" }}
+          style={{ left: "39.46%", top: "33.49%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.uk)}
           className="absolute -translate-x-full -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >

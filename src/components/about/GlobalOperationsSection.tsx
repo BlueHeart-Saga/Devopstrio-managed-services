@@ -31,16 +31,16 @@ export const GlobalOperationsSection: React.FC = () => {
         )?.city + " Office Address";
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-4 bg-black text-white relative">
+    <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto !mt-8 sm:!mt-12 md:!mt-14 space-y-1 bg-black text-white relative">
       {/* Heading only - Tag name removed */}
-      <div className="text-center max-w-3xl mx-auto space-y-1">
+      <div className="text-center max-w-3xl mx-auto">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
           Global Operations <span className="font-normal text-rose-500">Centers</span>
         </h2>
       </div>
 
-      {/* World Map with Pins (Direct transparent image, no wrapper card or border) */}
-      <div className="w-full">
+      {/* World Map with Pins (Direct transparent image, pulled up to eliminate transparent PNG top gap) */}
+      <div className="w-full -mt-4 sm:-mt-8 md:-mt-12">
         <GlobalPresenceMap />
       </div>
 
