@@ -77,20 +77,14 @@ export const SpecializedPortfolio: React.FC = () => {
 
   return (
     <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 sm:space-y-10 font-sans">
-      {/* 1. Section Title (Matching IndustryExpertise reference styling) */}
+      {/* 1. Section Title (Clean, Simple Heading Only - No Tag, No Sub-text) */}
       <div className="text-center max-w-4xl mx-auto mb-10 relative">
-        <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider mb-3">
-          <span>Practice Areas &amp; Capabilities</span>
-        </div>
-        <h2 className="text-3xl md:text-4xl xl:text-5xl font-semibold tracking-tight text-white mb-4 leading-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-wide text-white leading-tight">
           Tech capabilities that drive your business{" "}
-          <span className="inline-block bg-rose-500 text-black font-extrabold px-3 py-0.5 mx-1.5 rounded-xs transform -rotate-3 shadow-[0_4px_20px_rgba(225,29,72,0.45)] align-middle">
+          <span className="inline-block bg-rose-500 text-black font-normal px-3 py-0.5 mx-1.5 rounded-xs transform -rotate-2 shadow-[0_4px_20px_rgba(225,29,72,0.45)] align-middle">
             forward
           </span>
         </h2>
-        <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-3xl mx-auto">
-          Modular, scalable technology management frameworks engineered to keep your critical enterprise services available, resilient, and audit-ready 24/7/365.
-        </p>
       </div>
 
       {/* 2. Dynamic Category Pills (Matching IndustryExpertise reference styling) */}

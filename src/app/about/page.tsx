@@ -6,7 +6,7 @@ import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutAchievements } from "@/components/about/AboutAchievements";
 import { SpecializedPortfolio } from "@/components/about/SpecializedPortfolio";
-import { GlobalPresenceMap } from "@/components/about/GlobalPresenceMap";
+import { GlobalOperationsSection } from "@/components/about/GlobalOperationsSection";
 import StarBorder from "@/components/ui/StarBorder";
 import { 
   MapPin, 
@@ -93,14 +93,11 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Bottom: Feel-Good Heading & Vision Statement (Centered) */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 pt-4 sm:pt-6">
+        {/* Bottom: Feel-Good Heading (Centered, Clean, No Wordy Paragraph) */}
+        <div className="text-center max-w-4xl mx-auto pt-4 sm:pt-6">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight leading-tight">
             Shaping the future of managed cloud and enterprise IT
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-zinc-300 font-light leading-relaxed mx-auto">
-            Become more agile and innovative with Devopstrio as your dedicated technology operations partner. Our goal — keep your organization one jump ahead in the market.
-          </p>
         </div>
       </section>
 
@@ -267,16 +264,10 @@ export default function AboutPage() {
           SECTION 05: Why Choose Devopstrio (Six Differentiators)
       ───────────────────────────────────────────────────────────── */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
-            <span>Competitive Advantage</span>
-          </div>
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
             Why Businesses Choose <span className="font-normal text-rose-500">Devopstrio</span>
           </h2>
-          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-            Six foundational commitments that distinguish our operational delivery from legacy IT service providers.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -387,65 +378,7 @@ export default function AboutPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 06: Global Operations & Follow-the-Sun Centers
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
-            <span>Global Operational Footprint</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Global Operations <span className="font-normal text-rose-500">Centers</span>
-          </h2>
-          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed">
-            Our follow-the-sun operational footprint guarantees round-the-clock proactive monitoring, SRE telemetry, and rapid emergency incident triage across all global timezones.
-          </p>
-        </div>
-
-        {/* Interactive World Map with Pins (Reference UI) */}
-        <GlobalPresenceMap />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {companyData.offices.map((office, idx) => (
-            <div
-              key={idx}
-              className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all flex flex-col justify-between group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xl font-normal text-white group-hover:text-rose-400 transition-colors flex items-center gap-2 tracking-wide">
-                    <MapPin className="w-4 h-4 text-rose-500" />
-                    {office.city}, {office.country}
-                  </span>
-                  {office.isHeadquarters && (
-                    <span className="text-xs px-3 py-1 rounded-full font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30">
-                      Global HQ
-                    </span>
-                  )}
-                </div>
-                
-                <p className="text-sm font-semibold text-rose-500 uppercase tracking-wider">
-                  {office.role}
-                </p>
-
-                <p className="text-base text-zinc-300 leading-relaxed font-normal whitespace-pre-line pt-1">
-                  {office.address}
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-white/[0.06] mt-4 flex items-center justify-between">
-                <span className="text-sm font-mono text-zinc-300">{office.phone}</span>
-                <a
-                  href={office.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
-                >
-                  View on Map <ExternalLink className="w-4 h-4 text-rose-500" />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <GlobalOperationsSection />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 07: Trust, Certifications & Final Partnership CTA

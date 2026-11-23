@@ -19,28 +19,6 @@ const complianceLogos = [
   { name: "NIST", src: "/webp/assets/About-page/complience-Logos/NIST.webp" },
 ];
 
-// Industry Awards Showcase
-const awards = [
-  {
-    title: "Cloud & Infrastructure Excellence",
-    desc: "Recognised for high-performance multi-cloud architectures across AWS, Azure, and Google Cloud.",
-    image: "/webp/assets/About-page/awards/dockum.webp",
-    tag: "CLOUD LEADERSHIP",
-  },
-  {
-    title: "AI & Intelligent Automation",
-    desc: "Awarded for enterprise Generative AI integrations, intelligent agents, and operational workflows.",
-    image: "/webp/assets/About-page/awards/techmm.webp",
-    tag: "AI INNOVATION",
-  },
-  {
-    title: "Enterprise Delivery Partnership",
-    desc: "Delivering sustainable cost reduction, reliable support, and scale for FTSE 100 leaders.",
-    image: "/webp/assets/About-page/awards/tuckim.webp",
-    tag: "TRUSTED PARTNER",
-  },
-];
-
 export function AboutAchievements() {
   return (
     <div id="accreditations" className="space-y-24">
@@ -127,51 +105,7 @@ export function AboutAchievements() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          3rd Segment: Industry Recognition & Awards Showcase
-      ───────────────────────────────────────────────────────────── */}
-      <div className="space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-sm sm:text-base font-mono uppercase tracking-widest text-rose-500 font-semibold block">
-            Awards &amp; Recognition
-          </span>
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide">
-            Industry Validation for <span className="font-normal text-rose-500">Outstanding Engineering</span>
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {awards.map((item, idx) => (
-            <div
-              key={idx}
-              className="group rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/40 hover:bg-zinc-900/40 transition-all duration-300 overflow-hidden flex flex-col justify-between"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900/40 flex items-center justify-center p-6 border-b border-white/[0.06]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-contain select-none pointer-events-none group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-7 space-y-3">
-                <span className="text-xs sm:text-sm font-mono tracking-widest uppercase text-rose-400 font-semibold block">
-                  {item.tag}
-                </span>
-                <h4 className="text-xl sm:text-2xl font-light text-white tracking-wide group-hover:text-rose-300 transition-colors">
-                  {item.title}
-                </h4>
-                <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────
-          4th Segment: Verified Standards & Cloud Partnerships
+          Verified Standards & Cloud Partnerships
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-8 pt-6 border-t border-white/[0.06]">
         <div className="text-center max-w-2xl mx-auto space-y-2">

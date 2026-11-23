@@ -62,10 +62,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
   return (
     <div className="relative w-full overflow-hidden py-2 sm:py-6 bg-black">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* World Map Container (Large expanded size, Preserves 735:433 aspect ratio) */}
+      {/* World Map Container (Large expanded size, Preserves 735:433 aspect ratio, pure black background without red bg lights) */}
       <div className="relative w-full max-w-[1240px] mx-auto aspect-[735/433]">
         {/* Dotted Red Map Image */}
         <Image
