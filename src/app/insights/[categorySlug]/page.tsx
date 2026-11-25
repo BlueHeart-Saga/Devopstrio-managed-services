@@ -2,9 +2,14 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, ArrowLeft } from "lucide-react";
 import { insightsApi, TransformedPost } from "@/lib/insightsApi";
+import { InsightsHero } from "@/components/insights/InsightsHero";
+import { FeaturedCarousel } from "@/components/insights/FeaturedCarousel";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
+import { CardCta, GLASS_CARD, HubSectionHeading } from "@/components/services/hub/HubSectionHeading";
+import { getCategoryDescription, getCategoryFaqs, isKnownCategory } from "@/data/insightsCategories";
+import { categoryExistsInCms } from "@/lib/insightsNav";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -14,86 +19,193 @@ interface CategoryPageProps {
 
 export const revalidate = 60;
 
-export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-  const { categorySlug } = await params;
-  const formattedTitle = categorySlug
+const titleFromSlug = (slug: string) =>
+  slug
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 
+async function loadPosts(): Promise<TransformedPost[]> {
+  try {
+    return await insightsApi.getAllPosts(500);
+  } catch (err) {
+    console.error("Failed to fetch posts for category page:", err);
+    return [];
+  }
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { categorySlug } = await params;
+  const posts = await loadPosts();
+  const name = posts.find((p) => p.category?.slug === categorySlug)?.category.name || titleFromSlug(categorySlug);
+  const description = getCategoryDescription(categorySlug, name);
+
   return {
-    title: `${formattedTitle} Insights | Devopstrio`,
-    description: `Explore ${formattedTitle.toLowerCase()} engineering articles, cloud architecture guides, and 24/7 managed IT operations insights from Devopstrio.`,
+    title: `${name} | Devopstrio Insights`,
+    description,
     alternates: {
       canonical: `/insights/${categorySlug}`,
+    },
+    openGraph: {
+      title: `${name} | Devopstrio Insights`,
+      description,
+      url: `https://msp.devopstrio.co.uk/insights/${categorySlug}`,
+      type: "website",
     },
   };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { categorySlug } = await params;
+  const allPosts = await loadPosts();
 
-  let allPosts: TransformedPost[] = [];
-  try {
-    allPosts = await insightsApi.getAllPosts(500);
-  } catch (err) {
-    console.error("Failed to fetch posts for category page:", err);
+  // Only this category's posts appear on the page.
+  const categoryPosts = allPosts
+    .filter((p) => p.category?.slug === categorySlug)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  // 404 only when the slug is not a real category anywhere: not in the posts, not one of
+  // our known categories, and not defined in the CMS. Real categories with no posts yet
+  // (or a temporary API hiccup) render the page with an empty list instead.
+  if (
+    categoryPosts.length === 0 &&
+    !isKnownCategory(categorySlug) &&
+    !(await categoryExistsInCms(categorySlug))
+  ) {
+    notFound();
   }
 
-  // Derive categories
-  const categoryMap = new Map<string, string>();
-  allPosts.forEach((post) => {
-    if (post.category && post.category.slug && post.category.name) {
-      categoryMap.set(post.category.slug, post.category.name);
-    }
-  });
+  const name = categoryPosts[0]?.category.name || titleFromSlug(categorySlug);
+  const description = getCategoryDescription(categorySlug, name);
+  const sectionSlug = categoryPosts[0]?.section?.slug;
 
-  const categories = Array.from(categoryMap.entries()).map(([slug, name]) => ({
-    slug,
-    name,
+  // Top picks: featured first, then most viewed, then newest.
+  const topPosts = [...categoryPosts]
+    .sort(
+      (a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        (b.views || 0) - (a.views || 0) ||
+        (b.date || "").localeCompare(a.date || ""),
+    )
+    .slice(0, 10);
+
+  // Related categories: same section first, then the rest.
+  const related = new Map<string, { slug: string; name: string; sameSection: boolean }>();
+  for (const p of allPosts) {
+    const c = p.category;
+    if (!c?.slug || !c.name || c.slug === categorySlug || related.has(c.slug)) continue;
+    related.set(c.slug, { slug: c.slug, name: c.name, sameSection: !!sectionSlug && p.section?.slug === sectionSlug });
+  }
+  const relatedCategories = Array.from(related.values())
+    .sort((a, b) => Number(b.sameSection) - Number(a.sameSection))
+    .slice(0, 6);
+
+  const faqs = getCategoryFaqs(categorySlug, name);
+  const faqItems: FaqItemWithTags[] = faqs.map((f) => ({
+    question: f.question,
+    answer: (
+      <>
+        {f.answer}
+        {f.link && (
+          <>
+            {" "}
+            <Link href={f.link.href} className="font-light text-rose-500 hover:text-rose-400 whitespace-nowrap">
+              {f.link.label} →
+            </Link>
+          </>
+        )}
+      </>
+    ),
   }));
-
-  const currentCategoryName =
-    categoryMap.get(categorySlug) ||
-    categorySlug
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
 
   return (
-    <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-12 sm:space-y-16 pb-24">
-      {/* Top Header */}
-      <section className="pt-12 sm:pt-16 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 flex-wrap">
-          <Link href="/" className="hover:text-white transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <Link href="/insights" className="hover:text-white transition-colors">
-            Insights
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <span className="text-rose-400">{currentCategoryName}</span>
-        </div>
+    <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-20 sm:space-y-28 pb-8">
+      {/* 01: Hero */}
+      <InsightsHero
+        title={name}
+        subtitle={description}
+        breadcrumbs={[{ name: "Insights", href: "/insights" }, { name }]}
+        currentPath={`/insights/${categorySlug}`}
+      />
 
-        <div className="max-w-3xl space-y-3">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            {currentCategoryName} <span className="font-normal text-rose-500">Publications</span>
-          </h1>
-          <p className="text-base text-zinc-300 font-normal leading-relaxed">
-            Curated technical write-ups, blueprints, and managed service operational lessons in {currentCategoryName.toLowerCase()}.
-          </p>
-        </div>
-      </section>
+      {/* 02: Top picks slider */}
+      {topPosts.length > 0 && (
+        <section aria-labelledby="top-picks-heading" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <h2 id="top-picks-heading" className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+              Top Picks in <span className="font-normal text-rose-500">{name}</span>
+            </h2>
+            <p className="text-base sm:text-lg font-light text-zinc-400">
+              The most popular articles in {name}, chosen for you.
+            </p>
+          </div>
+          <FeaturedCarousel posts={topPosts} />
+        </section>
+      )}
 
-      {/* Grid filtered to this category */}
+      {/* 03: All posts in this category (no cross-category filters) */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <InsightsGrid
-          initialPosts={allPosts}
-          initialCategory={categorySlug}
-          categories={categories}
+          initialPosts={categoryPosts}
+          categories={[]}
+          hideCategoryNav
+          heading={
+            <>
+              All <span className="font-normal text-rose-500">{name}</span>
+            </>
+          }
+          subheading={`Every article in ${name}, newest first.`}
         />
       </section>
+
+      {/* 04: Related categories */}
+      {relatedCategories.length > 0 && (
+        <section aria-labelledby="related-heading" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <HubSectionHeading
+            id="related-heading"
+            title="Explore More Insights"
+            subtitle="Keep reading across our other topics."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {relatedCategories.map((c) => (
+              <Link key={c.slug} href={`/insights/${c.slug}`} className={`group p-7 flex flex-col ${GLASS_CARD}`}>
+                <h3 className="text-xl font-light text-white tracking-wide mb-2 group-hover:text-rose-400 transition-colors">
+                  {c.name}
+                </h3>
+                <p className="text-[15px] text-zinc-400 leading-relaxed mb-8">{getCategoryDescription(c.slug, c.name)}</p>
+                <CardCta label="Explore" />
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/insights" className="text-[15px] font-medium text-rose-400 hover:text-rose-300 transition-colors">
+              View all insights →
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* 05: FAQ */}
+      <div className="border-t border-white/[0.08]">
+        <AccordionFaqSection
+          title={`${name}: common questions`}
+          subtitle="Quick answers about our articles and how we can help."
+          items={faqItems}
+          headerAlign="center"
+        />
+        {/* FAQ schema lives inside this block: as a direct child of the page wrapper,
+            space-y would give it a margin and push the hero down. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      </div>
     </div>
   );
 }

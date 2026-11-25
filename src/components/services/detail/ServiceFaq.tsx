@@ -87,14 +87,14 @@ export const ServiceFaq: React.FC<ServiceFaqProps> = ({ serviceTitle, faqs }) =>
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-black text-white relative font-sans border-t border-white/10">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black text-white relative font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header matching user reference image */}
-        <div className="mb-10 sm:mb-14 space-y-3 sm:space-y-4">
+        <div className="mb-10 sm:mb-14 space-y-3 sm:space-y-4 text-center">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             Questions we get asked every day.
           </h2>
-          <p className="text-sm sm:text-base md:text-lg text-zinc-400 font-light max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg text-zinc-400 font-light max-w-3xl mx-auto leading-relaxed">
             Everything you need to know about {serviceTitle} before we start working together. Can&apos;t find what you&apos;re looking for? Our team responds to every question — usually within the hour.
           </p>
         </div>

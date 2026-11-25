@@ -260,8 +260,8 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
       {/* SECTION 01: SERVICE HERO (With Breadcrumbs) */}
       <ServiceHero
         slug={service.slug}
-        categoryName={categoryName}
-        categoryHref={categoryHref}
+        currentPath={`/${service.providerSlug}/${service.slug}`}
+        parent={{ name: service.providerName, href: categoryHref }}
         title={service.title}
         headline={service.heroHeadline}
         subheadline={service.heroSubheadline}

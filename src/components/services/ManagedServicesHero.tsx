@@ -36,8 +36,8 @@ export const ManagedServicesHero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 sm:py-28 flex flex-col items-center">
         <div className="text-center max-w-5xl mx-auto pointer-events-none">
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Complete Managed <br className="hidden sm:inline" />
-            <span className="font-normal text-white">Services Portfolio</span>
+            End-to-End Managed IT <br className="hidden sm:inline" />
+            <span className="font-normal text-white">Services for UK Businesses</span>
           </h1>
         </div>
       </div>

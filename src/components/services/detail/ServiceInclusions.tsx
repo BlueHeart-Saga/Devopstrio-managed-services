@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Check, ClipboardList, Clock, ShieldCheck } from "lucide-react";
 
 export interface InclusionCategory {
   title: string;
@@ -21,79 +20,71 @@ export const ServiceInclusions: React.FC<ServiceInclusionsProps> = ({
   categories,
 }) => {
   return (
-    <section className="py-20 sm:py-24 bg-black border-b border-white/[0.08]">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-              <ClipboardList className="w-4 h-4" />
-              <span>Contractual Scope</span>
-            </div>
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="space-y-3">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
               {heading}
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-xl font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto font-normal leading-relaxed">
             {subheading}
           </p>
         </div>
 
         {/* 3 Inclusion Categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/*
+          Uniform cards: title (2 lines) and description (3 lines) have fixed heights, so every
+          "included" list starts at the same point; the grid stretches cards to equal height.
+          Included items are never truncated: they describe contractual scope.
+        */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {categories.map((cat, idx) => (
-            <div
-              key={idx}
-              className="p-8 sm:p-10 rounded-3xl bg-zinc-950/70 border border-white/[0.08] flex flex-col justify-between space-y-8"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">
-                    Scope Area 0{idx + 1}
-                  </span>
-                  <ShieldCheck className="w-5 h-5 text-zinc-500" />
-                </div>
+            <div key={idx} className="h-full p-7 sm:p-8 rounded-3xl glass-card flex flex-col">
+              <h3
+                title={cat.title}
+                className="text-xl sm:text-2xl font-normal text-white tracking-wide leading-snug line-clamp-2 min-h-[2lh]"
+              >
+                {cat.title}
+              </h3>
 
-                <h3 className="text-2xl font-light text-white tracking-wide">
-                  {cat.title}
-                </h3>
+              <p
+                title={cat.description}
+                className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed line-clamp-3 min-h-[3lh]"
+              >
+                {cat.description}
+              </p>
 
-                <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-                  {cat.description}
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-white/[0.06]">
-                {cat.items.map((item, itemIdx) => (
-                  <div key={itemIdx} className="flex items-start gap-3 text-sm sm:text-base text-zinc-200">
-                    <div className="w-5 h-5 rounded-full bg-rose-500/15 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5 text-rose-400" />
-                    </div>
-                    <span className="leading-relaxed">{item}</span>
-                  </div>
-                ))}
+              <div className="pt-6">
+                <span aria-hidden="true" className="block w-full h-px mb-5 bg-gradient-to-r from-white/20 via-white/10 to-transparent" />
+                <p className="text-sm font-medium text-rose-400 mb-3">Included</p>
+                <ul className="space-y-2.5">
+                  {cat.items.map((item, itemIdx) => (
+                    <li key={itemIdx} className="flex items-start gap-2.5 text-sm sm:text-[15px] leading-6 text-zinc-200">
+                      <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Operational Availability & Escalation Strip */}
-        <div className="p-8 rounded-3xl bg-zinc-950/90 border border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 flex items-center justify-center text-rose-500 shrink-0">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-lg sm:text-xl font-medium text-white tracking-wide">
-                Rigorous SLA Penalties &amp; Guaranteed Response
-              </h4>
-              <p className="text-sm sm:text-base text-zinc-300 mt-1">
-                Every enterprise contract backed by contractual financial service credits: under 15-minute response for P1 critical outages.
-              </p>
-            </div>
+        {/* SLA strip (wording matches the SLA tiers in companyData) */}
+        <div className="p-7 sm:p-8 rounded-3xl glass-card glass-card-accent flex flex-col md:flex-row md:items-center justify-between gap-5 text-center md:text-left">
+          <div>
+            <h4 className="text-lg sm:text-xl font-medium text-white tracking-wide">
+              Contracted SLAs, Backed by Service Credits
+            </h4>
+            <p className="text-[15px] sm:text-base text-zinc-300 mt-1.5 leading-relaxed">
+              Critical (P1) incidents get a response in under 15 minutes on Complete plans, 30 minutes on Business and 1 hour on Essentials.
+            </p>
           </div>
-          <div className="shrink-0 font-mono text-sm sm:text-base text-rose-400 bg-rose-500/10 px-4 py-2 rounded-xl border border-rose-500/30">
-            SLA Response: &lt; 15 mins
-          </div>
+          <span className="shrink-0 self-center text-sm sm:text-base font-medium text-white bg-white/[0.08] px-5 py-2.5 rounded-full">
+            P1 response from &lt; 15 min
+          </span>
         </div>
       </div>
     </section>

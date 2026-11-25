@@ -76,7 +76,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   }
 
   const categoryName = CATEGORY_NAMES[service.category] || "Managed Services";
-  const categoryHref = `/managed-services#${service.category}`;
 
   const faqs = service.faqs || [];
 
@@ -350,8 +349,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* SECTION 01: SERVICE HERO (With LightTunnel WebGL & Breadcrumbs) */}
       <ServiceHero
         slug={service.slug}
-        categoryName={categoryName}
-        categoryHref={categoryHref}
+        currentPath={`/managed-services/${service.slug}`}
         title={service.title}
         headline={heroHeadline}
         subheadline={heroSubheadline}

@@ -35,13 +35,6 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
   const [activePdfUrl, setActivePdfUrl] = useState<string | null>(null);
   const [activePdfTitle, setActivePdfTitle] = useState<string>("");
 
-  const isWhitepaperCategory = [
-    "white-paper",
-    "white-papers",
-    "case-studies",
-    "our-offerings",
-  ].includes((post.category.slug || "").toLowerCase());
-
   const fullscreenReaderUrl = `/insights/${post.category.slug || "blogs"}/${post.slug}/reader`;
 
   const handleOpenPdf = (url: string, title?: string) => {
@@ -274,43 +267,47 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                     </figure>
                   );
                 case "document":
-                  const docUrl = insightsApi.getDocumentUrl(block.data.file_id, block.data.url) || "/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf";
-                  const docName = block.data.title || "Technical Architecture Blueprint (PDF)";
+                  // One card per real attachment; skip blocks without a file rather than
+                  // pointing readers at an unrelated placeholder PDF.
+                  const docUrl = insightsApi.getDocumentUrl(block.data.file_id, block.data.url);
+                  if (!docUrl) return null;
+                  const docName = block.data.title || `${post.title} (PDF)`;
                   return (
+                    // Frosted glass card, no border lines; actions always stay on one row.
                     <div
                       key={idx}
-                      className="my-8 p-6 rounded-2xl bg-zinc-950 border border-rose-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl"
+                      className="my-8 p-5 sm:p-6 rounded-3xl backdrop-blur-2xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10),0_24px_48px_-24px_rgba(0,0,0,0.9)] bg-[radial-gradient(130%_90%_at_0%_0%,rgba(244,63,94,0.14)_0%,rgba(255,255,255,0.04)_45%,rgba(255,255,255,0.015)_100%)] flex flex-col md:flex-row md:items-center justify-between gap-5"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-500 shrink-0">
-                          <FileText className="w-5 h-5" />
+                      <div className="flex items-center gap-4 min-w-0">
+                        <div className="w-12 h-12 rounded-2xl bg-rose-500/15 flex items-center justify-center text-rose-400 shrink-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+                          <FileText className="w-6 h-6" />
                         </div>
-                        <div className="space-y-0.5">
-                          <p className="text-base font-semibold text-white">
+                        <div className="min-w-0 space-y-1">
+                          <p className="text-base sm:text-lg font-medium text-white leading-snug line-clamp-2 break-words">
                             {docName}
                           </p>
-                          <p className="text-xs font-mono text-zinc-400">
-                            Downloadable Blueprint &bull; Full-Fidelity PDF
-                          </p>
+                          <p className="text-sm text-zinc-400">PDF document</p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2.5 w-full sm:w-auto flex-wrap">
+                      <div className="flex flex-nowrap items-center gap-2.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => handleOpenPdf(docUrl, docName)}
-                          className="px-4 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(225,29,72,0.35)] cursor-pointer"
+                          className="flex-1 md:flex-initial whitespace-nowrap px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors shadow-[0_8px_24px_-8px_rgba(225,29,72,0.6)] cursor-pointer"
                         >
-                          <BookOpen className="w-3.5 h-3.5" />
+                          <BookOpen className="w-4 h-4" />
                           <span>Open Reader</span>
                         </button>
 
+                        {/* Icon-only actions: names live in aria-label (screen readers) and title (hover tooltip) */}
                         <Link
                           href={fullscreenReaderUrl}
-                          className="px-3.5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                          aria-label="Open in fullscreen reader"
+                          title="Fullscreen"
+                          className="shrink-0 w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 hover:text-white flex items-center justify-center transition-colors shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
                         >
-                          <Maximize2 className="w-3.5 h-3.5 text-rose-500" />
-                          <span className="hidden sm:inline">Fullscreen</span>
+                          <Maximize2 className="w-4 h-4" />
                         </Link>
 
                         <a
@@ -318,10 +315,11 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                           download
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3.5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                          aria-label="Download PDF"
+                          title="Download"
+                          className="shrink-0 w-11 h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 hover:text-white flex items-center justify-center transition-colors shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
                         >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Download</span>
+                          <Download className="w-4 h-4" />
                         </a>
                       </div>
                     </div>
@@ -339,58 +337,6 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
         ) : (
           <div className="prose prose-invert max-w-none text-zinc-300 text-base sm:text-lg leading-relaxed whitespace-pre-line space-y-6">
             {post.content}
-          </div>
-        )}
-
-        {/* Whitepaper / Executive Document Panel (when in White Paper / Case Studies category) */}
-        {isWhitepaperCategory && (
-          <div className="p-7 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-rose-500/30 my-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
-            <div className="space-y-1.5 relative z-10">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-rose-400 font-bold block">
-                Executive Architecture Publication
-              </span>
-              <h4 className="text-xl font-light text-white tracking-wide">
-                View Full Technical Blueprint (PDF)
-              </h4>
-              <p className="text-xs text-zinc-400 max-w-lg leading-relaxed">
-                Explore the complete production-grade deployment diagram, FinOps cost telemetry breakdown, and disaster recovery SLA parameters.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0 relative z-10 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenPdf(
-                    "/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf",
-                    `${post.title} — Executive Blueprint`
-                  )
-                }
-                className="flex-1 sm:flex-initial px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)] cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>Open Reader</span>
-              </button>
-
-              <Link
-                href={fullscreenReaderUrl}
-                className="p-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.1] transition-colors"
-                title="Open Fullscreen Reader Tab"
-              >
-                <Maximize2 className="w-4 h-4 text-rose-400" />
-              </Link>
-
-              <a
-                href="/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf"
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.1] transition-colors"
-                title="Download PDF"
-              >
-                <Download className="w-4 h-4" />
-              </a>
-            </div>
           </div>
         )}
 

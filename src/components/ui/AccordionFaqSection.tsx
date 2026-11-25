@@ -15,6 +15,8 @@ export interface AccordionFaqSectionProps {
   items: FaqItemWithTags[];
   className?: string;
   containerClassName?: string;
+  /** Alignment of the title and subtitle. Defaults to "left". */
+  headerAlign?: "left" | "center";
 }
 
 export const AccordionFaqSection: React.FC<AccordionFaqSectionProps> = ({
@@ -23,6 +25,7 @@ export const AccordionFaqSection: React.FC<AccordionFaqSectionProps> = ({
   items,
   className = "",
   containerClassName = "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8",
+  headerAlign = "left",
 }) => {
   // First item open by default like the reference image
   const [openIdx, setOpenIdx] = useState<number | null>(1);
@@ -35,12 +38,12 @@ export const AccordionFaqSection: React.FC<AccordionFaqSectionProps> = ({
     <section className={`py-16 sm:py-24 bg-black text-white relative font-sans ${className}`}>
       <div className={containerClassName}>
         {/* Section Header matching user reference image */}
-        <div className="mb-10 sm:mb-14 space-y-3 sm:space-y-4">
+        <div className={`mb-10 sm:mb-14 space-y-3 sm:space-y-4 ${headerAlign === "center" ? "text-center" : ""}`}>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm sm:text-base md:text-lg text-zinc-400 font-light max-w-3xl leading-relaxed">
+            <p className={`text-sm sm:text-base md:text-lg text-zinc-400 font-light max-w-3xl leading-relaxed ${headerAlign === "center" ? "mx-auto" : ""}`}>
               {subtitle}
             </p>
           )}

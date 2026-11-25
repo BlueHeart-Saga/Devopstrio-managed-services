@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { GitBranch, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export interface LifecycleStep {
@@ -23,19 +23,15 @@ export const ServiceLifecycle: React.FC<ServiceLifecycleProps> = ({
   steps,
 }) => {
   return (
-    <section className="py-20 sm:py-24 bg-black border-b border-white/[0.08]">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-              <GitBranch className="w-4 h-4" />
-              <span>Operational Delivery Model</span>
-            </div>
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="space-y-3">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
               {heading}
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-zinc-300 max-w-xl font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto font-normal leading-relaxed">
             {subheading}
           </p>
         </div>
@@ -45,17 +41,12 @@ export const ServiceLifecycle: React.FC<ServiceLifecycleProps> = ({
           {steps.map((stage, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/50 transition-all flex flex-col justify-between space-y-6 group"
+              className="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between space-y-6 group"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl sm:text-3xl font-light text-rose-500 font-mono">
-                    {stage.step}
-                  </span>
-                  <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-400 border border-white/[0.08]">
-                    Stage 0{idx + 1}
-                  </span>
-                </div>
+                <span className="block text-2xl sm:text-3xl font-light text-rose-500 font-mono">
+                  {stage.step}
+                </span>
 
                 <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
                   {stage.title}

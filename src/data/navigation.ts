@@ -31,9 +31,14 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
         description: "Complete replacement or augmentation of internal IT departments.",
       },
       {
-        name: "IT Helpdesk Support",
-        href: "/managed-services/it-support-services",
-        description: "Multi-tier L1-L3 remote user troubleshooting & ticket resolution.",
+        name: "Co-Managed IT Services",
+        href: "/managed-services/co-managed-it-services",
+        description: "Extra capacity, tooling & out-of-hours cover for your in-house IT team.",
+      },
+      {
+        name: "Remote Monitoring & Management",
+        href: "/managed-services/remote-monitoring-management",
+        description: "24/7 device monitoring, automated patching & self-healing fixes.",
       },
       {
         name: "Device Lifecycle Management",

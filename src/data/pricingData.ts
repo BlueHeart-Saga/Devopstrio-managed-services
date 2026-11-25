@@ -2243,49 +2243,72 @@ export const SEAT_BAND_DATA = [
   { users: "500+", discount: "Custom Enterprise Agreement", note: "Custom discounted rate card + dedicated TAM" },
 ];
 
-export const MARKET_COMPARISON_DATA = [
+export interface MarketComparisonRow {
+  criterion: string;
+  /** Short context line under the criterion. */
+  detail: string;
+  devopstrio: string;
+  /** Optional qualifier shown under the Devopstrio value. */
+  devopstrioNote?: string;
+  localFirm: string;
+  nationalMsp: string;
+}
+
+export const MARKET_COMPARISON_DATA: MarketComparisonRow[] = [
   {
-    "criterion": "Prices published",
-    "devopstrio": "Every service, every tier",
-    "localFirm": "Often, for basic support",
-    "nationalMsp": "Usually quote only"
+    criterion: "Prices published",
+    detail: "Visible before you speak to sales",
+    devopstrio: "Every service, every tier",
+    localFirm: "Often, for basic support",
+    nationalMsp: "Usually quote only",
   },
   {
-    "criterion": "Mid-tier support, per user",
-    "devopstrio": "\u00a335 with unlimited remote support",
-    "localFirm": "\u00a335\u2013\u00a350",
-    "nationalMsp": "\u00a350\u2013\u00a370"
+    criterion: "Mid-tier support",
+    detail: "Per user, per month",
+    devopstrio: "£35",
+    devopstrioNote: "Unlimited remote support",
+    localFirm: "£35–£50",
+    nationalMsp: "£50–£70",
   },
   {
-    "criterion": "24/7 SOC and MDR",
-    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
-    "localFirm": "Rarely offered",
-    "nationalMsp": "Often an add-on, +£15–£30 per user"
+    criterion: "24/7 SOC and MDR",
+    detail: "Threat detection and response",
+    devopstrio: "24/7 follow-the-sun",
+    devopstrioNote: "UK, US and India",
+    localFirm: "Rarely offered",
+    nationalMsp: "Often an add-on, +£15–£30/user",
   },
   {
-    "criterion": "Critical incident response",
-    "devopstrio": "Complete & Complete + SOC: < 15 min; Business: 30 min; Essentials: 1 hour",
-    "localFirm": "Rarely published",
-    "nationalMsp": "Varies by tier"
+    criterion: "Critical incident response",
+    detail: "P1 response target",
+    devopstrio: "< 15 min",
+    devopstrioNote: "Complete tiers · 30 min Business · 1 hr Essentials",
+    localFirm: "Rarely published",
+    nationalMsp: "Varies by tier",
   },
   {
-    "criterion": "Cover hours",
-    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
-    "localFirm": "Usually business hours",
-    "nationalMsp": "24/7 on premium tiers"
+    criterion: "Cover hours",
+    detail: "When engineers are available",
+    devopstrio: "24/7 follow-the-sun",
+    devopstrioNote: "UK, US and India",
+    localFirm: "Usually business hours",
+    nationalMsp: "24/7 on premium tiers",
   },
   {
-    "criterion": "Cloud, DevOps and FinOps",
-    "devopstrio": "Same team, published prices",
-    "localFirm": "Not offered",
-    "nationalMsp": "Sometimes, quoted separately"
+    criterion: "Cloud, DevOps and FinOps",
+    detail: "Beyond desktop support",
+    devopstrio: "Same team, published prices",
+    localFirm: "Not offered",
+    nationalMsp: "Sometimes, quoted separately",
   },
   {
-    "criterion": "Ownership and lock-in",
-    "devopstrio": "You own admin access and all IaC",
-    "localFirm": "Varies",
-    "nationalMsp": "Varies"
-  }
+    criterion: "Ownership and lock-in",
+    detail: "Admin access and infrastructure code",
+    devopstrio: "You own everything",
+    devopstrioNote: "Admin access and all IaC",
+    localFirm: "Varies",
+    nationalMsp: "Varies",
+  },
 ];
 
 export const SLA_TIERS_DATA = [
@@ -2315,25 +2338,25 @@ export const ENGAGEMENT_MODELS_DATA = [
   {
     "title": "Per-User Support",
     "tagline": "Modern workplace & security",
-    "description": "Unlimited remote IT support, device lifecycle, patch management and 24/7 SOC detection, priced per user.",
+    "description": "Unlimited remote IT support, device lifecycle, patching and 24/7 SOC detection, priced per user.",
     "terms": "12-month term \u00b7 Rolling monthly +12% \u00b7 No ticket fees"
   },
   {
     "title": "% of Cloud Spend",
     "tagline": "Managed cloud & FinOps",
-    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and 99.99% financially backed availability SLA on Cloud Pro (multi-zone).",
-    "terms": "Transparent % rate \u00b7 From £750/month minimum \u00b7 Continuous rightsizing"
+    "description": "Azure, AWS and GCP operations with FinOps governance and a financially backed 99.99% SLA on Cloud Pro multi-zone.",
+    "terms": "% of spend \u00b7£750/month minimum \u00b7 Continuous rightsizing"
   },
   {
     "title": "Fixed-Price Outcomes",
     "tagline": "Migrations & landing zones",
-    "description": "Discovery, sizing, landing zone deployment, and server or application migrations with fixed scope and timeline.",
+    "description": "Discovery, landing zones and server or application migrations, delivered to a fixed scope and timeline.",
     "terms": "Fixed quote in 48 hours \u00b7 Milestone sign-off \u00b7 2 weeks hypercare"
   },
   {
     "title": "Retainers & Day Rates",
     "tagline": "Platform & vCIO leadership",
-    "description": "Dedicated senior DevOps engineers, Kubernetes specialists, DBAs, and vCIO advisors embedded directly into your teams.",
+    "description": "Senior DevOps engineers, Kubernetes specialists, DBAs and vCIO advisors embedded directly in your team.",
     "terms": "Monthly engineer days \u00b7 Senior oversight \u00b7 No vendor lock-in"
   }
 ];

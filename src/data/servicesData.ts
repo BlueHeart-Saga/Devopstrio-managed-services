@@ -1280,43 +1280,60 @@ export const servicesData: ServiceItem[] = [
     ],
   },
   {
-    id: "managed-cloud",
-    slug: "managed-cloud",
-    title: "Managed Cloud Services",
+    id: "cloud-managed-services",
+    slug: "cloud-managed-services",
+    title: "Cloud Managed Services",
     category: "cloud",
-    badge: "Multi-Cloud MSP",
+    badge: "Azure, AWS & Google Cloud",
     iconName: "Cloud",
     shortDescription:
-      "Unified multi-cloud operations across Microsoft Azure, Amazon Web Services, and Google Cloud with 24/7 telemetry and FinOps governance.",
-    seoTitle: "Managed Cloud Services UK | Multi-Cloud MSP | Devopstrio",
+      "Day-to-day management of your cloud platform, whether you run on Microsoft Azure, AWS, or Google Cloud. Monitoring, patching, backups, security, and cost control handled by certified engineers.",
+    slaTier: "Cloud Operations - 24/7 Monitoring",
+    seoTitle: "Cloud Managed Services UK | Azure, AWS & GCP Support | Devopstrio",
     seoDescription:
-      "Enterprise cloud and infrastructure services across AWS, Azure, and Google Cloud. Multi-cloud architecture, 24/7 telemetry, and continuous FinOps control.",
-    heroHeadline: "Unified Multi-Cloud Managed Services",
+      "Cloud managed services for UK businesses. 24/7 monitoring, patching, backups, security, and cost management for Microsoft Azure, AWS, and Google Cloud.",
+    heroHeadline: "Cloud Managed Services for Azure, AWS & Google Cloud",
     heroSubheadline:
-      "Eliminate multi-cloud complexity. Devopstrio standardizes your cloud infrastructure, guarantees 99.99% uptime, and continuously slashes unnecessary cloud spend.",
+      "Hand over the daily running of your cloud to certified engineers. We monitor, patch, secure, back up, and optimise your environment so your team can focus on the business.",
+    heroCtas: {
+      primary: { label: "Get a Cloud Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Cloud Engineer", href: "/request-consultation" },
+    },
     businessChallenges: [
-      "Sprawling cloud environments spanning multiple providers without unified governance.",
-      "Unpredictable, spiraling monthly cloud bills and difficult cost attribution.",
-      "Inconsistent security policies and access controls across cloud vendors.",
+      "No in-house cloud specialists to look after servers, networks, and storage day to day.",
+      "Cloud bills rising every month with little visibility of what is driving the cost.",
+      "Unclear security settings, missing backups, and patching that falls behind.",
+      "Issues only noticed when users report them, with no out-of-hours cover.",
     ],
     devopstrioSolution:
-      "We unify your cloud footprint into a single governed operational framework. We deploy consistent Infrastructure as Code templates, centralize log telemetry and security monitoring, and enforce rigorous FinOps waste elimination.",
+      "Devopstrio takes responsibility for the daily operation of your cloud platform. We start with an assessment of your current setup, fix the urgent gaps, then run it for you: 24/7 monitoring and alerting, scheduled patching, verified backups, security baselines, and monthly cost reviews. You get one team and one point of contact, whichever cloud you use.",
     scopeOfServices: [
-      { title: "Multi-Cloud Operations & 24/7 Telemetry", description: "Single pane of glass monitoring across AWS, Azure, and GCP resources." },
-      { title: "Cloud Security Posture Management (CSPM)", description: "Automated compliance checks against CIS benchmarks, ISO 27001, and SOC2." },
-      { title: "FinOps & Continuous Invoice Optimization", description: "Automated compute rightsizing, storage tiering, and reservation management." },
+      { title: "24/7 Monitoring & Incident Response", description: "Health, performance, and availability monitoring with engineers responding to alerts around the clock." },
+      { title: "Patching & Configuration Management", description: "Scheduled OS and platform updates, with configuration kept consistent using Infrastructure as Code." },
+      { title: "Backup & Recovery", description: "Automated backups with regular restore tests so you know your data can be recovered." },
+      { title: "Cloud Security Baseline", description: "Identity and access reviews, network controls, and security posture checks against best practice." },
+      { title: "Cost Management & Rightsizing", description: "Monthly cost reviews, rightsizing, and reservation advice to keep spend under control." },
+      { title: "Monthly Reporting & Service Reviews", description: "Clear reports on health, incidents, changes, and cost, with a regular review call." },
     ],
-    keyCapabilities: ["AWS, Azure & GCP Certified", "Terraform Multi-Cloud Automation", "Continuous FinOps Auditing", "Unified Telemetry Dashboard"],
-    technologies: ["AWS", "Microsoft Azure", "Google Cloud", "Terraform", "Datadog", "Kubernetes"],
+    keyCapabilities: [
+      "Microsoft Azure, AWS & Google Cloud",
+      "24/7 Monitoring & Alert Response",
+      "Patching, Backups & Restore Testing",
+      "Monthly Cost & Health Reviews",
+    ],
+    technologies: ["Microsoft Azure", "AWS", "Google Cloud", "Terraform", "Azure Monitor", "Amazon CloudWatch", "Microsoft Defender for Cloud"],
     businessBenefits: [
-      { metric: "35%+", label: "Average Cloud Savings", description: "Continuous FinOps waste elimination and commitment modeling." },
-      { metric: "99.99%", label: "Multi-Cloud Uptime", description: "Resilient cross-zone architectures with automated failovers." },
-      { metric: "Single", label: "Unified Operating Model", description: "Consistent governance across all cloud providers." },
+      { metric: "24/7", label: "Cloud Monitoring", description: "Problems picked up and handled around the clock, not when users complain." },
+      { metric: "Monthly", label: "Cost Reviews", description: "Regular rightsizing and clear visibility of what drives your cloud bill." },
+      { metric: "One Team", label: "For Any Cloud", description: "A single point of contact whether you run on Azure, AWS, or Google Cloud." },
     ],
-    slaTier: "Multi-Cloud Enterprise - P1 < 15m",
     faqs: [
-      { question: "Can Devopstrio manage hybrid on-premise and cloud setups?", answer: "Yes. We operate hybrid architectures using Azure Arc, AWS Direct Connect, and secure SD-WAN tunnels connecting your offices to the cloud." },
+      { question: "Which cloud platforms do you manage?", answer: "We manage Microsoft Azure, Amazon Web Services (AWS), and Google Cloud. Most clients use one main platform; if you use more than one, see our Multi-Cloud Managed Services." },
+      { question: "What is the difference between cloud managed services and cloud consulting?", answer: "Consulting is project-based advice and design. Cloud managed services is the ongoing, day-to-day running of your environment: monitoring, patching, backups, security, and cost control." },
+      { question: "Do we keep access to our own cloud account?", answer: "Yes. Your cloud accounts and subscriptions stay in your name. We are given role-based access to manage them, and it can be removed at any time." },
+      { question: "How do we get started?", answer: "We begin with a cloud assessment to review your current setup, security, and costs, then agree a service scope and onboarding plan." },
     ],
+    relatedServices: ["managed-finops", "backup-disaster-recovery", "microsoft-365-management"],
   },
   {
     id: "azure-managed-services",
@@ -1688,9 +1705,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "ShieldAlert",
     shortDescription:
       "Enterprise security operations center (SOC), 24/7 managed detection and response (MDR), endpoint defense, and Cyber Essentials certification readiness.",
-    seoTitle: "Infrastructure as Code (IaC) Services UK | Devopstrio",
+    seoTitle: "Managed Cybersecurity Services UK | MSSP & 24/7 SOC | Devopstrio",
     seoDescription:
-      "Enterprise Infrastructure as Code (IaC) management. Production Terraform, OpenTofu, Bicep, and CDK automation with automated drift detection and testing.",
+      "Managed cybersecurity for UK businesses. 24/7 SOC monitoring, managed detection and response, endpoint protection, and Cyber Essentials readiness.",
     heroHeadline: "Proactive Managed Cybersecurity & 24/7 SOC Services",
     heroSubheadline:
       "Protect your business data, users, and infrastructure with multi-layered Zero-Trust cybersecurity, real-time threat hunting, and rapid incident containment.",
@@ -1848,9 +1865,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Proactive Linux and Windows server fleet administration, kernel updates, security hardening, automated backups, and 24/7 uptime monitoring.",
-    seoTitle: "Vulnerability Management Services UK | Devopstrio",
+    seoTitle: "Server Management Services UK | Linux & Windows | Devopstrio",
     seoDescription:
-      "Continuous vulnerability scanning, risk prioritization, and automated remediation. Tenable, Qualys, and Microsoft Defender management with monthly audits.",
+      "Proactive Linux and Windows server management. OS hardening, automated patching, capacity monitoring, backups, and 24/7 alerting for cloud and on-premise servers.",
     heroHeadline: "Enterprise Linux & Windows Server Management",
     heroSubheadline:
       "Keep your server fleet running at peak efficiency, fully patched, and protected against outages with round-the-clock systems administration.",
@@ -2047,9 +2064,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Device SLA - Next Business Day Dispatch",
 
     // SEO and Hero
-    seoTitle: "SRE & Observability Services UK | 24/7 SRE | Devopstrio",
+    seoTitle: "Device Lifecycle Management UK | Laptop & MDM Services | Devopstrio",
     seoDescription:
-      "Enterprise Site Reliability Engineering and observability. OpenTelemetry, Datadog, Prometheus monitoring, automated runbooks, and under 15-min SLA.",
+      "End-to-end device lifecycle management. Hardware procurement, zero-touch Intune and Jamf provisioning, asset tracking, and certified secure disposal.",
     heroHeadline: "Complete Workplace Device Lifecycle Management",
     heroSubheadline:
       "Streamline laptop provisioning for remote and hybrid teams. Deliver pre-configured, encrypted, and compliant laptops straight to employee doorsteps worldwide.",
@@ -2449,6 +2466,112 @@ export const servicesData: ServiceItem[] = [
     ],
   },
   {
+    id: "co-managed-it-services",
+    slug: "co-managed-it-services",
+    title: "Co-Managed IT Services",
+    category: "it-management",
+    badge: "Partner With Your IT Team",
+    iconName: "Users",
+    shortDescription:
+      "Extend your in-house IT team with Devopstrio engineers, tooling, and out-of-hours cover. You keep control; we fill the gaps in skills, capacity, and coverage.",
+    slaTier: "Co-Managed SLA - Shared Service Desk",
+    seoTitle: "Co-Managed IT Services UK | Support for In-House IT Teams | Devopstrio",
+    seoDescription:
+      "Co-managed IT support for UK businesses with an internal IT team. Shared service desk, out-of-hours cover, RMM and security tooling, and senior escalation engineers.",
+    heroHeadline: "Co-Managed IT That Works Alongside Your In-House Team",
+    heroSubheadline:
+      "Keep your internal IT staff focused on strategic projects while Devopstrio handles first-line tickets, out-of-hours monitoring, patching, and specialist escalations.",
+    heroCtas: {
+      primary: { label: "Discuss Co-Managed IT", href: "/request-consultation" },
+      secondary: { label: "Request an IT Assessment", href: "/request-it-assessment" },
+    },
+    businessChallenges: [
+      "Small internal IT teams stretched between daily tickets and strategic projects.",
+      "No out-of-hours, holiday, or sickness cover for business-critical systems.",
+      "Skills gaps in cybersecurity, cloud, and Microsoft 365 administration.",
+      "Expensive enterprise tooling (RMM, PSA, EDR) that is hard to justify for a small team.",
+    ],
+    devopstrioSolution:
+      "Devopstrio agrees a clear responsibility matrix with your IT lead, then plugs into your existing processes. We share a single ticketing queue, provide our RMM, patching, and security tooling, and supply first-line, out-of-hours, and senior escalation engineers, so your team keeps ownership without carrying every task alone.",
+    scopeOfServices: [
+      { title: "Shared Service Desk & Ticket Overflow", description: "First-line user support and ticket overflow handled by our team, with clear hand-offs to your staff." },
+      { title: "Out-of-Hours & Holiday Cover", description: "Evening, weekend, and holiday monitoring and incident response so your team can switch off." },
+      { title: "Tooling Access (RMM, Patching, EDR)", description: "Use our enterprise monitoring, patch management, and endpoint security platforms without buying licences." },
+      { title: "Specialist Escalation & Project Support", description: "Senior cloud, security, and Microsoft 365 engineers available for complex issues and projects." },
+    ],
+    keyCapabilities: [
+      "Agreed RACI Responsibility Matrix",
+      "Shared Ticketing & Reporting",
+      "Out-of-Hours & Holiday Cover",
+      "Senior Cloud & Security Escalation",
+    ],
+    technologies: ["ConnectWise", "NinjaOne", "Microsoft Intune", "Microsoft Defender for Endpoint", "Microsoft 365", "Entra ID"],
+    businessBenefits: [
+      { metric: "24/7", label: "Coverage Without New Hires", description: "Out-of-hours and holiday cover without recruiting additional staff." },
+      { metric: "Shared", label: "Enterprise Tooling", description: "Access to RMM, patching, and security platforms included in the service." },
+      { metric: "More Time", label: "For Strategic Work", description: "Your IT team spends less time on routine tickets and more on business projects." },
+    ],
+    faqs: [
+      { question: "What is the difference between co-managed and fully outsourced IT?", answer: "With co-managed IT your internal team stays in place and keeps ownership. We support them with extra capacity, tooling, and specialist skills. Fully outsourced IT means Devopstrio runs your entire IT function." },
+      { question: "Who decides which tasks you handle?", answer: "We agree a responsibility matrix with your IT lead during onboarding and review it regularly, so everyone knows who owns each task." },
+      { question: "Can we use our existing ticketing system?", answer: "Yes. We can work inside your existing service desk tool or provide ours, depending on what suits your team." },
+    ],
+    relatedServices: ["outsourced-it-support", "it-support-services", "remote-monitoring-management"],
+  },
+  {
+    id: "remote-monitoring-management",
+    slug: "remote-monitoring-management",
+    title: "Remote Monitoring & Management (RMM)",
+    category: "it-management",
+    badge: "Proactive 24/7 Monitoring",
+    iconName: "Activity",
+    shortDescription:
+      "24/7 monitoring of servers, laptops, and network devices with automated alerting, patching, and self-healing scripts that fix problems before users notice.",
+    slaTier: "RMM SLA - 24/7 Alerting",
+    seoTitle: "Remote Monitoring & Management (RMM) Services UK | Devopstrio",
+    seoDescription:
+      "Managed RMM for UK businesses. 24/7 device and server monitoring, automated patch management, alert triage, and self-healing remediation scripts.",
+    heroHeadline: "Remote Monitoring & Management That Prevents Downtime",
+    heroSubheadline:
+      "We watch every server, laptop, and network device around the clock, patch them automatically, and resolve common faults before they become outages.",
+    heroCtas: {
+      primary: { label: "Start Proactive Monitoring", href: "/request-it-assessment" },
+      secondary: { label: "Talk to an Engineer", href: "/request-consultation" },
+    },
+    businessChallenges: [
+      "IT problems only discovered when users report them, leading to avoidable downtime.",
+      "Inconsistent patching leaving devices exposed to known vulnerabilities.",
+      "No visibility of disk space, hardware health, or backup status across devices.",
+      "Too many noisy alerts and no one available to triage them out of hours.",
+    ],
+    devopstrioSolution:
+      "Devopstrio deploys a lightweight RMM agent to every endpoint and server, then tunes monitoring thresholds to your environment. Our engineers triage alerts 24/7, apply approved patches on a schedule, and run automated remediation scripts for common faults, with monthly health reports for your team.",
+    scopeOfServices: [
+      { title: "24/7 Device & Server Monitoring", description: "CPU, memory, disk, service, and hardware health checks across Windows, macOS, and Linux." },
+      { title: "Automated Patch Management", description: "Scheduled OS and third-party application patching with approval rings and reporting." },
+      { title: "Alert Triage & Self-Healing Automation", description: "Engineers triage alerts around the clock, and scripts fix common issues automatically." },
+      { title: "Asset Inventory & Health Reporting", description: "Live hardware and software inventory with monthly health and patch compliance reports." },
+    ],
+    keyCapabilities: [
+      "Windows, macOS & Linux Agents",
+      "Automated OS & Third-Party Patching",
+      "24/7 Engineer Alert Triage",
+      "Monthly Health & Compliance Reports",
+    ],
+    technologies: ["NinjaOne", "ConnectWise Automate", "Datto RMM", "Microsoft Intune", "PowerShell", "Windows Server"],
+    businessBenefits: [
+      { metric: "24/7", label: "Proactive Monitoring", description: "Issues detected and triaged around the clock, not when users complain." },
+      { metric: "Automated", label: "Patch Cycles", description: "Regular, scheduled patching reduces exposure to known vulnerabilities." },
+      { metric: "Monthly", label: "Health Reports", description: "Clear visibility of device health, patch status, and recurring issues." },
+    ],
+    faqs: [
+      { question: "What does RMM monitor?", answer: "Servers, laptops, desktops, and supported network devices, including CPU, memory, disk space, services, hardware health, and patch status." },
+      { question: "Will the RMM agent slow down our devices?", answer: "No. The agent is lightweight and runs checks in the background with minimal impact on performance." },
+      { question: "Can RMM be used alongside our in-house IT team?", answer: "Yes. Many clients use our RMM as part of a co-managed IT arrangement, with alerts routed to their own team, ours, or both." },
+    ],
+    relatedServices: ["co-managed-it-services", "managed-it-services", "it-support-services"],
+  },
+  {
     id: "managed-ai-operations",
     slug: "managed-ai-operations",
     title: "Managed AI Operations (AIOps)",
@@ -2495,9 +2618,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Enterprise managed hosting services, dedicated physical bare metal, private cloud clusters, and high-availability colocation in certified UK data centres with 99.999% uptime.",
-    seoTitle: "Managed AI Operations (AIOps) Services UK | Devopstrio",
+    seoTitle: "Managed Hosting Services UK | Dedicated & Private Cloud | Devopstrio",
     seoDescription:
-      "Deploy and operate enterprise AI workflows with production AIOps. LLM inference infrastructure, prompt caching, vector DBs, and 24/7 SLA telemetry.",
+      "Managed hosting in UK Tier III+ data centres. Dedicated bare-metal servers, private cloud clusters, colocation, and 24/7 UK-based engineering support.",
     heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",
     heroSubheadline:
       "Ultra-low latency, 99.999% guaranteed power & network uptime, and 24/7/365 hands-on UK engineering. Dedicated bare metal, private cloud, and high-availability clustered hosting.",
