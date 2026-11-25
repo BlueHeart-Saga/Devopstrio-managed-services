@@ -2408,7 +2408,7 @@ export const PRICING_TERMS_PILLS = [
   "Rolling monthly +12%, 30 days' notice",
   "No ticket fees on any plan",
   "Onboarding: £15/user (waived on 12-month terms)",
-  "Published day rate: £650/day (£350 half day)",
+  "Day rate: £650",
   "36-month commitment: 5% discount",
   "Multi-service: 10% discount",
   "Updated November 2026",

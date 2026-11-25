@@ -49,7 +49,7 @@ test('Schema builder logic: percentage plans never output percentage in price', 
   assert.equal(extractGbpPrice('£59'), '59');
 });
 
-test('Zero HIPAA occurrences across src', () => {
+test('HIPAA scoped strictly to industriesData.ts healthcare on-request, absent from pricing', () => {
   function scanDir(dir) {
     const files = fs.readdirSync(dir, { withFileTypes: true });
     for (const f of files) {
@@ -58,11 +58,19 @@ test('Zero HIPAA occurrences across src', () => {
         scanDir(full);
       } else if (f.name.endsWith('.ts') || f.name.endsWith('.tsx')) {
         const text = fs.readFileSync(full, 'utf8');
-        assert.equal(
-          /hipaa/i.test(text),
-          false,
-          `Found HIPAA in ${path.relative(process.cwd(), full)}`
-        );
+        const rel = path.relative(process.cwd(), full).replace(/\\/g, '/');
+        if (rel === 'src/data/industriesData.ts') {
+          // Must only contain 'HIPAA on request (US clients)'
+          const matches = text.match(/hipaa/gi) || [];
+          assert.equal(matches.length, 2, 'Expected HIPAA only in healthcare highlights and compliance');
+          assert.ok(text.includes('HIPAA on request (US clients)'));
+        } else {
+          assert.equal(
+            /hipaa/i.test(text),
+            false,
+            `Found unexpected HIPAA in ${rel}`
+          );
+        }
       }
     }
   }

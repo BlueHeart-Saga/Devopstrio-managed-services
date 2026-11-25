@@ -37,7 +37,7 @@ function extractGbpPrice(priceStr?: string): string | null {
 
 /**
  * Extract an explicit minimum monthly fee amount from a plan's minimum string.
- * Returns null if the plan has no explicit GBP fee (e.g. "For 12 months · cloud spend over £20k / month").
+ * Returns null if the plan has no explicit GBP fee (e.g. threshold note without minimum).
  */
 function extractMinimumFee(minStr?: string): string | null {
   if (!minStr) return null;

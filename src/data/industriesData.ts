@@ -73,7 +73,7 @@ export const industriesData: IndustryItem[] = [
     image: "/assets/industries/Healthcare-and-Life-Sciences.webp",
     btnText: "Explore Healthcare IT",
     slaTag: "100% Encrypted EMR",
-    highlights: ["NHS DSPT & UK GDPR", "Confidential Compute", "Caldicott Ready", "Air-Gapped Backups"],
+    highlights: ["NHS DSPT & UK GDPR", "Cyber Essentials Plus", "Confidential Compute", "HIPAA on request (US clients)"],
     challenges: [
       "Rigid clinical documentation mandates demanding continuous protection of electronic health records (EHR).",
       "Vulnerable IoT and legacy medical diagnostic devices exposed to network threats.",
@@ -86,7 +86,7 @@ export const industriesData: IndustryItem[] = [
       "Micro-segmented clinical networks preventing lateral threat movement into patient diagnostic systems.",
       "Guaranteed under 10-minute remote helpdesk SLAs directly supporting frontline medical teams."
     ],
-    compliance: ["NHS Data Security and Protection Toolkit (DSPT)", "UK GDPR", "Cyber Essentials Plus", "Caldicott Principles"],
+    compliance: ["NHS Data Security and Protection Toolkit (DSPT)", "UK GDPR", "Cyber Essentials Plus", "Caldicott Principles", "HIPAA on request (US clients)"],
     keyCapabilities: [
       "Zero-Trust Medical Access",
       "Continuous DICOM/PACS Storage Management",
