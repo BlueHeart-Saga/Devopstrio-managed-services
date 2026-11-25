@@ -12,7 +12,7 @@ const pillars = [
       "Comprehensive operational ownership of your workplace IT, multi-cloud platforms, DevOps automation, and security posture with 24/7/365 follow-the-sun monitoring.",
     mainLink: "/managed-services",
     services: [
-      { name: "24/7 Managed Cloud Services", href: "/managed-services/managed-cloud" },
+      { name: "24/7 Managed Cloud Services", href: "/multi-cloud" },
       { name: "Modern Workplace & IT Support", href: "/managed-services/managed-it-services" },
       { name: "Managed Cybersecurity & SOC", href: "/managed-services/managed-cybersecurity" },
       { name: "DevOps & Platform Engineering", href: "/managed-services/managed-devops" },

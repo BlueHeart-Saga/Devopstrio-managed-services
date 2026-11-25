@@ -191,7 +191,7 @@ export const cloudColHybrid = {
     { name: "Multi-Cloud FinOps", href: "/multi-cloud/cost-optimization", desc: "Cross-cloud billing analytics." },
     { name: "Multi-Cloud Kubernetes", href: "/multi-cloud/kubernetes-management", desc: "AKS + EKS + GKE GitOps." },
   ],
-  viewAll: { name: "View All Cloud Services", href: "/managed-services/managed-cloud" },
+  viewAll: { name: "View All Cloud Services", href: "/multi-cloud" },
 };
 
 // Column 3: Security & Infrastructure
@@ -375,7 +375,7 @@ export const solutionsTabsData: SolutionTabItem[] = [
       { name: "Cloud Spend & FinOps Diagnostic", href: "/managed-services/managed-finops" },
       { name: "Cyber Essentials Readiness", href: "/managed-services/cyber-essentials-certification" },
       { name: "Backup & Disaster Recovery Audit", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Cloud Migration Readiness Review", href: "/managed-services/managed-cloud" },
+      { name: "Cloud Migration Readiness Review", href: "/multi-cloud" },
     ],
   },
   {
@@ -663,7 +663,7 @@ export const resourcesTabsData: ResourceTabItem[] = [
       { name: "Consultation", href: "/request-consultation" },
       { name: "SLA Qualifier", href: "/service-level-agreements" },
       { name: "Security Audit", href: "/managed-services/cyber-essentials-certification" },
-      { name: "Cloud Readiness", href: "/managed-services/managed-cloud" },
+      { name: "Cloud Readiness", href: "/multi-cloud" },
     ],
   },
   {
@@ -941,7 +941,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   let allServicesText = "View all 24 Managed Services";
 
   if (type === "cloud") {
-    allServicesLink = "/managed-services/managed-cloud";
+    allServicesLink = "/multi-cloud";
     allServicesText = "Explore Enterprise Multi-Cloud & Hybrid Architecture";
   } else if (type === "solutions") {
     columns = solutionsColumns;

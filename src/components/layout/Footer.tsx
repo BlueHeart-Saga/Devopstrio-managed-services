@@ -137,7 +137,7 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
               <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
-              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
+              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
               <li><Link href="/managed-services/managed-hosting" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
               <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
               <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps &amp; CI/CD</Link></li>
@@ -156,7 +156,7 @@ export function Footer() {
               <li><Link href="/gcp" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Google Cloud Platform</Link></li>
               <li><Link href="/hybrid-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hybrid Cloud</Link></li>
               <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud Operations</Link></li>
-              <li><Link href="/managed-services/managed-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">All Cloud Services</Link></li>
+              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">All Cloud Services</Link></li>
             </ul>
           </div>
 

@@ -29,7 +29,7 @@ const capabilities: CapabilityItem[] = [
     title: "Multi-Cloud & FinOps Architecture",
     description:
       "Govern and scale mission-critical AWS, Microsoft Azure, and hybrid cloud infrastructures. Automated 24/7 telemetry, Well-Architected governance frameworks, and continuous FinOps rightsizing deliver 30%+ cloud cost reductions.",
-    href: "/managed-services/managed-cloud",
+    href: "/multi-cloud",
     bannerImage: "/assets/capability/banner/cloudservices.webp",
   },
   {

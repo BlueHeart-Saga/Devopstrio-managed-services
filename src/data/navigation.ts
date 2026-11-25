@@ -48,7 +48,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Managed Cloud Services",
-        href: "/managed-services/managed-cloud",
+        href: "/multi-cloud",
         description: "Unified operations across AWS, Microsoft Azure & Google Cloud.",
         badge: "Popular",
       },
@@ -199,7 +199,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
 export const consultingLinks = [
   {
     name: "Cloud Strategy & Architecture",
-    href: "/managed-services/managed-cloud",
+    href: "/multi-cloud",
     description: "Multi-cloud roadmaps, modernization & cloud migration planning.",
   },
   {
