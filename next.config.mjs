@@ -192,17 +192,17 @@ const nextConfig = {
       {
         source: '/consulting/:path*',
         destination: '/request-consultation',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/technical-support/:path*',
         destination: '/managed-services/it-support-services',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/technical-support',
         destination: '/managed-services/it-support-services',
-        permanent: false,
+        permanent: true,
       },
       // SEO & Competitor Path Aliases
       {
