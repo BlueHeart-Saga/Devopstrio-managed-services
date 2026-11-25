@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import dynamic from "next/dynamic";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SupportWidgetWrapper from "@/components/layout/SupportWidgetWrapper";
 import { companyData } from "@/data/companyData";
-
-const SupportWidget = dynamic(() => import("@/components/layout/SupportWidget"), {
-  ssr: false,
-});
 
 export const metadata: Metadata = {
   title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
@@ -123,7 +119,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1 w-full">{children}</main>
         <Footer />
-        <SupportWidget />
+        <SupportWidgetWrapper />
       </body>
     </html>
   );
