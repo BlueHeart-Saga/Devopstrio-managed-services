@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Headphones,
   X,
   Mic,
   ArrowRight,
   ExternalLink,
-  MessageSquare,
-  Sparkles,
+  Play,
 } from "lucide-react";
 
 interface MessageItem {
@@ -20,6 +20,7 @@ interface MessageItem {
 export function SupportWidget() {
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [isListening, setIsListening] = useState(false);
   const [messages, setMessages] = useState<MessageItem[]>([
@@ -30,14 +31,49 @@ export function SupportWidget() {
   ]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // 3-second delay on page load / refresh to proactively reveal the MSP Helper widget
+  // Initialize and handle non-intrusive launcher / optional desktop auto-open
   useEffect(() => {
     setMounted(true);
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 3000);
 
-    return () => clearTimeout(timer);
+    let isDismissed = false;
+    try {
+      isDismissed = sessionStorage.getItem("msp_assistant_dismissed") === "true";
+    } catch {
+      // Ignore security restriction
+    }
+
+    if (isDismissed) return;
+
+    // Only auto-open on desktop screens (> 768px) after 30s or 50% scroll
+    if (typeof window !== "undefined" && window.innerWidth >= 768) {
+      let timer: NodeJS.Timeout | null = null;
+
+      const triggerOpen = () => {
+        setIsOpen((prev) => {
+          if (!prev) return true;
+          return prev;
+        });
+        if (timer) clearTimeout(timer);
+        window.removeEventListener("scroll", handleScroll);
+      };
+
+      timer = setTimeout(triggerOpen, 30000);
+
+      const handleScroll = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (scrollHeight > 0 && scrollTop / scrollHeight >= 0.5) {
+          triggerOpen();
+        }
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+
+      return () => {
+        if (timer) clearTimeout(timer);
+        window.removeEventListener("scroll", handleScroll);
+      };
+    }
   }, []);
 
   // Handle ESC key to minimize widget
@@ -45,12 +81,21 @@ export function SupportWidget() {
     if (!mounted) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+        handleClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mounted, isOpen]);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    try {
+      sessionStorage.setItem("msp_assistant_dismissed", "true");
+    } catch {
+      // Ignore
+    }
+  };
 
   // Auto scroll messages container
   useEffect(() => {
@@ -96,7 +141,6 @@ export function SupportWidget() {
   const handleToggleSpeak = () => {
     setIsListening((prev) => !prev);
     if (!isListening) {
-      // Temporary microphone interaction feedback
       setTimeout(() => {
         setIsListening(false);
         setInputVal("What are your contractual SLA response times?");
@@ -129,8 +173,8 @@ export function SupportWidget() {
               </p>
             </div>
             <button
-              onClick={() => setIsOpen(false)}
-              className="p-1 rounded-full text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors"
+              onClick={handleClose}
+              className="p-1 rounded-full text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
               aria-label="Close Assistant"
             >
               <X className="w-4 h-4" />
@@ -139,24 +183,48 @@ export function SupportWidget() {
 
           {/* Scrollable Body Container */}
           <div className="p-3 sm:p-3.5 pt-2.5 overflow-y-auto flex-1 space-y-3">
-            {/* Rectangular Video Container (help-tesk2.mp4) */}
+            {/* Rectangular Video / Poster Container (< 1MB compressed help-desk.mp4 on click) */}
             <div className="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-zinc-900 shadow-sm group">
-              <video
-                src="/assets/help-tesk2.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-              {/* Subtle dark gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              {isVideoLoaded ? (
+                <video
+                  src="/assets/help-desk.mp4"
+                  autoPlay
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div
+                  onClick={() => setIsVideoLoaded(true)}
+                  className="relative w-full h-full cursor-pointer group"
+                >
+                  <Image
+                    src="/assets/help-desk-poster.jpg"
+                    alt="Devopstrio AI Operations Desk Video Preview"
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  {/* Subtle dark gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30 group-hover:from-black/70 transition-colors" />
+
+                  {/* Play Button Indicator */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-all">
+                      <Play className="w-4 h-4 fill-zinc-900 ml-0.5" />
+                    </div>
+                  </div>
+
+                  <span className="absolute top-2 left-2 text-[10px] font-semibold tracking-wider uppercase text-white/90 bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm">
+                    Watch Overview
+                  </span>
+                </div>
+              )}
 
               {/* Centered 'Speak now' Glassic Overlay Button */}
               <button
                 type="button"
                 onClick={handleToggleSpeak}
-                className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide text-white flex items-center gap-1.5 transition-all shadow-md backdrop-blur-md cursor-pointer ${
+                className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide text-white flex items-center gap-1.5 transition-all shadow-md backdrop-blur-md cursor-pointer z-10 ${
                   isListening
                     ? "bg-rose-600 ring-2 ring-rose-400 animate-pulse"
                     : "bg-zinc-900/85 hover:bg-zinc-900 border border-white/20"
@@ -188,7 +256,7 @@ export function SupportWidget() {
             <div className="pt-0.5">
               <Link
                 href="/request-consultation"
-                onClick={() => setIsOpen(false)}
+                onClick={handleClose}
                 className="w-full py-2.5 px-3 rounded-lg bg-[#1e2530] hover:bg-[#151a22] text-white text-xs font-semibold text-center block transition-all shadow-sm active:scale-[0.98]"
               >
                 Book a demo
@@ -246,7 +314,13 @@ export function SupportWidget() {
       {/* ICON-ONLY FLOATING LAUNCHER BUTTON (Bottom-Right Corner)  */}
       {/* ========================================================= */}
       <button
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          if (isOpen) {
+            handleClose();
+          } else {
+            setIsOpen(true);
+          }
+        }}
         aria-label={isOpen ? "Close Assistant" : "Open Assistant"}
         aria-expanded={isOpen}
         className={`fixed bottom-5 right-5 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-[0_8px_30px_rgba(225,29,72,0.45)] hover:shadow-[0_12px_35px_rgba(225,29,72,0.6)] hover:scale-105 active:scale-95 cursor-pointer ${
