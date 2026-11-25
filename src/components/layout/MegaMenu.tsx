@@ -41,6 +41,8 @@ import {
   Factory,
   GraduationCap,
   Radio,
+  Truck,
+  Heart,
   Sliders,
   PhoneCall,
   Mail,
@@ -526,7 +528,7 @@ export const solutionsPromo: PromoPanelData = {
 // -------------------------------------------------------------
 export const industriesColumns: MegaMenuColumn[] = [
   {
-    title: "Financial & Regulated Sectors",
+    title: "Financial & Corporate",
     subtitle: "High-compliance, audited environments",
     items: [
       {
@@ -536,31 +538,43 @@ export const industriesColumns: MegaMenuColumn[] = [
         icon: Landmark,
       },
       {
-        name: "Professional Services",
+        name: "Legal & Professional",
         href: "/industries/professional-services",
         description: "Confidential client data protection, document security & 99.99% uptime.",
         icon: Scale,
       },
       {
-        name: "Public Sector",
-        href: "/industries/professional-services",
-        description: "Public Contracts Scotland compliance, sovereign cloud & Cyber Essentials.",
+        name: "Public Sector & Government",
+        href: "/industries/public-sector",
+        description: "Sovereign UK cloud architectures, G-Cloud alignment & Cyber Essentials Plus.",
         icon: Building,
+      },
+      {
+        name: "Non-Profit & Third Sector",
+        href: "/industries/non-profit-charities",
+        description: "M365 grant funding, donor encryption & budget-friendly MSP retainers.",
+        icon: Heart,
+      },
+      {
+        name: "Education & Academia",
+        href: "/industries/education",
+        description: "Campus networks, student device management & safe learning access.",
+        icon: GraduationCap,
       },
     ],
   },
   {
-    title: "Technology & Commercial",
+    title: "Technology & Consumer",
     subtitle: "High-scale, 24/7 digital platforms",
     items: [
       {
-        name: "Healthcare",
+        name: "Healthcare & Life Sciences",
         href: "/industries/healthcare",
         description: "Patient record privacy, NHS DSPT standards and UK GDPR compliance.",
         icon: HeartPulse,
       },
       {
-        name: "Technology",
+        name: "Technology & SaaS",
         href: "/industries/technology-software",
         description: "Cloud-native Kubernetes architecture, GitOps & auto-scaling reliability.",
         icon: Code2,
@@ -571,29 +585,41 @@ export const industriesColumns: MegaMenuColumn[] = [
         description: "High-traffic autoscaling for seasonal flash sales & payment gateways.",
         icon: ShoppingBag,
       },
+      {
+        name: "Media & Entertainment",
+        href: "/industries/media-entertainment",
+        description: "Ultra-fast media pipelines, NVMe storage & remote 4K/8K editing rigs.",
+        icon: Radio,
+      },
     ],
   },
   {
-    title: "Industrial & Institutions",
+    title: "Industrial & Infrastructure",
     subtitle: "Mission-critical uptime & connectivity",
     items: [
       {
-        name: "Manufacturing",
+        name: "Manufacturing & Industrial",
         href: "/industries/manufacturing",
         description: "Warehouse network uptime, IoT telemetry & ERP system reliability.",
         icon: Factory,
       },
       {
-        name: "Education",
-        href: "/industries/education",
-        description: "Campus networks, device lifecycle management & safe student access.",
-        icon: GraduationCap,
+        name: "Logistics & Supply Chain",
+        href: "/industries/logistics-transportation",
+        description: "Dual-carrier SD-WAN, real-time fleet telemetry & depot continuity.",
+        icon: Truck,
       },
       {
-        name: "Media & Creative",
-        href: "/industries/technology-software",
-        description: "High-speed storage pipelines, remote editing rigs & streaming uptime.",
-        icon: Radio,
+        name: "Energy, Utilities & Cleantech",
+        href: "/industries/energy-utilities",
+        description: "Critical national infrastructure resilience, SCADA & field grid telemetry.",
+        icon: Zap,
+      },
+      {
+        name: "Construction & Real Estate",
+        href: "/industries/construction-engineering",
+        description: "5G jobsite connectivity, BIM synchronization & rugged field devices.",
+        icon: Building2,
       },
     ],
   },
@@ -1315,9 +1341,12 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                       key={item.name}
                       href={item.href}
                       onClick={onClose}
-                      className="group flex items-center justify-between py-1.5 px-2.5 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-[15px] font-light text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
                     >
-                      <span className="group-hover:translate-x-1 transition-transform duration-150 truncate">
+                      {item.icon && (
+                        <item.icon className="w-4 h-4 text-zinc-400 group-hover:text-red-500 transition-colors shrink-0" />
+                      )}
+                      <span className="group-hover:translate-x-0.5 transition-transform duration-150 truncate">
                         {item.name}
                       </span>
                     </Link>
