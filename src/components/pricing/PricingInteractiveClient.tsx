@@ -13,6 +13,7 @@ import {
   ENGAGEMENT_MODELS_DATA,
   PRICING_FAQS,
   STATION_PRICE_BOARD,
+  PRICING_TERMS_PILLS,
 } from "@/data/pricingData";
 import { HoloFlipCard } from "./HoloFlipCard";
 import WakeSlider from "@/components/originkit/ui/wake-slider";
@@ -42,6 +43,20 @@ export function PricingInteractiveClient() {
   };
 
   const discount = getDiscountPercent(seatCount);
+
+  // Currency formatters for proper pence rounding
+  const currencyPence = new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const currencyRound = new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    maximumFractionDigits: 0,
+  });
 
   // Base workplace rate for popular "Business" tier list price is 35
   const baseRate = 35;
@@ -79,13 +94,7 @@ export function PricingInteractiveClient() {
 
           {/* Facts Badges / Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {[
-              "GBP, excluding VAT",
-              "12-month term unless stated",
-              "Rolling monthly +12%, 30 days' notice",
-              "No ticket or call-out fees",
-              "Updated November 2026",
-            ].map((fact) => (
+            {PRICING_TERMS_PILLS.map((fact) => (
               <span
                 key={fact}
                 className="inline-flex items-center px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-sm font-light text-zinc-200 shadow-sm"
@@ -261,7 +270,7 @@ export function PricingInteractiveClient() {
               </div>
               <div className="flex items-baseline gap-2">
                 <span className="text-5xl sm:text-6xl font-light tracking-tight text-white">
-                  {isCustom ? "Custom" : `£${effectiveRate}`}
+                  {isCustom ? "Custom" : currencyPence.format(effectiveRate)}
                 </span>
                 {!isCustom && <span className="text-base sm:text-lg font-light text-zinc-300">/ user / month</span>}
               </div>
@@ -280,13 +289,13 @@ export function PricingInteractiveClient() {
                 <div className="flex justify-between">
                   <span>Total Monthly Investment:</span>
                   <span className="font-light text-white">
-                    {isCustom ? "Custom Quote" : `£${monthlyTotal.toLocaleString()} / mo`}
+                    {isCustom ? "Custom Quote" : `${currencyRound.format(monthlyTotal)} / mo`}
                   </span>
                 </div>
                 {!isCustom && monthlySavings > 0 && (
                   <div className="flex justify-between text-emerald-400 font-light">
                     <span>Annual Savings vs List:</span>
-                    <span>£{(monthlySavings * 12).toLocaleString()} / year saved</span>
+                    <span>{currencyRound.format(monthlySavings * 12)} / year saved</span>
                   </div>
                 )}
               </div>
@@ -393,6 +402,11 @@ export function PricingInteractiveClient() {
                           <span className="text-base sm:text-lg font-light text-zinc-300">{plan.billingUnit}</span>
                         )}
                       </div>
+                      {activeCategoryData.id === "msp-workplace" && (
+                        <div className="text-xs sm:text-sm font-light text-zinc-400 mt-1">
+                          Covers up to 2 devices per user
+                        </div>
+                      )}
                       {plan.minimum && (
                         <div className="text-sm sm:text-base font-light text-zinc-300 mt-1.5">{plan.minimum}</div>
                       )}
@@ -522,8 +536,8 @@ export function PricingInteractiveClient() {
             </tbody>
           </table>
         </div>
-        <p className="text-center text-sm sm:text-base font-light text-zinc-400 mt-6">
-          Market figures based on verified UK managed service provider price lists and industry benchmark guides, 2026.
+        <p className="text-center text-sm sm:text-base font-light text-zinc-400 mt-6 max-w-4xl mx-auto leading-relaxed">
+          Market rates based on published pricing and anonymised client proposals from UK MSPs (2025–2026). In-house costs include base salary, employers&apos; NI (13.8%), pension (3%), recruitment fees (20%), and standard tooling licenses.
         </p>
       </section>
 

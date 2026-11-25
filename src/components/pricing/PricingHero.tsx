@@ -46,10 +46,10 @@ export const PricingHero: React.FC = () => {
           <span className="font-normal text-rose-500">Zero Surprises.</span>
         </h1>
 
-        {/* Quote Only */}
-        <blockquote className="text-base sm:text-xl md:text-2xl lg:text-3xl font-light text-zinc-300 tracking-wide italic max-w-3xl mx-auto drop-shadow-md leading-relaxed">
-          &ldquo;Predictable engineering investment with 100% published rates, zero hidden fees, and contractual SLAs.&rdquo;
-        </blockquote>
+        {/* Subtitle / Positioning Statement */}
+        <p className="text-base sm:text-xl md:text-2xl lg:text-3xl font-light text-zinc-300 tracking-wide max-w-3xl mx-auto drop-shadow-md leading-relaxed">
+          Predictable engineering investment with 100% published rates, zero hidden fees, and contractual SLAs.
+        </p>
       </div>
 
       {/* Bottom Deep Black Gradient Vignette for Seamless Transition into Pricing Content */}

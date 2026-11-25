@@ -13,6 +13,11 @@ export interface FreeServiceItem {
   features: string[];
   ctaText: string;
   ctaHref: string;
+  backTurnaround?: string;
+  backStaffing?: string;
+  backDeliverable?: string;
+  backNote?: string;
+  backCtaText?: string;
 }
 
 interface HoloFlipCardProps {
@@ -170,22 +175,22 @@ export function HoloFlipCard({ service, index }: HoloFlipCardProps) {
             <div className="space-y-3 mb-6 text-base text-zinc-200 font-light">
               <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
                 <span className="text-white font-normal">Turnaround:</span>
-                <span className="text-zinc-300 font-light">Fast 48-hour delivery</span>
+                <span className="text-zinc-300 font-light">{service.backTurnaround || "Fast 48-hour delivery"}</span>
               </div>
 
               <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
                 <span className="text-white font-normal">Staffing:</span>
-                <span className="text-zinc-300 font-light">Senior Principal / SRE Lead</span>
+                <span className="text-zinc-300 font-light">{service.backStaffing || "Senior Principal / SRE Lead"}</span>
               </div>
 
               <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
-                <span className="text-white font-normal">Security:</span>
-                <span className="text-zinc-300 font-light">Mutual NDA as standard</span>
+                <span className="text-white font-normal">Deliverable:</span>
+                <span className="text-zinc-300 font-light">{service.backDeliverable || "Executive Report & Fixed Quote"}</span>
               </div>
             </div>
 
             <p className="text-base text-zinc-300 font-light leading-relaxed">
-              Zero agent installations or intrusive modifications. Clear findings report and fixed quote within 48 hours.
+              {service.backNote || "Zero agent installations or intrusive modifications. Clear findings report and fixed quote within 48 hours."}
             </p>
           </div>
 
@@ -196,7 +201,7 @@ export function HoloFlipCard({ service, index }: HoloFlipCardProps) {
               onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-light text-base transition-all shadow-[0_0_20px_rgba(244,63,94,0.35)]"
             >
-              <span>Confirm Free Session</span>
+              <span>{service.backCtaText || "Confirm Free Session"}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

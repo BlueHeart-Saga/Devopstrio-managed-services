@@ -25,82 +25,123 @@ export interface PricingCategory {
   note?: string;
 }
 
-export const FREE_SERVICES_MSP = [
+export interface FreeServiceItem {
+  title: string;
+  badge: string;
+  price: string;
+  unit: string;
+  description: string;
+  features: string[];
+  ctaText: string;
+  ctaHref: string;
+  backTurnaround?: string;
+  backStaffing?: string;
+  backDeliverable?: string;
+  backNote?: string;
+  backCtaText?: string;
+}
+
+export const FREE_SERVICES_MSP: FreeServiceItem[] = [
   {
-    "title": "IT & Cloud Assessment",
-    "badge": "FREE",
-    "price": "\u00a30",
-    "unit": "no obligation",
-    "description": "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
-    "features": [
+    title: "IT & Cloud Assessment",
+    badge: "FREE",
+    price: "£0",
+    unit: "no obligation",
+    description: "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
+    features: [
       "Vulnerability and risk audit (external perimeter scan)",
-      "FinOps cloud cost review, often finding 20\u201340% savings",
+      "FinOps cloud cost review, often finding 20–40% savings",
       "Disaster recovery and ransomware readiness check",
       "Executive report and fixed quote"
     ],
-    "ctaText": "Explore Service \u2192",
-    "ctaHref": "/request-it-assessment"
+    ctaText: "Explore Service →",
+    ctaHref: "/request-it-assessment",
+    backTurnaround: "Fast 48-hour delivery",
+    backStaffing: "Senior Principal / SRE Lead",
+    backDeliverable: "Executive Findings Report & Fixed Quote",
+    backNote: "Zero agent installations or intrusive modifications. Clear findings report and fixed quote within 48 hours.",
+    backCtaText: "Confirm Free Assessment"
   },
   {
-    "title": "Technical Consultation",
-    "badge": "FREE",
-    "price": "\u00a30",
-    "unit": "no obligation",
-    "description": "A discovery session with certified cloud architects and SRE leads, not sales reps.",
-    "features": [
+    title: "Technical Consultation",
+    badge: "FREE",
+    price: "£0",
+    unit: "no obligation",
+    description: "A discovery session with certified cloud architects and SRE leads, not sales reps.",
+    features: [
       "Honest scoping of your cloud, DevOps or security needs",
       "Bottlenecks, blind spots and waste identified up front",
       "Free 60-minute architecture clinic",
       "Reply within 2 hours in business hours",
       "Mutual NDA as standard"
     ],
-    "ctaText": "Explore Service \u2192",
-    "ctaHref": "/request-consultation"
+    ctaText: "Explore Service →",
+    ctaHref: "/request-consultation",
+    backTurnaround: "Reply within 2 business hours",
+    backStaffing: "Cloud Architect / SRE Lead",
+    backDeliverable: "60-min Technical Architecture Clinic",
+    backNote: "Honest technical scoping with senior cloud architects and SRE leads, not sales reps. Mutual NDA as standard.",
+    backCtaText: "Book Free Consultation"
   },
   {
-    "title": "Service Finder",
-    "badge": "FREE",
-    "price": "\u00a30",
-    "unit": "no obligation",
-    "description": "Answer four quick questions online and get a recommended service package for your size and challenge.",
-    "features": [
+    title: "Service Finder",
+    badge: "FREE",
+    price: "£0",
+    unit: "no obligation",
+    description: "Answer four quick questions online and get a recommended service package for your size and challenge.",
+    features: [
       "Helpdesk, cloud cost, security or DevOps challenges",
       "Matched to your team size, from 1 to 500+ seats",
       "Recommended plan and SLA in minutes",
       "No sign-up needed"
     ],
-    "ctaText": "Explore Service \u2192",
-    "ctaHref": "/service-finder"
+    ctaText: "Start Service Finder →",
+    ctaHref: "/service-finder",
+    backTurnaround: "Instant online result",
+    backStaffing: "Automated Recommendation Engine",
+    backDeliverable: "Instant Sizing, Plan & SLA Matching",
+    backNote: "Instant online result with zero sign-up required. Walk away with exact scope recommendations in minutes.",
+    backCtaText: "Start Service Finder"
   },
   {
-    "title": "Fixed Quote & Onboarding",
-    "badge": "FREE",
-    "price": "\u00a30",
-    "unit": "no obligation",
-    "description": "A clear, fixed monthly price within 48 hours, and no onboarding fee on 12-month terms.",
-    "features": [
+    title: "Fixed Quote & Onboarding",
+    badge: "FREE",
+    price: "£0",
+    unit: "no obligation",
+    description: "A clear, fixed monthly price within 48 hours, and no onboarding fee on 12-month terms.",
+    features: [
       "Fixed monthly quote in 48 hours",
-      "Onboarding fee waived on 12-month workplace plans",
+      "Onboarding fee waived on all 12-month agreements",
       "Handover from your current provider managed for you",
-      "No call-out or ticket fees, ever"
+      "No ticket fees on any plan. On-site at day rate or in Complete"
     ],
-    "ctaText": "Explore Service \u2192",
-    "ctaHref": "/request-consultation"
+    ctaText: "Explore Service →",
+    ctaHref: "/request-consultation",
+    backTurnaround: "Fixed quote within 48 hours",
+    backStaffing: "Solutions Architect & Onboarding Lead",
+    backDeliverable: "Binding Fixed-Scope Proposal",
+    backNote: "Transparent monthly quote with onboarding fee 100% waived on 12-month agreements. Zero ticket fees on any plan.",
+    backCtaText: "Request Fixed Quote"
   },
   {
-    "title": "Microsoft Briefings & Workshops",
-    "badge": "FREE",
-    "price": "\u00a30",
-    "unit": "no obligation",
-    "description": "Short, no-cost sessions to explore Dynamics 365 and Microsoft 365 with a certified consultant.",
-    "features": [
+    title: "Microsoft Briefings & Workshops",
+    badge: "FREE",
+    price: "£0",
+    unit: "no obligation",
+    description: "Short, no-cost sessions to explore Dynamics 365 and Microsoft 365 with a certified consultant.",
+    features: [
       "Dynamics 365 Finance & Operations: 1-hour briefing",
       "Business Central discovery workshop",
       "Business Central: 2-hour demo on your processes",
       "Microsoft 365 licence and security quick check"
     ],
-    "ctaText": "Explore Service \u2192",
-    "ctaHref": "/request-consultation"
+    ctaText: "Explore Service →",
+    ctaHref: "/request-consultation",
+    backTurnaround: "1–2 hour tailored sessions",
+    backStaffing: "Certified Dynamics & M365 Consultant",
+    backDeliverable: "Interactive Architecture & Licensing Review",
+    backNote: "1–2 hour sessions with a certified Dynamics/M365 consultant exploring Business Central, F&O, and security posture.",
+    backCtaText: "Schedule Microsoft Briefing"
   }
 ];
 
@@ -2217,9 +2258,9 @@ export const MARKET_COMPARISON_DATA = [
   },
   {
     "criterion": "24/7 SOC and MDR",
-    "devopstrio": "In-house, from \u00a359 all-in",
+    "devopstrio": "In-house UK-based 24/7 // TODO(owner): Confirm if UK-based 24/7 or follow-the-sun UK, US, India",
     "localFirm": "Rarely offered",
-    "nationalMsp": "Often an add-on, +\u00a315\u2013\u00a330 per user"
+    "nationalMsp": "Often an add-on, +£15–£30 per user"
   },
   {
     "criterion": "Critical incident response",
@@ -2229,7 +2270,7 @@ export const MARKET_COMPARISON_DATA = [
   },
   {
     "criterion": "Cover hours",
-    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
+    "devopstrio": "UK-based 24/7 // TODO(owner): Confirm if UK-based 24/7 or follow-the-sun UK, US, India",
     "localFirm": "Usually business hours",
     "nationalMsp": "24/7 on premium tiers"
   },
@@ -2326,7 +2367,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "Are there call-out or ticket fees?",
-    answer: "No ticket fees on any plan. On-site visits are included in Complete and Complete + SOC; on other plans they are charged at the day rate.",
+    answer: "No ticket fees on any plan. On-site visits are included in Complete plans (1 scheduled proactive visit a month); otherwise at our published day rate (£650/day // TODO(owner): Confirm published day rate).",
     tags: ["Zero Ticket Fees", "Unlimited Support", "Included On-Site Available"],
   },
   {
@@ -2346,12 +2387,12 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "How does onboarding work and are there setup fees?",
-    answer: "Onboarding is £15 per user for workplace plans, but this fee is 100% waived on any 12-month agreement. Cloud and infrastructure onboarding is scoped and fixed up front following your initial free technical assessment.",
+    answer: "Onboarding is £15 per user for workplace plans, but this fee is 100% waived on all 12-month agreements. Cloud and infrastructure onboarding is scoped and fixed up front following your initial free technical assessment.",
     tags: ["Setup Fee Waived", "7–14 Day Transition", "Free Architecture Audit"],
   },
   {
     question: "What contractual SLAs do you commit to for critical incidents?",
-    answer: "We commit to under 15-minute response times for critical P1 production outages across all managed plans, with 24/7 UK-based SOC and engineering escalations backed by formal Service Level Agreement credits.",
+    answer: "We commit to under 15-minute response times for critical P1 production outages (24/7 SRE coverage on Advanced and Complete plans; 8am-6pm UK business hours on Essentials), with UK-based 24/7 SOC escalations backed by formal Service Level Agreement credits.",
     tags: ["< 15-Min P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
   },
   {
@@ -2359,6 +2400,18 @@ export const PRICING_FAQS: PricingFaqItem[] = [
     answer: "Our seat-band volume discounts apply automatically to your billable headcount: 25+ users receive an 8% flat discount, 150+ users receive a 15% flat discount, and 500+ users qualify for dedicated enterprise pricing with bespoke architecture pods.",
     tags: ["Automatic Volume Bands", "8% at 25+ Seats", "15% at 150+ Seats"],
   },
+];
+
+export const PRICING_TERMS_PILLS = [
+  "GBP, excluding VAT",
+  "12-month term unless stated",
+  "Rolling monthly +12%, 30 days' notice",
+  "No ticket fees on any plan",
+  "Onboarding: £15/user (waived on 12-month terms)",
+  "Published day rate: £650/day // TODO(owner): Confirm published day rate",
+  "36-month commitment: 10% discount",
+  "Multi-service: 10% discount",
+  "Updated November 2026",
 ];
 
 export interface StationPriceItem {
