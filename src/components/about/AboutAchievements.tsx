@@ -50,12 +50,13 @@ export function AboutAchievements() {
                 key={idx}
                 className="w-36 sm:w-44 h-20 sm:h-24 flex items-center justify-center shrink-0 p-2 rounded-xl bg-zinc-900/40 border border-white/[0.05] hover:border-rose-500/30 transition-all"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={item.src}
                   alt={item.name}
-                  className="max-h-16 max-w-full object-contain select-none pointer-events-none transition-transform hover:scale-105"
+                  width={160}
+                  height={64}
                   loading="lazy"
+                  className="max-h-16 max-w-full object-contain select-none pointer-events-none transition-transform hover:scale-105"
                 />
               </div>
             ))}
@@ -91,12 +92,13 @@ export function AboutAchievements() {
                 key={idx}
                 className="w-36 sm:w-44 h-20 sm:h-24 flex items-center justify-center shrink-0 p-3 rounded-xl bg-zinc-900/40 border border-white/[0.05] hover:border-rose-500/30 transition-all"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={item.src}
                   alt={item.name}
-                  className="max-h-14 max-w-full object-contain select-none pointer-events-none filter brightness-95 hover:brightness-110 transition-all"
+                  width={140}
+                  height={56}
                   loading="lazy"
+                  className="max-h-14 max-w-full object-contain select-none pointer-events-none filter brightness-95 hover:brightness-110 transition-all"
                 />
               </div>
             ))}

@@ -152,7 +152,7 @@ export const IndustryGrid: React.FC = () => {
                 alt={`${current.heading} 3D Glassic Element`}
                 width={480}
                 height={480}
-                priority
+                loading="lazy"
                 className="w-full h-auto object-contain transition-all duration-500 hover:scale-105 select-none animate-in fade-in zoom-in-95"
               />
             </div>

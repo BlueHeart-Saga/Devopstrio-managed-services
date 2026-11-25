@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 interface CapabilityItem {
@@ -110,11 +111,13 @@ export const SpecializedPortfolio: React.FC = () => {
         <div className="md:hidden flex flex-col rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800/80 shadow-[0_15px_35px_rgba(0,0,0,0.8)] mb-12">
           {/* Mobile Image */}
           <div className="relative w-full h-[240px] sm:h-[300px] overflow-hidden">
-            <img
+            <Image
               key={`mob-${activeData.id}`}
               src={activeData.bannerImage}
               alt={activeData.title}
-              className="w-full h-full object-cover pointer-events-none brightness-95 animate-in fade-in duration-500"
+              fill
+              loading="lazy"
+              className="object-cover pointer-events-none brightness-95 animate-in fade-in duration-500"
             />
           </div>
 
@@ -145,11 +148,13 @@ export const SpecializedPortfolio: React.FC = () => {
         <div className="hidden md:flex relative w-full rounded-3xl bg-zinc-950 border border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.8)] min-h-[340px] lg:min-h-[400px] flex items-center mb-36 lg:mb-44">
           {/* Background Full Banner Image Container */}
           <div className="absolute inset-0 rounded-3xl overflow-hidden">
-            <img
+            <Image
               key={`desk-bg-${activeData.id}`}
               src={activeData.bannerImage}
               alt={activeData.title}
-              className="w-full h-full object-cover pointer-events-none brightness-[0.85] contrast-100 animate-in fade-in duration-500"
+              fill
+              loading="lazy"
+              className="object-cover pointer-events-none brightness-[0.85] contrast-100 animate-in fade-in duration-500"
             />
             <div className="absolute inset-0 bg-black/25 pointer-events-none" />
           </div>
