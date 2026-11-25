@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Client Case Studies & Proven ROI Metrics | Devopstrio",
   description:
-    "Discover how Devopstrio helps enterprises, fintechs, and healthcare firms achieve 99.99% uptime, reduce cloud bills by 35%+, and pass Cyber Essentials Plus.",
+    "Discover how Devopstrio helps enterprises, fintechs, and healthcare firms achieve 99.99% uptime, reduce cloud bills by 20–40%, and pass Cyber Essentials Plus.",
   alternates: {
     canonical: "/case-studies",
   },

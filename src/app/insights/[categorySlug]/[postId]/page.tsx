@@ -35,16 +35,17 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     if (data && data.title && isPublishedPost(data)) {
       const post = insightsApi.transformContent(data);
       const safeTitle = post.title.length > 45 ? `${post.title.slice(0, 42)}...` : post.title;
+      const canonicalCategory = post.category?.slug || categorySlug;
       return {
         title: `${safeTitle} | Devopstrio`,
         description: post.excerpt || `${post.title} — Technical operational publication by Devopstrio Managed Services.`,
         alternates: {
-          canonical: `/insights/${categorySlug}/${post.slug}`,
+          canonical: `/insights/${canonicalCategory}/${post.slug}`,
         },
         openGraph: {
           title: post.title,
           description: post.excerpt,
-          url: `https://msp.devopstrio.co.uk/insights/${categorySlug}/${post.slug}`,
+          url: `https://msp.devopstrio.co.uk/insights/${canonicalCategory}/${post.slug}`,
           type: "article",
           ...(post.image ? { images: [{ url: post.image }] } : {}),
         },
@@ -88,9 +89,11 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
-  // Canonical slug redirect if user navigated with ID only
-  if (postId !== post.slug) {
-    redirect(`/insights/${categorySlug}/${post.slug}`);
+  // Canonical redirect: ID-only links and links under the wrong category both
+  // land on /insights/<real-category>/<post-slug>, so every post has one URL.
+  const canonicalCategory = post.category?.slug || categorySlug;
+  if (postId !== post.slug || categorySlug !== canonicalCategory) {
+    redirect(`/insights/${canonicalCategory}/${post.slug}`);
   }
 
   return <PostDetailView post={post} relatedPosts={relatedPosts} />;

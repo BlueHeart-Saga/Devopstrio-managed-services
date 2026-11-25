@@ -34,13 +34,6 @@ export function InsightsCard({ post }: InsightsCardProps) {
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-        {/* Category Pill */}
-        <div className="absolute top-3 left-3">
-          <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-black/70 backdrop-blur-md text-rose-400 border border-rose-500/30 font-semibold">
-            {post.category.name || "Managed Cloud"}
-          </span>
-        </div>
-
         {post.featured && (
           <div className="absolute top-3 right-3">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-rose-500 text-white font-bold">

@@ -49,7 +49,8 @@ import {
   FileText
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
-import { insightsApi } from "@/lib/insightsApi";
+import { FALLBACK_INSIGHTS_NAV } from "@/data/insightsCategories";
+import { useInsightsNav } from "@/components/insights/useInsightsNav";
 
 export interface MegaMenuItem {
   name: string;
@@ -102,12 +103,12 @@ export const servicesCol1: ServiceCategoryWithLinks = {
   href: "/managed-services/managed-it-services",
   icon: MonitorCheck,
   links: [
-    { name: "IT Helpdesk", href: "/managed-services/it-support-services" },
+    { name: "Managed IT Services", href: "/managed-services/managed-it-services" },
+    { name: "IT Support & Helpdesk", href: "/managed-services/it-support-services" },
     { name: "Outsourced IT", href: "/managed-services/outsourced-it-support" },
-    { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
-    { name: "Infrastructure", href: "/managed-services/server-management" },
-    { name: "Endpoint Management", href: "/managed-services/device-lifecycle-management" },
-    { name: "User Onboarding", href: "/managed-services/device-lifecycle-management" },
+    { name: "Co-Managed IT", href: "/managed-services/co-managed-it-services" },
+    { name: "Remote Monitoring (RMM)", href: "/managed-services/remote-monitoring-management" },
+    { name: "Device & Asset Management", href: "/managed-services/device-lifecycle-management" },
   ],
 };
 
@@ -123,7 +124,7 @@ export const servicesCol2: ServiceCategoryWithLinks = {
     { name: "Google Cloud Platform (GCP)", href: "/gcp" },
     { name: "Hybrid Cloud Infrastructure", href: "/hybrid-cloud" },
     { name: "Multi-Cloud Operations", href: "/multi-cloud" },
-    { name: "Cloud Cost Optimization", href: "/azure/cost-optimization" },
+    { name: "Cloud Managed Services", href: "/managed-services/cloud-managed-services" },
   ],
 };
 
@@ -354,7 +355,7 @@ export const solutionsTabsData: SolutionTabItem[] = [
     col4Title: "Operational Delivery Model",
     col4Links: [
       { name: "Fully Outsourced IT Support", href: "/managed-services/outsourced-it-support" },
-      { name: "Co-Managed IT & Escalations", href: "/managed-services/managed-it-services" },
+      { name: "Co-Managed IT & Escalations", href: "/managed-services/co-managed-it-services" },
       { name: "24/7 Dedicated NOC & SOC Pods", href: "/managed-services/sre-observability" },
       { name: "Device & Hardware Lifecycle", href: "/managed-services/device-lifecycle-management" },
     ],
@@ -555,7 +556,7 @@ export const industriesColumns: MegaMenuColumn[] = [
       {
         name: "Healthcare",
         href: "/industries/healthcare",
-        description: "Patient record privacy, NHS DSPT standards and HIPAA compliance.",
+        description: "Patient record privacy, NHS DSPT standards and UK GDPR compliance.",
         icon: HeartPulse,
       },
       {
@@ -619,7 +620,7 @@ export const industryInsights = [
   },
   {
     badge: "Healthcare & NHS",
-    title: "NHS DSPT & HIPAA Certified Cloud Platforms",
+    title: "NHS DSPT & UK GDPR Compliant Cloud Platforms",
     image: "/webp/assets/wavebg/navbar/insightsdrop.webp",
     href: "/case-studies",
   },
@@ -819,52 +820,13 @@ export interface DynamicInsightSection {
   categories: DynamicInsightCategory[];
 }
 
-export const initialDynamicInsights: DynamicInsightSection[] = [
-  {
-    id: "insights-knowledge",
-    name: "Insights & Knowledge",
-    slug: "insights-knowledge",
-    categories: [
-      { name: "Podcasts", slug: "podcasts" },
-      { name: "Blogs", slug: "blogs" },
-      { name: "Case Studies", slug: "case-studies" },
-      { name: "Newsletters", slug: "newsletters" },
-      { name: "White Paper", slug: "white-paper" },
-    ],
-  },
-  {
-    id: "news-events",
-    name: "News & Events",
-    slug: "news-events",
-    categories: [
-      { name: "Industry Events", slug: "industry-events" },
-      { name: "Achievements", slug: "achievements" },
-      { name: "Company Announcements", slug: "company-announcements" },
-      { name: "Awards & Milestones", slug: "awards-milestones" },
-    ],
-  },
-  {
-    id: "success-stories",
-    name: "Success Stories",
-    slug: "success-stories",
-    categories: [
-      { name: "Impact Metrics", slug: "impact-metrics" },
-      { name: "Testimonials", slug: "testimonials" },
-      { name: "Client Transformations", slug: "client-transformations" },
-    ],
-  },
-  {
-    id: "life-at",
-    name: "Life at Devopstrio MSP",
-    slug: "life-at",
-    categories: [
-      { name: "Team Culture", slug: "team-culture" },
-      { name: "Posters", slug: "posters" },
-      { name: "Celebrations", slug: "celebrations" },
-      { name: "Community", slug: "community" },
-    ],
-  },
-];
+// Seed = safe fallback (only categories with published posts). Live data comes from /api/insights/nav.
+export const initialDynamicInsights: DynamicInsightSection[] = FALLBACK_INSIGHTS_NAV.map((sec) => ({
+  id: sec.slug,
+  name: sec.name,
+  slug: sec.slug,
+  categories: sec.categories.map(({ name, slug }) => ({ name, slug })),
+}));
 
 // -------------------------------------------------------------
 // COMPONENT: MEGA MENU PANEL (SHARED FULL-WIDTH CONTAINER)
@@ -878,55 +840,18 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   const [activeSolutionTab, setActiveSolutionTab] = React.useState<number | null>(0);
   const [activeResourceTab, setActiveResourceTab] = React.useState<number | null>(0);
   const [activeInsightTab, setActiveInsightTab] = React.useState<number | null>(0);
-  const [dynamicSections, setDynamicSections] = React.useState<DynamicInsightSection[]>(initialDynamicInsights);
-
-  // Dynamic fetch for insights sections and categories from CMS
-  React.useEffect(() => {
-    let isMounted = true;
-    async function loadDynamicInsights() {
-      try {
-        const sectionsRes = await insightsApi.getSections();
-        if (sectionsRes && Array.isArray(sectionsRes.sections) && sectionsRes.sections.length > 0) {
-          const fullStructure = await Promise.all(
-            sectionsRes.sections.map(async (sec: any) => {
-              try {
-                const catsRes = await insightsApi.getCategories(sec.slug);
-                const categories: DynamicInsightCategory[] = (catsRes?.categories || []).map((cat: any) => ({
-                  name: cat.name,
-                  slug: cat.slug,
-                }));
-                return {
-                  id: sec.id || sec.slug,
-                  name: sec.name,
-                  slug: sec.slug,
-                  categories,
-                };
-              } catch {
-                return {
-                  id: sec.id || sec.slug,
-                  name: sec.name,
-                  slug: sec.slug,
-                  categories: [],
-                };
-              }
-            })
-          );
-          if (isMounted) {
-            const valid = fullStructure.filter((s) => s.categories && s.categories.length > 0);
-            if (valid.length > 0) {
-              setDynamicSections(valid);
-            }
-          }
-        }
-      } catch (e) {
-        console.error("Error loading dynamic insights structure for navbar:", e);
-      }
-    }
-    loadDynamicInsights();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  // Sections → categories with published posts (from /api/insights/nav), so every link resolves.
+  const navSections = useInsightsNav();
+  const dynamicSections: DynamicInsightSection[] = React.useMemo(
+    () =>
+      navSections.map((sec) => ({
+        id: sec.slug,
+        name: sec.name,
+        slug: sec.slug,
+        categories: sec.categories.map(({ name, slug }) => ({ name, slug })),
+      })),
+    [navSections],
+  );
 
   // Reset active tab when menu changes
   React.useEffect(() => {
@@ -938,7 +863,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   let columns: MegaMenuColumn[] = servicesColumns;
   let promo: PromoPanelData = servicesPromo;
   let allServicesLink = "/managed-services";
-  let allServicesText = "View all 24 Managed Services";
+  let allServicesText = "View all 33 Managed Services";
 
   if (type === "cloud") {
     allServicesLink = "/multi-cloud";

@@ -15,7 +15,7 @@ const Lightfall = dynamic(() => import("@/components/ui/Lightfall"), {
 
 export const MAIN_SERVICE_SLUGS = new Set([
   "managed-it-services",
-  "managed-cloud",
+  "cloud-managed-services",
   "managed-cybersecurity",
   "managed-devops",
   "server-management",

@@ -39,29 +39,13 @@ export default function DocumentReaderPage() {
           const transformed = insightsApi.transformContent(data);
           setPost(transformed);
 
-          // Check if post has a document block
-          if (transformed.rawBlocks) {
-            const docBlock = transformed.rawBlocks.find((b) => b.type === "document");
-            if (docBlock?.data) {
-              const url = insightsApi.getDocumentUrl(docBlock.data.file_id, docBlock.data.url);
-              setDocUrl(url || null);
-              if (docBlock.data.title) setDocTitle(docBlock.data.title);
-            }
-          }
-
-          // If no document block attached, check category or default sample document
-          if (!docUrl) {
-            const isWhitepaperOrOffering = [
-              "white-paper",
-              "white-papers",
-              "case-studies",
-              "our-offerings",
-            ].includes(categorySlug.toLowerCase());
-
-            if (isWhitepaperOrOffering) {
-              setDocUrl("/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf");
-              setDocTitle(`${transformed.title} — Executive Brief`);
-            }
+          // Use the post's own document block. If it has none, the page shows its
+          // "No document attachment found" state instead of an unrelated sample PDF.
+          const docBlock = transformed.rawBlocks?.find((b) => b.type === "document");
+          if (docBlock?.data) {
+            const url = insightsApi.getDocumentUrl(docBlock.data.file_id, docBlock.data.url);
+            setDocUrl(url || null);
+            if (docBlock.data.title) setDocTitle(docBlock.data.title);
           }
         }
       } catch (err) {

@@ -10,11 +10,17 @@ const ourCerts = Array.from({ length: 10 }, (_, i) => ({
   src: `/webp/assets/About-page/our-Certification/Group_${i + 1}.webp`,
 }));
 
-// Compliance Framework Logos (FDA, GDPR, HIPAA, ISO, NIST)
-const complianceLogos = [
+// Compliance Framework Logos & Standards (FDA, GDPR, NHS DSPT, ISO, NIST)
+type ComplianceItem = {
+  name: string;
+  src?: string;
+  isTextBadge?: boolean;
+};
+
+const complianceLogos: ComplianceItem[] = [
   { name: "FDA", src: "/webp/assets/About-page/complience-Logos/FDA.webp" },
   { name: "GDPR", src: "/webp/assets/About-page/complience-Logos/GDPR.webp" },
-  { name: "HIPAA", src: "/webp/assets/About-page/complience-Logos/HIPAA.webp" },
+  { name: "NHS DSPT", isTextBadge: true },
   { name: "ISO", src: "/webp/assets/About-page/complience-Logos/ISO.webp" },
   { name: "NIST", src: "/webp/assets/About-page/complience-Logos/NIST.webp" },
 ];
@@ -92,14 +98,25 @@ export function AboutAchievements() {
                 key={idx}
                 className="w-36 sm:w-44 h-20 sm:h-24 flex items-center justify-center shrink-0 p-3 rounded-xl bg-zinc-900/40 border border-white/[0.05] hover:border-rose-500/30 transition-all"
               >
-                <Image
-                  src={item.src}
-                  alt={item.name}
-                  width={140}
-                  height={56}
-                  loading="lazy"
-                  className="max-h-14 max-w-full object-contain select-none pointer-events-none filter brightness-95 hover:brightness-110 transition-all"
-                />
+                {item.isTextBadge ? (
+                  <div className="flex flex-col items-center justify-center text-center px-2">
+                    <span className="text-xs sm:text-sm font-semibold text-rose-400 tracking-wider uppercase">
+                      NHS DSPT
+                    </span>
+                    <span className="text-[10px] sm:text-xs text-zinc-400 font-medium tracking-wide">
+                      Standards Met
+                    </span>
+                  </div>
+                ) : (
+                  <Image
+                    src={item.src!}
+                    alt={item.name}
+                    width={140}
+                    height={56}
+                    loading="lazy"
+                    className="max-h-14 max-w-full object-contain select-none pointer-events-none filter brightness-95 hover:brightness-110 transition-all"
+                  />
+                )}
               </div>
             ))}
           </div>

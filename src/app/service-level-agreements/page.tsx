@@ -106,13 +106,13 @@ export default function SLAPage() {
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-                99.99% Infrastructure <span className="font-normal text-rose-500">Availability Target</span>
+                99.99% Availability SLA <span className="font-normal text-rose-500">(Cloud Pro Multi-Zone)</span>
               </h2>
             </div>
           </div>
 
           <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-            For critical production systems covered under our Enterprise SRE and Managed Cloud tiers, Devopstrio commits to an uptime availability target of 99.99% across any calendar month (excluding scheduled maintenance communicated at least 5 business days in advance).
+            Devopstrio commits to a 99.99% financially backed availability SLA on Cloud Pro for multi-zone architectures across any calendar month (excluding scheduled maintenance communicated at least 5 business days in advance). Managed AI Ops carries a 99.9% availability SLA.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -127,6 +127,36 @@ export default function SLAPage() {
             <div className="p-5 rounded-xl bg-zinc-900/60 border border-white/[0.06] text-center">
               <p className="text-xl sm:text-2xl font-light text-rose-500">&lt; 99.0% Uptime</p>
               <p className="text-xs text-zinc-400 mt-1 font-normal">50% Monthly Fee Credit</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Engineering Day Rates & On-Site Response */}
+        <div className="p-8 sm:p-10 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
+              Engineering, On-Site &amp; <span className="font-normal text-rose-500">Out-of-Hours Rates</span>
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
+              Transparent, published rates for ad-hoc projects, engineer dispatch, and scheduled out-of-hours changes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="p-5 rounded-xl bg-zinc-900/60 border border-white/[0.06] space-y-2">
+              <p className="text-xs uppercase tracking-wider text-rose-400 font-semibold">Standard Day Rate</p>
+              <p className="text-xl sm:text-2xl font-light text-white">£650<span className="text-xs text-zinc-400 font-normal"> / day</span></p>
+              <p className="text-xs text-zinc-400 font-normal">£350 half day for scheduled engineering &amp; project work.</p>
+            </div>
+            <div className="p-5 rounded-xl bg-zinc-900/60 border border-white/[0.06] space-y-2">
+              <p className="text-xs uppercase tracking-wider text-rose-400 font-semibold">Out-of-Hours Engineering</p>
+              <p className="text-xl sm:text-2xl font-light text-white">£95<span className="text-xs text-zinc-400 font-normal"> / hr</span></p>
+              <p className="text-xs text-zinc-400 font-normal">Evenings, weekends &amp; scheduled overnight maintenance windows.</p>
+            </div>
+            <div className="p-5 rounded-xl bg-zinc-900/60 border border-white/[0.06] space-y-2">
+              <p className="text-xs uppercase tracking-wider text-rose-400 font-semibold">Emergency On-Site Dispatch</p>
+              <p className="text-xl sm:text-2xl font-light text-white">£195<span className="text-xs text-zinc-400 font-normal"> / hr</span></p>
+              <p className="text-xs text-zinc-400 font-normal">2-hour minimum, 4-hour on-site arrival commitment.</p>
             </div>
           </div>
         </div>

@@ -6,7 +6,6 @@ import { getAllCloudServices, supportedCloudProviders } from "@/data/cloud";
 
 // Redirecting service slugs that 301 to dedicated cloud routes
 const REDIRECTING_SERVICE_SLUGS = new Set([
-  "managed-cloud",
   "azure-managed-services",
   "aws-managed-services",
   "google-cloud-managed-services",

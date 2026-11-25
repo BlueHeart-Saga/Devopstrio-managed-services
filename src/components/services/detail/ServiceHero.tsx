@@ -1,14 +1,15 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { ServiceHeroBackground } from "../ServiceHeroBackground";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export interface ServiceHeroProps {
   slug: string;
-  categoryName: string;
-  categoryHref: string;
+  /** Full path of this page, e.g. /managed-services/server-management. */
+  currentPath: string;
+  /** Optional real parent page between "Managed Services" and this page (e.g. the Azure hub). */
+  parent?: { name: string; href: string };
   title: string;
   headline?: string;
   subheadline?: string;
@@ -24,59 +25,35 @@ export interface ServiceHeroProps {
 
 export const ServiceHero: React.FC<ServiceHeroProps> = ({
   slug,
-  categoryName,
-  categoryHref,
+  currentPath,
+  parent,
   title,
   headline,
 }) => {
   const displayHeading = headline || title;
 
   return (
-    <section className="relative min-h-[380px] sm:min-h-[440px] md:min-h-[480px] flex items-center bg-black overflow-hidden border-b border-white/[0.08] pt-16 pb-20 sm:pt-20 sm:pb-28">
+    <section className="relative flex flex-col bg-black overflow-hidden min-h-[360px] sm:min-h-[420px] md:min-h-[460px]">
       {/* Dynamic Background with LightTunnel WebGL */}
       <ServiceHeroBackground slug={slug} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full space-y-8 sm:space-y-10">
-        {/* Breadcrumb Navigation with Structured Sub-Page Hierarchy */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs sm:text-sm text-zinc-400 font-mono flex-wrap"
-        >
-          <Link
-            href="/"
-            className="hover:text-white transition-colors flex items-center gap-1.5"
-          >
-            <span>Home</span>
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-          <Link
-            href="/managed-services"
-            className="hover:text-white transition-colors"
-          >
-            <span>Managed Services</span>
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-          <Link
-            href={categoryHref}
-            className="hover:text-white transition-colors"
-          >
-            <span>{categoryName}</span>
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
-          <span
-            className="text-rose-400 font-medium truncate"
-            aria-current="page"
-          >
-            {title}
-          </span>
-        </nav>
+      {/* Breadcrumb: top-left, just under the navbar */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <Breadcrumbs
+          currentPath={currentPath}
+          items={[
+            { name: "Managed Services", href: "/managed-services" },
+            ...(parent ? [parent] : []),
+            { name: title },
+          ]}
+        />
+      </div>
 
-        {/* Hero Title Only – Ultra-Premium, Clean & Minimalist */}
-        <div className="max-w-5xl">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white tracking-tight leading-[1.08]">
-            {displayHeading}
-          </h1>
-        </div>
+      {/* Heading: centred in the remaining hero space */}
+      <div className="relative z-10 flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20">
+        <h1 className="max-w-5xl text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-tight leading-[1.1] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+          {displayHeading}
+        </h1>
       </div>
     </section>
   );

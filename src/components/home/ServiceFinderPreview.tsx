@@ -48,7 +48,7 @@ export const ServiceFinderPreview: React.FC = () => {
         {
           title: "Managed FinOps & Cost Optimization",
           href: "/managed-services/managed-finops",
-          desc: "Targeted 30%+ reduction in monthly cloud invoices through rightsizing & reservation governance.",
+          desc: "Targeted 20–40% reduction in monthly cloud invoices through rightsizing & reservation governance.",
           tag: "Top Match",
         },
         {

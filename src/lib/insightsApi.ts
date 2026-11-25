@@ -123,7 +123,10 @@ class InsightsApiService {
   }
 
   getDocumentUrl(fileId?: string, fallbackUrl?: string): string {
-    if (fileId) return `${this.baseUrl}${API_PREFIX}/documents/${fileId}`;
+    // Always the same-origin proxy path (a next.config rewrite to the backend), on the
+    // server AND in the browser. Using baseUrl here made server HTML and client render
+    // disagree (absolute backend URL vs proxy path) and caused a hydration error.
+    if (fileId) return `/api/insights-proxy${API_PREFIX}/documents/${fileId}`;
     return fallbackUrl || "";
   }
 

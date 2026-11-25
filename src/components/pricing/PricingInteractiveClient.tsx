@@ -13,9 +13,9 @@ import {
   ENGAGEMENT_MODELS_DATA,
   PRICING_FAQS,
   STATION_PRICE_BOARD,
-  PRICING_TERMS_PILLS,
 } from "@/data/pricingData";
 import { HoloFlipCard } from "./HoloFlipCard";
+import { MarketComparisonTable } from "./MarketComparisonTable";
 import WakeSlider from "@/components/originkit/ui/wake-slider";
 import {
   CheckCircle2,
@@ -88,21 +88,9 @@ export function PricingInteractiveClient() {
          ========================================================================= */}
       <section className="relative">
         <div className="max-w-4xl mx-auto mb-8 text-center flex flex-col items-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white tracking-wide leading-tight mb-5 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white tracking-wide leading-tight text-center">
             Managed services pricing, published in 2026
           </h2>
-
-          {/* Facts Badges / Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            {PRICING_TERMS_PILLS.map((fact) => (
-              <span
-                key={fact}
-                className="inline-flex items-center px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-sm font-light text-zinc-200 shadow-sm"
-              >
-                {fact}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* 15 Practice Cards in a 5-Column Grid */}
@@ -145,7 +133,8 @@ export function PricingInteractiveClient() {
       {/* =========================================================================
           PART SWITCHER: All / Part 1 MSP / Part 2 AI
          ========================================================================= */}
-      <div className="-my-14 sm:-my-16 flex flex-col items-center justify-center gap-4">
+      {/* Tighter spacing around the switcher: !mt overrides the parent's space-y-28 (the next section sets its own !mt too) */}
+      <div className="!mt-12 sm:!mt-14 flex flex-col items-center justify-center gap-4">
         <div className="inline-flex p-1.5 rounded-full bg-zinc-950 border border-zinc-800/80 shadow-2xl backdrop-blur-sm">
           <button
             onClick={() => {
@@ -195,7 +184,7 @@ export function PricingInteractiveClient() {
       {/* =========================================================================
           SECTION 1: ZERO-COST STARTER SERVICES (Holo Flip Cards)
          ========================================================================= */}
-      <section id="zero-cost-starter-services" className="relative scroll-mt-28">
+      <section id="zero-cost-starter-services" className="relative scroll-mt-28 !mt-12 sm:!mt-14">
         <div className="text-center max-w-4xl mx-auto mb-12">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide leading-tight">
             Start Free. Zero Obligation, Pure Engineering Clarity.
@@ -327,7 +316,13 @@ export function PricingInteractiveClient() {
           {visibleCategories.map((cat) => (
             <button
               key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
+              onClick={() => {
+                setSelectedCategory(cat.id);
+                // Wait for the new plans to render, then bring the plan cards into view
+                requestAnimationFrame(() => {
+                  document.getElementById("pricing-plan-cards")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+              }}
               className={`px-6 py-2.5 rounded-full text-base font-light tracking-wide transition-all duration-200 ${
                 activeCategoryData.id === cat.id
                   ? "bg-rose-500 text-white shadow-[0_0_20px_rgba(244,63,94,0.4)]"
@@ -353,7 +348,8 @@ export function PricingInteractiveClient() {
 
             {/* Plans Grid */}
             <div
-              className={`grid grid-cols-1 md:grid-cols-2 ${
+              id="pricing-plan-cards"
+              className={`scroll-mt-32 grid grid-cols-1 md:grid-cols-2 ${
                 activeCategoryData.plans.length === 3
                   ? "lg:grid-cols-3"
                   : activeCategoryData.plans.length >= 4
@@ -474,26 +470,31 @@ export function PricingInteractiveClient() {
       {/* =========================================================================
           SECTION 4: FOUR WAYS TO BUY (Clean Heading)
          ========================================================================= */}
-      <section className="relative rounded-3xl bg-zinc-950/90 border border-zinc-800/80 p-8 sm:p-12">
+      <section className="relative">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl font-light text-white tracking-wide">
             Four Ways to Buy. One Standard of Delivery.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Equal-height frosted-glass cards (no outer box, no border lines) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {ENGAGEMENT_MODELS_DATA.map((model) => (
             <div
               key={model.title}
-              className="rounded-2xl bg-black/60 border border-zinc-800/80 p-7 flex flex-col justify-between"
+              className="h-full rounded-3xl p-7 sm:p-8 flex flex-col backdrop-blur-2xl transition-colors duration-300 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.10)] bg-[radial-gradient(130%_80%_at_50%_0%,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0.03)_55%,rgba(255,255,255,0.015)_100%)] hover:bg-[radial-gradient(130%_80%_at_50%_0%,rgba(255,255,255,0.13)_0%,rgba(255,255,255,0.05)_55%,rgba(255,255,255,0.025)_100%)]"
             >
-              <div>
-                <h4 className="text-xl sm:text-2xl font-light text-white tracking-wide mb-2">{model.title}</h4>
+              <div className="flex-1">
+                <h4 className="text-xl sm:text-2xl font-light text-white tracking-wide mb-2 lg:min-h-[2lh]">{model.title}</h4>
                 <div className="text-base font-light text-rose-400 mb-3">{model.tagline}</div>
-                <p className="text-base sm:text-[17px] font-light text-zinc-300 mb-5 leading-relaxed">{model.description}</p>
+                <p className="text-base sm:text-[17px] font-light text-zinc-300 mb-6 leading-relaxed">{model.description}</p>
               </div>
-              <div className="pt-4 border-t border-zinc-800/80 text-sm sm:text-base font-light text-zinc-300">
-                {model.terms}
+              <div className="lg:min-h-[6rem]">
+                <span
+                  aria-hidden="true"
+                  className="block w-full h-px mb-4 bg-gradient-to-r from-white/20 via-white/10 to-transparent"
+                />
+                <p className="text-sm sm:text-base font-light text-zinc-300 leading-relaxed">{model.terms}</p>
               </div>
             </div>
           ))}
@@ -503,40 +504,19 @@ export function PricingInteractiveClient() {
       {/* =========================================================================
           SECTION 5: COMPETITIVE MARKET BENCHMARK (Clean Heading)
          ========================================================================= */}
-      <section className="relative rounded-3xl bg-zinc-950/90 border border-zinc-800/80 p-8 sm:p-12">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+      <section className="relative">
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <h2 className="text-3xl sm:text-4xl font-light text-white tracking-wide">
-            Local-Firm Agility. Enterprise-Grade Engineering.
+            Managed Services Comparison Table
           </h2>
+          <p className="text-base sm:text-lg font-light text-zinc-400 leading-relaxed">
+            How Devopstrio compares with typical UK IT providers, and what that means for you.
+          </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-base sm:text-lg">
-            <thead>
-              <tr className="border-b border-zinc-800">
-                <th className="py-5 px-6 text-zinc-400 font-light">Evaluation Criteria</th>
-                <th className="py-5 px-6 text-rose-300 font-light bg-rose-950/20 rounded-t-xl border-x border-t border-rose-500/30">
-                  Devopstrio Managed Services
-                </th>
-                <th className="py-5 px-6 text-zinc-400 font-light">Typical Local IT Provider</th>
-                <th className="py-5 px-6 text-zinc-400 font-light">Typical National MSP</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-800/60 font-light">
-              {MARKET_COMPARISON_DATA.map((row) => (
-                <tr key={row.criterion} className="hover:bg-zinc-900/30 transition-colors">
-                  <td className="py-5 px-6 text-white font-light">{row.criterion}</td>
-                  <td className="py-5 px-6 text-rose-200 font-light bg-rose-950/20 border-x border-rose-500/20">
-                    {row.devopstrio}
-                  </td>
-                  <td className="py-5 px-6 text-zinc-300 font-light">{row.localFirm}</td>
-                  <td className="py-5 px-6 text-zinc-300 font-light">{row.nationalMsp}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-center text-sm sm:text-base font-light text-zinc-400 mt-6 max-w-4xl mx-auto leading-relaxed">
+        <MarketComparisonTable rows={MARKET_COMPARISON_DATA} />
+
+        <p className="text-center text-base sm:text-lg font-light text-zinc-400 mt-8 max-w-4xl mx-auto leading-relaxed">
           Market rates based on published pricing and anonymised client proposals from UK MSPs (2025–2026).
         </p>
       </section>

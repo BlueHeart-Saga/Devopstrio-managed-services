@@ -31,9 +31,14 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
         description: "Complete replacement or augmentation of internal IT departments.",
       },
       {
-        name: "IT Helpdesk Support",
-        href: "/managed-services/it-support-services",
-        description: "Multi-tier L1-L3 remote user troubleshooting & ticket resolution.",
+        name: "Co-Managed IT Services",
+        href: "/managed-services/co-managed-it-services",
+        description: "Extra capacity, tooling & out-of-hours cover for your in-house IT team.",
+      },
+      {
+        name: "Remote Monitoring & Management",
+        href: "/managed-services/remote-monitoring-management",
+        description: "24/7 device monitoring, automated patching & self-healing fixes.",
       },
       {
         name: "Device Lifecycle Management",
@@ -76,7 +81,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
         name: "Managed FinOps",
         href: "/managed-services/managed-finops",
         description: "Cloud cost optimization, waste elimination & budget forecasting.",
-        badge: "Save 30%+",
+        badge: "Save 20–40%",
       },
     ],
   },
@@ -259,7 +264,7 @@ export const supportLinks = [
 
 export const industryLinks = [
   { name: "Financial Services", href: "/industries/financial-services", desc: "FCA, PCI-DSS compliance & high security." },
-  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, HIPAA & NHS DSPT." },
+  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, NHS DSPT & UK GDPR." },
   { name: "Retail & E-commerce", href: "/industries/retail-ecommerce", desc: "Zero downtime during peak sales seasons." },
   { name: "Manufacturing & Logistics", href: "/industries/manufacturing", desc: "Industrial IoT & supply chain network uptime." },
   { name: "Professional Services", href: "/industries/professional-services", desc: "Legal & accounting confidential data protection." },

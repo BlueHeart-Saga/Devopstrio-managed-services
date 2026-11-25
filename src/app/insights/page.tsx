@@ -1,10 +1,11 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { Sparkles, BookOpen, ArrowRight, ShieldCheck, Terminal, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { insightsApi, TransformedPost } from "@/lib/insightsApi";
-import { FeaturedHighlight } from "@/components/insights/FeaturedHighlight";
+import { FeaturedCarousel } from "@/components/insights/FeaturedCarousel";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
+import { InsightsHero } from "@/components/insights/InsightsHero";
 
 export const metadata: Metadata = {
   title: "Managed Cloud & IT Insights | Devopstrio",
@@ -43,59 +44,38 @@ export default async function InsightsPage() {
     name,
   }));
 
-  // Top featured post
-  const featuredPost = allPosts.find((p) => p.featured) || allPosts[0] || null;
+  // Top 10 for the slider: featured posts first, then most viewed, then newest.
+  const topPosts = [...allPosts]
+    .sort(
+      (a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        (b.views || 0) - (a.views || 0) ||
+        (b.date || "").localeCompare(a.date || ""),
+    )
+    .slice(0, 10);
 
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-16 sm:space-y-20 pb-24">
-      {/* SECTION 01: HERO HEADER */}
-      <section className="pt-12 sm:pt-16 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-400 text-xs sm:text-sm font-mono uppercase tracking-wider">
-          <Sparkles className="w-4 h-4" />
-          <span>Knowledge &amp; Engineering Operations</span>
-        </div>
+      {/* SECTION 01: HERO */}
+      <InsightsHero />
 
-        <div className="max-w-4xl space-y-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-tight leading-[1.08]">
-            Technical Intelligence &amp;{" "}
-            <span className="font-normal text-rose-500">Cloud Operations</span> Insights
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed max-w-2xl">
-            SRE incident runbooks, enterprise cloud architecture benchmarks, FinOps cost telemetry, and 24/7 managed operations playbooks written directly by Devopstrio practitioners.
-          </p>
-        </div>
-
-        {/* Quick Topics Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono text-zinc-400">
-          <span className="text-zinc-500">Key Themes:</span>
-          {["Azure Governance", "AWS Infrastructure", "GCP Migration", "Kubernetes", "FinOps", "24/7 SOC"].map((tag) => (
-            <span key={tag} className="px-2.5 py-1 rounded-md bg-zinc-900 border border-white/[0.08] text-zinc-300">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 02: FEATURED HERO HIGHLIGHT */}
-      {featuredPost && (
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <FeaturedHighlight post={featuredPost} />
+      {/* SECTION 02: TOP ARTICLES SLIDER */}
+      {topPosts.length > 0 && (
+        <section aria-labelledby="top-reads-heading" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+            <h2 id="top-reads-heading" className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+              Must-Read <span className="font-normal text-rose-500">Insights</span>
+            </h2>
+            <p className="text-base sm:text-lg font-light text-zinc-400">
+              Our most popular articles, hand-picked to help you run IT and cloud with confidence.
+            </p>
+          </div>
+          <FeaturedCarousel posts={topPosts} />
         </section>
       )}
 
       {/* SECTION 03: DYNAMIC FILTERABLE GRID */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-              All Publications &amp; <span className="font-normal text-rose-500">Articles</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal mt-1">
-              Browse technical resources across all operational domains and cloud providers.
-            </p>
-          </div>
-        </div>
-
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <InsightsGrid
           initialPosts={allPosts}
           categories={categories}

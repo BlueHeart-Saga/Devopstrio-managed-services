@@ -23,6 +23,7 @@ import {
 import { getProvider, getProviderServices } from "@/data/cloud";
 import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   ShieldCheck,
@@ -54,78 +55,61 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
   return (
     <div className="bg-black text-white min-h-screen selection:bg-rose-500 selection:text-white">
       {/* ─── 1. HERO SECTION ─── */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden border-b border-zinc-900">
+      <section className="relative overflow-hidden">
         {/* Subtle provider-branded ambient glow */}
-        <div 
-          className={`absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-br ${provider.accentGradient} rounded-full blur-[130px] pointer-events-none opacity-40`} 
+        <div
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-br ${provider.accentGradient} rounded-full blur-[130px] pointer-events-none opacity-40`}
         />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs font-light text-zinc-300 mb-8 tracking-wider uppercase">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/managed-services" className="hover:text-white transition-colors">Managed Services</Link>
-            <span>/</span>
-            <span className="text-white font-normal">{provider.name}</span>
-          </nav>
 
-          <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-light text-zinc-300 backdrop-blur-md">
-              <span 
-                className="w-2 h-2 rounded-full animate-pulse" 
-                style={{ backgroundColor: provider.accentColor }}
-              />
-              <span className="tracking-wide">{provider.badge}</span>
-            </div>
+        {/* Breadcrumb: top-left, just under the navbar */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+          <Breadcrumbs
+            currentPath={`/${providerSlug}`}
+            items={[
+              { name: "Managed Services", href: "/managed-services" },
+              { name: provider.name },
+            ]}
+          />
+        </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.1]">
-              {provider.heroHeadline.split(" ")[0]}{" "}
-              <span className="font-normal text-rose-500">
-                {provider.heroHeadline.split(" ").slice(1).join(" ")}
-              </span>
-            </h1>
+        {/* Centred heading, short subheading and actions */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center space-y-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.1] text-balance">
+            {provider.heroHeadline}
+          </h1>
 
-            <p className="text-lg sm:text-xl text-zinc-300 font-light leading-relaxed max-w-3xl">
-              {provider.heroSubheadline}
-            </p>
+          <p className="text-lg sm:text-xl text-zinc-300 font-light leading-relaxed max-w-3xl mx-auto">
+            {provider.heroSubheadline}
+          </p>
 
-            {/* Hero CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <Link
-                href="/request-it-assessment"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-black font-normal hover:bg-zinc-200 transition-all text-sm shadow-xl"
-              >
-                <span>Request {provider.name} Audit</span>
-                <ArrowRight className="w-4 h-4 text-black" />
-              </Link>
-              <Link
-                href="/request-consultation"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white font-light hover:border-zinc-700 hover:bg-zinc-900 transition-all text-sm"
-              >
-                <span>Schedule 30-Min Architecture Discovery</span>
-              </Link>
-            </div>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
+            <Link
+              href="/request-it-assessment"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-medium hover:bg-zinc-200 transition-colors text-sm"
+            >
+              <span>Request {provider.name} Audit</span>
+              <ArrowRight className="w-4 h-4 text-black" />
+            </Link>
+            <Link
+              href="/request-consultation"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.08] text-white font-medium hover:bg-white/[0.14] transition-colors text-sm"
+            >
+              <span>Schedule 30-Min Architecture Discovery</span>
+            </Link>
           </div>
+        </div>
+      </section>
 
-          {/* Key Metrics Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-12 border-t border-zinc-900">
-            {provider.stats.map((stat, idx) => (
-              <div key={idx} className="space-y-1 p-4 rounded-2xl bg-zinc-950/60 border border-zinc-900">
-                <p className="text-3xl sm:text-4xl font-light text-white tracking-tight">
-                  {stat.value}
-                </p>
-                <p className="text-xs sm:text-sm font-light text-zinc-400">
-                  {stat.label}
-                </p>
-                {stat.disclaimer && (
-                  <p className="text-[11px] font-light text-zinc-300 leading-tight">
-                    {stat.disclaimer}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+      {/* Key metrics (moved out of the hero to keep it simple) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          {provider.stats.map((stat, idx) => (
+            <div key={idx} className="p-5 sm:p-6 rounded-3xl glass-card text-center space-y-1.5">
+              <p className="text-3xl sm:text-4xl font-light text-white tracking-tight">{stat.value}</p>
+              <p className="text-sm sm:text-[15px] text-zinc-400">{stat.label}</p>
+              {stat.disclaimer && <p className="text-xs text-zinc-500 leading-snug">{stat.disclaimer}</p>}
+            </div>
+          ))}
         </div>
       </section>
 

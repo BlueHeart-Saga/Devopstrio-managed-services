@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Clock, FileCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck, Clock } from "lucide-react";
 
 export interface ServiceCtaProps {
   serviceTitle: string;
@@ -27,14 +27,10 @@ export const ServiceCta: React.FC<ServiceCtaProps> = ({ serviceTitle, finalCta }
   const secondaryHref = finalCta?.secondaryHref || "/request-consultation";
 
   return (
-    <section className="py-24 sm:py-32 bg-black text-center relative overflow-hidden">
+    <section className="pt-12 sm:pt-16 pb-20 sm:pb-24 bg-black text-center relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
-        <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-          <FileCheck className="w-4 h-4" />
-          <span>Next Operational Step</span>
-        </div>
 
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-tight">
           {finalCta?.heading ? (

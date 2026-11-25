@@ -28,10 +28,10 @@ export const companyData = {
   slas: [
     {
       priority: "P1 - Critical Outage",
-      targetResponse: "< 15 Minutes",
+      targetResponse: "< 15 Min (Complete) / 30 Min (Business) / 1 Hr (Essentials)",
       targetResolution: "< 2 Hours",
-      coverage: "24/7/365 Dedicated SRE Pod",
-      description: "Complete service outage or severe business-halting incident affecting core production operations.",
+      coverage: "24/7 follow-the-sun (UK, US, India)",
+      description: "Complete service outage or severe incident. Response: under 15 min on Complete & Complete + SOC, 30 min on Business, 1 hour on Essentials (business hours).",
     },
     {
       priority: "P2 - High Urgency",

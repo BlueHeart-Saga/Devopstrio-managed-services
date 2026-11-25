@@ -83,7 +83,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     marketLeadershipQuote:
       "From high-throughput fintech APIs to global media streaming, our AWS certified engineers guarantee 99.99% reliability, rock-solid security, and transparent cloud economics.",
     stats: [
-      { value: "30%+", label: "Avg. AWS Bill Optimization", disclaimer: "Via Savings Plans, Graviton migrations, and storage tiering." },
+      { value: "20–40%", label: "Typical AWS Bill Optimization", disclaimer: "Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate." },
       { value: "< 15m", label: "P1 Incident Triage SLA", disclaimer: "Contractual response for production infrastructure outages." },
       { value: "99.99%", label: "Target Availability", disclaimer: "Multi-AZ and multi-region distributed AWS topologies." },
       { value: "24/7/365", label: "Certified AWS SysOps", disclaimer: "Continuous monitoring via CloudWatch, Prometheus, and Datadog." },

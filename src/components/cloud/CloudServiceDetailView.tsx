@@ -206,8 +206,8 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
       name: "Healthcare & Life Sciences",
       slug: "healthcare",
       description:
-        "Strict patient data privacy, secure cloud storage, encrypted databases, and robust NHS/HIPAA governance.",
-      complianceTags: ["Data Privacy", "HIPAA Aligned", "GDPR"],
+        "Strict patient data privacy, secure cloud storage, encrypted databases, and robust NHS DSPT and UK GDPR governance.",
+      complianceTags: ["Data Privacy", "NHS DSPT", "UK GDPR"],
       iconType: "healthcare" as const,
     },
     {
@@ -260,8 +260,8 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
       {/* SECTION 01: SERVICE HERO (With Breadcrumbs) */}
       <ServiceHero
         slug={service.slug}
-        categoryName={categoryName}
-        categoryHref={categoryHref}
+        currentPath={`/${service.providerSlug}/${service.slug}`}
+        parent={{ name: service.providerName, href: categoryHref }}
         title={service.title}
         headline={service.heroHeadline}
         subheadline={service.heroSubheadline}

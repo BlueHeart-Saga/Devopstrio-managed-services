@@ -30,7 +30,7 @@ const INDUSTRIES_FAQS: FaqItemWithTags[] = [
     question: "How do you tailor your managed services to specific industry compliance requirements?",
     answer: (
       <>
-        We build compliance directly into infrastructure-as-code blueprints. Whether implementing sovereign data boundaries for UK public sector workloads, immutable audit logging for financial trading desks, or HIPAA/DSPT-aligned patient encryption protocols, your infrastructure is pre-hardened against regulatory scrutiny from day one.
+        We build compliance directly into infrastructure-as-code blueprints. Whether implementing sovereign data boundaries for UK public sector workloads, immutable audit logging for financial trading desks, or NHS DSPT/UK GDPR-aligned patient encryption protocols, your infrastructure is pre-hardened against regulatory scrutiny from day one.
       </>
     ),
     tags: ["FCA / PRA Compliant", "NHS DSPT Aligned", "PCI-DSS 4.0 Ready"],

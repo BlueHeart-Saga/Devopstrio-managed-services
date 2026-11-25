@@ -28,12 +28,14 @@ import {
   industriesColumns 
 } from "./MegaMenu";
 import { companyData } from "@/data/companyData";
+import { useInsightsNav } from "@/components/insights/useInsightsNav";
 
 export default function Header() {
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const [activeMenu, setActiveMenu] = useState<"services" | "solutions" | "industries" | "insights" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const insightsNav = useInsightsNav();
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   
@@ -669,43 +671,24 @@ export default function Header() {
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
-                  <div className="space-y-1 pl-2 border-l border-white/[0.1]">
-                    <Link
-                      href="/insights/blogs"
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                    >
-                      Blogs & Architecture Logs
-                    </Link>
-                    <Link
-                      href="/insights/case-studies"
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                    >
-                      Case Studies & Migrations
-                    </Link>
-                    <Link
-                      href="/insights/white-paper"
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                    >
-                      White Papers & Blueprints
-                    </Link>
-                    <Link
-                      href="/insights/newsletters"
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                    >
-                      Newsletters & Tech Digests
-                    </Link>
-                    <Link
-                      href="/insights/podcasts"
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                    >
-                      Engineering Podcasts
-                    </Link>
-                  </div>
+                  {/* Built from /api/insights/nav: only categories with published posts, so no link 404s */}
+                  {insightsNav.map((sec) => (
+                    <div key={sec.slug} className="space-y-1">
+                      <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">{sec.name}</p>
+                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                        {sec.categories.map((cat) => (
+                          <Link
+                            key={cat.slug}
+                            href={`/insights/${cat.slug}`}
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                          >
+                            {cat.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

@@ -37,12 +37,28 @@ export const siteConfig = {
     twitter: "https://twitter.com/devopstrio",
   },
 
-  // Operational facts
-  // TODO(owner): Confirm SOC coverage model: "UK-based 24/7" OR "follow-the-sun UK, US, India"
-  socCoverage: "UK-based 24/7 with follow-the-sun UK, US, India engineering pods",
-  
-  // TODO(owner): Confirm managed cloud availability SLA: 99.9% standard or 99.99% on multi-region only
-  cloudAvailabilitySla: "99.9% standard availability SLA (99.99% on multi-region architecture)",
+  // Operational facts & source of truth (Devopstrio-MSP-Pricing-Guide-2026)
+  dayRate: "£650/day",
+  dayRateHalf: "£350 half day",
+  emergencyOnSiteRate: "£195/hr (2-hr min, 4-hr arrival)",
+  outOfHoursRate: "£95/hr",
+  managedCloudMinimums: {
+    essentials: "£750/month",
+    pro: "£1,950/month",
+  },
+  finOpsManagedMinimum: "£950/month",
+  socCoverage: "24/7 follow-the-sun (UK, US, India)",
+  cloudAvailabilitySla: "99.99% financially backed availability SLA on Cloud Pro (multi-zone architectures only)",
+  aiOpsAvailabilitySla: "99.9% on Managed AI Ops",
+  term36MonthDiscount: "5%",
+  cloudCostSavings: "typically 20–40%",
+  cloudCostSavingsFootnote: "Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate.",
+  p1SlaByPlan: {
+    essentials: "1 hour (business hours)",
+    business: "30 min",
+    complete: "< 15 min",
+    completeSoc: "< 15 min",
+  },
 
   // Office locations
   offices: [

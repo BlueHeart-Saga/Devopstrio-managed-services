@@ -125,7 +125,7 @@ export function SupportWidget() {
           "We provide contractual SLAs: < 15-min P1 critical outage triage and 24/7/365 follow-the-sun monitoring by UK & global engineers.";
       } else if (q.includes("cloud") || q.includes("azure") || q.includes("aws") || q.includes("gcp")) {
         reply =
-          "We manage full multi-cloud infrastructure across AWS, Azure, and GCP with automated FinOps cost optimization (avg. 30%+ reduction).";
+          "We manage full multi-cloud infrastructure across AWS, Azure, and GCP with automated FinOps cost optimization (typically 20–40% reduction).";
       } else if (q.includes("price") || q.includes("cost") || q.includes("quote")) {
         reply =
           "Our managed services are structured as predictable fixed monthly tiers tailored to your endpoints and workload scale. Click 'Book a demo' to receive an exact quotation.";

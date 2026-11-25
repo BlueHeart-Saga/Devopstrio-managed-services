@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Award } from "lucide-react";
 
 import { ClaimClassification } from "@/types";
 
@@ -24,13 +23,9 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
   benefits,
 }) => {
   return (
-    <section className="py-20 sm:py-24 bg-black border-b border-white/[0.08]">
+    <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <Award className="w-4 h-4" />
-            <span>Proven Business Value</span>
-          </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
             {heading}
@@ -45,27 +40,17 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
           {benefits.map((benefit, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/50 transition-all flex flex-col justify-between text-center space-y-4 group"
+              className="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between text-center space-y-4 group"
             >
               <div>
-                {benefit.classification === "contractual" && (
-                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-                    Contractual Target
-                  </span>
-                )}
-                {benefit.classification === "operational" && (
-                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-3">
-                    Operational Baseline
-                  </span>
-                )}
-                {benefit.classification === "representative" && (
-                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
-                    Audit Benchmark
-                  </span>
-                )}
-
                 <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight leading-none mb-3">
                   {benefit.metric}
+                  {/* Typical client results are marked; see the footnote under the cards */}
+                  {benefit.classification === "representative" && (
+                    <sup className="ml-0.5 text-lg text-rose-300/80 align-super" aria-label="typical result, see note below">
+                      *
+                    </sup>
+                  )}
                 </p>
                 <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide mb-2">
                   {benefit.label}
@@ -78,6 +63,12 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
             </div>
           ))}
         </div>
+
+        {benefits.some((b) => b.classification === "representative") && (
+          <p className="text-center text-sm text-zinc-500 -mt-8">
+            * Typical results from client engagements. Your results depend on your starting environment.
+          </p>
+        )}
       </div>
     </section>
   );

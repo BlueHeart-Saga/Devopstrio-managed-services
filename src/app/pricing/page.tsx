@@ -21,13 +21,39 @@ export const metadata: Metadata = {
 };
 
 /**
- * Extract a numeric GBP price string from a plan price field.
+ * Extract a numeric GBP price string from a price field.
  * Returns null for non-numeric prices such as "Custom" or percentage-based pricing.
  */
-function extractGbpPrice(priceStr: string): string | null {
+function extractGbpPrice(priceStr?: string): string | null {
+  if (!priceStr || priceStr.includes("%")) return null;
+  const match = priceStr.match(/£\s*([\d,]+(?:\.\d+)?)/);
+  if (match) {
+    return match[1].replace(/,/g, "");
+  }
   const cleaned = priceStr.replace(/[£,]/g, "").trim();
-  const num = parseFloat(cleaned);
-  return isNaN(num) ? null : String(num);
+  const directMatch = cleaned.match(/^\d+(?:\.\d+)?/);
+  return directMatch ? directMatch[0] : null;
+}
+
+/**
+ * Extract an explicit minimum monthly fee amount from a plan's minimum string.
+ * Returns null if the plan has no explicit GBP fee (e.g. threshold note without minimum).
+ */
+function extractMinimumFee(minStr?: string): string | null {
+  if (!minStr) return null;
+  const match = minStr.match(/minimum\s*£\s*([\d,]+)/i);
+  return match ? match[1].replace(/,/g, "") : null;
+}
+
+/**
+ * Check if a plan is percentage-based.
+ */
+function isPercentagePlan(price: string, billingUnit: string): boolean {
+  return (
+    price.includes("%") ||
+    billingUnit.includes("%") ||
+    billingUnit.toLowerCase().startsWith("of ")
+  );
 }
 
 /**
@@ -35,28 +61,67 @@ function extractGbpPrice(priceStr: string): string | null {
  * Uses the actual plan data so schema prices always match the page.
  */
 function buildServiceSchema(category: (typeof MSP_CATEGORIES)[number]) {
-  const numericPlans = category.plans
-    .map((plan) => {
-      const price = extractGbpPrice(plan.price);
-      if (!price) return null;
+  const allOffers = category.plans.map((plan) => {
+    const isPercent = isPercentagePlan(plan.price, plan.billingUnit);
+
+    if (isPercent) {
+      const minFee = extractMinimumFee(plan.minimum);
+      const desc = plan.minimum
+        ? `${plan.price} ${plan.billingUnit}, ${plan.minimum}`
+        : `${plan.price} ${plan.billingUnit}`;
+
+      if (minFee) {
+        return {
+          "@type": "Offer",
+          name: `${category.name} — ${plan.name}`,
+          description: desc,
+          price: minFee,
+          priceCurrency: "GBP",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: minFee,
+            priceCurrency: "GBP",
+            unitText: "minimum per month",
+          },
+        };
+      }
+
+      // Percentage plan without a fixed minimum fee (e.g. Gain Share)
       return {
         "@type": "Offer",
         name: `${category.name} — ${plan.name}`,
-        price,
-        priceCurrency: "GBP",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price,
-          priceCurrency: "GBP",
-          unitCode: "MON",
-          unitText: plan.billingUnit,
-        },
+        description: desc,
       };
-    })
-    .filter(Boolean);
+    }
 
-  const prices = numericPlans
-    .map((o) => o && parseFloat(o.price))
+    const gbpPrice = extractGbpPrice(plan.price);
+    if (!gbpPrice) {
+      // E.g. "Custom" pricing tier
+      return {
+        "@type": "Offer",
+        name: `${category.name} — ${plan.name}`,
+        description: plan.description,
+      };
+    }
+
+    return {
+      "@type": "Offer",
+      name: `${category.name} — ${plan.name}`,
+      description: plan.description,
+      price: gbpPrice,
+      priceCurrency: "GBP",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: gbpPrice,
+        priceCurrency: "GBP",
+        unitCode: "MON",
+        unitText: plan.billingUnit,
+      },
+    };
+  });
+
+  const validPrices = allOffers
+    .map((o) => (o && "price" in o && typeof o.price === "string" ? parseFloat(o.price) : null))
     .filter((n): n is number => n !== null && !isNaN(n));
 
   const service: Record<string, unknown> = {
@@ -69,15 +134,17 @@ function buildServiceSchema(category: (typeof MSP_CATEGORIES)[number]) {
     },
   };
 
-  if (numericPlans.length > 0 && prices.length > 0) {
+  if (validPrices.length > 0) {
     service.offers = {
       "@type": "AggregateOffer",
       priceCurrency: "GBP",
-      lowPrice: String(Math.min(...prices)),
-      highPrice: String(Math.max(...prices)),
-      offerCount: String(numericPlans.length),
-      offers: numericPlans,
+      lowPrice: String(Math.min(...validPrices)),
+      highPrice: String(Math.max(...validPrices)),
+      offerCount: String(allOffers.length),
+      offers: allOffers,
     };
+  } else if (allOffers.length > 0) {
+    service.offers = allOffers;
   }
 
   return service;

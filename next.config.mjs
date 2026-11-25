@@ -51,7 +51,7 @@ const nextConfig = {
       },
       {
         source: '/managed-services/managed-cloud',
-        destination: '/multi-cloud',
+        destination: '/managed-services/cloud-managed-services',
         permanent: true,
       },
       {
