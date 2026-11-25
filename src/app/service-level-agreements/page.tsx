@@ -106,13 +106,13 @@ export default function SLAPage() {
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-                99.99% Infrastructure <span className="font-normal text-rose-500">Availability Target</span>
+                99.99% Availability SLA <span className="font-normal text-rose-500">(Cloud Pro Multi-Zone)</span>
               </h2>
             </div>
           </div>
 
           <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-            For critical production systems covered under our Enterprise SRE and Managed Cloud tiers, Devopstrio commits to an uptime availability target of 99.99% across any calendar month (excluding scheduled maintenance communicated at least 5 business days in advance).
+            Devopstrio commits to a 99.99% financially backed availability SLA on Cloud Pro for multi-zone architectures across any calendar month (excluding scheduled maintenance communicated at least 5 business days in advance). Cloud Essentials includes proactive monitoring without an availability SLA. Managed AI Ops carries a 99.9% availability SLA.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">

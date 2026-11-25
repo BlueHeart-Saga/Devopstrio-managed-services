@@ -300,8 +300,8 @@ export const servicesData: ServiceItem[] = [
         name: "Healthcare & Life Sciences",
         slug: "healthcare",
         description:
-          "Strict patient data privacy, secure clinic endpoints, encrypted storage, and robust NHS/HIPAA governance.",
-        complianceTags: ["Data Privacy", "HIPAA Aligned", "GDPR"],
+          "Strict patient data privacy, secure clinic endpoints, encrypted storage, and robust NHS DSPT and UK GDPR governance.",
+        complianceTags: ["Data Privacy", "NHS DSPT", "UK GDPR"],
         iconType: "healthcare",
       },
       {
@@ -751,7 +751,7 @@ export const servicesData: ServiceItem[] = [
         slug: "healthcare",
         description:
           "Uninterrupted clinical workstation and telehealth availability with strict adherence to patient privacy standards.",
-        complianceTags: ["24/7 Desk", "NHS / HIPAA Aligned", "Zero-Downtime"],
+        complianceTags: ["24/7 Desk", "NHS DSPT / UK GDPR", "Zero-Downtime"],
         iconType: "healthcare",
       },
       {
@@ -1166,7 +1166,7 @@ export const servicesData: ServiceItem[] = [
         slug: "healthcare",
         description:
           "Medical practices and biotechnology companies requiring complete outsourced compliance and 24/7 system reliability.",
-        complianceTags: ["Data Privacy", "HIPAA Aligned", "Zero-Downtime"],
+        complianceTags: ["Data Privacy", "NHS DSPT / UK GDPR", "Zero-Downtime"],
         iconType: "healthcare",
       },
       {
@@ -1359,7 +1359,7 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Mission Critical Cloud - P1 < 15 min",
     faqs: [
       { question: "Do we keep ownership of our Azure subscription and billing?", answer: "Yes, absolutely. You retain direct ownership of your Azure tenant and billing. We connect securely through Azure Lighthouse or delegated Azure RBAC roles with least privilege." },
-      { question: "How do you achieve 30%+ savings on Azure spend?", answer: "We perform an in-depth FinOps audit to identify idle resources, rightsize oversized instances, convert on-demand compute to Azure Savings Plans, and automate shut-down schedules for non-production environments." },
+      { question: "How do you achieve 20–40% savings on Azure spend?", answer: "We perform an in-depth FinOps audit to identify idle resources, rightsize oversized instances, convert on-demand compute to Azure Savings Plans, and automate shut-down schedules for non-production environments. Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate." },
     ],
   },
   {
@@ -2335,7 +2335,7 @@ export const servicesData: ServiceItem[] = [
         slug: "healthcare",
         description:
           "Secure remote wiping and certified disk sanitization protecting clinical patient confidentiality.",
-        complianceTags: ["GDPR / HIPAA", "Cryptographic Wipe", "WEEE Certified"],
+        complianceTags: ["UK GDPR / NHS DSPT", "Cryptographic Wipe", "WEEE Certified"],
         iconType: "healthcare",
       },
       {
@@ -2687,7 +2687,7 @@ export const servicesData: ServiceItem[] = [
       "Developers provisioning expensive testing environments that remain active 24/7 without automated shutdown.",
     ],
     devopstrioSolution:
-      "Devopstrio implements continuous, FinOps Foundation-certified cloud cost engineering. We deploy automated telemetry dashboards, conduct line-by-line resource audits, rightsize oversized compute instances, eliminate orphan snapshots and disks, enforce tagging policies for chargeback/showback, and architect risk-managed Azure Savings Plans and Reserved Instances to reduce annual cloud spend by 30% or more.",
+      "Devopstrio implements continuous, FinOps Foundation-certified cloud cost engineering. We deploy automated telemetry dashboards, conduct line-by-line resource audits, rightsize oversized compute instances, eliminate orphan snapshots and disks, enforce tagging policies for chargeback/showback, and architect risk-managed Azure Savings Plans and Reserved Instances to reduce annual cloud spend typically by 20–40%. Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate.",
     scopeOfServices: [
       { title: "Comprehensive Azure Cost & Waste Audit", description: "Algorithmic scanning of all subscriptions to uncover unattached disks, legacy snapshots, idle SQL databases, and over-provisioned VMs." },
       { title: "Automated Compute Rightsizing & Auto-Shutdown", description: "Downsizing underutilized compute instances and implementing automated scheduling runbooks to shut down dev/test workloads outside business hours." },

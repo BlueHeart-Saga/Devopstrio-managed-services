@@ -97,7 +97,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     industries: [
       { name: "Financial Services", description: "FCA-compliant Azure landing zones with strict data residency controls.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
-      { name: "Healthcare & Life Sciences", description: "Secure NHS DSPT and HIPAA compliant Azure cloud environments.", complianceTags: ["NHS DSPT", "HIPAA", "Cyber Essentials Plus"], iconType: "healthcare" },
+      { name: "Healthcare & Life Sciences", description: "Secure NHS DSPT and UK GDPR compliant Azure cloud environments.", complianceTags: ["NHS DSPT", "UK GDPR", "Cyber Essentials Plus"], iconType: "healthcare" },
       { name: "Technology & SaaS", description: "High-scale multi-tenant Azure architectures with zero downtime.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [

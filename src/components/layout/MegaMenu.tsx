@@ -555,7 +555,7 @@ export const industriesColumns: MegaMenuColumn[] = [
       {
         name: "Healthcare",
         href: "/industries/healthcare",
-        description: "Patient record privacy, NHS DSPT standards and HIPAA compliance.",
+        description: "Patient record privacy, NHS DSPT standards and UK GDPR compliance.",
         icon: HeartPulse,
       },
       {
@@ -619,7 +619,7 @@ export const industryInsights = [
   },
   {
     badge: "Healthcare & NHS",
-    title: "NHS DSPT & HIPAA Certified Cloud Platforms",
+    title: "NHS DSPT & UK GDPR Compliant Cloud Platforms",
     image: "/webp/assets/wavebg/navbar/insightsdrop.webp",
     href: "/case-studies",
   },

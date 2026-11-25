@@ -76,7 +76,7 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
         name: "Managed FinOps",
         href: "/managed-services/managed-finops",
         description: "Cloud cost optimization, waste elimination & budget forecasting.",
-        badge: "Save 30%+",
+        badge: "Save 20–40%",
       },
     ],
   },
@@ -259,7 +259,7 @@ export const supportLinks = [
 
 export const industryLinks = [
   { name: "Financial Services", href: "/industries/financial-services", desc: "FCA, PCI-DSS compliance & high security." },
-  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, HIPAA & NHS DSPT." },
+  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, NHS DSPT & UK GDPR." },
   { name: "Retail & E-commerce", href: "/industries/retail-ecommerce", desc: "Zero downtime during peak sales seasons." },
   { name: "Manufacturing & Logistics", href: "/industries/manufacturing", desc: "Industrial IoT & supply chain network uptime." },
   { name: "Professional Services", href: "/industries/professional-services", desc: "Legal & accounting confidential data protection." },

@@ -68,7 +68,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Cloud Infrastructure & FinOps",
-        description: "Certified Microsoft Azure, AWS, and GCP cloud architecture, multi-cloud governance, and 30%+ cost elimination.",
+        description: "Certified Microsoft Azure, AWS, and GCP cloud architecture, multi-cloud governance, and typically 20–40% cost elimination.",
         icon: "Cloud"
       }
     ],

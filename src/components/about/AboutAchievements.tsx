@@ -10,11 +10,11 @@ const ourCerts = Array.from({ length: 10 }, (_, i) => ({
   src: `/webp/assets/About-page/our-Certification/Group_${i + 1}.webp`,
 }));
 
-// Compliance Framework Logos (FDA, GDPR, HIPAA, ISO, NIST)
+// Compliance Framework Logos (FDA, GDPR, DSPT, ISO, NIST)
 const complianceLogos = [
   { name: "FDA", src: "/webp/assets/About-page/complience-Logos/FDA.webp" },
   { name: "GDPR", src: "/webp/assets/About-page/complience-Logos/GDPR.webp" },
-  { name: "HIPAA", src: "/webp/assets/About-page/complience-Logos/HIPAA.webp" },
+  { name: "NHS DSPT", src: "/webp/assets/About-page/complience-Logos/DSPT.webp" },
   { name: "ISO", src: "/webp/assets/About-page/complience-Logos/ISO.webp" },
   { name: "NIST", src: "/webp/assets/About-page/complience-Logos/NIST.webp" },
 ];

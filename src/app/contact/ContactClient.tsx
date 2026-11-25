@@ -173,7 +173,7 @@ export default function ContactClient() {
 
             <div className="shrink-0 flex items-center">
               <div className="px-5 py-2.5 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.1] shadow-inner text-xs sm:text-sm text-zinc-200 font-mono tracking-wider">
-                Verified Uptime: <span className="text-white font-medium">99.99%</span>
+                Verified Availability: <span className="text-white font-medium">99.99% (Cloud Pro)</span>
               </div>
             </div>
           </div>

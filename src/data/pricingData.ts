@@ -1253,8 +1253,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "part": "msp",
     "name": "FinOps",
     "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
-    "heading": "FinOps: Cut cloud waste, and keep it down",
-    "intro": "One-off review, continuous FinOps, or gain share with no fixed fee.",
+    "heading": "FinOps: Cut cloud waste, typically 20–40%",
+    "intro": "One-off review, continuous FinOps, or gain share with no fixed fee. Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate.",
     "plans": [
       {
         "name": "FinOps Review",
@@ -2258,19 +2258,19 @@ export const MARKET_COMPARISON_DATA = [
   },
   {
     "criterion": "24/7 SOC and MDR",
-    "devopstrio": "In-house UK-based 24/7 SOC with follow-the-sun engineering",
+    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
     "localFirm": "Rarely offered",
     "nationalMsp": "Often an add-on, +£15–£30 per user"
   },
   {
     "criterion": "Critical incident response",
-    "devopstrio": "Under 15 minutes (24/7 on Business plan and above; business hours on Essentials)",
+    "devopstrio": "Complete & Complete + SOC: < 15 min; Business: 30 min; Essentials: 1 hour",
     "localFirm": "Rarely published",
     "nationalMsp": "Varies by tier"
   },
   {
     "criterion": "Cover hours",
-    "devopstrio": "UK-based 24/7 SOC with follow-the-sun engineering",
+    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
     "localFirm": "Usually business hours",
     "nationalMsp": "24/7 on premium tiers"
   },
@@ -2291,8 +2291,8 @@ export const MARKET_COMPARISON_DATA = [
 export const SLA_TIERS_DATA = [
   {
     "tier": "P1 \u00b7 CRITICAL",
-    "sla": "< 15 min",
-    "description": "Service down or security incident. Senior engineer engaged immediately."
+    "sla": "< 15 min*",
+    "description": "Critical outage: < 15 min on Complete & Complete + SOC; 30 min on Business; 1 hour on Essentials. Senior engineer engaged immediately."
   },
   {
     "tier": "P2 \u00b7 HIGH",
@@ -2321,7 +2321,7 @@ export const ENGAGEMENT_MODELS_DATA = [
   {
     "title": "% of Cloud Spend",
     "tagline": "Managed cloud & FinOps",
-    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and contractual availability SLAs.",
+    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and 99.99% financially backed availability SLA on Cloud Pro (multi-zone).",
     "terms": "Transparent % rate \u00b7 From £750/month minimum \u00b7 Continuous rightsizing"
   },
   {
@@ -2367,7 +2367,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "Are there call-out or ticket fees?",
-    answer: "No ticket fees on any plan. On-site visits are included in Complete plans (1 scheduled proactive visit a month); otherwise at our published day rate of £650/day.",
+    answer: "No ticket fees on any plan. On-site visits are included in Complete plans (1 scheduled proactive visit a month); otherwise at our published day rate of £650/day (£350 half day; emergency on-site £195/hr, 2-hr min, 4-hr arrival; out-of-hours £95/hr).",
     tags: ["Zero Ticket Fees", "Unlimited Support", "Included On-Site Available"],
   },
   {
@@ -2382,8 +2382,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "What are your standard contract terms and notice periods?",
-    answer: "Standard agreements run for 12 months with annual reviews. Rolling monthly terms are available on all workplace and cloud plans for a +12% flex premium with 30 days' notice. 36-month commitments benefit from an additional 10% fixed term discount.",
-    tags: ["12-Month Standard", "Rolling Monthly +12%", "36-Month 10% Discount"],
+    answer: "Standard agreements run for 12 months with annual reviews. Rolling monthly terms are available on all workplace and cloud plans for a +12% flex premium with 30 days' notice. 36-month commitments benefit from an additional 5% fixed term discount.",
+    tags: ["12-Month Standard", "Rolling Monthly +12%", "36-Month 5% Discount"],
   },
   {
     question: "How does onboarding work and are there setup fees?",
@@ -2392,8 +2392,8 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "What contractual SLAs do you commit to for critical incidents?",
-    answer: "We commit to under 15-minute response times for critical P1 production outages (24/7 SRE coverage on Business and Complete plans; 8am–6pm UK business hours on Essentials), with UK-based 24/7 SOC escalations backed by formal Service Level Agreement credits.",
-    tags: ["< 15-Min P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
+    answer: "We commit to guaranteed response times for critical P1 production outages by plan: under 15 minutes on Complete and Complete + SOC, 30 minutes on Business, and 1 hour on Essentials (business hours). Supported by 24/7 follow-the-sun (UK, US, India) engineering pods backed by formal Service Level Agreement credits.",
+    tags: ["Plan-Tiered P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
   },
   {
     question: "How do seat-band volume discounts work as our company grows?",
@@ -2408,8 +2408,8 @@ export const PRICING_TERMS_PILLS = [
   "Rolling monthly +12%, 30 days' notice",
   "No ticket fees on any plan",
   "Onboarding: £15/user (waived on 12-month terms)",
-  "Published day rate: £650/day",
-  "36-month commitment: 10% discount",
+  "Published day rate: £650/day (£350 half day)",
+  "36-month commitment: 5% discount",
   "Multi-service: 10% discount",
   "Updated November 2026",
 ];
@@ -2590,12 +2590,12 @@ export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
     badgeColor: "border-cyan-500/50 text-cyan-400 bg-cyan-500/10",
     description: "Dedicated principal SRE pods, multi-cloud Kubernetes governance, 99.99% uptime SLAs, and tailored compliance frameworks.",
     features: [
-      "Dedicated senior DevOps & Platform Engineer pod",
+      "Dedicated principal SRE pods",
       "Production AWS / Azure / GCP multi-cloud management",
       "Kubernetes, CI/CD, and Terraform IaC pipelines",
-      "FinOps cloud cost governance (save 30%+)",
-      "Financial penalty-backed 99.99% platform availability",
-      "FCA, HIPAA, PCI-DSS, ISO 27001 audit support"
+      "FinOps cloud cost governance (typically 20–40% savings)",
+      "Financial penalty-backed 99.99% availability on Cloud Pro (multi-zone)",
+      "FCA, UK GDPR, NHS DSPT, Cyber Essentials Plus, PCI-DSS, ISO 27001 audit support"
     ],
     ctaText: "Request Enterprise Scoping",
     ctaHref: "/request-consultation?tier=enterprise"
@@ -2618,11 +2618,11 @@ export const LONDON_IT_SUPPORT_FAQS = [
   },
   {
     question: "Are we locked into multi-year contracts?",
-    answer: "No. We offer flexible 30-day rolling agreements as well as 12-month and 36-month fixed terms. We believe in earning your business month-over-month through exceptional uptime and responsiveness."
+    answer: "No. We offer flexible 30-day rolling agreements as well as 12-month and 36-month fixed terms (36-month terms benefit from an additional 5% discount). We believe in earning your business month-over-month through exceptional uptime and responsiveness."
   },
   {
     question: "Is on-site support included or charged extra?",
-    answer: "Our Complete Managed tier includes scheduled proactive on-site engineer visits (1 visit/month) plus emergency dispatch across Central London; on other tiers on-site visits are billed at our published day rate."
+    answer: "Our Complete Managed tier includes scheduled proactive on-site engineer visits (1 visit/month) plus emergency dispatch across Central London; on other tiers on-site visits are billed at our published day rate (£650/day; £350 half day; emergency on-site £195/hr)."
   },
   {
     question: "How do you handle software licenses?",

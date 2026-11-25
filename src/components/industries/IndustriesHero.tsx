@@ -12,7 +12,7 @@ const gridItems = [
   "/assets/industries/Banking-and-Finance.webp",
   "99.999% Banking SLA",
   "/assets/industries/Healthcare-and-Life-Sciences.webp",
-  "NHS DSPT & HIPAA",
+  "NHS DSPT & UK GDPR",
   "/assets/industries/Retail-and-E-Commerce.webp",
   "Zero Downtime Sales",
   "/assets/industries/Government-and-Public-Sector.webp",

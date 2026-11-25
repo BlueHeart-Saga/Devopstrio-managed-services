@@ -67,13 +67,13 @@ export const industriesData: IndustryItem[] = [
     name: "Healthcare & Life Sciences",
     seoTitle: "Healthcare Managed IT Services & Cloud MSP | Devopstrio",
     seoDescription: "CQC and NHS IG compliant managed IT services for healthcare & life sciences. Encrypted patient data, cyber security, and reliable 24/7 technical helpdesk.",
-    tagline: "Resilient digital health architectures protecting electronic patient health records with NHS DSPT and HIPAA compliance.",
+    tagline: "Resilient digital health architectures protecting electronic patient health records with NHS DSPT and UK GDPR compliance.",
     heroHeadline: "Secure, Compliant IT Operations for Modern Healthcare & NHS",
     heroSubheadline: "Deliver continuous clinical workflows, secure telehealth platforms, and protect sensitive patient data with proactive 24/7 healthcare IT management.",
     image: "/assets/industries/Healthcare-and-Life-Sciences.webp",
     btnText: "Explore Healthcare IT",
     slaTag: "100% Encrypted EMR",
-    highlights: ["HIPAA & NHS DSPT", "Confidential Compute", "Caldicott Ready", "Air-Gapped Backups"],
+    highlights: ["NHS DSPT & UK GDPR", "Confidential Compute", "Caldicott Ready", "Air-Gapped Backups"],
     challenges: [
       "Rigid clinical documentation mandates demanding continuous protection of electronic health records (EHR).",
       "Vulnerable IoT and legacy medical diagnostic devices exposed to network threats.",
@@ -86,7 +86,7 @@ export const industriesData: IndustryItem[] = [
       "Micro-segmented clinical networks preventing lateral threat movement into patient diagnostic systems.",
       "Guaranteed under 10-minute remote helpdesk SLAs directly supporting frontline medical teams."
     ],
-    compliance: ["NHS Data Security and Protection Toolkit (DSPT)", "HIPAA", "Cyber Essentials Plus", "Caldicott Principles"],
+    compliance: ["NHS Data Security and Protection Toolkit (DSPT)", "UK GDPR", "Cyber Essentials Plus", "Caldicott Principles"],
     keyCapabilities: [
       "Zero-Trust Medical Access",
       "Continuous DICOM/PACS Storage Management",
