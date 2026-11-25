@@ -163,8 +163,40 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
   const otherIndustries = industriesData.filter((i) => i.slug !== industry.slug).slice(0, 3);
   const industryFaqs = getIndustryFaqs(industry.name, industry.compliance);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `https://msp.devopstrio.co.uk/industries/${industry.slug}#service`,
+        name: `${industry.name} Managed IT & Cloud Operations`,
+        description: industry.heroSubheadline,
+        provider: {
+          "@id": "https://devopstrio.co.uk/#organization",
+        },
+        areaServed: ["United Kingdom", "United States", "India", "Global"],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `https://msp.devopstrio.co.uk/industries/${industry.slug}#faq`,
+        mainEntity: industryFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: typeof faq.answer === "string" ? faq.answer : `${faq.question} answered by Devopstrio engineering.`,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="bg-black min-h-screen text-white font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. Breadcrumbs */}
       <div className="bg-black py-4 text-xs text-zinc-400 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">

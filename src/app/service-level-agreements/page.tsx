@@ -14,8 +14,39 @@ export const metadata: Metadata = {
 };
 
 export default function SLAPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://msp.devopstrio.co.uk/service-level-agreements#service",
+        "name": "Devopstrio Contractual SLAs & Guarantees",
+        "description": "Sub-15 minute P1 emergency response times, 99.9% uptime availability commitments, and financial service credits.",
+        "provider": {
+          "@id": "https://devopstrio.co.uk/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://msp.devopstrio.co.uk/service-level-agreements#faqs",
+        "mainEntity": companyData.slas.map((sla) => ({
+          "@type": "Question",
+          "name": `What is the SLA target for ${sla.priority}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": `Target Response: ${sla.targetResponse}. Target Resolution: ${sla.targetResolution}. Coverage: ${sla.coverage}. Description: ${sla.description}`
+          }
+        }))
+      }
+    ]
+  };
+
   return (
     <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">

@@ -2476,3 +2476,103 @@ export const STATION_PRICE_BOARD: StationPriceItem[] = [
     unit: "per month",
   },
 ];
+
+export interface LondonPricingTier {
+  name: string;
+  priceRange: string;
+  unit: string;
+  badge: string;
+  badgeColor: string;
+  popular?: boolean;
+  description: string;
+  features: string[];
+  ctaText: string;
+  ctaHref: string;
+}
+
+export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
+  {
+    name: "Essential IT Support",
+    priceRange: "£45 - £65",
+    unit: "per user / month",
+    badge: "Core SME Baseline",
+    badgeColor: "border-zinc-700 text-zinc-300 bg-zinc-900",
+    description: "Ideal for growing London businesses needing reliable day-to-day helpdesk, endpoint security, and M365 management.",
+    features: [
+      "Unlimited remote IT helpdesk (8am - 6pm)",
+      "Microsoft 365 / Google Workspace administration",
+      "Antivirus & EDR endpoint threat protection",
+      "Automated OS patch management & inventory",
+      "Guaranteed < 30-min emergency triage SLA",
+      "Monthly health & security scorecards"
+    ],
+    ctaText: "Choose Essential Tier",
+    ctaHref: "/request-consultation?tier=essential"
+  },
+  {
+    name: "Complete Managed IT & Security",
+    priceRange: "£75 - £110",
+    unit: "per user / month",
+    badge: "Most Popular",
+    badgeColor: "border-rose-500/50 text-rose-400 bg-rose-500/10",
+    popular: true,
+    description: "Comprehensive end-to-end IT department replacement with 24/7 SOC surveillance, Cyber Essentials readiness, and rapid SLA.",
+    features: [
+      "24/7/365 follow-the-sun helpdesk & emergency hotline",
+      "Zero-touch laptop provisioning (Intune / Jamf)",
+      "Cyber Essentials accreditation assistance",
+      "24/7 Managed Detection and Response (MDR / SOC)",
+      "Guaranteed < 15-min critical incident SLA",
+      "Quarterly Virtual CIO (vCIO) strategic roadmap",
+      "On-site Central London engineer dispatch included"
+    ],
+    ctaText: "Choose Complete Managed",
+    ctaHref: "/request-consultation?tier=complete"
+  },
+  {
+    name: "Enterprise Cloud & DevOps",
+    priceRange: "Custom",
+    unit: "based on infrastructure scope",
+    badge: "Enterprise / High-Growth",
+    badgeColor: "border-cyan-500/50 text-cyan-400 bg-cyan-500/10",
+    description: "Dedicated principal SRE pods, multi-cloud Kubernetes governance, 99.99% uptime SLAs, and tailored compliance frameworks.",
+    features: [
+      "Dedicated senior DevOps & Platform Engineer pod",
+      "Production AWS / Azure / GCP multi-cloud management",
+      "Kubernetes, CI/CD, and Terraform IaC pipelines",
+      "FinOps cloud cost governance (save 30%+)",
+      "Financial penalty-backed 99.99% platform availability",
+      "FCA, HIPAA, PCI-DSS, ISO 27001 audit support"
+    ],
+    ctaText: "Request Enterprise Scoping",
+    ctaHref: "/request-consultation?tier=enterprise"
+  }
+];
+
+export const LONDON_COST_COMPARISON = [
+  { item: "Average Senior IT Manager Salary (London)", inHouse: "£65,000 - £85,000 / year", outsourced: "Included in monthly fee" },
+  { item: "Tier 1/2 Support Technicians (x2)", inHouse: "£70,000 / year", outsourced: "Included in monthly fee" },
+  { item: "National Insurance, Pension & Benefits (25%)", inHouse: "£37,500 / year", outsourced: "£0 (Zero employment overhead)" },
+  { item: "Specialist Tools (RMM, EDR, SIEM, MDM)", inHouse: "£12,000+ / year licensing", outsourced: "Enterprise licenses bundled" },
+  { item: "24/7 Overnight Out-of-Hours Coverage", inHouse: "Extremely costly (shift allowances)", outsourced: "24/7 Follow-the-Sun SRE included" },
+  { item: "Annual Estimated Investment (50 Users)", inHouse: "£184,500+ / year", outsourced: "£45,000 - £60,000 / year (Save 65%+)" }
+];
+
+export const LONDON_IT_SUPPORT_FAQS = [
+  {
+    question: "Are there onboarding or setup fees?",
+    answer: "Onboarding is £15 per user on monthly agreements, and 100% waived on any 12-month contract. This includes complete network discovery, Microsoft Intune policy standardisation, asset tagging, and security audits."
+  },
+  {
+    question: "Are we locked into multi-year contracts?",
+    answer: "No. We offer flexible 30-day rolling agreements as well as 12-month and 36-month fixed terms. We believe in earning your business month-over-month through exceptional uptime and responsiveness."
+  },
+  {
+    question: "Is on-site support included or charged extra?",
+    answer: "Our Complete Managed tier includes scheduled proactive on-site engineer visits (1 visit/month) plus emergency dispatch across Central London; on other tiers on-site visits are billed at our published day rate."
+  },
+  {
+    question: "How do you handle software licenses?",
+    answer: "You retain root ownership of all Microsoft 365, Google Workspace, and third-party software. We can bill direct or consolidate licensing to unlock bulk partner discounts."
+  }
+];

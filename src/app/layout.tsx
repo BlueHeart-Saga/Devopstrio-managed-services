@@ -54,12 +54,12 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://msp.devopstrio.co.uk/#organization",
+        "@id": "https://devopstrio.co.uk/#organization",
         "name": companyData.name,
         "legalName": companyData.legalName,
-        "url": "https://msp.devopstrio.co.uk",
+        "url": "https://devopstrio.co.uk",
         "logo": "https://msp.devopstrio.co.uk/apple-touch-icon.png",
-        "description": companyData.description,
+        "description": "Devopstrio is a Managed Services Provider (MSP) and technology operations partner delivering 24/7 workplace IT management, multi-cloud operations, DevOps automation, and managed cybersecurity for growing businesses.",
         "telephone": companyData.phone,
         "email": companyData.email,
         "sameAs": [
@@ -83,6 +83,9 @@ export default function RootLayout({
         "name": "Devopstrio Managed Services Head Office",
         "url": "https://msp.devopstrio.co.uk",
         "telephone": companyData.phone,
+        "parentOrganization": {
+          "@id": "https://devopstrio.co.uk/#organization"
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "128 City Road",
@@ -102,7 +105,7 @@ export default function RootLayout({
         "url": "https://msp.devopstrio.co.uk",
         "name": "Devopstrio Managed Services",
         "publisher": {
-          "@id": "https://msp.devopstrio.co.uk/#organization"
+          "@id": "https://devopstrio.co.uk/#organization"
         }
       }
     ]

@@ -78,38 +78,52 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const categoryName = CATEGORY_NAMES[service.category] || "Managed Services";
   const categoryHref = `/managed-services#${service.category}`;
 
+  const faqs = service.faqs || [];
+
   // Structured Schema.org JSON-LD
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": service.title,
-    "description": service.shortDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": "Devopstrio",
-      "url": "https://msp.devopstrio.co.uk",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "128 City Road",
-        "addressLocality": "London",
-        "postalCode": "EC1V 2NX",
-        "addressCountry": "GB",
-      },
-    },
-    "serviceType": categoryName,
-    "areaServed": ["United Kingdom", "United States", "India", "Global"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Devopstrio Managed Services",
-      "itemListElement": (service.scopeOfServices || []).map((scope) => ({
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": scope.title,
-          "description": scope.description,
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `https://msp.devopstrio.co.uk/managed-services/${service.slug}#service`,
+        "name": service.title,
+        "description": service.shortDescription,
+        "provider": {
+          "@id": "https://devopstrio.co.uk/#organization"
         },
-      })),
-    },
+        "serviceType": categoryName,
+        "areaServed": ["United Kingdom", "United States", "India", "Global"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Devopstrio Managed Services",
+          "itemListElement": (service.scopeOfServices || []).map((scope) => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": scope.title,
+              "description": scope.description,
+            },
+          })),
+        },
+      },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `https://msp.devopstrio.co.uk/managed-services/${service.slug}#faqs`,
+              "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   // Related Services in Category
@@ -325,7 +339,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   };
 
   const caseStudyData = service.caseStudy || defaultCaseStudy;
-  const faqs = service.faqs || [];
 
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white">
