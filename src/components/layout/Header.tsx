@@ -24,7 +24,6 @@ import {
   servicesCol3, 
   servicesCol4,
   servicesColumns, 
-  solutionsColumns, 
   industriesColumns 
 } from "./MegaMenu";
 import { companyData } from "@/data/companyData";
@@ -33,7 +32,7 @@ import { useInsightsNav } from "@/components/insights/useInsightsNav";
 export default function Header() {
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const [activeMenu, setActiveMenu] = useState<"services" | "solutions" | "industries" | "insights" | null>(null);
+  const [activeMenu, setActiveMenu] = useState<"services" | "industries" | "insights" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const insightsNav = useInsightsNav();
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -87,7 +86,7 @@ export default function Header() {
   }, [mobileOpen]);
 
   // Smooth hover intent with debounce
-  const handleMouseEnter = (menu: "services" | "solutions" | "industries" | "insights") => {
+  const handleMouseEnter = (menu: "services" | "industries" | "insights") => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
@@ -109,7 +108,7 @@ export default function Header() {
 
   if (!mounted) {
     return (
-      <header className="sticky top-0 z-50 w-full h-20 lg:h-[78px] bg-black/50 backdrop-blur-xl border-b border-white/[0.08]" />
+      <header className="sticky top-0 z-50 w-full h-20 sm:h-[86px] lg:h-[90px] bg-black/50 backdrop-blur-xl border-b border-white/[0.08]" />
     );
   }
 
@@ -119,7 +118,7 @@ export default function Header() {
       <div
         aria-hidden="true"
         onClick={() => setActiveMenu(null)}
-        className={`fixed inset-0 top-20 lg:top-[78px] bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+        className={`fixed inset-0 top-20 sm:top-[86px] lg:top-[90px] bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${
           activeMenu ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -134,7 +133,7 @@ export default function Header() {
             : "bg-black/50 backdrop-blur-xl border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 lg:h-[78px] flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[86px] lg:h-[90px] flex items-center justify-between">
           
           {/* Brand Logo */}
           <Link
@@ -143,28 +142,28 @@ export default function Header() {
             className="flex items-center gap-3 sm:gap-3.5 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
             aria-label="Devopstrio Home"
           >
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">
+            <div className="relative w-12 h-12 sm:w-[52px] sm:h-[52px] lg:w-[56px] lg:h-[56px] flex items-center justify-center">
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio Logo"
-                width={48}
-                height={48}
-                className="w-11 h-11 sm:w-12 sm:h-12 object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_12px_rgba(255,255,255,0.15)]"
+                width={56}
+                height={56}
+                className="w-12 h-12 sm:w-[52px] sm:h-[52px] lg:w-[56px] lg:h-[56px] object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_14px_rgba(255,255,255,0.18)]"
                 priority
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_10px_rgba(255,255,255,0.1)]">
+              <span className="text-[21px] sm:text-[24px] lg:text-[26px] font-semibold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_12px_rgba(255,255,255,0.12)]">
                 Devopstrio
               </span>
-              <span className="text-[10.5px] sm:text-[11.5px] font-light text-white tracking-[0.18em] uppercase mt-1 sm:mt-1.5">
+              <span className="text-[11px] sm:text-[11.5px] lg:text-[12px] font-light text-zinc-300 tracking-[0.2em] uppercase mt-1 sm:mt-1.5">
                 Managed Services
               </span>
             </div>
           </Link>
 
           {/* Desktop Primary Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 xl:gap-2.5">
             
             {/* 1. Services */}
             <div
@@ -176,7 +175,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
                 aria-expanded={activeMenu === "services"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "services"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -184,7 +183,7 @@ export default function Header() {
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-200 ${
                     activeMenu === "services" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -199,37 +198,7 @@ export default function Header() {
               </button>
             </div>
 
-            {/* 2. Solutions */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter("solutions")}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
-                aria-expanded={activeMenu === "solutions"}
-                aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
-                  activeMenu === "solutions"
-                    ? "text-white"
-                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
-                }`}
-              >
-                <span>Solutions</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeMenu === "solutions" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
-                  }`}
-                />
-                <span
-                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
-                    activeMenu === "solutions"
-                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
-                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
-                  }`}
-                />
-              </button>
-            </div>
+
 
             {/* 3. Industries */}
             <div
@@ -241,7 +210,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
                 aria-expanded={activeMenu === "industries"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "industries"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -249,7 +218,7 @@ export default function Header() {
               >
                 <span>Industries</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-200 ${
                     activeMenu === "industries" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -268,9 +237,9 @@ export default function Header() {
             <Link
               href="/pricing"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/pricing" || pathname.startsWith("/pricing/")
-                  ? "text-white font-medium"
+                  ? "text-white font-normal"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -294,15 +263,15 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "insights" ? null : "insights")}
                 aria-expanded={activeMenu === "insights"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "insights" || pathname === "/insights" || pathname.startsWith("/insights/")
-                    ? "text-white font-medium"
+                    ? "text-white font-normal"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>Insights</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-200 ${
                     activeMenu === "insights" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 />
@@ -320,9 +289,9 @@ export default function Header() {
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/about"
-                  ? "text-white font-medium"
+                  ? "text-white font-normal"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -340,9 +309,9 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/contact"
-                  ? "text-white font-medium"
+                  ? "text-white font-normal"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -361,7 +330,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/request-consultation"
-              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium text-xs sm:text-sm px-4 py-2 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] hover:shadow-[0_0_30px_rgba(239,68,68,0.55)] border border-red-400/30 transition-all duration-200 group active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium text-xs sm:text-[14px] px-4.5 py-2.5 sm:px-5 sm:py-2.5 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.35)] hover:shadow-[0_0_30px_rgba(239,68,68,0.55)] border border-red-400/30 transition-all duration-200 group active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               <span>Talk to an IT Expert</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -411,20 +380,20 @@ export default function Header() {
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3"
+              className="flex items-center gap-3.5"
             >
               <Image
                 src="/logo/logo.webp"
                 alt="Devopstrio Logo"
-                width={44}
-                height={44}
-                className="w-10 h-10 object-contain"
+                width={48}
+                height={48}
+                className="w-11 h-11 object-contain"
               />
               <div className="flex flex-col">
-                <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white leading-none">
+                <span className="text-[22px] font-semibold tracking-tight text-white leading-none">
                   Devopstrio
                 </span>
-                <span className="text-[10.5px] sm:text-[11px] font-light text-white tracking-[0.18em] uppercase mt-1">
+                <span className="text-[11px] font-light text-zinc-300 tracking-[0.2em] uppercase mt-1">
                   Managed Services
                 </span>
               </div>
@@ -546,44 +515,7 @@ export default function Header() {
               )}
             </div>
 
-            {/* 2. Solutions Accordion */}
-            <div className="py-2.5">
-              <button
-                type="button"
-                onClick={() => toggleMobileAccordion("solutions")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
-              >
-                <span>Solutions</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
-                    mobileExpanded === "solutions" ? "rotate-180 text-red-500" : ""
-                  }`}
-                />
-              </button>
-              {mobileExpanded === "solutions" && (
-                <div className="pt-2 pb-3 space-y-4 pl-2">
-                  {solutionsColumns.map((col, idx) => (
-                    <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
-                        {col.title}
-                      </span>
-                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
-                        {col.items.map((item) => (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+
 
             {/* 3. Industries Accordion */}
             <div className="py-2.5">

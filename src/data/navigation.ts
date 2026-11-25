@@ -263,14 +263,19 @@ export const supportLinks = [
 ];
 
 export const industryLinks = [
-  { name: "Financial Services", href: "/industries/financial-services", desc: "FCA, PCI-DSS compliance & high security." },
-  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, NHS DSPT & UK GDPR." },
-  { name: "Retail & E-commerce", href: "/industries/retail-ecommerce", desc: "Zero downtime during peak sales seasons." },
-  { name: "Manufacturing & Logistics", href: "/industries/manufacturing", desc: "Industrial IoT & supply chain network uptime." },
-  { name: "Professional Services", href: "/industries/professional-services", desc: "Legal & accounting confidential data protection." },
-  { name: "Technology & SaaS", href: "/industries/technology-software", desc: "Scalable cloud-native platforms & DevSecOps." },
-  { name: "Logistics & Supply Chain", href: "/industries/logistics-transportation", desc: "Warehouse networks & real-time dispatch uptime." },
+  { name: "Banking & Financial Services", href: "/industries/financial-services", desc: "FCA, PCI-DSS compliance & 24/7 SOC defense." },
+  { name: "Legal & Professional Services", href: "/industries/professional-services", desc: "Confidential client data protection & 99.99% uptime." },
+  { name: "Public Sector & Government", href: "/industries/public-sector", desc: "Sovereign UK data residency & G-Cloud alignment." },
+  { name: "Non-Profit & Third Sector", href: "/industries/non-profit-charities", desc: "M365 non-profit grant optimization & donor defense." },
   { name: "Education & Academia", href: "/industries/education", desc: "Campus networks, student device MDM & safe access." },
+  { name: "Healthcare & Life Sciences", href: "/industries/healthcare", desc: "Patient data protection, NHS DSPT & UK GDPR." },
+  { name: "Technology & SaaS", href: "/industries/technology-software", desc: "Scalable cloud-native platforms & DevSecOps." },
+  { name: "Retail & E-Commerce", href: "/industries/retail-ecommerce", desc: "Zero downtime during peak seasonal sales." },
+  { name: "Media, Entertainment & Creative", href: "/industries/media-entertainment", desc: "Ultra-fast media pipelines & remote editing rigs." },
+  { name: "Manufacturing & Industrial", href: "/industries/manufacturing", desc: "Industrial IoT & shop-floor network continuity." },
+  { name: "Logistics & Supply Chain", href: "/industries/logistics-transportation", desc: "Depot SD-WAN failover & real-time fleet telemetry." },
+  { name: "Energy, Utilities & Cleantech", href: "/industries/energy-utilities", desc: "Critical national infrastructure resilience & SCADA." },
+  { name: "Construction & Real Estate", href: "/industries/construction-engineering", desc: "Rapid 5G jobsite connectivity & BIM cloud collaboration." },
 ];
 
 export const solutionsBySizeLinks = [
