@@ -1,5 +1,21 @@
 import React from "react";
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/HeroSection";
+
+export const metadata: Metadata = {
+  title: "Managed IT Services & Multi-Cloud MSP UK | Devopstrio",
+  description:
+    "Proactive managed IT, multi-cloud operations (AWS, Azure, GCP), and 24/7 SOC cybersecurity for ambitious UK enterprises with contractual sub-15 minute SLAs.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Managed IT Services & Multi-Cloud MSP UK | Devopstrio",
+    description:
+      "Proactive managed IT, multi-cloud operations (AWS, Azure, GCP), and 24/7 SOC cybersecurity for ambitious UK enterprises with contractual sub-15 minute SLAs.",
+    url: "https://msp.devopstrio.co.uk",
+  },
+};
 import { BusinessPillars } from "@/components/home/BusinessPillars";
 import { ManagedITSection } from "@/components/home/ManagedITSection";
 import { CloudManagementSection } from "@/components/home/CloudManagementSection";

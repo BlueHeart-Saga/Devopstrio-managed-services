@@ -10,9 +10,6 @@ export const metadata: Metadata = {
   description:
     "Proactive managed IT, multi-cloud management (AWS, Azure, GCP), DevOps automation, and 24/7 cybersecurity operations for growing businesses and global enterprises.",
   metadataBase: new URL("https://msp.devopstrio.co.uk"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
     description:
