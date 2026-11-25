@@ -113,7 +113,7 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
       "Fixed monthly quote in 48 hours",
       "Onboarding fee waived on all 12-month agreements",
       "Handover from your current provider managed for you",
-      "No ticket fees on any plan. On-site at day rate or in Complete"
+      "On-site visits included in Complete; otherwise at day rate"
     ],
     ctaText: "Explore Service →",
     ctaHref: "/request-consultation",
@@ -2258,19 +2258,19 @@ export const MARKET_COMPARISON_DATA = [
   },
   {
     "criterion": "24/7 SOC and MDR",
-    "devopstrio": "In-house UK-based 24/7 // TODO(owner): Confirm if UK-based 24/7 or follow-the-sun UK, US, India",
+    "devopstrio": "In-house UK-based 24/7 SOC with follow-the-sun engineering",
     "localFirm": "Rarely offered",
     "nationalMsp": "Often an add-on, +£15–£30 per user"
   },
   {
     "criterion": "Critical incident response",
-    "devopstrio": "Under 15 minutes, in contract",
+    "devopstrio": "Under 15 minutes (24/7 on Business plan and above; business hours on Essentials)",
     "localFirm": "Rarely published",
     "nationalMsp": "Varies by tier"
   },
   {
     "criterion": "Cover hours",
-    "devopstrio": "UK-based 24/7 // TODO(owner): Confirm if UK-based 24/7 or follow-the-sun UK, US, India",
+    "devopstrio": "UK-based 24/7 SOC with follow-the-sun engineering",
     "localFirm": "Usually business hours",
     "nationalMsp": "24/7 on premium tiers"
   },
@@ -2321,8 +2321,8 @@ export const ENGAGEMENT_MODELS_DATA = [
   {
     "title": "% of Cloud Spend",
     "tagline": "Managed cloud & FinOps",
-    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and 99.99% availability SLAs.",
-    "terms": "Transparent % rate \u00b7 Minimum monthly fee \u00b7 Continuous rightsizing"
+    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and contractual availability SLAs.",
+    "terms": "Transparent % rate \u00b7 From £750/month minimum \u00b7 Continuous rightsizing"
   },
   {
     "title": "Fixed-Price Outcomes",
@@ -2357,7 +2357,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "How is managed cloud priced?",
-    answer: "As a percentage of your monthly cloud bill, with a minimum monthly fee. As your estate grows or shrinks, the fee follows it. FinOps work usually pays for the management fee.",
+    answer: "As a percentage of your monthly cloud bill, with published minimum monthly fees (£750/month on Essentials, £1,950/month on Pro). As your estate grows or shrinks, the fee follows it. FinOps work usually pays for the management fee.",
     tags: ["Elastic % of Spend", "FinOps Included", "Cloud Cost Optimization"],
   },
   {
@@ -2367,7 +2367,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "Are there call-out or ticket fees?",
-    answer: "No ticket fees on any plan. On-site visits are included in Complete plans (1 scheduled proactive visit a month); otherwise at our published day rate (£650/day // TODO(owner): Confirm published day rate).",
+    answer: "No ticket fees on any plan. On-site visits are included in Complete plans (1 scheduled proactive visit a month); otherwise at our published day rate of £650/day.",
     tags: ["Zero Ticket Fees", "Unlimited Support", "Included On-Site Available"],
   },
   {
@@ -2392,7 +2392,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "What contractual SLAs do you commit to for critical incidents?",
-    answer: "We commit to under 15-minute response times for critical P1 production outages (24/7 SRE coverage on Advanced and Complete plans; 8am-6pm UK business hours on Essentials), with UK-based 24/7 SOC escalations backed by formal Service Level Agreement credits.",
+    answer: "We commit to under 15-minute response times for critical P1 production outages (24/7 SRE coverage on Business and Complete plans; 8am–6pm UK business hours on Essentials), with UK-based 24/7 SOC escalations backed by formal Service Level Agreement credits.",
     tags: ["< 15-Min P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
   },
   {
@@ -2408,7 +2408,7 @@ export const PRICING_TERMS_PILLS = [
   "Rolling monthly +12%, 30 days' notice",
   "No ticket fees on any plan",
   "Onboarding: £15/user (waived on 12-month terms)",
-  "Published day rate: £650/day // TODO(owner): Confirm published day rate",
+  "Published day rate: £650/day",
   "36-month commitment: 10% discount",
   "Multi-service: 10% discount",
   "Updated November 2026",
@@ -2605,7 +2605,7 @@ export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
 export const LONDON_COST_COMPARISON = [
   { item: "Average Senior IT Manager Salary (London)", inHouse: "£65,000 - £85,000 / year", outsourced: "Included in monthly fee" },
   { item: "Tier 1/2 Support Technicians (x2)", inHouse: "£70,000 / year", outsourced: "Included in monthly fee" },
-  { item: "National Insurance, Pension & Benefits (25%)", inHouse: "£37,500 / year", outsourced: "£0 (Zero employment overhead)" },
+  { item: "National Insurance, Pension & Benefits (est. 20%+)", inHouse: "£37,500 / year", outsourced: "£0 (Zero employment overhead)" },
   { item: "Specialist Tools (RMM, EDR, SIEM, MDM)", inHouse: "£12,000+ / year licensing", outsourced: "Enterprise licenses bundled" },
   { item: "24/7 Overnight Out-of-Hours Coverage", inHouse: "Extremely costly (shift allowances)", outsourced: "24/7 Follow-the-Sun SRE included" },
   { item: "Annual Estimated Investment (50 Users)", inHouse: "£184,500+ / year", outsourced: "£45,000 - £60,000 / year (Save 65%+)" }

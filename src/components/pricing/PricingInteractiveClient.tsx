@@ -537,7 +537,7 @@ export function PricingInteractiveClient() {
           </table>
         </div>
         <p className="text-center text-sm sm:text-base font-light text-zinc-400 mt-6 max-w-4xl mx-auto leading-relaxed">
-          Market rates based on published pricing and anonymised client proposals from UK MSPs (2025–2026). In-house costs include base salary, employers&apos; NI (13.8%), pension (3%), recruitment fees (20%), and standard tooling licenses.
+          Market rates based on published pricing and anonymised client proposals from UK MSPs (2025–2026).
         </p>
       </section>
 

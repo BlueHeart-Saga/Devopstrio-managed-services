@@ -8,7 +8,8 @@
     "start": "node server.js",
     "lint": "next lint",
     "test": "node --test tests/*.test.mjs",
-    "check:prices": "node scripts/check-no-hardcoded-prices.mjs"
+    "check:prices": "node scripts/check-no-hardcoded-prices.mjs",
+    "check:todos": "node scripts/check-no-todo-in-strings.mjs"
   },
   "dependencies": {
     "@types/three": "^0.187.0",

@@ -305,7 +305,7 @@ export function Footer() {
           {/* Social Icons */}
           <div className="flex flex-wrap justify-center gap-6 items-center">
             <a
-              href="https://www.linkedin.com/company/devopstrioglobal/posts/?feedView=all"
+              href="https://www.linkedin.com/company/devopstrio"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-400 hover:text-white transition-all duration-200 hover:scale-110 flex items-center justify-center"

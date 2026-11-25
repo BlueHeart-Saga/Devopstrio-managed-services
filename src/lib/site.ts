@@ -31,9 +31,8 @@ export const siteConfig = {
   supportEmail: "support@devopstrio.co.uk",
   
   // Social links
-  // TODO(owner): Confirm official LinkedIn company URL (currently https://www.linkedin.com/company/devopstrioglobal)
   socials: {
-    linkedin: "https://www.linkedin.com/company/devopstrioglobal",
+    linkedin: "https://www.linkedin.com/company/devopstrio",
     github: "https://github.com/Devopstrio",
     twitter: "https://twitter.com/devopstrio",
   },
