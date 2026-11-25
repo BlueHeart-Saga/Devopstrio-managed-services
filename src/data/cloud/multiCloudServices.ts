@@ -14,9 +14,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Centralized 24/7 site reliability engineering, unified monitoring, cross-provider security, and single-contract governance across Microsoft Azure, AWS, and Google Cloud.",
     slaTier: "Enterprise Multi-Cloud - P1 < 15 min",
-    seoTitle: "Multi-Cloud Managed Services Provider UK | 24/7 Multi-Cloud MSP | Devopstrio",
+    seoTitle: "Multi-Cloud Managed Services UK | Cloud MSP | Devopstrio",
     seoDescription:
-      "Enterprise Multi-Cloud managed services provider UK. Unified 24/7 SRE monitoring, FinOps governance, and security posture across Azure, AWS, and Google Cloud Platform.",
+      "Enterprise multi-cloud managed services across AWS, Azure, and Google Cloud. Unified SLA, centralized telemetry, FinOps, and 24/7 SRE engineering support.",
     heroHeadline: "Enterprise Multi-Cloud Managed Services",
     heroSubheadline:
       "Consolidate cloud operations with unified 24/7 SRE monitoring, centralized FinOps governance, and cross-cloud security across Azure, AWS, and GCP under a single contractual SLA.",
@@ -95,9 +95,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Strategic multi-cloud architecture design, vendor lock-in mitigation, workload portability assessment, cloud arbitrage modeling, and enterprise roadmaps.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "Multi-Cloud Consulting Services UK | Cloud Strategy Advisory | Devopstrio",
+    seoTitle: "Multi-Cloud Consulting Services UK | Strategy | Devopstrio",
     seoDescription:
-      "Independent Multi-Cloud consulting services UK. Expert cross-cloud architecture design, vendor lock-in mitigation, workload portability, and multi-cloud strategy roadmaps.",
+      "Strategic multi-cloud consulting and architecture advisory UK. Workload placement frameworks, cross-cloud resilience, and vendor lock-in prevention.",
     heroHeadline: "Multi-Cloud Consulting & Architecture Strategy",
     heroSubheadline:
       "Principal-led multi-cloud architecture design, workload portability assessments, and vendor-neutral advisory to prevent lock-in and maximize enterprise agility.",
@@ -175,9 +175,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Cross-provider cloud billing analytics, unified commitment planning, cloud cost arbitrage, data egress fee reduction, and automated idle waste elimination.",
     slaTier: "FinOps Optimization",
-    seoTitle: "Multi-Cloud FinOps & Cost Optimization Services UK | Devopstrio",
+    seoTitle: "Multi-Cloud Cost Optimization & FinOps UK | Devopstrio",
     seoDescription:
-      "Reduce multi-cloud spending by 25-45% with Devopstrio's managed Multi-Cloud FinOps services. Unified billing analytics, cross-cloud commitment modeling, and waste reduction.",
+      "Enterprise multi-cloud FinOps consultancy UK. Unified visibility, cross-cloud commitment management, idle resource elimination, and 25-45% cost cuts.",
     heroHeadline: "Multi-Cloud FinOps & Cost Optimization",
     heroSubheadline:
       "Eliminate cloud waste across Azure, AWS, and GCP with unified billing analytics, cross-cloud commitment modeling, and automated financial governance.",
@@ -255,9 +255,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Unified management of production Kubernetes clusters across AKS, EKS, and GKE, multi-cluster GitOps deployment with ArgoCD, and 24/7 container SRE.",
     slaTier: "Cloud-Native - P1 < 15 min",
-    seoTitle: "Multi-Cloud Kubernetes Management UK | Managed AKS, EKS, GKE | Devopstrio",
+    seoTitle: "Multi-Cloud Kubernetes Management & K8s SRE | Devopstrio",
     seoDescription:
-      "Enterprise Multi-Cloud Kubernetes management UK. Production cluster operations across Azure AKS, AWS EKS, and Google GKE with unified GitOps and 24/7 SRE support.",
+      "Production multi-cloud Kubernetes operations across AKS, EKS, and GKE. Unified cluster governance, policy enforcement, service mesh, and 24/7 SRE pods.",
     heroHeadline: "Multi-Cloud Kubernetes & Platform Operations",
     heroSubheadline:
       "Operate production Kubernetes clusters across AKS, EKS, and GKE with unified GitOps release automation, standardized security policies, and 24/7 container SRE reliability.",
@@ -336,9 +336,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise observability across Azure, AWS, and Google Cloud, OpenTelemetry standardization, Datadog/Prometheus consolidation, SLO tracking, and 24/7 SRE response.",
     slaTier: "Enterprise Observability - P1 < 15 min",
-    seoTitle: "Multi-Cloud Monitoring & Observability Services UK | Devopstrio",
+    seoTitle: "Multi-Cloud Monitoring & Observability UK | Devopstrio",
     seoDescription:
-      "Enterprise Multi-Cloud monitoring and observability services UK. Datadog, OpenTelemetry, Prometheus/Grafana consolidation across Azure, AWS, and Google Cloud with 24/7 SRE SLAs.",
+      "Enterprise multi-cloud monitoring & observability services UK. Datadog, OpenTelemetry, Prometheus & Grafana consolidation with guaranteed 24/7 SRE SLAs.",
     heroHeadline: "Multi-Cloud Monitoring & Observability Services",
     heroSubheadline:
       "Consolidate telemetry across Azure, AWS, and GCP with OpenTelemetry standardization, centralized Datadog dashboards, SLO error budgeting, and 24/7 SRE incident response.",

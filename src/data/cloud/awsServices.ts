@@ -16,7 +16,7 @@ export const awsServices: CloudServiceItem[] = [
     slaTier: "Enterprise Cloud - P1 < 15 min",
     seoTitle: "AWS Managed Services Provider UK | 24/7 AWS MSP | Devopstrio",
     seoDescription:
-      "Certified AWS managed services UK. 24/7 AWS SysOps, EC2 fleet administration, multi-AZ resilience, automated patching, and contractual financial SLAs.",
+      "Certified AWS managed service provider UK. 24/7 AWS cloud infrastructure monitoring, EC2 fleet management, automated patching, cost control, and SLA.",
     heroHeadline: "Enterprise Amazon Web Services (AWS) Managed Operations",
     heroSubheadline:
       "Certified 24/7 AWS infrastructure management, high-availability architecture, and continuous platform stewardship delivered by principal AWS engineers.",
@@ -126,9 +126,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Strategic AWS cloud architecture design, AWS Well-Architected Framework reviews, enterprise migration planning, and infrastructure modernization.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "AWS Consulting Services UK | AWS Cloud Strategy & Architecture | Devopstrio",
+    seoTitle: "AWS Consulting Services UK | Cloud Architecture | Devopstrio",
     seoDescription:
-      "Independent AWS consulting services UK. Expert AWS cloud architecture design, Well-Architected reviews, enterprise migration roadmaps, and modernization advisory.",
+      "Independent AWS consulting services UK. Expert AWS cloud architecture design, Well-Architected reviews, migration roadmaps, and modernization advisory.",
     heroHeadline: "AWS Consulting & Cloud Architecture Advisory",
     heroSubheadline:
       "Principal-led AWS architecture design, Well-Architected assessments, and cloud transformation roadmaps aligned to your business objectives.",
@@ -209,7 +209,7 @@ export const awsServices: CloudServiceItem[] = [
     slaTier: "FinOps Optimization",
     seoTitle: "AWS Cost Optimization Services | AWS FinOps UK | Devopstrio",
     seoDescription:
-      "Reduce AWS spending by 25-45% with Devopstrio's managed AWS FinOps services. Compute rightsizing, Savings Plans, Graviton adoption, and automated waste elimination.",
+      "Slash AWS cloud spend by 25-45% with certified AWS FinOps consultants. Reserved Instances, Savings Plans, and continuous automated compute rightsizing.",
     heroHeadline: "AWS Cost Optimization & FinOps Services",
     heroSubheadline:
       "Eliminate AWS cloud waste, optimize Savings Plans commitments, and establish continuous financial governance across your AWS accounts.",
@@ -287,9 +287,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise management of Amazon VPCs, Transit Gateways, Route 53, Application Load Balancers, Security Groups, and multi-region network infrastructure.",
     slaTier: "Enterprise Infrastructure - P1 < 15 min",
-    seoTitle: "AWS Infrastructure Management & Network Operations | Devopstrio",
+    seoTitle: "AWS Infrastructure Management & Network Ops | Devopstrio",
     seoDescription:
-      "Comprehensive Amazon Web Services (AWS) infrastructure and network management. Amazon VPC routing, Transit Gateway, Route 53, Load Balancers, and EC2 operations.",
+      "Comprehensive Amazon Web Services (AWS) infrastructure and network operations. Amazon VPC routing, Transit Gateway, Route 53, and 24/7 EC2 management.",
     heroHeadline: "AWS Infrastructure & Network Operations",
     heroSubheadline:
       "Resilient multi-AZ VPC architectures, high-performance load balancing, and continuous capacity management engineered for mission-critical AWS workloads.",
@@ -367,9 +367,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Structured migration from on-premises VMware/Hyper-V, physical servers, and other clouds to AWS using AWS Application Migration Service (MGN) with zero data loss.",
     slaTier: "Enterprise Migration",
-    seoTitle: "AWS Cloud Migration Services UK | On-Premise to AWS | Devopstrio",
+    seoTitle: "AWS Cloud Migration Services UK | Data Centre | Devopstrio",
     seoDescription:
-      "Enterprise AWS cloud migration services UK. Seamless migration from on-premise data centres, VMware, and Azure to AWS with zero data loss and minimal cutover downtime.",
+      "Enterprise AWS cloud migration services UK. Seamless migration from on-premise data centres, VMware, and Azure to AWS with zero data loss and fast cutover.",
     heroHeadline: "Enterprise AWS Cloud Migration Services",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated block-level replication, and zero-downtime cutover execution.",
@@ -447,9 +447,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise AWS Security Hub management, Amazon GuardDuty threat detection, AWS WAF, IAM Identity Center governance, and 24/7 SOC surveillance.",
     slaTier: "Enterprise Security - P1 < 15 min",
-    seoTitle: "AWS Security Management & GuardDuty SOC Services | Devopstrio",
+    seoTitle: "AWS Security Management & GuardDuty SOC Ops | Devopstrio",
     seoDescription:
-      "Managed AWS security services UK. 24/7 Amazon GuardDuty threat detection, AWS Security Hub, IAM governance, AWS WAF, and continuous compliance monitoring.",
+      "Managed AWS security services UK. 24/7 Amazon GuardDuty threat detection, AWS Security Hub, IAM governance, AWS WAF, and automated compliance posture.",
     heroHeadline: "AWS Security Management & Threat Detection",
     heroSubheadline:
       "Continuous threat intelligence, Amazon GuardDuty surveillance, and Zero-Trust identity governance engineered by certified cloud security architects.",
@@ -529,7 +529,7 @@ export const awsServices: CloudServiceItem[] = [
     slaTier: "Platform Engineering",
     seoTitle: "AWS DevOps Management & Platform Engineering UK | Devopstrio",
     seoDescription:
-      "Enterprise AWS DevOps management services UK. Automated CI/CD pipelines, GitHub Actions, Terraform & CDK automation, and internal developer platforms.",
+      "Enterprise AWS DevOps management UK. Production CI/CD pipelines, Terraform and CloudFormation automation, ECS and EKS GitOps, and internal platforms.",
     heroHeadline: "AWS DevOps & Platform Engineering",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize infrastructure with modern GitOps and Terraform automation.",
@@ -608,9 +608,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Production Amazon Elastic Kubernetes Service (EKS) cluster operations, zero-downtime upgrades, Karpenter intelligent autoscaling, and 24/7 container SRE.",
     slaTier: "Cloud-Native - P1 < 15 min",
-    seoTitle: "Amazon EKS Management UK | Managed AWS Kubernetes | Devopstrio",
+    seoTitle: "AWS EKS Kubernetes Management & Container SRE | Devopstrio",
     seoDescription:
-      "Enterprise Amazon EKS managed operations UK. Production cluster upgrades, Karpenter autoscaling, AWS Load Balancer Controller, GitOps, and 24/7 container SRE support.",
+      "Production Amazon Elastic Kubernetes Service (EKS) managed operations UK. Zero-downtime cluster upgrades, Karpenter autoscaling, and 24/7 container SRE.",
     heroHeadline: "Amazon EKS & Container Managed Operations",
     heroSubheadline:
       "Production Amazon EKS cluster management, zero-downtime version upgrades, Karpenter autoscaling, and 24/7 container SRE reliability.",
@@ -689,9 +689,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "24/7 database administration for Amazon RDS, Aurora (PostgreSQL/MySQL), DynamoDB, automated performance tuning, index optimization, and multi-AZ failover.",
     slaTier: "Enterprise DBA - P1 < 15 min",
-    seoTitle: "Amazon RDS & Aurora Database Management UK | Devopstrio",
+    seoTitle: "AWS Database Management & Amazon RDS DBA UK | Devopstrio",
     seoDescription:
-      "Enterprise Amazon RDS and Aurora database management services UK. 24/7 administration for Aurora PostgreSQL, MySQL, RDS, performance tuning, and automated backups.",
+      "Managed AWS database administration UK. 24/7 DBA support for Amazon RDS, Aurora, DynamoDB, PostgreSQL, MySQL, automated backups, and read-replica tuning.",
     heroHeadline: "Amazon RDS, Aurora & Database Management",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and multi-AZ high availability for Amazon RDS, Aurora, and DynamoDB.",
@@ -771,7 +771,7 @@ export const awsServices: CloudServiceItem[] = [
     slaTier: "Business Continuity - RPO < 15m / RTO < 1h",
     seoTitle: "AWS Backup & Disaster Recovery Services UK | Devopstrio",
     seoDescription:
-      "Enterprise AWS Backup and Disaster Recovery managed services UK. Immutable Vault Lock ransomware backups, RPO < 15 min, RTO < 1h, and automated cross-region DR drills.",
+      "Enterprise AWS Backup and disaster recovery managed services UK. Cross-region replication, immutable S3 vaults, RPO under 15 min, and automated DR drills.",
     heroHeadline: "AWS Backup & Disaster Recovery Services",
     heroSubheadline:
       "Immutable ransomware protection, AWS Backup cross-region automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
@@ -849,9 +849,9 @@ export const awsServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise AWS Outposts management, on-premises VMware integration, AWS Direct Connect management, and unified hybrid cloud governance.",
     slaTier: "Enterprise Hybrid - P1 < 15 min",
-    seoTitle: "AWS Hybrid Cloud Management & AWS Outposts UK | Devopstrio",
+    seoTitle: "AWS Hybrid Cloud Management & Outposts UK | Devopstrio",
     seoDescription:
-      "Enterprise AWS Hybrid Cloud and AWS Outposts managed services UK. Extend AWS infrastructure, APIs, and tools to on-premises data centres with unified 24/7 SRE support.",
+      "Enterprise AWS Hybrid Cloud and AWS Outposts managed services UK. Extend AWS infrastructure and APIs to on-premises data centres with 24/7 SRE support.",
     heroHeadline: "AWS Hybrid Cloud & AWS Outposts Operations",
     heroSubheadline:
       "Extend AWS services, APIs, and operating models to your on-premises data centres and edge locations with enterprise AWS Outposts stewardship.",

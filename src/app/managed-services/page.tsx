@@ -9,7 +9,7 @@ import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionF
 export const metadata: Metadata = {
   title: "Managed Technology Services Catalogue | Devopstrio",
   description:
-    "Explore Devopstrio's complete managed technology services catalogue: workplace IT, Microsoft Azure, AWS, Google Cloud, DevOps, Kubernetes, 24/7 SOC, and disaster recovery.",
+    "Explore Devopstrio's managed services catalogue: workplace IT support, cloud operations (AWS, Azure, GCP), DevOps automation, 24/7 SOC, and disaster recovery.",
   alternates: {
     canonical: "/managed-services",
   },

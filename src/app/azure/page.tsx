@@ -3,15 +3,15 @@ import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandin
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const provider = getProvider("azure")!;
-  const title = "Microsoft Azure Managed Services Provider UK | 24/7 Azure MSP | Devopstrio";
-  const description = provider.heroSubheadline;
+  const title = "Azure Cloud Solutions & Practice | Devopstrio";
+  const description =
+    "Enterprise Microsoft Azure solutions, cloud migration, and architecture consulting. Scalable cloud infrastructure designed and run by certified architects.";
 
   return {
     title,
     description,
     alternates: {
-      canonical: "https://msp.devopstrio.co.uk/azure",
+      canonical: "/azure",
     },
     openGraph: {
       title,

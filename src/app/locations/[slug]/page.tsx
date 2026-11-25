@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
     openGraph: {
       title: location.metaTitle,
       description: location.metaDescription,
-      url: `https://devopstrio.co.uk/locations/${location.slug}`,
+      url: `https://msp.devopstrio.co.uk/locations/${location.slug}`,
       siteName: "Devopstrio Managed Services",
       locale: "en_GB",
       type: "website",

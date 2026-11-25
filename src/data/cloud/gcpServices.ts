@@ -14,9 +14,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise 24/7 Google Cloud Platform (GCP) infrastructure management, Compute Engine fleets, Google Cloud Monitoring, automated patching, and contractual SLAs.",
     slaTier: "Enterprise Cloud - P1 < 15 min",
-    seoTitle: "Google Cloud Managed Services Provider UK | 24/7 GCP MSP | Devopstrio",
+    seoTitle: "Google Cloud Managed Services UK | 24/7 GCP MSP | Devopstrio",
     seoDescription:
-      "Certified Google Cloud managed services provider UK. 24/7 GCP infrastructure operations, Compute Engine management, automated patch baselines, and contractual SLAs.",
+      "Certified Google Cloud managed services provider UK. 24/7 GCP infrastructure monitoring, Compute Engine operations, BigQuery support, and SRE management.",
     heroHeadline: "Enterprise Google Cloud Platform (GCP) Managed Operations",
     heroSubheadline:
       "Certified 24/7 Google Cloud infrastructure operations, cloud-native architecture, and continuous platform stewardship delivered by principal Google Cloud engineers.",
@@ -124,9 +124,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Strategic Google Cloud architecture design, Google Cloud Architecture Framework reviews, BigQuery data strategy, and enterprise modernization advisory.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "Google Cloud Consulting Services UK | GCP Cloud Strategy | Devopstrio",
+    seoTitle: "Google Cloud Consulting UK | GCP Architecture | Devopstrio",
     seoDescription:
-      "Independent Google Cloud consulting services UK. Expert GCP cloud architecture design, Architecture Framework reviews, migration roadmaps, and modernization advisory.",
+      "Independent Google Cloud consulting UK. Expert GCP cloud strategy, Architecture Framework reviews, enterprise migration planning, and data modernization.",
     heroHeadline: "Google Cloud Consulting & Architecture Advisory",
     heroSubheadline:
       "Principal-led Google Cloud architecture design, Architecture Framework assessments, and cloud transformation roadmaps aligned to your business objectives.",
@@ -205,9 +205,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Data-driven Google Cloud cost reduction, Committed Use Discounts (CUD), BigQuery slot optimization, Spot VM adoption, and automated idle waste elimination.",
     slaTier: "FinOps Optimization",
-    seoTitle: "Google Cloud Cost Optimization Services | GCP FinOps UK | Devopstrio",
+    seoTitle: "Google Cloud Cost Optimization | GCP FinOps UK | Devopstrio",
     seoDescription:
-      "Reduce Google Cloud spending by 25-45% with Devopstrio's managed GCP FinOps services. Compute rightsizing, Committed Use Discounts (CUD), and BigQuery slot optimization.",
+      "Slash Google Cloud spend by 25-45% with certified GCP FinOps consultants. Committed Use Discounts, BigQuery slot tuning, and automated compute rightsizing.",
     heroHeadline: "Google Cloud Cost Optimization & FinOps Services",
     heroSubheadline:
       "Eliminate Google Cloud waste, optimize Committed Use Discounts, and establish continuous financial governance across your GCP projects.",
@@ -285,9 +285,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise management of Google Cloud VPCs, Cloud Interconnect, Cloud Load Balancing, Cloud Armor, and multi-region compute infrastructure.",
     slaTier: "Enterprise Infrastructure - P1 < 15 min",
-    seoTitle: "Google Cloud Infrastructure Management & Network Operations | Devopstrio",
+    seoTitle: "Google Cloud Infrastructure & Network Ops | Devopstrio",
     seoDescription:
-      "Comprehensive Google Cloud Platform (GCP) infrastructure and network management. Google Cloud VPC routing, Cloud Interconnect, Load Balancing, and Compute Engine operations.",
+      "Comprehensive Google Cloud Platform infrastructure and VPC network operations. Cloud Interconnect, Cloud Load Balancing, compute fleets, and 24/7 SLA.",
     heroHeadline: "Google Cloud Infrastructure & Network Operations",
     heroSubheadline:
       "Resilient multi-region VPC architectures, high-performance global load balancing, and continuous capacity management engineered for mission-critical GCP workloads.",
@@ -365,9 +365,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Structured migration from on-premises VMware/Hyper-V, physical servers, and other clouds to Google Cloud Platform with zero data loss and minimal cutover downtime.",
     slaTier: "Enterprise Migration",
-    seoTitle: "Google Cloud Migration Services UK | Data Centre to GCP | Devopstrio",
+    seoTitle: "Google Cloud Migration Services UK | Cloud MSP | Devopstrio",
     seoDescription:
-      "Enterprise Google Cloud migration services UK. Seamless migration from on-premise data centres, VMware, and AWS to GCP with zero data loss and minimal cutover downtime.",
+      "Enterprise Google Cloud migration UK. Seamless migration from on-premise data centres, VMware, and AWS to GCP with zero data loss and fast cutover.",
     heroHeadline: "Enterprise Google Cloud Migration Services",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated data replication, and zero-downtime cutover execution.",
@@ -445,9 +445,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Security Command Center (SCC) management, Cloud Armor DDoS defense, VPC Service Controls, Cloud IAM governance, and 24/7 SOC surveillance.",
     slaTier: "Enterprise Security - P1 < 15 min",
-    seoTitle: "Google Cloud Security Management & SCC SOC Services | Devopstrio",
+    seoTitle: "Google Cloud Security & Chronicle SIEM SOC UK | Devopstrio",
     seoDescription:
-      "Managed Google Cloud security services UK. 24/7 Security Command Center (SCC) threat detection, Cloud Armor WAF, IAM governance, and continuous compliance monitoring.",
+      "Managed Google Cloud security UK. 24/7 Security Command Center Premium, Chronicle SIEM, Cloud Armor DDoS defense, and continuous compliance audit reports.",
     heroHeadline: "Google Cloud Security Management & Threat Detection",
     heroSubheadline:
       "Continuous threat intelligence, Security Command Center surveillance, and Zero-Trust identity governance engineered by certified cloud security architects.",
@@ -525,9 +525,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Google Cloud Build automation, GitHub Actions, Terraform & Config Connector infrastructure automation, and developer platform engineering.",
     slaTier: "Platform Engineering",
-    seoTitle: "Google Cloud DevOps Management & Platform Engineering UK | Devopstrio",
+    seoTitle: "Google Cloud DevOps & Platform Engineering UK | Devopstrio",
     seoDescription:
-      "Enterprise Google Cloud DevOps management services UK. Automated CI/CD pipelines, Cloud Build, Terraform & Config Connector automation, and internal developer platforms.",
+      "Enterprise Google Cloud DevOps management UK. Cloud Build pipelines, Terraform automation, Artifact Registry, Config Connector, and developer platforms.",
     heroHeadline: "Google Cloud DevOps & Platform Engineering",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize infrastructure with modern GitOps and Terraform automation.",
@@ -606,9 +606,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Production Google Kubernetes Engine (GKE) cluster operations, Autopilot management, zero-downtime upgrades, multi-cluster ingress, and 24/7 container SRE.",
     slaTier: "Cloud-Native - P1 < 15 min",
-    seoTitle: "Google Kubernetes Engine (GKE) Management UK | Managed GKE | Devopstrio",
+    seoTitle: "Google Kubernetes Engine (GKE) Management UK | Devopstrio",
     seoDescription:
-      "Enterprise Google Kubernetes Engine (GKE) managed operations UK. Production GKE Autopilot management, zero-downtime upgrades, GitOps, and 24/7 container SRE support.",
+      "Certified Google Kubernetes Engine (GKE) managed operations UK. GKE Autopilot, zero-downtime cluster upgrades, Anthos service mesh, and 24/7 SRE support.",
     heroHeadline: "Google Kubernetes Engine (GKE) Managed Operations",
     heroSubheadline:
       "Production GKE cluster management, zero-downtime version upgrades, Autopilot resource optimization, and 24/7 container SRE reliability.",
@@ -687,9 +687,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "24/7 database administration for Cloud SQL (PostgreSQL/MySQL), AlloyDB, BigQuery analytics platform, automated performance tuning, and multi-region failover.",
     slaTier: "Enterprise DBA - P1 < 15 min",
-    seoTitle: "Google Cloud SQL & AlloyDB Database Management UK | Devopstrio",
+    seoTitle: "Google Cloud Database Management & Cloud SQL | Devopstrio",
     seoDescription:
-      "Enterprise Google Cloud SQL and AlloyDB database management services UK. 24/7 administration for PostgreSQL, MySQL, BigQuery performance tuning, and automated backups.",
+      "Managed Google Cloud database administration UK. 24/7 DBA support for Cloud SQL, Cloud Spanner, Firestore, Bigtable, automated backups, and HA failover.",
     heroHeadline: "Cloud SQL, AlloyDB & BigQuery Management",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and high availability for Cloud SQL, AlloyDB, and BigQuery data platforms.",
@@ -767,9 +767,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Google Cloud Backup and DR management, cross-region replication, immutable retention policies, RPO < 15 min, and automated disaster recovery drills.",
     slaTier: "Business Continuity - RPO < 15m / RTO < 1h",
-    seoTitle: "Google Cloud Backup & Disaster Recovery Services UK | Devopstrio",
+    seoTitle: "Google Cloud Backup & Disaster Recovery UK | Devopstrio",
     seoDescription:
-      "Enterprise Google Cloud Backup and Disaster Recovery managed services UK. Immutable ransomware backups, RPO < 15 min, RTO < 1h, and automated cross-region DR drills.",
+      "Enterprise Google Cloud Backup and DR managed services UK. Dual-region Cloud Storage buckets, automated snapshots, RPO under 15 min, and annual DR testing.",
     heroHeadline: "Google Cloud Backup & Disaster Recovery Services",
     heroSubheadline:
       "Immutable ransomware protection, Google Cloud Backup and DR cross-region automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
@@ -847,9 +847,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Google Distributed Cloud (Anthos) management, on-premises VMware/bare-metal integration, Google Cloud Interconnect, and unified multi-cloud Kubernetes governance.",
     slaTier: "Enterprise Hybrid - P1 < 15 min",
-    seoTitle: "Google Distributed Cloud & Anthos Hybrid Management UK | Devopstrio",
+    seoTitle: "Google Distributed Cloud & Anthos MSP UK | Devopstrio",
     seoDescription:
-      "Enterprise Google Distributed Cloud (Anthos) managed services UK. Extend Google Cloud infrastructure, GKE, and Anthos Service Mesh to on-premises VMware and bare metal.",
+      "Enterprise Google Distributed Cloud & Anthos managed services UK. Extend Google Cloud, GKE, and Anthos Service Mesh to on-premises VMware and bare metal.",
     heroHeadline: "Google Distributed Cloud & Anthos Hybrid Operations",
     heroSubheadline:
       "Extend Google Cloud services, Anthos Kubernetes, and operating models to your on-premises data centres and edge locations with enterprise Google Distributed Cloud stewardship.",

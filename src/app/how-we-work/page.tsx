@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "How We Work | 7-Stage Delivery Framework | Devopstrio",
   description:
-    "Learn about Devopstrio's structured 7-stage managed technology delivery framework: Discovery, Assessment, Planning, Onboarding, Implementation, Monitoring, and Continuous Improvement.",
+    "Explore Devopstrio's 7-stage delivery framework: technical discovery, audits, seamless onboarding, 24/7 monitoring, and continuous platform optimization.",
   alternates: {
     canonical: "/how-we-work",
   },

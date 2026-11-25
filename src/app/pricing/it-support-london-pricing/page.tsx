@@ -14,16 +14,17 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "IT Support London Pricing (2026 Guide) | Transparent Cost Calculator | Devopstrio",
+  title: "IT Support London Pricing Guide 2026 | Devopstrio",
   description:
-    "Comprehensive guide to London IT support pricing. Compare per-user monthly costs, in-house vs outsourced IT savings, 30-day rolling contracts, and transparent SLA tiers.",
+    "Compare transparent London IT support pricing and per-user tiers. Evaluate outsourced savings, 30-day rolling terms, and sub-15 minute contractual SLAs.",
   alternates: {
     canonical: "/pricing/it-support-london-pricing",
   },
   openGraph: {
-    title: "IT Support London Pricing | Transparent Managed IT Costs",
-    description: "Benchmark your London business IT spend. Transparent tiers, 30-day rolling contracts, and zero hidden onboarding fees.",
-    url: "https://devopstrio.co.uk/pricing/it-support-london-pricing",
+    title: "IT Support London Pricing Guide 2026 | Devopstrio",
+    description:
+      "Compare transparent London IT support pricing and per-user tiers. Evaluate outsourced savings, 30-day rolling terms, and sub-15 minute contractual SLAs.",
+    url: "https://msp.devopstrio.co.uk/pricing/it-support-london-pricing",
     siteName: "Devopstrio Managed Services",
     locale: "en_GB",
     type: "website",

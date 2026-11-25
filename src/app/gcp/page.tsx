@@ -3,15 +3,15 @@ import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandin
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const provider = getProvider("gcp")!;
-  const title = "Google Cloud Managed Services Provider UK | 24/7 GCP MSP | Devopstrio";
-  const description = provider.heroSubheadline;
+  const title = "GCP Cloud Solutions & Practice | Devopstrio";
+  const description =
+    "Enterprise Google Cloud Platform solutions, architecture, and infrastructure automation. Build secure, scalable GCP foundations with certified Google architects.";
 
   return {
     title,
     description,
     alternates: {
-      canonical: "https://msp.devopstrio.co.uk/gcp",
+      canonical: "/gcp",
     },
     openGraph: {
       title,

@@ -15,6 +15,8 @@ export interface IndustryItem {
   compliance: string[];
   keyCapabilities: string[];
   metrics: { value: string; label: string }[];
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export const industriesData: IndustryItem[] = [
@@ -23,6 +25,8 @@ export const industriesData: IndustryItem[] = [
     slug: "financial-services",
     category: "FINANCIAL SERVICES & FINTECH",
     name: "Banking & Financial Services",
+    seoTitle: "Financial Services IT Support & Cloud MSP | Devopstrio",
+    seoDescription: "Mission-critical managed IT and cloud services for financial institutions. FCA compliance, sub-millisecond routing, 24/7 SOC defense, and 99.999% SLA.",
     tagline: "Ultra-secure, audit-ready cloud foundations with sub-millisecond transaction latency and FCA compliance.",
     heroHeadline: "Mission-Critical Managed IT & Cloud for Financial Institutions",
     heroSubheadline: "Protect capital markets, digital banking apps, and high-frequency platforms with round-the-clock SOC defense, PCI-DSS Level 1 compliance, and 99.999% SLA availability.",
@@ -61,6 +65,8 @@ export const industriesData: IndustryItem[] = [
     slug: "healthcare",
     category: "HEALTHCARE & LIFE SCIENCES",
     name: "Healthcare & Life Sciences",
+    seoTitle: "Healthcare Managed IT Services & Cloud MSP | Devopstrio",
+    seoDescription: "CQC and NHS IG compliant managed IT services for healthcare & life sciences. Encrypted patient data, cyber security, and reliable 24/7 technical helpdesk.",
     tagline: "Resilient digital health architectures protecting electronic patient health records with NHS DSPT and HIPAA compliance.",
     heroHeadline: "Secure, Compliant IT Operations for Modern Healthcare & NHS",
     heroSubheadline: "Deliver continuous clinical workflows, secure telehealth platforms, and protect sensitive patient data with proactive 24/7 healthcare IT management.",
@@ -99,6 +105,8 @@ export const industriesData: IndustryItem[] = [
     slug: "retail-ecommerce",
     category: "RETAIL & E-COMMERCE",
     name: "Retail & E-Commerce",
+    seoTitle: "Retail & E-Commerce Managed Cloud Services | Devopstrio",
+    seoDescription: "High-availability cloud operations & IT support for retail and e-commerce. Auto-scaling, PCI-DSS compliance, peak readiness, and 24/7 incident response.",
     tagline: "Ultra-scalable e-commerce infrastructure delivering zero downtime through Black Friday surges and global flash sales.",
     heroHeadline: "High-Traffic Cloud Infrastructure for Modern E-Commerce",
     heroSubheadline: "Scale effortlessly to 500% traffic spikes, eliminate checkout drop-offs, and optimize cloud expenditures with our proactive 24/7 e-commerce engineering.",
@@ -137,6 +145,8 @@ export const industriesData: IndustryItem[] = [
     slug: "professional-services",
     category: "LEGAL & PROFESSIONAL SERVICES",
     name: "Legal & Professional Services",
+    seoTitle: "Legal & Professional Services IT Support | Devopstrio",
+    seoDescription: "Secure IT support and cloud operations for law firms and consultancies. SRA compliance, document management security, remote access, and rapid helpdesk.",
     tagline: "Discreet, impenetrable cybersecurity and high-performance workplace IT for law firms, accountants, and consultants.",
     heroHeadline: "Confidentiality & Seamless Workplace IT for Professional Firms",
     heroSubheadline: "Safeguard high-stakes client matters, prevent privilege leaks, and maximize fee-earner billable hours with dedicated IT management and Cyber Essentials Plus.",
@@ -175,6 +185,8 @@ export const industriesData: IndustryItem[] = [
     slug: "manufacturing",
     category: "MANUFACTURING & INDUSTRIAL OT",
     name: "Manufacturing & Industrial OT",
+    seoTitle: "Manufacturing & OT Managed IT Services | Devopstrio",
+    seoDescription: "Resilient IT and OT infrastructure management for industrial manufacturers. IoT telemetry, legacy ERP integration, factory uptime, and 24/7 cyber defense.",
     tagline: "Air-gapped factory network resilience, SCADA/ICS security, and industrial IoT data pipelines for continuous manufacturing.",
     heroHeadline: "24/7 Industrial IT & OT Resilience for Global Manufacturers",
     heroSubheadline: "Prevent costly factory line stoppages, secure operational technology (OT) from cyber warfare, and modernize manufacturing systems with certified engineers.",
@@ -213,6 +225,8 @@ export const industriesData: IndustryItem[] = [
     slug: "technology-software",
     category: "TECHNOLOGY, SAAS & SOFTWARE",
     name: "Technology, SaaS & Software Scaleups",
+    seoTitle: "SaaS & Tech Scaleup Managed Cloud Services | Devopstrio",
+    seoDescription: "DevSecOps and platform engineering for high-growth tech firms & SaaS scaleups. Kubernetes management, CI/CD automation, FinOps, and 24/7 SRE coverage.",
     tagline: "Next-gen SRE platform engineering, automated GitOps CI/CD pipelines, and multi-cloud Kubernetes operations.",
     heroHeadline: "Cloud-Native Platform Engineering & SRE for Tech Companies",
     heroSubheadline: "Empower your developer velocity, guarantee 99.99% SaaS uptime, and offload 24/7 on-call rotations to our elite DevOps and SRE team.",
@@ -251,6 +265,8 @@ export const industriesData: IndustryItem[] = [
     slug: "logistics-transportation",
     category: "LOGISTICS & SUPPLY CHAIN",
     name: "Logistics & Supply Chain",
+    seoTitle: "Logistics & Supply Chain Managed IT MSP | Devopstrio",
+    seoDescription: "Round-the-clock IT support and cloud infrastructure for logistics and supply chain operators. Real-time fleet tracking, warehouse Wi-Fi, and 99.9% uptime.",
     tagline: "Always-on warehouse connectivity, fleet telemetry, and real-time ERP availability across regional distribution hubs.",
     heroHeadline: "Resilient IT & Real-Time Telemetry for Modern Logistics",
     heroSubheadline: "Keep distribution centers operating 24/7, connect handheld scanners and vehicle fleets, and prevent dispatch delays with managed IT infrastructure.",
@@ -286,6 +302,8 @@ export const industriesData: IndustryItem[] = [
     slug: "education",
     category: "EDUCATION & ACADEMIA",
     name: "Education & Academia",
+    seoTitle: "Education & Higher Ed Managed IT Services | Devopstrio",
+    seoDescription: "Scalable IT support and cloud management for schools, universities, and EdTech. DfE standards, safeguarding compliance, and reliable 24/7 campus network.",
     tagline: "Secure digital campus platforms, student device fleet management, and resilient research computing.",
     heroHeadline: "Safe, Scalable Managed IT & Networks for Education",
     heroSubheadline: "Empower teachers and students with seamless digital learning, robust campus cyber defense, and reliable device lifecycle management.",

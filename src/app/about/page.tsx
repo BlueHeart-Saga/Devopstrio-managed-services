@@ -28,9 +28,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Devopstrio | Global Technology Operations & Managed Services",
+  title: "About Devopstrio | UK IT Support & Cloud MSP",
   description:
-    "Learn about Devopstrio, a premier principal-led Managed Services Provider headquartered in London with 24/7 operations centers in the UK, USA, and India.",
+    "Learn about Devopstrio, a UK-headquartered Managed Services Provider delivering 24/7 IT management, cloud operations, and SOC security under rigorous SLAs.",
   alternates: {
     canonical: "/about",
   },

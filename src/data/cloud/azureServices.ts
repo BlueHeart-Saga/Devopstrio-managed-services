@@ -14,7 +14,7 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise 24/7 Microsoft Azure infrastructure management, virtual machine fleet operations, automated patching, subscription governance, and financial-backed SLAs.",
     slaTier: "Enterprise Cloud - P1 < 15 min",
-    seoTitle: "Azure Managed Services Provider UK | 24/7 Azure MSP | Devopstrio",
+    seoTitle: "Azure Managed Services UK | 24/7 Azure MSP | Devopstrio",
     seoDescription:
       "Certified Azure managed services provider UK. Proactive 24/7 Azure monitoring, VM fleet operations, automated patching, governance, and SLA support.",
     heroHeadline: "Enterprise Microsoft Azure Managed Services",
@@ -127,9 +127,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Strategic Azure architecture design, Cloud Adoption Framework (CAF) roadmaps, Well-Architected Framework reviews, and enterprise digital transformation advisory.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "Azure Consulting Services UK | Cloud Architecture | Devopstrio",
+    seoTitle: "Azure Consulting Services UK | Cloud Advisory | Devopstrio",
     seoDescription:
-      "Independent Microsoft Azure consulting UK. Expert enterprise cloud strategy, Well-Architected reviews, and landing zone roadmaps by principal Azure architects.",
+      "Independent Microsoft Azure consulting UK. Expert enterprise cloud architecture, Well-Architected reviews, and landing zones by principal Azure architects.",
     heroHeadline: "Microsoft Azure Consulting & Cloud Strategy",
     heroSubheadline:
       "Principal-led cloud architecture design, Well-Architected assessments, and Cloud Adoption Framework roadmaps tailored to your enterprise strategic objectives.",
@@ -236,9 +236,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Data-driven Microsoft Azure cost reduction, reservation planning, Azure Savings Plans, Spot instance utilization, and automated waste elimination.",
     slaTier: "FinOps Optimization",
-    seoTitle: "Azure Cost Optimization Services | Azure FinOps UK | Devopstrio",
+    seoTitle: "Azure Cost Optimization Services | Azure FinOps | Devopstrio",
     seoDescription:
-      "Reduce Azure spending by 25-45% with Devopstrio's managed FinOps services. Continuous resource rightsizing, reservation planning, and automated waste reduction.",
+      "Slash Azure cloud spend by 25-45% with certified Azure FinOps consultants. Reserved Instances, Savings Plans, and continuous automated rightsizing UK.",
     heroHeadline: "Microsoft Azure Cost Optimization & FinOps Services",
     heroSubheadline:
       "Eliminate cloud waste, optimize reservation commitments, and establish continuous financial governance across your Azure subscriptions.",
@@ -345,9 +345,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise management of Azure Virtual Networks, ExpressRoute circuits, Load Balancers, NSGs, and multi-region hybrid compute infrastructure.",
     slaTier: "Enterprise Infrastructure - P1 < 15 min",
-    seoTitle: "Azure Infrastructure Management & Network Operations | Devopstrio",
+    seoTitle: "Azure Infrastructure Management & Network Ops | Devopstrio",
     seoDescription:
-      "Comprehensive Microsoft Azure infrastructure and network management. Virtual network routing, Azure Firewall, ExpressRoute, Load Balancers, and compute fleet operations.",
+      "Comprehensive Microsoft Azure infrastructure and network operations. Virtual network routing, Azure Firewall, ExpressRoute, compute fleets, and 24/7 SLA.",
     heroHeadline: "Azure Infrastructure Management & Network Operations",
     heroSubheadline:
       "Resilient network architecture, high-availability virtual machines, and continuous capacity management engineered for mission-critical enterprise workloads.",
@@ -425,9 +425,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Structured migration from on-premises data centres, VMware/Hyper-V, and other clouds to Microsoft Azure with zero data loss and minimal business interruption.",
     slaTier: "Enterprise Migration",
-    seoTitle: "Azure Cloud Migration Services UK | Data Centre to Azure | Devopstrio",
+    seoTitle: "Azure Cloud Migration Services UK | Data Centre | Devopstrio",
     seoDescription:
-      "Enterprise Azure cloud migration services UK. Seamless migration from on-premise VMware, Hyper-V, and AWS to Microsoft Azure with zero data loss and guaranteed cutover execution.",
+      "Enterprise Azure cloud migration services UK. Seamless migration from on-premise VMware, Hyper-V, and AWS to Microsoft Azure with zero data loss.",
     heroHeadline: "Enterprise Microsoft Azure Cloud Migration",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated data replication, and zero-downtime cutover execution.",
@@ -505,9 +505,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Microsoft Defender for Cloud management, Microsoft Sentinel SIEM/SOAR integration, Zero-Trust identity enforcement, and continuous regulatory compliance.",
     slaTier: "Enterprise Security - P1 < 15 min",
-    seoTitle: "Azure Security Management & Microsoft Sentinel SOC | Devopstrio",
+    seoTitle: "Azure Security Management & Microsoft Sentinel | Devopstrio",
     seoDescription:
-      "Managed Azure security services UK. 24/7 Microsoft Sentinel SIEM/SOAR monitoring, Microsoft Defender for Cloud, Zero-Trust identity, and continuous compliance posture management.",
+      "Managed Azure security services UK. 24/7 Microsoft Sentinel SIEM, Defender for Cloud, Zero-Trust identity, and continuous compliance posture management.",
     heroHeadline: "Azure Security Management & Microsoft Sentinel",
     heroSubheadline:
       "Continuous threat detection, Microsoft Sentinel SIEM surveillance, and Zero-Trust identity enforcement engineered by certified cloud security architects.",
@@ -585,9 +585,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Azure DevOps, GitHub Enterprise administration, CI/CD pipeline automation, Infrastructure as Code with Bicep/Terraform, and developer platform management.",
     slaTier: "Platform Engineering",
-    seoTitle: "Azure DevOps Management & Platform Engineering UK | Devopstrio",
+    seoTitle: "Azure DevOps Management & Platform Engineering | Devopstrio",
     seoDescription:
-      "Enterprise Azure DevOps management services UK. Automated CI/CD pipelines, GitHub Actions, Terraform & Bicep infrastructure automation, and internal developer platforms.",
+      "Enterprise Azure DevOps management services UK. Automated CI/CD pipelines, GitHub Actions, Terraform and Bicep automation, and internal platform tooling.",
     heroHeadline: "Azure DevOps & Platform Engineering",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize cloud infrastructure with modern GitOps and Azure Pipelines.",
@@ -666,9 +666,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Production Azure Kubernetes Service (AKS) cluster administration, zero-downtime upgrades, automated node scaling, ingress controllers, and 24/7 container SRE.",
     slaTier: "Cloud-Native - P1 < 15 min",
-    seoTitle: "Azure Kubernetes Service (AKS) Management UK | Managed AKS | Devopstrio",
+    seoTitle: "Azure Kubernetes Service (AKS) Management UK | Devopstrio",
     seoDescription:
-      "Enterprise Azure Kubernetes Service (AKS) managed operations UK. Production cluster upgrades, autoscaling, ingress controllers, GitOps, and 24/7 container SRE support.",
+      "Enterprise Azure Kubernetes Service (AKS) managed operations UK. Production cluster upgrades, autoscaling, ingress controllers, GitOps, and 24/7 SRE pods.",
     heroHeadline: "Azure Kubernetes Service (AKS) Managed Operations",
     heroSubheadline:
       "Production AKS cluster management, zero-downtime version upgrades, Karpenter/node autoscaling, and 24/7 container SRE reliability.",
@@ -747,9 +747,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Azure Virtual Desktop (AVD) and Windows 365 cloud PC management, FSLogix user profiles, multi-session scaling, and remote workplace security.",
     slaTier: "Workplace IT - P1 < 15 min",
-    seoTitle: "Azure Virtual Desktop Managed Services UK | Managed AVD | Devopstrio",
+    seoTitle: "Azure Virtual Desktop (AVD) Managed Services | Devopstrio",
     seoDescription:
-      "Certified Azure Virtual Desktop (AVD) managed services UK. Multi-session Windows 11 host pool management, FSLogix user profiles, auto-scaling, and secure remote workplace operations.",
+      "Certified Azure Virtual Desktop (AVD) managed services UK. Multi-session Windows 11 host pool management, FSLogix profiles, auto-scaling, and secure VDI.",
     heroHeadline: "Azure Virtual Desktop (AVD) Managed Services",
     heroSubheadline:
       "Secure, high-performance virtual desktop infrastructure with multi-session Windows 11, automated host pool scaling, and 24/7 user support.",
@@ -827,9 +827,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "24/7 database administration for Azure SQL, Cosmos DB, Managed Instances, automated performance tuning, index optimization, and high availability.",
     slaTier: "Enterprise DBA - P1 < 15 min",
-    seoTitle: "Azure Database Management & Azure SQL DBA Services | Devopstrio",
+    seoTitle: "Azure Database Management & Azure SQL DBA | Devopstrio",
     seoDescription:
-      "Enterprise Azure database management and DBA services UK. 24/7 administration for Azure SQL Database, Managed Instances, Cosmos DB, performance tuning, and automated backups.",
+      "Enterprise Azure database management and DBA services UK. 24/7 administration for Azure SQL Database, Managed Instances, Cosmos DB, and query tuning.",
     heroHeadline: "Azure Database & Data Platform Management",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and high availability for Azure SQL Database, Managed Instance, and Cosmos DB.",
@@ -907,9 +907,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise Azure Site Recovery (ASR), Azure Backup vault management, immutable ransomware defense, RPO < 15 min, and automated disaster recovery failover drills.",
     slaTier: "Business Continuity - RPO < 15m / RTO < 1h",
-    seoTitle: "Azure Backup & Disaster Recovery (ASR) Services UK | Devopstrio",
+    seoTitle: "Azure Backup & Disaster Recovery (ASR) Services | Devopstrio",
     seoDescription:
-      "Enterprise Azure Backup and Site Recovery (ASR) managed services UK. Immutable ransomware backups, RPO < 15 min, RTO < 1h, and automated disaster recovery failover testing.",
+      "Enterprise Azure Backup and Site Recovery (ASR) managed services UK. Immutable ransomware backups, RPO under 15 min, RTO under 1 hr, and DR failover tests.",
     heroHeadline: "Azure Backup & Disaster Recovery Services",
     heroSubheadline:
       "Immutable ransomware protection, Azure Site Recovery (ASR) automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
@@ -989,7 +989,7 @@ export const azureServices: CloudServiceItem[] = [
     slaTier: "Enterprise Hybrid - P1 < 15 min",
     seoTitle: "Azure Hybrid Cloud Management & Azure Arc UK | Devopstrio",
     seoDescription:
-      "Enterprise Azure Hybrid Cloud and Azure Arc managed services UK. Extend Azure governance, security, and management to on-premises VMware, Hyper-V, and AWS/GCP servers.",
+      "Enterprise Azure Hybrid Cloud and Azure Arc managed services UK. Extend Azure governance, security, and operations to on-premises VMware and multicloud.",
     heroHeadline: "Azure Hybrid Cloud & Azure Arc Management",
     heroSubheadline:
       "Extend Azure security, governance, and management to your on-premises data centres and edge locations with enterprise Azure Arc stewardship.",

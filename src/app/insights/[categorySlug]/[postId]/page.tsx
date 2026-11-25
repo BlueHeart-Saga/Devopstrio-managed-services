@@ -34,11 +34,12 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     const data = raw?.item ?? raw;
     if (data && data.title && isPublishedPost(data)) {
       const post = insightsApi.transformContent(data);
+      const safeTitle = post.title.length > 45 ? `${post.title.slice(0, 42)}...` : post.title;
       return {
-        title: `${post.title} | Devopstrio MSP Insights`,
+        title: `${safeTitle} | Devopstrio`,
         description: post.excerpt || `${post.title} — Technical operational publication by Devopstrio Managed Services.`,
         alternates: {
-          canonical: `https://msp.devopstrio.co.uk/insights/${categorySlug}/${post.slug}`,
+          canonical: `/insights/${categorySlug}/${post.slug}`,
         },
         openGraph: {
           title: post.title,

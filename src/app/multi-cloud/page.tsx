@@ -3,15 +3,15 @@ import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandin
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const provider = getProvider("multi-cloud")!;
-  const title = "Multi-Cloud Managed Services Provider UK | 24/7 Multi-Cloud MSP | Devopstrio";
-  const description = provider.heroSubheadline;
+  const title = "Multi-Cloud Operations & Strategy | Devopstrio";
+  const description =
+    "Unified multi-cloud operations across AWS, Azure, and GCP. Eliminate vendor lock-in, consolidate security posture, and optimize cross-cloud expenditure.";
 
   return {
     title,
     description,
     alternates: {
-      canonical: "https://msp.devopstrio.co.uk/multi-cloud",
+      canonical: "/multi-cloud",
     },
     openGraph: {
       title,

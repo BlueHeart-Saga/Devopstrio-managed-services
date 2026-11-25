@@ -3,15 +3,15 @@ import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandin
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const provider = getProvider("hybrid-cloud")!;
-  const title = "Hybrid Cloud Managed Services Provider UK | 24/7 Hybrid MSP | Devopstrio";
-  const description = provider.heroSubheadline;
+  const title = "Hybrid Cloud Infrastructure Solutions | Devopstrio";
+  const description =
+    "Seamless hybrid cloud architectures bridging on-premises data centers and public clouds. Unified connectivity, security compliance, and disaster recovery.";
 
   return {
     title,
     description,
     alternates: {
-      canonical: "https://msp.devopstrio.co.uk/hybrid-cloud",
+      canonical: "/hybrid-cloud",
     },
     openGraph: {
       title,

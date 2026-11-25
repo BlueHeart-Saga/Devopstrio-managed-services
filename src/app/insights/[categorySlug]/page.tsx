@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     .join(" ");
 
   return {
-    title: `${formattedTitle} Insights | Devopstrio Managed Services`,
-    description: `Browse ${formattedTitle.toLowerCase()} engineering articles, cloud architecture guides, and operational insights from Devopstrio MSP.`,
+    title: `${formattedTitle} Insights | Devopstrio`,
+    description: `Explore ${formattedTitle.toLowerCase()} engineering articles, cloud architecture guides, and 24/7 managed IT operations insights from Devopstrio.`,
     alternates: {
-      canonical: `https://msp.devopstrio.co.uk/insights/${categorySlug}`,
+      canonical: `/insights/${categorySlug}`,
     },
   };
 }

@@ -5,9 +5,9 @@ import { companyData } from "@/data/companyData";
 import { ShieldAlert, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Service Level Agreements (SLAs) | Devopstrio Managed Services",
+  title: "Contractual SLAs & Response Guarantees | Devopstrio",
   description:
-    "Explore Devopstrio's contractual Service Level Agreements (SLAs). Contractually backed response times (<15 min P1), 99.99% platform availability, and service credit guarantees.",
+    "Review Devopstrio's contractual SLAs: sub-15 minute P1 response times, 99.9% availability commitments, and financially backed service credit guarantees.",
   alternates: {
     canonical: "/service-level-agreements",
   },

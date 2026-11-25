@@ -39,15 +39,18 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
     };
   }
 
+  const pageTitle = industry.seoTitle || `${industry.name} IT & Cloud | Devopstrio`;
+  const pageDescription = industry.seoDescription || industry.heroSubheadline;
+
   return {
-    title: `${industry.name} Managed IT & Cloud Operations | Devopstrio`,
-    description: industry.tagline,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
       canonical: `/industries/${industry.slug}`,
     },
     openGraph: {
-      title: `${industry.name} Managed Services | Devopstrio`,
-      description: industry.tagline,
+      title: pageTitle,
+      description: pageDescription,
       url: `https://msp.devopstrio.co.uk/industries/${industry.slug}`,
     },
   };

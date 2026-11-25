@@ -11,9 +11,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#0078D4",
     accentGradient: "from-blue-600/20 via-sky-500/10 to-transparent",
     accentBorder: "border-blue-500/30",
-    heroHeadline: "Enterprise Microsoft Azure Managed Services",
+    heroHeadline: "Microsoft Azure Cloud Solutions & Practice",
     heroSubheadline:
-      "Full-lifecycle Azure cloud management, Microsoft Sentinel cybersecurity, AKS container engineering, and certified 24/7 SRE operations with guaranteed financial SLAs.",
+      "Full-lifecycle Azure cloud architecture, migration roadmaps, landing zones, and enterprise consulting delivered by certified Microsoft engineers.",
     overviewDescription:
       "Devopstrio delivers principal-led Microsoft Azure managed services for modern enterprises. From multi-region Azure landing zones and Cloud Adoption Framework (CAF) governance to automated FinOps cost optimization and Azure Virtual Desktop operations, we keep your Microsoft cloud resilient, compliant, and cost-efficient.",
     marketLeadershipQuote:
@@ -75,9 +75,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#FF9900",
     accentGradient: "from-amber-500/20 via-orange-500/10 to-transparent",
     accentBorder: "border-amber-500/30",
-    heroHeadline: "Enterprise Amazon Web Services (AWS) Managed Operations",
+    heroHeadline: "Amazon Web Services (AWS) Cloud Solutions & Practice",
     heroSubheadline:
-      "Certified 24/7 AWS SysOps, Amazon EKS container engineering, automated FinOps cost optimization, and multi-region resilience backed by guaranteed SLAs.",
+      "Well-Architected AWS cloud solutions, multi-AZ VPC infrastructure, cloud migrations, and platform engineering for modern enterprises.",
     overviewDescription:
       "Devopstrio manages complex, mission-critical AWS environments for high-growth enterprises and digital natives. We engineer resilient multi-AZ VPC architectures, automate deployments with Terraform and CloudFormation, safeguard environments with AWS Security Hub and GuardDuty, and drive aggressive cost savings through Compute Optimizer and Savings Plans.",
     marketLeadershipQuote:
@@ -139,9 +139,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#4285F4",
     accentGradient: "from-blue-600/20 via-emerald-500/10 to-transparent",
     accentBorder: "border-blue-500/30",
-    heroHeadline: "Enterprise Google Cloud Platform (GCP) Managed Services",
+    heroHeadline: "Google Cloud Platform (GCP) Solutions & Practice",
     heroSubheadline:
-      "Production Google Kubernetes Engine (GKE) operations, BigQuery data infrastructure management, Security Command Center governance, and 24/7 SRE reliability.",
+      "Enterprise Google Cloud Platform architecture, Anthos hybrid configurations, BigQuery data platforms, and Well-Architected consulting.",
     overviewDescription:
       "Devopstrio provides comprehensive managed operations for Google Cloud Platform. As Kubernetes and cloud-native pioneers, we specialize in scaling GKE clusters with Autopilot, optimizing high-throughput BigQuery data warehouses, securing cloud perimeters with Cloud Armor and SCC, and driving maximum efficiency with Committed Use Discounts.",
     marketLeadershipQuote:
@@ -203,9 +203,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#9333EA",
     accentGradient: "from-purple-600/20 via-pink-500/10 to-transparent",
     accentBorder: "border-purple-500/30",
-    heroHeadline: "Enterprise Hybrid Cloud Managed Services",
+    heroHeadline: "Enterprise Hybrid Cloud Infrastructure Solutions",
     heroSubheadline:
-      "Bridging on-premises VMware/Hyper-V environments with Azure, AWS, and GCP under a single pane of operational governance, security, and 24/7 SRE support.",
+      "Bridge on-premises data centers, VMware private clouds, and public clouds into unified, secure, high-performance hybrid infrastructure.",
     overviewDescription:
       "Modern enterprises rarely exist entirely in one location. Devopstrio's Hybrid Cloud Managed Services unite legacy on-premises data centres, colocation facilities, and public clouds into an integrated, secure operational fabric. Utilizing Azure Arc, AWS Outposts, SD-WAN, and high-speed dedicated interconnects, we eliminate data silos and operational fragmentation.",
     marketLeadershipQuote:
@@ -267,9 +267,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#06B6D4",
     accentGradient: "from-cyan-600/20 via-indigo-500/10 to-transparent",
     accentBorder: "border-cyan-500/30",
-    heroHeadline: "Enterprise Multi-Cloud Managed Services",
+    heroHeadline: "Enterprise Multi-Cloud Infrastructure & Architecture",
     heroSubheadline:
-      "Eliminate vendor lock-in and operational fragmentation with centralized 24/7 monitoring, multi-cloud FinOps, cross-provider security, and Kubernetes orchestration.",
+      "Unified multi-cloud architecture, cross-cloud governance, and automated FinOps across Microsoft Azure, AWS, and Google Cloud estates.",
     overviewDescription:
       "Enterprise growth often results in multi-cloud estates with disparate tools, divergent security baselines, and runaway expenses. Devopstrio provides a consolidated Multi-Cloud Managed Service that unifies operations across Microsoft Azure, AWS, and Google Cloud. We deliver centralized observability, cross-cloud FinOps governance, and consistent Zero-Trust security.",
     marketLeadershipQuote:

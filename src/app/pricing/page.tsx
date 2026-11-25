@@ -4,17 +4,17 @@ import { PricingHero } from "@/components/pricing/PricingHero";
 import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiveClient";
 
 export const metadata: Metadata = {
-  title: "Devopstrio Pricing Guide 2026 | Transparent Managed Services & Enterprise AI",
+  title: "Managed Services Pricing Guide 2026 | Devopstrio",
   description:
-    "Published, transparent prices for every Devopstrio service: managed IT, security, cloud, DevOps and FinOps from msp.devopstrio.co.uk, and AI strategy, solutions, agents, MLOps and products from ai.devopstrio.co.uk.",
+    "Explore 100% published 2026 managed IT, cloud, DevOps, and cybersecurity pricing. Transparent per-user and tiered rates with contractual SLAs and zero surprises.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Devopstrio Pricing Guide 2026 | Flat, Transparent Pricing for Managed Services and Enterprise AI",
+    title: "Managed Services Pricing Guide 2026 | Devopstrio",
     description:
-      "Every Devopstrio service and product with published prices: managed IT, security, cloud, DevOps, FinOps, and enterprise AI solutions.",
-    url: "https://devopstrio.co.uk/pricing",
+      "Explore 100% published 2026 managed IT, cloud, DevOps, and cybersecurity pricing. Transparent per-user and tiered rates with contractual SLAs and zero surprises.",
+    url: "https://msp.devopstrio.co.uk/pricing",
     type: "website",
   },
 };

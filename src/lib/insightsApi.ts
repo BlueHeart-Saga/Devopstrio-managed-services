@@ -153,6 +153,7 @@ class InsightsApiService {
 
     const requestPromise = fetch(url, {
       ...options,
+      signal: AbortSignal.timeout(5000),
       headers: {
         "Content-Type": "application/json",
         ...options.headers,

@@ -7,14 +7,14 @@ import { FeaturedHighlight } from "@/components/insights/FeaturedHighlight";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
 
 export const metadata: Metadata = {
-  title: "Managed Cloud & IT Insights | Engineering Publications | Devopstrio MSP",
-  description: "Explore engineering deep-dives, cloud architecture benchmarks, SRE runbooks, FinOps playbooks, and cybersecurity operational insights by Devopstrio Managed Services specialists.",
+  title: "Managed Cloud & IT Insights | Devopstrio",
+  description: "Explore engineering deep-dives, cloud benchmarks, SRE runbooks, and cybersecurity operational insights authored by Devopstrio managed service engineers.",
   alternates: {
-    canonical: "https://msp.devopstrio.co.uk/insights",
+    canonical: "/insights",
   },
   openGraph: {
-    title: "Managed Cloud & IT Insights | Devopstrio MSP",
-    description: "Explore engineering deep-dives, cloud architecture benchmarks, SRE runbooks, FinOps playbooks, and cybersecurity operational insights by Devopstrio Managed Services specialists.",
+    title: "Managed Cloud & IT Insights | Devopstrio",
+    description: "Explore engineering deep-dives, cloud benchmarks, SRE runbooks, and cybersecurity operational insights authored by Devopstrio managed service engineers.",
     url: "https://msp.devopstrio.co.uk/insights",
     type: "website",
   },

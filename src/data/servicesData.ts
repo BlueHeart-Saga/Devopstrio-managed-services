@@ -13,9 +13,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Enterprise IT - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "Managed IT Services London | Fully Managed IT Services Provider UK | Devopstrio",
+    seoTitle: "Managed IT Services London & UK | 24/7 MSP | Devopstrio",
     seoDescription:
-      "Award-winning managed IT services London and UK-wide. Proactive 24/7 fully managed IT support, helpdesk support, Microsoft Intune endpoint management, and seamless onboarding backed by London-based principal engineers.",
+      "Comprehensive managed IT services in London & UK. Proactive IT support, cloud management, cybersecurity, and 15-minute response SLA for modern businesses.",
     heroHeadline: "Managed IT Services for Modern Businesses",
     heroSubheadline:
       "Proactive IT management, secure workplace operations, and reliable 24/7 technical support backed by London-based principal engineers.",
@@ -463,9 +463,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "IT Support SLA - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "IT Support Services London | 24/7 IT Helpdesk Support & Rapid SLA | Devopstrio",
+    seoTitle: "IT Support Services London | 24/7 Helpdesk | Devopstrio",
     seoDescription:
-      "Responsive IT support services in London. 24/7 IT helpdesk support, Tier 1–3 troubleshooting, remote desktop assistance, and fast London onsite dispatch backed by guaranteed SLAs.",
+      "Responsive IT support services in London. 24/7 helpdesk, Tier 1–3 troubleshooting, remote assistance, and rapid London on-site dispatch backed by SLAs.",
     heroHeadline: "Responsive IT Support Services Backed by Strict SLAs",
     heroSubheadline:
       "Fast, dependable technical assistance for your workforce. Solve computer glitches, software errors, and network issues with dedicated certified technicians.",
@@ -878,9 +878,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Full Outsourced SLA - P1 < 15 min",
 
     // SEO and Hero
-    seoTitle: "Outsourced IT Support London | Small Business IT Support Services | Devopstrio",
+    seoTitle: "Outsourced IT Support London | Business MSP | Devopstrio",
     seoDescription:
-      "Comprehensive outsourced IT support London. Complete IT department replacement for small business and mid-market firms: vCIO advisory, 24/7 helpdesk, flat-fee billing, and 15-min SLAs.",
+      "Comprehensive outsourced IT support in London. Complete IT department replacement for growing firms: vCIO advisory, 24/7 helpdesk, and predictable fees.",
     heroHeadline: "Complete Outsourced IT Department for Ambitious Companies",
     heroSubheadline:
       "Gain the capabilities of an enterprise IT director, security officer, and technical team for a fraction of the cost of in-house hiring.",
@@ -1288,9 +1288,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cloud",
     shortDescription:
       "Unified multi-cloud operations across Microsoft Azure, Amazon Web Services, and Google Cloud with 24/7 telemetry and FinOps governance.",
-    seoTitle: "Cloud and Infrastructure Services | Managed Cloud Services London & UK | Devopstrio",
+    seoTitle: "Managed Cloud Services UK | Multi-Cloud MSP | Devopstrio",
     seoDescription:
-      "Enterprise cloud and infrastructure services across AWS, Azure, and Google Cloud. Multi-cloud architecture, 24/7 telemetry, and continuous FinOps optimization.",
+      "Enterprise cloud and infrastructure services across AWS, Azure, and Google Cloud. Multi-cloud architecture, 24/7 telemetry, and continuous FinOps control.",
     heroHeadline: "Unified Multi-Cloud Managed Services",
     heroSubheadline:
       "Eliminate multi-cloud complexity. Devopstrio standardizes your cloud infrastructure, guarantees 99.99% uptime, and continuously slashes unnecessary cloud spend.",
@@ -1327,9 +1327,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cloud",
     shortDescription:
       "Certified Azure cloud management, infrastructure architecture, 24/7 telemetry monitoring, automated backups, and FinOps cost optimization.",
-    seoTitle: "Azure Managed Services UK | Certified Microsoft Azure MSP Partner | Devopstrio",
+    seoTitle: "Azure Managed Services UK | Azure MSP Partner | Devopstrio",
     seoDescription:
-      "Certified Azure managed services provider. Microsoft Azure architecture, 24/7 telemetry, Well-Architected Framework, and continuous cloud cost optimization.",
+      "Certified Azure managed services provider UK. Proactive 24/7 Azure monitoring, VM fleet operations, automated patching, governance, and SLA support.",
     heroHeadline: "Enterprise Microsoft Azure Managed Cloud Services",
     heroSubheadline:
       "Maximize the performance, security, and cost efficiency of your Microsoft Azure estate with certified cloud architects and 24/7 dedicated SRE operations.",
@@ -1371,9 +1371,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Full-lifecycle Amazon Web Services infrastructure management, EKS container operations, serverless tuning, and 24/7 infrastructure observability.",
-    seoTitle: "AWS Managed Services UK | AWS MSP & Cloud Architecture Partner | Devopstrio",
+    seoTitle: "AWS Managed Services UK | AWS MSP Cloud Partner | Devopstrio",
     seoDescription:
-      "Enterprise AWS managed services and AWS MSP partner. 24/7 telemetry, Well-Architected reviews, cloud cost optimization, and automated infrastructure as code.",
+      "Enterprise AWS managed services and AWS MSP partner UK. 24/7 telemetry, Well-Architected reviews, cloud cost optimization, and automated infrastructure.",
     heroHeadline: "High-Availability AWS Managed Services & Cloud Operations",
     heroSubheadline:
       "Run your AWS workloads on resilient, auto-scaling, and secure architecture designed and monitored around the clock by AWS certified cloud engineers.",
@@ -1414,6 +1414,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cloud",
     shortDescription:
       "Enterprise Google Cloud Platform management, Google Kubernetes Engine (GKE) clusters, BigQuery infrastructure, and Vertex AI operational scaling.",
+    seoTitle: "Google Cloud Managed Services UK | GCP MSP | Devopstrio",
+    seoDescription:
+      "Premier Google Cloud managed services UK. Enterprise GCP infrastructure, Google Kubernetes Engine (GKE), BigQuery analytics, and 24/7 engineering SLA.",
     heroHeadline: "Scalable Google Cloud Platform Managed Services",
     heroSubheadline:
       "Harness the power of Google Cloud's data analytics, GKE container platform, and AI capabilities backed by certified GCP operations engineers.",
@@ -1449,7 +1452,7 @@ export const servicesData: ServiceItem[] = [
     iconName: "MonitorCheck",
     shortDescription:
       "Comprehensive Microsoft 365 administration, Exchange Online, SharePoint, Teams governance, Intune MDM, and Microsoft Entra ID Zero-Trust security.",
-    seoTitle: "Microsoft 365 Managed Services London & UK | Entra ID & Intune | Devopstrio",
+    seoTitle: "Microsoft 365 Managed Services London & UK | Devopstrio",
     seoDescription:
       "Complete Microsoft 365 managed services in London and UK. Intune device management, Entra ID zero-trust security, anti-phishing, and 24/7 administration.",
     heroHeadline: "Complete Microsoft 365 Administration & Enterprise Security",
@@ -1488,6 +1491,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "TrendingDown",
     shortDescription:
       "Continuous cloud cost optimization, waste elimination, automated rightsizing, and reservation governance across AWS, Azure, and Google Cloud.",
+    seoTitle: "Managed FinOps & Cloud Cost Optimization | Devopstrio",
+    seoDescription:
+      "Reduce cloud expenditure by 25-45% with managed FinOps services. Continuous waste elimination, commitment discounts, unit economics, and 24/7 cost alerts.",
     heroHeadline: "Slash Cloud Invoices by 30% to 45% with Managed FinOps",
     heroSubheadline:
       "Stop leaking budget on idle cloud infrastructure. Devopstrio combines FinOps certified practitioners with automated tooling to maximize cloud efficiency.",
@@ -1524,6 +1530,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "GitMerge",
     shortDescription:
       "End-to-end GitOps workflows, automated CI/CD release pipelines, Kubernetes cluster administration, and infrastructure as code management.",
+    seoTitle: "Managed DevOps & Platform Engineering UK | Devopstrio",
+    seoDescription:
+      "Enterprise DevOps managed services and platform engineering UK. Kubernetes operations, GitOps CI/CD pipelines, Terraform automation, and 24/7 SRE pods.",
     heroHeadline: "Accelerate Software Releases with Managed DevOps Services",
     heroSubheadline:
       "Transform your development lifecycle with automated delivery pipelines, resilient container platforms, and embedded platform engineering that frees your developers to code.",
@@ -1564,6 +1573,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Boxes",
     shortDescription:
       "Production Kubernetes cluster provisioning, security hardening, automated pod autoscaling, ingress configuration, and zero-downtime version upgrades.",
+    seoTitle: "Kubernetes Management Services UK | K8s SRE | Devopstrio",
+    seoDescription:
+      "Production Kubernetes managed operations across AKS, EKS, and GKE. Zero-downtime cluster upgrades, GitOps deployment pipelines, and 24/7 container SRE.",
     heroHeadline: "Enterprise Managed Kubernetes (AKS, EKS & GKE)",
     heroSubheadline:
       "Run your microservices on production-hardened Kubernetes clusters designed, secured, and operated 24/7 by certified Kubernetes administrators (CKA).",
@@ -1600,6 +1612,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "GitBranch",
     shortDescription:
       "Automated build, test, and deployment pipeline management, container image caching, artifact governance, and deployment gating.",
+    seoTitle: "CI/CD Pipeline Management Services UK | Devopstrio",
+    seoDescription:
+      "Automate and secure software delivery with managed CI/CD pipeline services. GitHub Actions, GitLab CI, ArgoCD GitOps, build caching, and automated testing.",
     heroHeadline: "Automated CI/CD Pipeline Management & Continuous Delivery",
     heroSubheadline:
       "Ship software faster, safer, and with complete confidence. Devopstrio designs and maintains automated CI/CD workflows that turn code commits into production value.",
@@ -1635,6 +1650,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Terminal",
     shortDescription:
       "Version-controlled infrastructure provisioning with Terraform, OpenTofu, Ansible, and Bicep, eliminating manual configuration drift.",
+    seoTitle: "Infrastructure as Code (IaC) Services UK | Devopstrio",
+    seoDescription:
+      "Enterprise Infrastructure as Code (IaC) management. Production Terraform, OpenTofu, Bicep, and CDK automation with automated drift detection and testing.",
     heroHeadline: "Infrastructure as Code (IaC) Architecture & Automation",
     heroSubheadline:
       "Treat your servers, networks, and cloud policies like software code. Version-controlled, peer-reviewed, and automated infrastructure provisioning.",
@@ -1670,9 +1688,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "ShieldAlert",
     shortDescription:
       "Enterprise security operations center (SOC), 24/7 managed detection and response (MDR), endpoint defense, and Cyber Essentials certification readiness.",
-    seoTitle: "Managed Cybersecurity Services UK | Cyber Security Services & AI Defense | Devopstrio",
+    seoTitle: "Infrastructure as Code (IaC) Services UK | Devopstrio",
     seoDescription:
-      "Comprehensive managed cybersecurity services in the UK and London. 24/7 SOC telemetry, MDR, AI in cybersecurity threat prevention, and Cyber Essentials.",
+      "Enterprise Infrastructure as Code (IaC) management. Production Terraform, OpenTofu, Bicep, and CDK automation with automated drift detection and testing.",
     heroHeadline: "Proactive Managed Cybersecurity & 24/7 SOC Services",
     heroSubheadline:
       "Protect your business data, users, and infrastructure with multi-layered Zero-Trust cybersecurity, real-time threat hunting, and rapid incident containment.",
@@ -1713,9 +1731,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Eye",
     shortDescription:
       "Continuous threat hunting, real-time behavioral endpoint telemetry, AI correlation, and rapid incident containment under 15 minutes.",
-    seoTitle: "MDR Services London | 24/7 Managed Detection and Response SOC | Devopstrio",
+    seoTitle: "MDR Services London | 24/7 Managed Detection | Devopstrio",
     seoDescription:
-      "Enterprise MDR services in London. 24/7 threat hunting, SentinelOne and CrowdStrike EDR telemetry, and under 15-minute incident containment by UK analysts.",
+      "Enterprise MDR services in London. 24/7 threat hunting, SentinelOne & CrowdStrike EDR telemetry, and under 15-minute incident containment by UK analysts.",
     heroHeadline: "24/7 Managed Detection & Response (MDR)",
     heroSubheadline:
       "Stop modern attackers before they move laterally. Devopstrio combines behavioral EDR telemetry with 24/7 human security analysts to isolate threats instantly.",
@@ -1752,6 +1770,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "FileCheck2",
     shortDescription:
       "End-to-end UK Cyber Essentials and Cyber Essentials Plus certification readiness, technical remediation, and verified submission support.",
+    seoTitle: "Cyber Essentials Certification UK | Devopstrio",
+    seoDescription:
+      "Guaranteed Cyber Essentials and Cyber Essentials Plus certification. Pre-audit gap analysis, automated endpoint hardening, and full remediation support.",
     heroHeadline: "Achieve UK Cyber Essentials & Cyber Essentials Plus Certification",
     heroSubheadline:
       "Win government contracts, reduce cyber insurance premiums, and protect against 80%+ of common attacks with guaranteed accreditation guidance.",
@@ -1789,6 +1810,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Lock",
     shortDescription:
       "Continuous automated vulnerability scanning across external perimeters and internal fleets with risk-based prioritization and patch remediation.",
+    seoTitle: "Vulnerability Management Services UK | Devopstrio",
+    seoDescription:
+      "Continuous vulnerability scanning, risk prioritization, and automated remediation. Tenable, Qualys, and Microsoft Defender management with monthly audits.",
     heroHeadline: "Continuous Vulnerability Management & Threat Triage",
     heroSubheadline:
       "Find and fix security weaknesses before malicious actors exploit them. Automated continuous scanning paired with human remediation engineering.",
@@ -1824,9 +1848,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Proactive Linux and Windows server fleet administration, kernel updates, security hardening, automated backups, and 24/7 uptime monitoring.",
-    seoTitle: "Managed Server Services & IT Infrastructure Services UK | Devopstrio",
+    seoTitle: "Vulnerability Management Services UK | Devopstrio",
     seoDescription:
-      "Comprehensive managed server services and IT infrastructure services. 24/7 Linux and Windows server administration, patching, hardening, and monitoring.",
+      "Continuous vulnerability scanning, risk prioritization, and automated remediation. Tenable, Qualys, and Microsoft Defender management with monthly audits.",
     heroHeadline: "Enterprise Linux & Windows Server Management",
     heroSubheadline:
       "Keep your server fleet running at peak efficiency, fully patched, and protected against outages with round-the-clock systems administration.",
@@ -1862,6 +1886,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Network",
     shortDescription:
       "End-to-end management of business networks, SD-WAN, enterprise Wi-Fi, site-to-site VPNs, and next-generation firewall policies.",
+    seoTitle: "Network Management Services UK | SD-WAN & Wi-Fi | Devopstrio",
+    seoDescription:
+      "Enterprise managed network services UK. SD-WAN deployment, Cisco and Meraki cloud Wi-Fi, firewall security policies, and 24/7 network monitoring SLA.",
     heroHeadline: "Resilient Business Network Management & SD-WAN",
     heroSubheadline:
       "Connect your offices, remote employees, and cloud environments with blazing-fast, secure, and redundant network infrastructure.",
@@ -1897,6 +1924,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Database",
     shortDescription:
       "Certified DBA support for PostgreSQL, MySQL, Microsoft SQL Server, and NoSQL with performance tuning, replication, and backup validation.",
+    seoTitle: "Managed Database Services & DBA UK | Devopstrio",
+    seoDescription:
+      "24/7 managed database administration for PostgreSQL, MySQL, SQL Server, and cloud native DBs. Query optimization, automated backups, and 99.99% uptime.",
     heroHeadline: "24/7 Managed Database Administration (DBA)",
     heroSubheadline:
       "Protect your most valuable asset: your business data. Devopstrio ensures your production databases remain fast, consistent, and resilient to failure.",
@@ -1932,6 +1962,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "ShieldCheck",
     shortDescription:
       "Immutable cloud backups, automated replication, ransomware protection, and disaster recovery as a service with verified recovery time SLAs.",
+    seoTitle: "Backup & Disaster Recovery Services UK | Devopstrio",
+    seoDescription:
+      "Enterprise backup and disaster recovery services UK. Immutable ransomware-safe vaults, RPO under 15 minutes, automated failover drills, and 24/7 support.",
     heroHeadline: "Business Continuity & Managed Disaster Recovery",
     heroSubheadline:
       "Ensure your critical business operations can survive hardware failures, cyber attacks, or natural disasters with automated immutable backups and sub-hour failover.",
@@ -1972,6 +2005,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Activity",
     shortDescription:
       "Site Reliability Engineering (SRE), full-stack observability with Datadog/Prometheus/Grafana, SLO tracking, and 24/7 on-call incident triage.",
+    seoTitle: "SRE & Observability Services UK | 24/7 SRE | Devopstrio",
+    seoDescription:
+      "Enterprise Site Reliability Engineering and observability. OpenTelemetry, Datadog, Prometheus monitoring, automated runbooks, and under 15-min SLA.",
     heroHeadline: "Managed Site Reliability Engineering (SRE) & Observability",
     heroSubheadline:
       "Keep digital services fast, reliable, and available around the clock. Devopstrio embeds disciplined SRE practices and full-stack telemetry into your technology operations.",
@@ -2011,9 +2047,9 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Device SLA - Next Business Day Dispatch",
 
     // SEO and Hero
-    seoTitle: "Device Lifecycle Management & Zero-Touch MDM | Devopstrio",
+    seoTitle: "SRE & Observability Services UK | 24/7 SRE | Devopstrio",
     seoDescription:
-      "Automate your workplace hardware lifecycle: zero-touch Windows Autopilot & Apple Business Manager provisioning, Microsoft Intune MDM, and WEEE-certified secure disposal.",
+      "Enterprise Site Reliability Engineering and observability. OpenTelemetry, Datadog, Prometheus monitoring, automated runbooks, and under 15-min SLA.",
     heroHeadline: "Complete Workplace Device Lifecycle Management",
     heroSubheadline:
       "Streamline laptop provisioning for remote and hybrid teams. Deliver pre-configured, encrypted, and compliant laptops straight to employee doorsteps worldwide.",
@@ -2421,6 +2457,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cpu",
     shortDescription:
       "Operational management for enterprise generative AI, GPU cluster provisioning, vector database scaling, model latency observability, and guardrail telemetry.",
+    seoTitle: "Managed AI Operations (AIOps) Services UK | Devopstrio",
+    seoDescription:
+      "Deploy and operate enterprise AI workflows with production AIOps. LLM inference infrastructure, prompt caching, vector DBs, and 24/7 SLA telemetry.",
     heroHeadline: "Enterprise Managed AI Operations & Infrastructure",
     heroSubheadline:
       "Take enterprise AI from proof-of-concept into reliable 24/7 production. Devopstrio operates your GPU clusters, vector databases, LLM gateways, and model observability.",
@@ -2456,9 +2495,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Enterprise managed hosting services, dedicated physical bare metal, private cloud clusters, and high-availability colocation in certified UK data centres with 99.999% uptime.",
-    seoTitle: "Managed Hosting Services UK | Enterprise Dedicated Hosting & Cloud | Devopstrio",
+    seoTitle: "Managed AI Operations (AIOps) Services UK | Devopstrio",
     seoDescription:
-      "Enterprise managed hosting provider in the UK. High-performance dedicated servers, private cloud hosting, PCI-DSS compliant infrastructure, and 24/7 UK engineering support.",
+      "Deploy and operate enterprise AI workflows with production AIOps. LLM inference infrastructure, prompt caching, vector DBs, and 24/7 SLA telemetry.",
     heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",
     heroSubheadline:
       "Ultra-low latency, 99.999% guaranteed power & network uptime, and 24/7/365 hands-on UK engineering. Dedicated bare metal, private cloud, and high-availability clustered hosting.",
@@ -2500,9 +2539,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Monitor",
     shortDescription:
       "Fully managed Azure Virtual Desktop (AVD) environments with Windows 11 multi-session, FSLogix user profile containers, GPU workloads, automated scaling, and 24/7 endpoint operations.",
-    seoTitle: "Azure Virtual Desktop (AVD) Managed Services UK | Managed Cloud VDI | Devopstrio",
+    seoTitle: "Azure Virtual Desktop (AVD) Managed Services | Devopstrio",
     seoDescription:
-      "Enterprise Azure Virtual Desktop managed service provider UK. Multi-session Windows 11, FSLogix profile caching, auto-scaling cost reduction, and Zero-Trust endpoint security.",
+      "Certified Azure Virtual Desktop (AVD) managed services UK. Multi-session Windows 11 host pool management, FSLogix profiles, auto-scaling, and secure VDI.",
     heroHeadline: "Enterprise Azure Virtual Desktop (AVD) Managed Services",
     heroSubheadline:
       "Deliver secure, ultra-responsive virtual Windows 11 desktops and remote apps to your global workforce anywhere, backed by certified Microsoft Azure specialists and 24/7 proactive endpoint management.",
@@ -2545,9 +2584,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "ArrowRightCircle",
     shortDescription:
       "End-to-end cloud migration from legacy VMware, Hyper-V, AWS, or co-lo data centres into Microsoft Azure with zero data loss, phased wave planning, and application modernisation.",
-    seoTitle: "Azure Cloud Migration Services UK | Application Modernisation | Devopstrio",
+    seoTitle: "Azure Cloud Migration Services UK | Migration | Devopstrio",
     seoDescription:
-      "Certified Azure cloud migration partner in the UK. Migrate VMware, physical servers, and databases to Azure with zero-downtime cutover and Cloud Adoption Framework (CAF).",
+      "Certified Azure cloud migration partner UK. Migrate VMware, physical servers, and databases to Azure with zero data loss and Cloud Adoption Framework.",
     heroHeadline: "Seamless, Zero-Downtime Microsoft Azure Cloud Migration",
     heroSubheadline:
       "De-risk your digital transformation. Migrate VMware clusters, physical servers, and enterprise databases to Microsoft Azure with proven migration factory runbooks, zero business disruption, and instant modernisation.",
@@ -2590,9 +2629,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Compass",
     shortDescription:
       "Strategic Microsoft Azure consulting, Well-Architected Framework reviews, Cloud Adoption Framework (CAF) roadmap design, enterprise governance, and fractional vCTO cloud advisory.",
-    seoTitle: "Azure Consulting Services UK | Microsoft Cloud Strategy & Architecture | Devopstrio",
+    seoTitle: "Azure Consulting Services UK | Cloud Strategy | Devopstrio",
     seoDescription:
-      "Expert Microsoft Azure consulting and cloud advisory in the UK. Well-Architected reviews, Enterprise Landing Zones, CAF roadmaps, and vCTO cloud consulting.",
+      "Expert Microsoft Azure consulting and cloud advisory in the UK. Well-Architected reviews, Enterprise Landing Zones, CAF roadmaps, and vCTO cloud strategy.",
     heroHeadline: "Strategic Microsoft Azure Consulting & Enterprise Architecture",
     heroSubheadline:
       "Turn Microsoft Azure into an agile commercial growth engine. Certified Azure Solutions Architects delivering Well-Architected reviews, governance roadmaps, security hardening, and high-performance cloud strategy.",
@@ -2635,9 +2674,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "TrendingDown",
     shortDescription:
       "Systematic Azure cloud cost reduction and financial governance. Eliminate cloud waste, rightsize VM instances, optimize storage tiers, and leverage Azure Savings Plans and Reservations.",
-    seoTitle: "Azure FinOps & Cost Optimisation UK | Reduce Azure Bill 30%+ | Devopstrio",
+    seoTitle: "Azure FinOps & Cloud Cost Optimization UK | Devopstrio",
     seoDescription:
-      "Certified Azure FinOps consultancy UK. Eliminate cloud waste, automate idle compute shutdown, negotiate Enterprise Agreement discounts, and slash Azure costs by 25-45%.",
+      "Certified Azure FinOps consultancy UK. Eliminate cloud waste, automate idle compute shutdown, negotiate discounts, and slash Azure costs by 25-45%.",
     heroHeadline: "Eliminate Cloud Waste: Azure FinOps & Cost Optimisation",
     heroSubheadline:
       "Stop overpaying for Microsoft Azure. Our certified FinOps practitioners analyze your cloud telemetry to rightsize compute, eliminate zombie resources, and implement intelligent reservation strategies with guaranteed ROI.",
@@ -2680,9 +2719,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Cpu",
     shortDescription:
       "Production-grade Azure Kubernetes Service (AKS) management, automated cluster version upgrades, GitOps pipelines, KEDA auto-scaling, Azure CNI networking, and 24/7 pod telemetry.",
-    seoTitle: "Azure Kubernetes Service (AKS) Managed Provider | AKS Operations UK | Devopstrio",
+    seoTitle: "Azure Kubernetes Service (AKS) Operations | Devopstrio",
     seoDescription:
-      "Enterprise Azure Kubernetes Service (AKS) managed operations in the UK. Hardened AKS clusters, automated zero-downtime upgrades, GitOps, and 24/7 SRE pod monitoring.",
+      "Enterprise Azure Kubernetes Service (AKS) managed operations in the UK. Hardened AKS clusters, automated zero-downtime upgrades, GitOps, and 24/7 SRE pods.",
     heroHeadline: "Production-Grade Azure Kubernetes Service (AKS) Management",
     heroSubheadline:
       "Accelerate application velocity without Kubernetes operational overhead. Enterprise AKS cluster provisioning, automated zero-downtime upgrades, hardened security, and 24/7 SRE operations.",
@@ -2725,9 +2764,9 @@ export const servicesData: ServiceItem[] = [
     iconName: "Shield",
     shortDescription:
       "End-to-end Microsoft Azure cloud security, Microsoft Sentinel cloud SIEM integration, Defender for Cloud CSPM, Entra ID Zero-Trust access, and automated regulatory compliance.",
-    seoTitle: "Azure Security & Microsoft Sentinel Governance | Managed Cloud SOC UK | Devopstrio",
+    seoTitle: "Azure Security & Sentinel Governance UK | Devopstrio",
     seoDescription:
-      "Certified Microsoft Azure security managed provider UK. Microsoft Sentinel SIEM, Defender for Cloud, Zero-Trust identity, and ISO 27001 compliance governance.",
+      "Certified Azure security managed provider UK. Microsoft Sentinel SIEM, Defender for Cloud, Zero-Trust identity, and ISO 27001 compliance governance.",
     heroHeadline: "Enterprise Azure Security, Microsoft Sentinel & Cloud Governance",
     heroSubheadline:
       "Protect your Azure cloud footprint against sophisticated cyber threats. Certified Microsoft Security Operations Analysts delivering 24/7 Sentinel SIEM monitoring, Defender for Cloud posture management, and Zero-Trust identity protection.",

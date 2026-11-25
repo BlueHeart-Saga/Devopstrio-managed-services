@@ -38,9 +38,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support London & Fully Managed IT Services",
     heroSubheadline:
       "Award-winning, proactive IT support, rapid 15-minute emergency SLA triage, and senior principal engineering for ambitious businesses across London.",
-    metaTitle: "IT Support London | Managed IT Services Company London | Devopstrio",
+    metaTitle: "IT Support London | Managed IT Services | Devopstrio",
     metaDescription:
-      "Trusted London IT support company providing 24/7 fully managed IT services, helpdesk support, cloud migrations, and Cyber Essentials for SMEs and mid-market firms across London.",
+      "Trusted London IT support company providing 24/7 managed IT services, helpdesk support, cloud migrations, and Cyber Essentials for London businesses.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 45 mins",
     keyIndustries: ["Financial Services & FinTech", "Legal & Professional Services", "Media & Creative Agencies", "Healthcare & Life Sciences", "High-Growth Tech Startups"],
@@ -102,9 +102,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support City of London & The Square Mile",
     heroSubheadline:
       "Ultra-low latency infrastructure, strict FCA compliance, and 24/7 follow-the-sun support engineered for the City of London's financial and professional elite.",
-    metaTitle: "IT Support City of London | Financial District IT Services | Devopstrio",
+    metaTitle: "IT Support City of London | EC1-EC4 MSP | Devopstrio",
     metaDescription:
-      "Enterprise IT support in the City of London (EC1-EC4). Ultra-fast 15-minute SLA, FCA data compliance, cloud security, and dedicated Square Mile IT management.",
+      "Enterprise IT support in the City of London (EC1-EC4). 15-minute SLA, FCA compliance, cloud security, and dedicated Square Mile workplace IT management.",
     responseTime: "< 10 mins",
     onsiteEta: "Within 30 mins",
     keyIndustries: ["Investment Management & Banking", "FinTech & Algorithmic Trading", "Commercial Law Firms", "Lloyd's Insurance Syndicates"],
@@ -151,9 +151,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Mayfair & Boutique Private Equity",
     heroSubheadline:
       "Discreet, white-glove IT stewardship and military-grade encryption tailored for Mayfair hedge funds, family offices, and executive leadership teams.",
-    metaTitle: "IT Support Mayfair | White-Glove IT Services W1 | Devopstrio",
+    metaTitle: "IT Support Mayfair | White-Glove IT Services | Devopstrio",
     metaDescription:
-      "Bespoke, confidential IT support in Mayfair (W1). White-glove VIP user support, private equity cybersecurity, and rapid on-site dispatch across Berkeley Square and Bond Street.",
+      "Bespoke, confidential IT support in Mayfair (W1). White-glove user support, private equity cybersecurity, and rapid on-site dispatch across West London.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 35 mins",
     keyIndustries: ["Private Equity & Venture Capital", "Hedge Funds & Asset Management", "Single & Multi-Family Offices", "Luxury Brands & Art Galleries"],
@@ -200,9 +200,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Shoreditch & Silicon Roundabout",
     heroSubheadline:
       "Modern, Slack-first IT support, Mac fleet automation, and developer-friendly cloud engineering built for Shoreditch startups and Series A-D scale-ups.",
-    metaTitle: "IT Support Shoreditch | Tech Startup & Scale-up IT Support | Devopstrio",
+    metaTitle: "IT Support Shoreditch | Tech Startup IT | Devopstrio",
     metaDescription:
-      "Fast-paced IT support in Shoreditch and Old Street (EC2A, N1). Mac MDM, Google Workspace / M365 management, DevOps alignment, and Slack-native helpdesk.",
+      "Fast-paced IT support in Shoreditch and Old Street. Mac MDM, Google Workspace and M365 management, DevOps alignment, and Slack-native 24/7 user helpdesk.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 25 mins",
     keyIndustries: ["SaaS & High-Growth Startups", "FinTech Scale-ups", "Creative Digital Studios", "Web3 & AI Ventures"],
@@ -249,9 +249,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Soho & Media District",
     heroSubheadline:
       "High-speed NAS storage, 10GbE creative networking, and rapid workstation support designed for Soho's media, post-production, and advertising houses.",
-    metaTitle: "IT Support Soho | Creative Agency & Media IT Services | Devopstrio",
+    metaTitle: "IT Support Soho | Creative Agency IT MSP | Devopstrio",
     metaDescription:
-      "Specialist IT support in Soho (W1). High-performance creative Mac infrastructure, cloud rendering pipelines, Adobe / Final Cut workflows, and 24/7 helpdesk.",
+      "Specialist IT support in Soho (W1). High-performance Mac infrastructure, cloud rendering pipelines, media collaboration workflows, and 24/7 user helpdesk.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 30 mins",
     keyIndustries: ["Film & Post-Production Studios", "Advertising & Branding Agencies", "Architectural Practices", "Publishing & Digital Media"],
@@ -298,9 +298,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Farringdon & Smithfield",
     heroSubheadline:
       "Robust CAD/BIM workstations, secure file synchronization, and responsive 24/7 IT management for Farringdon's design, legal, and tech practices.",
-    metaTitle: "IT Support Farringdon | Architectural & Legal IT Services | Devopstrio",
+    metaTitle: "IT Support Farringdon | Architectural IT | Devopstrio",
     metaDescription:
-      "Expert IT support in Farringdon (EC1M). Specialized CAD/BIM infrastructure, secure file collaboration, Elizabeth Line fast on-site dispatch, and 24/7 helpdesk.",
+      "Expert IT support in Farringdon (EC1M). Specialized CAD/BIM infrastructure, secure file collaboration, Elizabeth Line on-site dispatch, and 24/7 helpdesk.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 25 mins",
     keyIndustries: ["Architectural Practices & BIM", "Design & Engineering Consultancies", "Chambers & Legal Boutiques", "FinTech Innovators"],
@@ -347,9 +347,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Clerkenwell & EC1",
     heroSubheadline:
       "Reliable showroom Wi-Fi, creative studio workstation care, and cloud data protection right in our home neighborhood of EC1.",
-    metaTitle: "IT Support Clerkenwell | Design & Tech IT Partner EC1 | Devopstrio",
+    metaTitle: "IT Support Clerkenwell | Design & Tech MSP | Devopstrio",
     metaDescription:
-      "Local IT support in Clerkenwell (EC1). Proactive network maintenance, Mac & PC support, and instant on-site response right around the corner.",
+      "Local IT support in Clerkenwell (EC1). Proactive network maintenance, Mac and PC support, cloud migrations, and fast on-site engineering dispatch.",
     responseTime: "< 10 mins",
     onsiteEta: "Within 15 mins",
     keyIndustries: ["Showroom & Commercial Interior Design", "Creative Software Houses", "Digital PR & Marketing", "Publishing & Media"],
@@ -389,9 +389,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Marylebone & Harley Street Medical",
     heroSubheadline:
       "CQC-aligned data protection, secure electronic patient record management, and discreet on-site IT for Marylebone's premier medical clinics.",
-    metaTitle: "IT Support Marylebone | Harley Street Medical IT Services | Devopstrio",
+    metaTitle: "IT Support Marylebone | Medical Clinic IT | Devopstrio",
     metaDescription:
-      "Medical-grade IT support in Marylebone and Harley Street (W1). CQC compliance, patient data security, encrypted email, and rapid clinic IT response.",
+      "Medical-grade IT support in Marylebone and Harley Street. CQC compliance, patient data security, encrypted email, and rapid clinic technical response.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 35 mins",
     keyIndustries: ["Private Medical Clinics & Harley St Practices", "Dental Specialists & Surgical Centres", "Boutique Consultancies", "Wealth Advisory"],
@@ -432,9 +432,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Fitzrovia & Charlotte Street",
     heroSubheadline:
       "Creative studio Mac workflows, zero-friction remote onboarding, and fast cloud connectivity for Fitzrovia's marketing and digital pioneers.",
-    metaTitle: "IT Support Fitzrovia | Creative Agency IT Support W1 | Devopstrio",
+    metaTitle: "IT Support Fitzrovia | Creative Agency MSP | Devopstrio",
     metaDescription:
-      "High-performance IT support in Fitzrovia (W1W). Mac MDM, cloud collaboration, high-speed agency Wi-Fi, and 24/7 dedicated engineering.",
+      "High-performance IT support in Fitzrovia (W1W). Apple Mac MDM, cloud collaboration, high-speed agency Wi-Fi, and 24/7 dedicated engineering support.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 30 mins",
     keyIndustries: ["Digital Marketing Agencies", "PR & Communications Firms", "Brand Consultancies", "Architecture & Interior Design"],
@@ -474,7 +474,7 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support London Bridge & The Shard Corridor",
     heroSubheadline:
       "Ultra-reliable cloud services, cybersecurity, and 24/7 technical monitoring for London Bridge's corporate, healthcare, and logistics enterprises.",
-    metaTitle: "IT Support London Bridge | SE1 Managed IT Services | Devopstrio",
+    metaTitle: "IT Support London Bridge | SE1 Managed IT | Devopstrio",
     metaDescription:
       "Professional IT support in London Bridge and Southwark (SE1). Fast on-site arrival, enterprise cloud management, cybersecurity, and 15-minute response SLA.",
     responseTime: "< 15 mins",
@@ -516,9 +516,9 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Victoria & Westminster",
     heroSubheadline:
       "Secure government-grade data protection, executive boardroom resilience, and reliable IT management across Victoria and Westminster.",
-    metaTitle: "IT Support Victoria | Westminster IT Services SW1 | Devopstrio",
+    metaTitle: "IT Support Victoria | Westminster IT MSP | Devopstrio",
     metaDescription:
-      "High-security IT support in Victoria and Westminster (SW1). Cyber Essentials accreditation, encrypted government compliance, and 24/7 helpdesk.",
+      "High-security IT support in Victoria and Westminster (SW1). Cyber Essentials accreditation, encrypted government compliance, and 24/7 engineer helpdesk.",
     responseTime: "< 15 mins",
     onsiteEta: "Within 30 mins",
     keyIndustries: ["Policy Consultancies & Public Affairs", "Charities & Global NGOs", "Corporate Headquarters", "Engineering Consultancies"],
@@ -558,7 +558,7 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Hammersmith & West London",
     heroSubheadline:
       "Enterprise network management, multinational cloud scaling, and 24/7 technical support for Hammersmith's global headquarters.",
-    metaTitle: "IT Support Hammersmith | West London Managed IT Services | Devopstrio",
+    metaTitle: "IT Support Hammersmith | West London MSP | Devopstrio",
     metaDescription:
       "Scalable IT support in Hammersmith and West London (W6). Enterprise server management, cloud migrations, fast on-site response, and 24/7 monitoring.",
     responseTime: "< 15 mins",
@@ -600,7 +600,7 @@ export const locationsData: LocationDetail[] = [
     heroTitle: "IT Support Croydon & South London Commercial Hub",
     heroSubheadline:
       "Affordable, fully managed IT support, server modernization, and rapid technical triage for Croydon's growing commercial and tech enterprises.",
-    metaTitle: "IT Support Croydon | South London Managed IT Services | Devopstrio",
+    metaTitle: "IT Support Croydon | South London IT MSP | Devopstrio",
     metaDescription:
       "Affordable enterprise IT support in Croydon (CR0). Managed cloud services, fast helpdesk, server maintenance, and Cyber Essentials across South London.",
     responseTime: "< 15 mins",
