@@ -124,28 +124,31 @@ export const ServiceFaq: React.FC<ServiceFaqProps> = ({ serviceTitle, faqs }) =>
                   </div>
                 </button>
 
-                {/* Collapsible Answer & Tags */}
-                {isOpen && (
-                  <div className="pb-6 sm:pb-7 space-y-4 animate-in fade-in duration-200">
-                    <div className="text-sm sm:text-base md:text-lg text-zinc-300 font-light leading-relaxed max-w-4xl">
-                      {item.answer}
-                    </div>
-
-                    {/* Tag Pills */}
-                    {item.tags && item.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2 sm:gap-2.5 pt-2">
-                        {item.tags.map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="px-3 sm:px-3.5 py-1 rounded-full bg-zinc-900/90 text-zinc-300 border border-white/10 text-xs font-mono font-light tracking-wide shadow-sm"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                {/* Collapsible Answer & Tags (Rendered in server HTML for SEO crawlability) */}
+                <div
+                  className={`space-y-4 ${
+                    isOpen ? "block pb-6 sm:pb-7 animate-in fade-in duration-200" : "hidden"
+                  }`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="text-sm sm:text-base md:text-lg text-zinc-300 font-light leading-relaxed max-w-4xl">
+                    {item.answer}
                   </div>
-                )}
+
+                  {/* Tag Pills */}
+                  {item.tags && item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 sm:gap-2.5 pt-2">
+                      {item.tags.map((tag, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-3 sm:px-3.5 py-1 rounded-full bg-zinc-900/90 text-zinc-300 border border-white/10 text-xs font-mono font-light tracking-wide shadow-sm"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}
