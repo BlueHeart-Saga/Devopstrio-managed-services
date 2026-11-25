@@ -105,9 +105,8 @@ export const CaseStudiesSection: React.FC = () => {
         {/* Top Header Row matching Image 1: Left Title, Right Navigation Buttons */}
         <div className="flex items-end justify-between mb-10 sm:mb-12">
           <div>
-            <h2 className="text-3xl sm:text-5xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              Our Managed Services <br />
-              <span className="font-normal text-rose-500">in Action</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+              &ldquo;Proven results and client impact in <span className="font-light text-rose-500">action&rdquo;</span>
             </h2>
           </div>
 

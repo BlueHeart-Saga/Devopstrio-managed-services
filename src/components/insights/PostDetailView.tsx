@@ -15,10 +15,13 @@ import {
   ShieldCheck,
   ChevronRight,
   ExternalLink,
-  Download
+  Download,
+  Maximize2,
+  FileText
 } from "lucide-react";
 import { TransformedPost, insightsApi } from "@/lib/insightsApi";
 import { InsightsCard } from "./InsightsCard";
+import { PdfReaderModal } from "./PdfReaderModal";
 
 interface PostDetailViewProps {
   post: TransformedPost;
@@ -29,6 +32,22 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
   const [likes, setLikes] = useState(post.likes);
   const [hasLiked, setHasLiked] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [activePdfUrl, setActivePdfUrl] = useState<string | null>(null);
+  const [activePdfTitle, setActivePdfTitle] = useState<string>("");
+
+  const isWhitepaperCategory = [
+    "white-paper",
+    "white-papers",
+    "case-studies",
+    "our-offerings",
+  ].includes((post.category.slug || "").toLowerCase());
+
+  const fullscreenReaderUrl = `/insights/${post.category.slug || "blogs"}/${post.slug}/reader`;
+
+  const handleOpenPdf = (url: string, title?: string) => {
+    setActivePdfUrl(url);
+    setActivePdfTitle(title || post.title);
+  };
 
   const handleLike = async () => {
     if (hasLiked) return;
@@ -255,27 +274,56 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                     </figure>
                   );
                 case "document":
-                  const docUrl = insightsApi.getDocumentUrl(block.data.file_id, block.data.url);
+                  const docUrl = insightsApi.getDocumentUrl(block.data.file_id, block.data.url) || "/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf";
+                  const docName = block.data.title || "Technical Architecture Blueprint (PDF)";
                   return (
                     <div
                       key={idx}
-                      className="my-6 p-6 rounded-2xl bg-zinc-950 border border-rose-500/30 flex items-center justify-between gap-4"
+                      className="my-8 p-6 rounded-2xl bg-zinc-950 border border-rose-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl"
                     >
-                      <div className="space-y-1">
-                        <p className="text-base font-semibold text-white">
-                          {block.data.title || "Technical Architecture Document"}
-                        </p>
-                        <p className="text-xs font-mono text-zinc-400">Download Blueprint (PDF)</p>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-500 shrink-0">
+                          <FileText className="w-5 h-5" />
+                        </div>
+                        <div className="space-y-0.5">
+                          <p className="text-base font-semibold text-white">
+                            {docName}
+                          </p>
+                          <p className="text-xs font-mono text-zinc-400">
+                            Downloadable Blueprint &bull; Full-Fidelity PDF
+                          </p>
+                        </div>
                       </div>
-                      <a
-                        href={docUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-2 transition-colors shrink-0"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>Download</span>
-                      </a>
+
+                      <div className="flex items-center gap-2.5 w-full sm:w-auto flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenPdf(docUrl, docName)}
+                          className="px-4 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(225,29,72,0.35)] cursor-pointer"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Open Reader</span>
+                        </button>
+
+                        <Link
+                          href={fullscreenReaderUrl}
+                          className="px-3.5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5 text-rose-500" />
+                          <span className="hidden sm:inline">Fullscreen</span>
+                        </Link>
+
+                        <a
+                          href={docUrl}
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3.5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-mono flex items-center gap-1.5 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Download</span>
+                        </a>
+                      </div>
                     </div>
                   );
                 case "text":
@@ -291,6 +339,58 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
         ) : (
           <div className="prose prose-invert max-w-none text-zinc-300 text-base sm:text-lg leading-relaxed whitespace-pre-line space-y-6">
             {post.content}
+          </div>
+        )}
+
+        {/* Whitepaper / Executive Document Panel (when in White Paper / Case Studies category) */}
+        {isWhitepaperCategory && (
+          <div className="p-7 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-rose-500/30 my-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
+            <div className="space-y-1.5 relative z-10">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-rose-400 font-bold block">
+                Executive Architecture Publication
+              </span>
+              <h4 className="text-xl font-light text-white tracking-wide">
+                View Full Technical Blueprint (PDF)
+              </h4>
+              <p className="text-xs text-zinc-400 max-w-lg leading-relaxed">
+                Explore the complete production-grade deployment diagram, FinOps cost telemetry breakdown, and disaster recovery SLA parameters.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0 relative z-10 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() =>
+                  handleOpenPdf(
+                    "/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf",
+                    `${post.title} — Executive Blueprint`
+                  )
+                }
+                className="flex-1 sm:flex-initial px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)] cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Open Reader</span>
+              </button>
+
+              <Link
+                href={fullscreenReaderUrl}
+                className="p-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.1] transition-colors"
+                title="Open Fullscreen Reader Tab"
+              >
+                <Maximize2 className="w-4 h-4 text-rose-400" />
+              </Link>
+
+              <a
+                href="/uploads/pdf/1790068452581_IT_Helpdesk___Remote_Support.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.1] transition-colors"
+                title="Download PDF"
+              >
+                <Download className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         )}
 
@@ -359,6 +459,16 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
             ))}
           </div>
         </section>
+      )}
+      {/* Interactive Document Reader Modal */}
+      {activePdfUrl && (
+        <PdfReaderModal
+          isOpen={Boolean(activePdfUrl)}
+          onClose={() => setActivePdfUrl(null)}
+          pdfUrl={activePdfUrl}
+          title={activePdfTitle}
+          fullscreenUrl={fullscreenReaderUrl}
+        />
       )}
     </article>
   );

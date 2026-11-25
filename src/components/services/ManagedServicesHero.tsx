@@ -37,7 +37,7 @@ export const ManagedServicesHero: React.FC = () => {
         <div className="text-center max-w-5xl mx-auto pointer-events-none">
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Complete Managed <br className="hidden sm:inline" />
-            <span className="font-normal text-rose-500">Services Portfolio</span>
+            <span className="font-normal text-white">Services Portfolio</span>
           </h1>
         </div>
       </div>

@@ -53,7 +53,7 @@ export default function PricingPage() {
       <PricingHero />
 
       {/* INTERACTIVE PRICING CLIENT (Part Switcher, Calculator, Catalogue, Comparison & FAQs) */}
-      <div id="pricing-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-8 scroll-mt-20">
+      <div id="pricing-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-2 sm:pt-4 scroll-mt-20">
         <PricingInteractiveClient />
       </div>
     </div>

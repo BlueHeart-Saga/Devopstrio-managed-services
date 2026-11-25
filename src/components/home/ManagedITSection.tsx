@@ -43,8 +43,8 @@ export const ManagedITSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Description (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              Enterprise Managed IT Services Without Complexity
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+              &ldquo;Enterprise managed IT services without <span className="font-light text-rose-500">complexity&rdquo;</span>
             </h2>
 
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">

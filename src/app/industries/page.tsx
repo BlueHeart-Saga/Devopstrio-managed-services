@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import { industriesData } from "@/data/industriesData";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
 export const metadata: Metadata = {
   title: "Industry Managed Services & Cloud Operations | Devopstrio",
@@ -14,6 +15,99 @@ export const metadata: Metadata = {
     canonical: "/industries",
   },
 };
+
+const INDUSTRIES_FAQS: FaqItemWithTags[] = [
+  {
+    question: "What makes Devopstrio different from other industry consultancies?",
+    answer: (
+      <>
+        We don&apos;t deliver generic templates or hand your architecture over to junior offshore desks. Every industry practice at Devopstrio is led by senior domain architects who understand sector-specific regulatory mandates—from FCA/PRA in banking to NHS DSPT in healthcare and PCI-DSS 4.0 in retail. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates.
+      </>
+    ),
+    tags: ["15–50% Direct Savings", "Senior Sector Leads", "Zero Offshore Handoffs"],
+  },
+  {
+    question: "How do you tailor your managed services to specific industry compliance requirements?",
+    answer: (
+      <>
+        We build compliance directly into infrastructure-as-code blueprints. Whether implementing sovereign data boundaries for UK public sector workloads, immutable audit logging for financial trading desks, or HIPAA/DSPT-aligned patient encryption protocols, your infrastructure is pre-hardened against regulatory scrutiny from day one.
+      </>
+    ),
+    tags: ["FCA / PRA Compliant", "NHS DSPT Aligned", "PCI-DSS 4.0 Ready"],
+  },
+  {
+    question: "Do you provide audit-ready evidence and compliance documentation?",
+    answer: (
+      <>
+        Yes. We furnish continuous compliance telemetry, automated audit trails, change management logs, and third-party attestation reports. During formal internal or external audits, our lead compliance engineers sit directly alongside your team to defend technical controls.
+      </>
+    ),
+    tags: ["Audit Defense Support", "Automated Evidence Logs", "SOC 2 & ISO 27001"],
+  },
+  {
+    question: "How quickly can your specialized industry pods be deployed?",
+    answer: (
+      <>
+        Standard onboarding takes <span className="font-light text-rose-500">7 to 14 business days</span>. We begin under a mutual non-disclosure agreement (NDA) with an architecture and security gap assessment, integrate non-disruptively into your CI/CD pipelines, and assume monitoring duties without system downtime.
+      </>
+    ),
+    tags: ["7–14 Day Fast Track", "Non-Disruptive Intake", "Mutual NDA First"],
+  },
+  {
+    question: "What contractual SLAs do you commit to for regulated sector workloads?",
+    answer: (
+      <>
+        We contractually guarantee an <span className="font-light text-rose-500">under 15-minute response time</span> for Priority 1 critical incidents, backed by 99.99% availability targets and legally binding service credits in our Master Services Agreement.
+      </>
+    ),
+    tags: ["< 15-Min Critical SLA", "99.99% Availability", "Service Credits"],
+  },
+  {
+    question: "Can you manage hybrid deployments connecting on-premises data centers to cloud?",
+    answer: (
+      <>
+        Yes. Many enterprises in financial services, manufacturing, and legal maintain legacy on-prem or colocation databases. We design and maintain secure hybrid connectivity (AWS Direct Connect, Azure ExpressRoute) with zero-downtime migration pathways.
+      </>
+    ),
+    tags: ["Hybrid Cloud Architecture", "ExpressRoute / Direct Connect", "Legacy Modernization"],
+  },
+  {
+    question: "How do you guarantee sovereign data residency and jurisdiction compliance?",
+    answer: (
+      <>
+        We configure strict regional boundaries ensuring customer data never traverses outside designated national or economic zones (e.g., UK-only, EU-only, or US-only sovereign regions) using customer-managed encryption keys (CMEK) and strict IAM boundary policies.
+      </>
+    ),
+    tags: ["UK & EU Data Sovereignty", "Customer-Managed Keys", "GDPR / UK DPA 2018"],
+  },
+  {
+    question: "How do you manage peak traffic events like Black Friday or high-frequency trading volumes?",
+    answer: (
+      <>
+        We engineer predictive auto-scaling, decoupled event queues, multi-region failover, and CDN edge caching capable of handling 10x traffic surges with sub-second response times, validated via proactive synthetic load testing.
+      </>
+    ),
+    tags: ["10x Traffic Surges", "Elastic Auto-Scaling", "Synthetic Load Testing"],
+  },
+  {
+    question: "Can our internal IT and engineering teams collaborate with your team?",
+    answer: (
+      <>
+        Absolutely. Over 65% of our clients operate in a co-managed model. We plug seamlessly into your existing Slack, Teams, and Jira boards, handling round-the-clock SRE operations and infrastructure maintenance while your engineers focus on core product delivery.
+      </>
+    ),
+    tags: ["Co-Managed Operations", "Shared Slack & Jira", "Team Augmentation"],
+  },
+  {
+    question: "Do we retain 100% root ownership of our cloud environments and code?",
+    answer: (
+      <>
+        Yes, unconditionally. You retain full root administrative control over all cloud tenancies, code repositories, and encryption keys. We believe in earning your business every month, never locking you into proprietary wrappers.
+      </>
+    ),
+    tags: ["100% Client Sovereignty", "Zero Lock-In", "Open-Standard IaC"],
+  },
+];
 
 export default function IndustriesIndexPage() {
   return (
@@ -116,6 +210,11 @@ export default function IndustriesIndexPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* 4. Industry Hub FAQ Section */}
+      <section className="border-t border-white/[0.08]">
+        <AccordionFaqSection items={INDUSTRIES_FAQS} />
       </section>
     </div>
   );

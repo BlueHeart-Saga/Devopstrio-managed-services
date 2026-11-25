@@ -1,808 +1,491 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ConsultationHero } from "@/components/consultation/ConsultationHero";
+import EnterpriseConsultationForm from "@/components/consultation/EnterpriseConsultationForm";
+import StarBorder from "@/components/ui/StarBorder";
 import { 
-  CheckCircle2, 
-  ArrowRight, 
-  ArrowLeft,
   ShieldCheck, 
   Clock, 
-  Lock,
   Phone, 
   Mail, 
-  MapPin, 
   Server, 
   Cloud, 
   Terminal, 
   Cpu, 
-  FileText, 
-  Users, 
-  Sparkles,
-  MessageSquare,
-  Building2,
-  Calendar,
+  MessageSquare, 
   Layers,
-  Award,
-  Loader2
+  ArrowRight,
+  Copy,
+  Check
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
 
-const availableServices = [
-  "Managed IT Support",
-  "Cloud Architecture & Ops",
-  "DevOps Automation & CI/CD",
-  "Cybersecurity & SOC",
-  "Kubernetes & SRE",
-  "Cloud Cost (FinOps) Optimization",
-];
-
-const cloudPlatforms = [
-  "Amazon Web Services (AWS)",
-  "Microsoft Azure",
-  "Google Cloud Platform (GCP)",
-  "Hybrid / On-Premise",
-  "Microsoft 365 / Workspace",
-];
-
 export default function RequestConsultationPage() {
-  const [step, setStep] = useState<1 | 2>(1);
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [copiedItem, setCopiedItem] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState({
-    // Step 1: Business Details
-    fullName: "",
-    workEmail: "",
-    phone: "",
-    companyName: "",
-    country: "United Kingdom",
-    businessSize: "50-249 employees",
-    // Step 2: Service Requirements
-    selectedServices: ["Cloud Architecture & Ops"] as string[],
-    primaryCloud: "Microsoft Azure",
-    challenges: "",
-    timeline: "Within 30 Days",
-    meetingPreference: "Video Conference (Teams / Meet)",
-    requestNda: true,
-  });
-
-  const toggleService = (svc: string) => {
-    setFormData((prev) => {
-      const exists = prev.selectedServices.includes(svc);
-      return {
-        ...prev,
-        selectedServices: exists
-          ? prev.selectedServices.filter((s) => s !== svc)
-          : [...prev.selectedServices, svc],
-      };
-    });
-  };
-
-  const handleStep1Next = (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg("");
-
-    if (!formData.fullName.trim()) {
-      setErrorMsg("Please enter your full name.");
-      return;
-    }
-    if (!formData.workEmail.trim() || !/\S+@\S+\.\S+/.test(formData.workEmail)) {
-      setErrorMsg("Please enter a valid corporate email.");
-      return;
-    }
-    if (!formData.companyName.trim()) {
-      setErrorMsg("Please enter your company name.");
-      return;
-    }
-
-    setStep(2);
-    // Smooth scroll down to form area if needed
-    const formElem = document.getElementById("consultation-form");
-    if (formElem) {
-      formElem.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleStep2Submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.selectedServices.length === 0) {
-      setErrorMsg("Please select at least one service focus.");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setErrorMsg("");
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "consultation",
-          fullName: formData.fullName,
-          workEmail: formData.workEmail,
-          phone: formData.phone,
-          companyName: formData.companyName,
-          country: formData.country,
-          businessSize: formData.businessSize,
-          selectedServices: formData.selectedServices,
-          primaryCloud: formData.primaryCloud,
-          challenges: formData.challenges,
-          timeline: formData.timeline,
-          meetingPreference: formData.meetingPreference,
-          requestNda: formData.requestNda,
-        }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to dispatch consultation request. Please try again.");
+  useEffect(() => {
+    // Automatically smooth scroll down so the consultation form moves cleanly into the top side of the viewport
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      if (!hash || hash === "#consultation-form") {
+        const timer = setTimeout(() => {
+          if (window.scrollY < 200) {
+            const formElement = document.getElementById("consultation-form");
+            if (formElement) {
+              const rect = formElement.getBoundingClientRect();
+              const targetY = window.scrollY + rect.top - 70;
+              window.scrollTo({
+                top: Math.max(0, targetY),
+                behavior: "smooth",
+              });
+            }
+          }
+        }, 500);
+        return () => clearTimeout(timer);
       }
+    }
+  }, []);
 
-      setSubmitted(true);
-      setErrorMsg("");
-    } catch (err: any) {
-      setErrorMsg(err.message || "An error occurred while submitting your consultation request.");
-    } finally {
-      setLoading(false);
+  const handleCopy = (text: string, id: string) => {
+    if (typeof window !== "undefined" && navigator?.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedItem(id);
+      setTimeout(() => setCopiedItem(null), 2000);
     }
   };
-
-  const resetForm = () => {
-    setFormData({
-      fullName: "",
-      workEmail: "",
-      phone: "",
-      companyName: "",
-      country: "United Kingdom",
-      businessSize: "50-249 employees",
-      selectedServices: ["Cloud Architecture & Ops"],
-      primaryCloud: "Microsoft Azure",
-      challenges: "",
-      timeline: "Within 30 Days",
-      meetingPreference: "Video Conference (Teams / Meet)",
-      requestNda: true,
-    });
-    setStep(1);
-    setSubmitted(false);
-    setErrorMsg("");
-  };
-
   return (
-    <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-24 sm:space-y-32 pb-24">
+    <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white pb-24">
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 01: Consultation Hero (<Orb /> WebGL Background)
+          SECTION 01 & 02: Hero Short Quote & Enterprise Form (Unified WebGL Background)
       ───────────────────────────────────────────────────────────── */}
-      <div className="space-y-12">
-        <ConsultationHero />
+      <ConsultationHero>
+        <section id="consultation-form" className="scroll-mt-20">
+          <EnterpriseConsultationForm />
+        </section>
+      </ConsultationHero>
 
-        {/* 3 High-Trust Indicators Strip */}
-        <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 sm:p-8 rounded-3xl bg-zinc-950/70 border border-white/[0.08] backdrop-blur-xl">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 shrink-0">
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium text-white">Direct Technical Access</h4>
-                <p className="text-xs text-zinc-400 mt-0.5">Meet senior cloud architects, not junior sales reps.</p>
-              </div>
-            </div>
+      <div className="space-y-16 sm:space-y-24 mt-16 sm:mt-24">
+        {/* ─────────────────────────────────────────────────────────────
+            SECTION 03: High-Trust Indicators (StarBorder Card UI - No Icons)
+        ───────────────────────────────────────────────────────────── */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <StarBorder
+            as="div"
+            color="#ff2d55"
+            trailColor="#fb7185"
+            duration={4}
+            direction="clockwise"
+            stars={1}
+            trailLength={0.3}
+            thickness={2}
+            radius={24}
+            glow={0.9}
+            hover="none"
+            sparkle={true}
+            clickPulse
+            theme="dark"
+            backgroundColor="rgba(12, 12, 15, 0.85)"
+            borderColor="rgba(244, 63, 94, 0.3)"
+            className="w-full p-8 sm:p-9 rounded-3xl space-y-3 cursor-default shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col justify-center"
+          >
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">
+              Direct Technical Access
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Meet senior cloud architects, not junior sales reps.
+            </p>
+          </StarBorder>
 
-            <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-white/[0.08] pt-4 md:pt-0 md:pl-6">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 shrink-0">
-                <Lock className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium text-white">Confidential &amp; Mutual NDA</h4>
-                <p className="text-xs text-zinc-400 mt-0.5">Your architecture and data remain 100% private.</p>
-              </div>
-            </div>
+          <StarBorder
+            as="div"
+            color="#ff2d55"
+            trailColor="#fb7185"
+            duration={4}
+            direction="clockwise"
+            stars={1}
+            trailLength={0.3}
+            thickness={2}
+            radius={24}
+            glow={0.9}
+            hover="none"
+            sparkle={true}
+            clickPulse
+            theme="dark"
+            backgroundColor="rgba(12, 12, 15, 0.85)"
+            borderColor="rgba(244, 63, 94, 0.3)"
+            className="w-full p-8 sm:p-9 rounded-3xl space-y-3 cursor-default shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col justify-center"
+          >
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">
+              Confidential &amp; Mutual NDA
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Your architecture and data remain 100% private.
+            </p>
+          </StarBorder>
 
-            <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-white/[0.08] pt-4 md:pt-0 md:pl-6">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-medium text-white">No-Obligation Consultation</h4>
-                <p className="text-xs text-zinc-400 mt-0.5">Honest scoping, transparent pricing, zero pressure.</p>
-              </div>
-            </div>
-          </div>
+          <StarBorder
+            as="div"
+            color="#ff2d55"
+            trailColor="#fb7185"
+            duration={4}
+            direction="clockwise"
+            stars={1}
+            trailLength={0.3}
+            thickness={2}
+            radius={24}
+            glow={0.9}
+            hover="none"
+            sparkle={true}
+            clickPulse
+            theme="dark"
+            backgroundColor="rgba(12, 12, 15, 0.85)"
+            borderColor="rgba(244, 63, 94, 0.3)"
+            className="w-full p-8 sm:p-9 rounded-3xl space-y-3 cursor-default shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col justify-center"
+          >
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">
+              No-Obligation Consultation
+            </h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Honest scoping, transparent pricing, zero pressure.
+            </p>
+          </StarBorder>
         </div>
-      </div>
+      </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 02: Why Consult Devopstrio? (4 Benefits)
+          SECTION 04: Why Businesses Choose Devopstrio (Ref: About Page)
       ───────────────────────────────────────────────────────────── */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" />
-            <span>Value &amp; Partnership</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Why Consult <span className="font-normal text-rose-500">Devopstrio?</span>
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Why leading enterprises choose <span className="font-light text-rose-500">Devopstrio&rdquo;</span>
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-            Whether migrating legacy workloads, solving performance degradation, or scaling 24/7 security monitoring, here is what you gain from our discovery session.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Cpu className="w-5 h-5" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* 1 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-computer-support-100.png"
+                alt="Principal-Led Engineering"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 className="text-lg font-light text-white tracking-wide">Senior Engineering Leadership</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Every discovery call is led by certified cloud architects and SRE leads who have orchestrated multi-region enterprise platforms.
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">1. Principal-Led Engineering</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Every discovery call is led directly by certified cloud architects and seasoned SRE directors. Zero reliance on inexperienced triage scripts.
             </p>
           </div>
 
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Layers className="w-5 h-5" />
+          {/* 2 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-json-100.png"
+                alt="Complete Client Sovereignty"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 className="text-lg font-light text-white tracking-wide">Actionable Infrastructure Insights</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              We pinpoint operational bottlenecks, security blindspots, and cloud spend inefficiencies before proposing any commercial contract.
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">2. Complete Client Sovereignty</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Zero proprietary vendor lock-in. You retain 100% root ownership of your cloud accounts, repositories, and configurations across AWS, Azure, and GCP.
             </p>
           </div>
 
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <ShieldCheck className="w-5 h-5" />
+          {/* 3 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-calendar-50.png"
+                alt="Contractually Backed SLAs"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 className="text-lg font-light text-white tracking-wide">Transparent Scoping &amp; Pricing</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Clear milestone roadmaps, fixed monthly managed services SLAs, and zero vendor lock-in. Full ownership of your architecture remains yours.
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">3. Contractually Backed SLAs</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              We stand behind our commitments with contractual credits: under 15-minute response times for critical production outages and 99.99% availability targets.
             </p>
           </div>
 
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/30 transition-all space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500">
-              <Clock className="w-5 h-5" />
+          {/* 4 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-sleep-mode-100.png"
+                alt="24/7 Follow-the-Sun SRE"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
             </div>
-            <h3 className="text-lg font-light text-white tracking-wide">Follow-the-Sun SLA Governance</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Global operations centers across the UK, US, and India providing contractual &lt; 15-minute P1 incident response and 99.99% uptime.
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">4. 24/7 Follow-the-Sun SRE</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Global operations centers across London, Tennessee, and India guarantee continuous, active shifts with structured handovers and zero coverage drops.
+            </p>
+          </div>
+
+          {/* 5 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-automation-100.png"
+                alt="Continuous FinOps Governance"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">5. Continuous FinOps Governance</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              We proactively eliminate cloud waste, rightsize underutilized instances, and structure commitment models—delivering 30% to 40% OPEX reduction.
+            </p>
+          </div>
+
+          {/* 6 */}
+          <div className="p-8 rounded-3xl bg-zinc-950/60 space-y-4 group transition-all">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 relative">
+              <Image
+                src="/assets/icon/icons8-nas-100.png"
+                alt="Security-First Foundations"
+                width={64}
+                height={64}
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(244,63,94,0.3)] transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide">6. Security-First Foundations</h3>
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              Cyber Essentials accredited and ISO 27001 aligned. Every architecture review, access credential, and transition milestone is hardened under mutual NDA.
             </p>
           </div>
         </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 03: Two-Step Consultation Request Form
+          SECTION 05: What We'll Discuss (Clean, Icon-Free, Uniform Cards)
       ───────────────────────────────────────────────────────────── */}
-      <section id="consultation-form" className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-8 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-rose-500 font-semibold block">
-            Step {step} of 2 &bull; {step === 1 ? "Business Profile" : "Technical Scope"}
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Request a <span className="font-normal text-rose-500">Consultation</span>
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;What we explore together in your <span className="font-light text-rose-500">consultation&rdquo;</span>
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal">
-            Complete the two-step brief below. We review all inquiries within 2 hours during active business operations.
-          </p>
         </div>
 
-        <div className="p-8 sm:p-12 rounded-3xl bg-zinc-950/90 border border-white/[0.08] backdrop-blur-2xl shadow-2xl relative">
-          {!submitted ? (
-            <div>
-              {/* Step Progress Bar */}
-              <div className="flex items-center justify-between mb-8 pb-6 border-b border-white/[0.08]">
-                <div className="flex items-center gap-3">
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${
-                    step === 1 ? "bg-rose-500 text-white shadow-[0_0_12px_rgba(244,63,94,0.6)]" : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
-                  }`}>
-                    {step > 1 ? "✓" : "01"}
-                  </span>
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-zinc-400">Step 01</p>
-                    <p className="text-sm font-medium text-white">Your Business Details</p>
-                  </div>
-                </div>
-
-                <div className="h-0.5 w-16 sm:w-32 bg-white/[0.1] hidden sm:block" />
-
-                <div className="flex items-center gap-3">
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${
-                    step === 2 ? "bg-rose-500 text-white shadow-[0_0_12px_rgba(244,63,94,0.6)]" : "bg-zinc-900 text-zinc-500 border border-white/[0.08]"
-                  }`}>
-                    02
-                  </span>
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-zinc-400">Step 02</p>
-                    <p className={`text-sm font-medium ${step === 2 ? "text-white" : "text-zinc-500"}`}>
-                      Service Requirements
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* STEP 1: BUSINESS DETAILS */}
-              {step === 1 && (
-                <form onSubmit={handleStep1Next} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Full Name <span className="text-rose-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        placeholder="John Smith"
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500 transition-colors"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Work Email <span className="text-rose-500">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.workEmail}
-                        onChange={(e) => setFormData({ ...formData, workEmail: e.target.value })}
-                        placeholder="john@company.com"
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500 transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Company Name <span className="text-rose-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.companyName}
-                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                        placeholder="Acme Global Ltd"
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500 transition-colors"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Direct Phone <span className="text-zinc-500 font-normal">(Optional)</span>
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+44 20 ..."
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500 transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Location / Country
-                      </label>
-                      <select
-                        value={formData.country}
-                        onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors"
-                      >
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="United States">United States</option>
-                        <option value="European Union">European Union</option>
-                        <option value="India">India</option>
-                        <option value="Australia / APAC">Australia / APAC</option>
-                        <option value="Other">Other Region</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Business Scale
-                      </label>
-                      <select
-                        value={formData.businessSize}
-                        onChange={(e) => setFormData({ ...formData, businessSize: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors"
-                      >
-                        <option value="10-49 employees">10 - 49 employees</option>
-                        <option value="50-249 employees">50 - 249 employees (Mid-Market)</option>
-                        <option value="250-999 employees">250 - 999 employees</option>
-                        <option value="1000+ employees">1,000+ employees (Enterprise)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {errorMsg && (
-                    <p className="text-xs text-rose-400 font-mono tracking-wide">{errorMsg}</p>
-                  )}
-
-                  <div className="pt-4 flex items-center justify-between">
-                    <span className="text-xs text-zinc-500 flex items-center gap-1.5 font-mono">
-                      <Lock className="w-3.5 h-3.5 text-rose-500" /> All details held in strict confidence.
-                    </span>
-
-                    <button
-                      type="submit"
-                      className="px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all flex items-center gap-2 group cursor-pointer"
-                    >
-                      Continue to Requirements
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {/* STEP 2: SERVICE REQUIREMENTS */}
-              {step === 2 && (
-                <form onSubmit={handleStep2Submit} className="space-y-8">
-                  {/* Service multi-select pills */}
-                  <div className="space-y-3">
-                    <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                      Primary Services Required <span className="text-zinc-500 font-normal">(Select all that apply)</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2.5">
-                      {availableServices.map((svc) => {
-                        const isSelected = formData.selectedServices.includes(svc);
-                        return (
-                          <button
-                            type="button"
-                            key={svc}
-                            onClick={() => toggleService(svc)}
-                            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
-                              isSelected
-                                ? "bg-rose-500/15 border-rose-500/60 text-white shadow-[0_0_12px_rgba(244,63,94,0.3)]"
-                                : "bg-zinc-900/60 border-white/[0.08] text-zinc-400 hover:text-white hover:border-zinc-700"
-                            }`}
-                          >
-                            {isSelected && <span className="mr-1.5 text-rose-400 font-bold">✓</span>}
-                            {svc}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Primary Cloud / Infrastructure
-                      </label>
-                      <select
-                        value={formData.primaryCloud}
-                        onChange={(e) => setFormData({ ...formData, primaryCloud: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors"
-                      >
-                        {cloudPlatforms.map((cp) => (
-                          <option key={cp} value={cp}>{cp}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Target Engagement Timeline
-                      </label>
-                      <select
-                        value={formData.timeline}
-                        onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm focus:outline-none focus:border-rose-500 transition-colors"
-                      >
-                        <option value="Immediate / Critical">Immediate / Urgent Need</option>
-                        <option value="Within 30 Days">Within 30 Days</option>
-                        <option value="1-3 Months">1 - 3 Months</option>
-                        <option value="Exploratory">Exploratory / Budget Planning</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                      Main Technology Challenges / Project Scope
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={formData.challenges}
-                      onChange={(e) => setFormData({ ...formData, challenges: e.target.value })}
-                      placeholder="e.g. We are seeking 24/7 cloud infrastructure management for our Azure environment, Kubernetes migration support, and proactive SLA-backed monitoring."
-                      className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-white/[0.08] text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500 transition-colors resize-none"
-                    />
-                  </div>
-
-                  {/* Meeting preference & NDA toggle */}
-                  <div className="p-5 rounded-2xl bg-zinc-900/50 border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="space-y-1">
-                      <label className="text-xs font-mono uppercase tracking-wider text-zinc-300 block">
-                        Meeting Format Preference
-                      </label>
-                      <select
-                        value={formData.meetingPreference}
-                        onChange={(e) => setFormData({ ...formData, meetingPreference: e.target.value })}
-                        className="bg-transparent text-sm text-zinc-200 focus:outline-none font-medium"
-                      >
-                        <option value="Video Conference (Teams / Meet)" className="bg-zinc-900">Video Conference (Teams / Google Meet)</option>
-                        <option value="Telephone Discovery Call" className="bg-zinc-900">Telephone Discovery Call</option>
-                        <option value="In-Person at London HQ (128 City Road)" className="bg-zinc-900">In-Person at London HQ (128 City Road)</option>
-                      </select>
-                    </div>
-
-                    <label className="flex items-center gap-3 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={formData.requestNda}
-                        onChange={(e) => setFormData({ ...formData, requestNda: e.target.checked })}
-                        className="w-4 h-4 rounded border-white/20 text-rose-600 focus:ring-rose-500 focus:ring-offset-0 bg-zinc-800"
-                      />
-                      <span className="text-xs text-zinc-300">
-                        Request Mutual NDA prior to technical call
-                      </span>
-                    </label>
-                  </div>
-
-                  {errorMsg && (
-                    <p className="text-xs text-rose-400 font-mono tracking-wide">{errorMsg}</p>
-                  )}
-
-                  <div className="pt-4 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setStep(1)}
-                      className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ArrowLeft className="w-3.5 h-3.5" /> Back to Business Details
-                    </button>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="px-9 py-4 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] transition-all flex items-center gap-2 group cursor-pointer"
-                    >
-                      {loading ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Dispatching Consultation...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Submit Consultation Request</span>
-                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          ) : (
-            <div className="text-center py-12 space-y-6">
-              <div className="w-16 h-16 rounded-3xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-500 mx-auto">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-
-              <div className="space-y-2 max-w-lg mx-auto">
-                <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-                  Consultation Request Dispatched
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {[
+            {
+              title: "Managed IT Support",
+              desc: "24/7 helpdesk response, workstation management, user provisioning, and proactive health monitoring.",
+            },
+            {
+              title: "Cloud Infrastructure",
+              desc: "AWS, Azure, and GCP management, zero-downtime migrations, high availability, and FinOps cost reduction.",
+            },
+            {
+              title: "DevOps & Automation",
+              desc: "Automated CI/CD release pipelines, Kubernetes cluster operations, and Infrastructure as Code with Terraform.",
+            },
+            {
+              title: "Security & Backups",
+              desc: "Continuous 24/7 threat monitoring, automated disaster recovery backups, endpoint defense, and compliance.",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="p-7 sm:p-8 rounded-3xl bg-zinc-950/60 transition-all flex flex-col justify-between group h-full space-y-4"
+            >
+              <div className="space-y-3">
+                <h3 className="text-xl sm:text-2xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
+                  {item.title}
                 </h3>
-                <p className="text-sm text-zinc-400 font-normal leading-relaxed">
-                  Thank you, <strong className="text-white font-medium">{formData.fullName}</strong>. Your inquiry has been routed to our Lead Architecture Team. A confirmation has been sent to <strong className="text-white">{formData.workEmail}</strong>.
+                <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+                  {item.desc}
                 </p>
               </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-              <div className="p-6 rounded-2xl bg-zinc-900/60 border border-white/[0.08] max-w-md mx-auto text-left space-y-2 text-xs font-mono text-zinc-400">
-                <p><span className="text-zinc-500">Target Response:</span> Under 2 Hours (Operating Hours)</p>
-                <p><span className="text-zinc-500">Assigned Hub:</span> London Head Office (128 City Road)</p>
-                <p><span className="text-zinc-500">NDA Provision:</span> {formData.requestNda ? "Executed prior to call" : "Standard confidentiality"}</p>
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 06: Our Consultation Process (Single Image Banner with 4 Steps Inside)
+      ───────────────────────────────────────────────────────────── */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;A clear, transparent path from discovery to <span className="font-light text-rose-500">delivery&rdquo;</span>
+          </h2>
+        </div>
+
+        {/* Single Banner Container with Background Image */}
+        <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] group">
+          {/* Background Image (User's Consultation Photo - Full Blurred Atmospheric Backdrop) */}
+          <Image
+            src="/assets/consultation/step-02-consultation.jpg"
+            alt="Devopstrio Consultation Process"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover object-center filter blur-2xl scale-110 pointer-events-none"
+          />
+
+          {/* Dark Gradient Overlay for Atmospheric Contrast & 100% Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/85 to-black/70 pointer-events-none" />
+
+          {/* 4 Steps Laid Out Inside the Banner */}
+          <div className="relative z-10 p-8 sm:p-12 lg:p-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8 items-stretch">
+            {[
+              {
+                step: "STEP 01",
+                title: "Discovery",
+                desc: "We gather your core infrastructure needs, existing pain points, and target objectives.",
+              },
+              {
+                step: "STEP 02",
+                title: "Consultation",
+                desc: "A collaborative session exploring your architecture, uptime requirements, and concerns.",
+              },
+              {
+                step: "STEP 03",
+                title: "Architecture Review",
+                desc: "Our principal architects audit your cloud setup for security, scalability, and savings.",
+              },
+              {
+                step: "STEP 04",
+                title: "Tailored Roadmap",
+                desc: "Receive a concrete technical recommendation, tailored SLA framework, and project scope.",
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col justify-between space-y-4 group/step lg:border-r border-white/10 lg:pr-8 last:border-0 last:pr-0"
+              >
+                <div className="space-y-3">
+                  {/* Step Subtitle */}
+                  <p className="text-xs sm:text-sm font-light tracking-[0.25em] text-zinc-300 uppercase">
+                    {item.step}
+                  </p>
+
+                  {/* Hairline Divider (from user reference image) */}
+                  <div className="w-full h-[1px] bg-white/20 group-hover/step:bg-rose-500/40 transition-colors" />
+
+                  {/* Editorial Title */}
+                  <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
+                    {item.title}
+                  </h3>
+
+                  {/* Hairline Divider (from user reference image) */}
+                  <div className="w-full h-[1px] bg-white/20 group-hover/step:bg-rose-500/40 transition-colors" />
+
+                  {/* Description (Exact same length across all 4 steps: 89-90 chars) */}
+                  <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {/* Minimal Arrow on Bottom Right (from user reference image) */}
+                <div className="flex justify-end pt-3">
+                  <ArrowRight className="w-5 h-5 text-white/70 group-hover/step:text-rose-400 group-hover/step:translate-x-1.5 transition-all duration-300" />
+                </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <div className="pt-2">
-                <button
-                  onClick={resetForm}
-                  className="text-xs font-mono text-rose-400 hover:text-rose-300 underline cursor-pointer"
-                >
-                  Submit another consultation inquiry &rarr;
-                </button>
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 07: Platforms & Technologies (Borderless, Real Brand Logos)
+      ───────────────────────────────────────────────────────────── */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Platforms and technologies engineered for <span className="font-light text-rose-500">scale&rdquo;</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 sm:gap-10 text-center">
+          {[
+            {
+              name: "AWS",
+              role: "Certified Partner",
+              logo: "/assets/tech-logos/AWS.svg",
+            },
+            {
+              name: "Microsoft Azure",
+              role: "Solutions Partner",
+              logo: "/assets/tech-logos/Microsoft-Azure.svg",
+            },
+            {
+              name: "Google Cloud",
+              role: "Cloud Platform",
+              logo: "/assets/tech-logos/Google_Cloud.svg",
+            },
+            {
+              name: "Kubernetes",
+              role: "Container Orchestration",
+              logo: "/assets/tech-logos/Kubernetes.svg",
+            },
+            {
+              name: "Docker",
+              role: "Containerization",
+              logo: "/assets/tech-logos/Docker.svg",
+            },
+            {
+              name: "HashiCorp",
+              role: "IaC & Terraform",
+              logo: "/assets/tech-logos/HashiCorp.svg",
+            },
+          ].map((tech) => (
+            <div key={tech.name} className="flex flex-col items-center justify-center space-y-3 group py-2">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 relative flex items-center justify-center">
+                <Image
+                  src={tech.logo}
+                  alt={tech.name}
+                  width={56}
+                  height={56}
+                  className="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(255,255,255,0.06)] transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+              <div className="space-y-0.5">
+                <h3 className="text-base sm:text-lg font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
+                  {tech.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-500 font-light tracking-wide">
+                  {tech.role}
+                </p>
               </div>
             </div>
-          )}
+          ))}
         </div>
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 04: What We'll Discuss (4 Consultation Topic Cards)
-      ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <Layers className="w-4 h-4" />
-            <span>Consultation Agenda</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            What We&apos;ll <span className="font-normal text-rose-500">Discuss</span>
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-            Every consultation is structured around your specific operational priorities and technical hurdles.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700 transition-all space-y-3">
-            <span className="text-xs font-mono text-rose-500 uppercase tracking-wider block font-semibold">
-              01 &bull; Workplace IT
-            </span>
-            <h3 className="text-xl font-light text-white tracking-wide">IT &amp; Infrastructure</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              IT operations, modern desktop management, 24/7 helpdesk response times, device security, and user provisioning workflows.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700 transition-all space-y-3">
-            <span className="text-xs font-mono text-rose-500 uppercase tracking-wider block font-semibold">
-              02 &bull; Cloud Strategy
-            </span>
-            <h3 className="text-xl font-light text-white tracking-wide">Cloud &amp; Modernisation</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              AWS, Azure, and Google Cloud workload migrations, multi-region high availability, database scaling, and FinOps cloud cost optimization.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700 transition-all space-y-3">
-            <span className="text-xs font-mono text-rose-500 uppercase tracking-wider block font-semibold">
-              03 &bull; Governance
-            </span>
-            <h3 className="text-xl font-light text-white tracking-wide">Security &amp; Compliance</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              SOC 2, ISO 27001, Cyber Essentials UK frameworks, managed threat detection (MDR), and zero-trust identity management.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] hover:border-zinc-700 transition-all space-y-3">
-            <span className="text-xs font-mono text-rose-500 uppercase tracking-wider block font-semibold">
-              04 &bull; Automation
-            </span>
-            <h3 className="text-xl font-light text-white tracking-wide">DevOps &amp; SRE</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Kubernetes cluster operations, Terraform Infrastructure as Code, CI/CD automated deployment pipelines, and observability telemetry.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 05: Our Consultation Process (4-Step Horizontal Journey)
-      ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 text-rose-500 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-            <Calendar className="w-4 h-4" />
-            <span>Engagement Pathway</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Our Consultation <span className="font-normal text-rose-500">Process</span>
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-            A structured, friction-free engagement designed to give you clarity without bureaucratic delay.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <span className="text-3xl font-light text-rose-500 font-mono block">01</span>
-            <h3 className="text-lg font-light text-white tracking-wide">Submit Your Request</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Share your business details, environment profile, and technical priorities through our brief.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <span className="text-3xl font-light text-rose-500 font-mono block">02</span>
-            <h3 className="text-lg font-light text-white tracking-wide">Initial Architecture Review</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Our engineering leadership reviews your inquiry within 2 hours and assigns the dedicated domain specialist.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <span className="text-3xl font-light text-rose-500 font-mono block">03</span>
-            <h3 className="text-lg font-light text-white tracking-wide">Technical Discovery Call</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              A collaborative 30–45 minute technical session to dive deep into architecture, SLAs, and operational pain points.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-4">
-            <span className="text-3xl font-light text-rose-500 font-mono block">04</span>
-            <h3 className="text-lg font-light text-white tracking-wide">Tailored Roadmap &amp; Scope</h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              Receive a concrete architectural recommendation, SLA framework, transition milestones, and clear pricing options.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 06: Our Technology Expertise Ecosystem
-      ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-rose-500 font-semibold block">
-            Ecosystem Expertise
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-            Multi-Cloud &amp; <span className="font-normal text-rose-500">DevOps Mastery</span>
-          </h3>
-        </div>
-
-        <div className="p-8 sm:p-12 rounded-3xl bg-zinc-950/60 border border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <Cloud className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">AWS</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">Certified Partner</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <Server className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">Azure</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">Solutions Partner</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <Cpu className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">Google Cloud</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">Cloud Ops</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <Layers className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">Kubernetes</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">Container Orch.</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <Terminal className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">Terraform</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">IaC Automation</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-zinc-900/40 border border-white/[0.04]">
-            <ShieldCheck className="w-6 h-6 text-rose-500 mx-auto mb-2" />
-            <h4 className="text-sm font-medium text-white">ISO 27001</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">Aligned Security</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 07: Trust & Confidentiality Commitments
+          SECTION 08: Trust & Confidentiality Commitments
       ───────────────────────────────────────────────────────────── */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-white/[0.08] flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-rose-500 text-xs font-semibold uppercase tracking-wider">
-              <Lock className="w-4 h-4" />
-              <span>Commercial Confidence</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-              Your Infrastructure Details Are Protected
+          <div className="space-y-4 max-w-2xl">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-tight leading-tight">
+              &ldquo;Your infrastructure details and data remain strictly <span className="font-light text-rose-500">protected&rdquo;</span>
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
-              We understand the sensitivity of production infrastructure. Devopstrio signs formal Mutual Non-Disclosure Agreements prior to reviewing architecture diagrams, access keys, or compliance data. Information is never shared with third parties.
+            <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+              We understand the critical sensitivity of production systems. Devopstrio signs formal Mutual Non-Disclosure Agreements prior to reviewing architecture diagrams, access credentials, or compliance profiles. Your data remains strictly confidential.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <Link
               href="/service-level-agreements"
-              className="px-6 py-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-mono border border-white/10 transition-colors text-center"
+              className="px-8 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-mono border border-white/10 transition-colors text-center"
             >
               Review SLA Commitments &rarr;
             </Link>
@@ -811,61 +494,165 @@ export default function RequestConsultationPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 08: Alternative Direct Channels & Office Dispatch
+          SECTION 09: Direct Access to Our Specialized Teams
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-mono uppercase tracking-widest text-rose-500 font-semibold block">
-            Immediate Channels
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-light text-white tracking-wide">
-            Prefer Direct Conversation?
-          </h3>
-          <p className="text-xs sm:text-sm text-zinc-400 font-normal">
-            Reach our senior operations dispatch directly by telephone, email, or WhatsApp.
-          </p>
+      <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12 sm:space-y-16">
+        {/* Section Heading matching user reference image */}
+        <div className="text-center max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            Direct Access to Our <span className="font-light text-rose-500">Specialized Teams.</span>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-            <Phone className="w-6 h-6 text-rose-500" />
-            <h4 className="text-base font-medium text-white">Telephone Hotline</h4>
-            <p className="text-xs text-zinc-400">Direct connection to operations dispatch desk.</p>
-            <a
-              href={`tel:${companyData.phone}`}
-              className="text-base font-mono font-medium text-rose-400 hover:text-rose-300 block pt-1"
-            >
-              {companyData.phoneDisplay}
-            </a>
+        {/* 2-Column Direct Contact Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 lg:gap-20">
+          {/* Column 1: DIRECT PHONE LINES */}
+          <div className="space-y-6 sm:space-y-8">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-white pb-3 sm:pb-4 border-b border-white/10">
+              <Phone className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>DIRECT PHONE LINES</span>
+            </div>
+
+            <div className="space-y-6 sm:space-y-8">
+              {/* UK Office */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-zinc-400 uppercase">
+                  UNITED KINGDOM OFFICE
+                </p>
+                <a
+                  href="tel:+441784640216"
+                  className="text-xl sm:text-2xl font-mono text-white font-medium hover:text-rose-400 transition-colors block"
+                >
+                  +44 1784 640216
+                </a>
+              </div>
+
+              {/* India Delivery Center */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-zinc-400 uppercase">
+                  INDIA DELIVERY CENTER
+                </p>
+                <a
+                  href="tel:04612940062"
+                  className="text-xl sm:text-2xl font-mono text-white font-medium hover:text-rose-400 transition-colors block"
+                >
+                  0461 2940062
+                </a>
+              </div>
+
+              {/* WhatsApp Direct */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-emerald-400 uppercase font-medium">
+                  WHATSAPP DIRECT
+                </p>
+                <a
+                  href="https://wa.me/447471482903"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xl sm:text-2xl font-mono text-white font-medium hover:text-emerald-400 transition-colors block"
+                >
+                  +44 7471 482903
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-            <Mail className="w-6 h-6 text-rose-500" />
-            <h4 className="text-base font-medium text-white">Operations Email</h4>
-            <p className="text-xs text-zinc-400">Rapid ticket generation &amp; discovery triage.</p>
-            <a
-              href={`mailto:${companyData.email}`}
-              className="text-base font-mono font-medium text-rose-400 hover:text-rose-300 block pt-1"
-            >
-              {companyData.email}
-            </a>
-          </div>
+          {/* Column 2: OFFICIAL EMAIL DESKS */}
+          <div className="space-y-6 sm:space-y-8">
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-white pb-3 sm:pb-4 border-b border-white/10">
+              <Mail className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>OFFICIAL EMAIL DESKS</span>
+            </div>
 
-          <div className="p-7 rounded-3xl bg-zinc-950/70 border border-white/[0.08] space-y-3">
-            <MessageSquare className="w-6 h-6 text-emerald-400" />
-            <h4 className="text-base font-medium text-white">WhatsApp Business</h4>
-            <p className="text-xs text-zinc-400">Direct real-time message routing.</p>
-            <a
-              href={companyData.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-base font-mono font-medium text-emerald-400 hover:text-emerald-300 block pt-1"
-            >
-              {companyData.whatsapp}
-            </a>
+            <div className="space-y-6 sm:space-y-8">
+              {/* General Inquiries */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-zinc-400 uppercase">
+                  GENERAL INQUIRIES
+                </p>
+                <div className="flex items-center justify-between group">
+                  <a
+                    href="mailto:info@devopstrioglobal.com"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                  >
+                    info@devopstrioglobal.com
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("info@devopstrioglobal.com", "general-email")}
+                    className="p-1.5 rounded-md text-zinc-400 hover:text-white transition-colors shrink-0"
+                    title="Copy email"
+                    aria-label="Copy General Inquiries email"
+                  >
+                    {copiedItem === "general-email" ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* HR Operations */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-zinc-400 uppercase">
+                  HR OPERATIONS
+                </p>
+                <div className="flex items-center justify-between group">
+                  <a
+                    href="mailto:hr@devopstrioglobal.com"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                  >
+                    hr@devopstrioglobal.com
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("hr@devopstrioglobal.com", "hr-email")}
+                    className="p-1.5 rounded-md text-zinc-400 hover:text-white transition-colors shrink-0"
+                    title="Copy email"
+                    aria-label="Copy HR Operations email"
+                  >
+                    {copiedItem === "hr-email" ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Careers & Jobs */}
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono tracking-[0.15em] text-zinc-400 uppercase">
+                  CAREERS &amp; JOBS
+                </p>
+                <div className="flex items-center justify-between group">
+                  <a
+                    href="mailto:career@devopstrioglobal.com"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                  >
+                    career@devopstrioglobal.com
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("career@devopstrioglobal.com", "career-email")}
+                    className="p-1.5 rounded-md text-zinc-400 hover:text-white transition-colors shrink-0"
+                    title="Copy email"
+                    aria-label="Copy Careers & Jobs email"
+                  >
+                    {copiedItem === "career-email" ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

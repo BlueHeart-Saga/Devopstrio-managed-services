@@ -69,9 +69,8 @@ export const SolutionsBySize: React.FC = () => {
           <div className="p-6 sm:p-8 flex flex-col justify-between">
             <div>
              
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-[1.2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-                Solutions <br />
-                by <span className="font-normal text-zinc-300">Scale</span>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+                &ldquo;Tailored solutions designed for your <span className="font-light text-rose-500">scale&rdquo;</span>
               </h2>
             </div>
            

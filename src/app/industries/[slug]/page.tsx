@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { industriesData } from "@/data/industriesData";
 import { IndustryDetailHero } from "@/components/industries/IndustryDetailHero";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 import {
   ChevronRight,
   ShieldAlert,
@@ -52,6 +53,102 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
   };
 }
 
+function getIndustryFaqs(industryName: string, compliance: string[]): FaqItemWithTags[] {
+  const complianceStr = compliance.slice(0, 3).join(", ") || "ISO 27001 & Cyber Essentials";
+  return [
+    {
+      question: `What makes Devopstrio different from other consultancies for ${industryName}?`,
+      answer: (
+        <>
+          We don&apos;t assign junior support queues or generic playbooks. Every {industryName} environment is governed directly by senior sector architects with proven expertise in regulated environments. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates. Every proposal includes a transparent cost-benefit analysis.
+        </>
+      ),
+      tags: ["15–50% Direct Savings", "Senior Sector Leads", "Zero Junior Scripts"],
+    },
+    {
+      question: `How do you ensure strict regulatory compliance with ${complianceStr}?`,
+      answer: (
+        <>
+          We codify compliance frameworks directly into our infrastructure blueprints. We enforce continuous posture assessment, immutable audit trails, role-based access controls, and automated drift detection aligned with {complianceStr} requirements, ensuring your environment is permanently audit-ready.
+        </>
+      ),
+      tags: [compliance[0] || "Audit-Ready", compliance[1] || "ISO 27001", "Automated Guardrails"],
+    },
+    {
+      question: `How do you price your managed services for ${industryName}?`,
+      answer: (
+        <>
+          We offer transparent, predictable monthly subscription pricing with no hidden charges or punitive overage fees. We structure agreements with fixed-scope discovery and transparent SLAs so you have complete visibility over operational expenditure.
+        </>
+      ),
+      tags: ["Predictable Monthly OPEX", "Fixed-Scope Available", "Transparent Billing"],
+    },
+    {
+      question: `What contractual SLAs do you commit to for mission-critical ${industryName} systems?`,
+      answer: (
+        <>
+          We contractually guarantee an <span className="font-light text-rose-500">under 15-minute response time</span> for Priority 1 critical incidents, supported by 99.99% availability commitments and legally backed financial credits under our Master Services Agreement.
+        </>
+      ),
+      tags: ["< 15-Min Critical SLA", "99.99% Availability", "Financial Credits"],
+    },
+    {
+      question: `How quickly can Devopstrio onboard our ${industryName} environment?`,
+      answer: (
+        <>
+          Standard onboarding takes <span className="font-light text-rose-500">7 to 14 business days</span>. We begin under mutual NDA with a comprehensive architectural and security audit, establish zero-trust monitoring agents, and complete knowledge transfer without any interruption to active business operations.
+        </>
+      ),
+      tags: ["7–14 Day Fast Track", "Zero Downtime Intake", "Mutual NDA First"],
+    },
+    {
+      question: `How do you guarantee sovereign data residency and confidential data protection?`,
+      answer: (
+        <>
+          We maintain strict regional data isolation in certified UK/EU sovereign cloud zones. We enforce customer-managed encryption keys (CMEK), end-to-end TLS 1.3 encryption, and granular least-privilege IAM policies to ensure data never leaves approved jurisdictional boundaries.
+        </>
+      ),
+      tags: ["Sovereign Data Zones", "Customer-Managed Keys", "Zero-Trust Access"],
+    },
+    {
+      question: `Can you support hybrid legacy systems alongside modern cloud platforms?`,
+      answer: (
+        <>
+          Yes. Many {industryName} enterprises rely on legacy on-premises databases or specialized proprietary applications. We design high-speed, encrypted hybrid connectivity (AWS Direct Connect, Azure ExpressRoute) and modernize workloads incrementally without disruptive rip-and-replace risks.
+        </>
+      ),
+      tags: ["Hybrid Cloud Architecture", "ExpressRoute / Direct Connect", "Legacy Modernization"],
+    },
+    {
+      question: `How does Devopstrio protect ${industryName} against ransomware and cyber threats?`,
+      answer: (
+        <>
+          Our 24/7 Security Operations Center (SOC) provides continuous MDR threat containment, heuristic anomaly detection, air-gapped immutable backups, and real-time incident remediation to stop threats before they impact operational continuity.
+        </>
+      ),
+      tags: ["24/7 Human SOC", "Immutable Air-Gapped Vaults", "MDR Containment"],
+    },
+    {
+      question: `Can our internal engineering and IT teams collaborate with your team?`,
+      answer: (
+        <>
+          Yes. Over 65% of our clients operate in a co-managed model. We integrate directly into your internal communication channels (Slack, Microsoft Teams) and ticketing workflows (Jira, ServiceNow), acting as a natural, highly skilled extension of your team.
+        </>
+      ),
+      tags: ["Co-Managed Model", "Shared Slack & Jira", "Team Augmentation"],
+    },
+    {
+      question: `Do we retain 100% root ownership of all infrastructure, code, and configurations?`,
+      answer: (
+        <>
+          Yes, unconditionally. All cloud subscriptions, Git repositories, pipeline scripts, and infrastructure-as-code assets remain 100% under your organization&apos;s direct root ownership with zero vendor lock-in.
+        </>
+      ),
+      tags: ["100% Client Sovereignty", "Zero Vendor Lock-In", "Open Terraform / IaC"],
+    },
+  ];
+}
+
 export default async function IndustryDetailPage({ params }: IndustryPageProps) {
   const { slug } = await params;
   const industry = industriesData.find((i) => i.slug === slug);
@@ -61,6 +158,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
   }
 
   const otherIndustries = industriesData.filter((i) => i.slug !== industry.slug).slice(0, 3);
+  const industryFaqs = getIndustryFaqs(industry.name, industry.compliance);
 
   return (
     <div className="bg-black min-h-screen text-white font-sans">
@@ -235,6 +333,15 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
             ))}
           </div>
         </div>
+      </section>
+
+      {/* 7. Industry Specific FAQs */}
+      <section className="border-t border-white/[0.08]">
+        <AccordionFaqSection
+          title="Questions we get asked every day."
+          subtitle={`Everything you need to know about our ${industry.name} managed operations before we start working together. Can't find what you're looking for? Our team responds to every question — usually within the hour.`}
+          items={industryFaqs}
+        />
       </section>
     </div>
   );

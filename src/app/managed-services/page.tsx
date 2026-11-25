@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { servicesData } from "@/data/servicesData";
 import { ArrowRight } from "lucide-react";
 import { ManagedServicesHero } from "@/components/services/ManagedServicesHero";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
 export const metadata: Metadata = {
   title: "Managed Technology Services Catalogue | Devopstrio",
@@ -13,6 +14,99 @@ export const metadata: Metadata = {
     canonical: "/managed-services",
   },
 };
+
+const MANAGED_SERVICES_FAQS: FaqItemWithTags[] = [
+  {
+    question: "What makes Devopstrio different from other consultancies?",
+    answer: (
+      <>
+        We don&apos;t publish standard rigid rates because every engagement is different — and we refuse to quote without understanding your actual situation first. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates. Every proposal includes a clear cost-benefit analysis. No hidden fees, no scope creep surprises.
+      </>
+    ),
+    tags: ["15–50% Direct Savings", "Fixed-Scope Available", "Transparent Billing"],
+  },
+  {
+    question: "How do you price your managed services?",
+    answer: (
+      <>
+        We offer flat, transparent monthly agreements tailored to your specific scope—from dedicated workplace support to multi-cloud engineering. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy retainers. No hidden fees, no scope creep surprises.
+      </>
+    ),
+    tags: ["15–50% Direct Savings", "Fixed-Scope Available", "Transparent Billing"],
+  },
+  {
+    question: "Do you work with startups or only enterprises?",
+    answer: (
+      <>
+        We partner with both. We support high-growth VC-backed startups scaling their production Kubernetes clusters, mid-market businesses requiring a complete outsourced IT department, and global enterprises modernizing mission-critical legacy platforms.
+      </>
+    ),
+    tags: ["VC-Backed Startups", "Mid-Market MSP", "Enterprise Platforms"],
+  },
+  {
+    question: "How quickly can you start?",
+    answer: (
+      <>
+        Standard onboarding is accomplished in <span className="font-light text-rose-500">7 to 14 business days</span>. We begin with a non-intrusive discovery audit under mutual NDA, configure continuous observability, and take over incident monitoring without downtime.
+      </>
+    ),
+    tags: ["7–14 Day Fast Track", "Zero Downtime Intake", "Mutual NDA"],
+  },
+  {
+    question: "What certifications do you hold?",
+    answer: (
+      <>
+        Our senior team holds premier certifications including AWS Solutions Architect Professional &amp; DevOps Engineer, Microsoft Azure Solutions Architect Expert, Google Cloud Professional Architect, and Certified Kubernetes Administrator (CKA/CKS).
+      </>
+    ),
+    tags: ["AWS Pro / Azure Expert", "CKA / CKS Kubernetes", "HashiCorp Certified"],
+  },
+  {
+    question: "What contractual SLAs do you guarantee for critical production outages?",
+    answer: (
+      <>
+        We contractually commit to an <span className="font-light text-rose-500">under 15-minute response time</span> for Priority 1 critical incidents with 99.99% infrastructure availability targets, legally codified in our Master Services Agreement with financial credits.
+      </>
+    ),
+    tags: ["< 15-Min Critical SLA", "99.99% Availability", "Financial Credits"],
+  },
+  {
+    question: "Do we retain 100% root ownership of our cloud accounts and code?",
+    answer: (
+      <>
+        Yes, 100%. You maintain direct root ownership of all cloud subscriptions (AWS, Azure, GCP), code repositories, and credentials. We configure infrastructure using open-standard Terraform and GitOps pipelines with zero proprietary lock-in.
+      </>
+    ),
+    tags: ["100% Client Sovereignty", "Open Terraform / IaC", "Zero Lock-In"],
+  },
+  {
+    question: "Can Devopstrio help optimize our monthly cloud spend?",
+    answer: (
+      <>
+        Yes. Continuous FinOps governance is baked into every managed cloud tier. We systematically eliminate cloud waste, rightsizing underutilized compute and configuring commitment discounts to regularly generate <span className="font-light text-rose-500">25% to 40% OPEX savings</span>.
+      </>
+    ),
+    tags: ["25–40% OPEX Reduction", "Continuous Rightsizing", "FinOps Governance"],
+  },
+  {
+    question: "How do you handle 24/7 security monitoring and threat response?",
+    answer: (
+      <>
+        Our 24/7 Security Operations Center (SOC) provides continuous telemetry monitoring, automated MDR threat containment, vulnerability patching, and security posture enforcement aligned with ISO 27001 and Cyber Essentials Plus.
+      </>
+    ),
+    tags: ["24/7 Human SOC", "MDR Containment", "ISO 27001 Aligned"],
+  },
+  {
+    question: "Can we co-manage infrastructure alongside our in-house engineering team?",
+    answer: (
+      <>
+        Yes. We frequently operate in a co-managed model, augmenting your existing developers with round-the-clock SRE shifts, infrastructure automation, and Tier-3 escalation support while your team retains full control over feature development.
+      </>
+    ),
+    tags: ["Co-Managed Model", "Team Augmentation", "Tier-3 Escalation"],
+  },
+];
 
 export default function ManagedServicesHubPage() {
   const categories = [
@@ -108,6 +202,11 @@ export default function ManagedServicesHubPage() {
               </div>
             );
           })}
+        </div>
+
+        {/* FAQ Section */}
+        <div className="pt-8 border-t border-white/[0.08]">
+          <AccordionFaqSection items={MANAGED_SERVICES_FAQS} />
         </div>
       </div>
     </div>

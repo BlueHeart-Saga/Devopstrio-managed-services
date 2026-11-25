@@ -16,7 +16,6 @@ import { ServiceCaseStudy } from "@/components/services/detail/ServiceCaseStudy"
 import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceRelated } from "@/components/services/detail/ServiceRelated";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
-import { ServiceStickyCta } from "@/components/services/detail/ServiceStickyCta";
 import { AzureSubServicesShowcase } from "@/components/services/detail/AzureSubServicesShowcase";
 
 interface ServicePageProps {
@@ -425,9 +424,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* SECTION 12: FINAL CONVERSION SECTION */}
       <ServiceCta serviceTitle={service.title} finalCta={service.finalCta} />
-
-      {/* STICKY DESKTOP CONSULTATION CARD */}
-      <ServiceStickyCta serviceTitle={service.title} />
     </div>
   );
 }

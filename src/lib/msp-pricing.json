@@ -1,0 +1,2056 @@
+{
+  "meta": {
+    "title": "Managed Services Pricing 2026",
+    "currency": "GBP",
+    "vat": "excluding VAT",
+    "term": "12-month term unless stated; rolling monthly +12% with 30 days' notice",
+    "updated": "2026-11",
+    "source": "Devopstrio-MSP-Pricing-Guide-2026.xlsx (allinone)"
+  },
+  "groups": [
+    {
+      "id": "workplace",
+      "name": "Workplace & Microsoft 365"
+    },
+    {
+      "id": "security",
+      "name": "Security & Resilience"
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure"
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud, Architecture & FinOps"
+    },
+    {
+      "id": "engineering",
+      "name": "DevOps, SRE & AI Ops"
+    },
+    {
+      "id": "business",
+      "name": "Business Apps & Advisory"
+    }
+  ],
+  "freeServices": [
+    {
+      "name": "IT & Cloud Assessment",
+      "summary": "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
+      "includes": [
+        "Vulnerability and risk audit (external perimeter scan)",
+        "FinOps cloud cost review, often finding 20\u201340% savings",
+        "Disaster recovery and ransomware readiness check",
+        "Executive report and fixed quote"
+      ],
+      "cta": "Request a free assessment",
+      "url": "https://msp.devopstrio.co.uk/request-it-assessment"
+    },
+    {
+      "name": "Technical Consultation",
+      "summary": "A discovery session with certified cloud architects and SRE leads, not sales reps.",
+      "includes": [
+        "Honest scoping of your cloud, DevOps or security needs",
+        "Bottlenecks, blind spots and waste identified up front",
+        "Free 60-minute architecture clinic",
+        "Reply within 2 hours in business hours",
+        "Mutual NDA as standard"
+      ],
+      "cta": "Book a consultation",
+      "url": "https://msp.devopstrio.co.uk/request-consultation"
+    },
+    {
+      "name": "Service Finder",
+      "summary": "Answer four quick questions online and get a recommended service package for your size and challenge.",
+      "includes": [
+        "Helpdesk, cloud cost, security or DevOps challenges",
+        "Matched to your team size, from 1 to 500+ seats",
+        "Recommended plan and SLA in minutes",
+        "No sign-up needed"
+      ],
+      "cta": "Find my service",
+      "url": "https://msp.devopstrio.co.uk/service-finder"
+    },
+    {
+      "name": "Fixed Quote & Onboarding",
+      "summary": "A clear, fixed monthly price within 48 hours, and no onboarding fee on 12-month terms.",
+      "includes": [
+        "Fixed monthly quote in 48 hours",
+        "Onboarding fee waived on 12-month workplace plans",
+        "Handover from your current provider managed for you",
+        "No call-out or ticket fees, ever"
+      ],
+      "cta": "Get a fixed quote",
+      "url": "https://msp.devopstrio.co.uk/request-consultation"
+    },
+    {
+      "name": "Microsoft Briefings & Workshops",
+      "summary": "Short, no-cost sessions to explore Dynamics 365 and Microsoft 365 with a certified consultant.",
+      "includes": [
+        "Dynamics 365 Finance & Operations: 1-hour briefing",
+        "Business Central discovery workshop",
+        "Business Central: 2-hour demo on your processes",
+        "Microsoft 365 licence and security quick check"
+      ],
+      "cta": "Book a Microsoft workshop",
+      "url": "https://msp.devopstrio.co.uk/request-consultation"
+    }
+  ],
+  "practices": [
+    {
+      "id": "workplace-it",
+      "name": "Workplace IT",
+      "group": "workplace",
+      "headline": "Your complete IT department, priced per user.",
+      "intro": "Helpdesk, devices, patching, onboarding and office networks, fully managed. Microsoft 365, Google Workspace, Windows and Mac.",
+      "plans": [
+        {
+          "id": "workplace-it-essentials",
+          "name": "Essentials",
+          "price": {
+            "type": "gbp",
+            "value": 25.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Keep every device monitored, patched and protected, with a helpdesk when you need it.",
+          "inherits": null,
+          "features": [
+            "24/7 monitoring and alerting",
+            "Silent overnight patch management",
+            "Managed Microsoft Defender protection",
+            "Microsoft 365 / Google Workspace admin",
+            "Remote helpdesk, business hours"
+          ]
+        },
+        {
+          "id": "workplace-it-business",
+          "name": "Business",
+          "price": {
+            "type": "gbp",
+            "value": 35.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": true,
+          "description": "Unlimited support plus the security, backup and network care most businesses need.",
+          "inherits": "Everything in Essentials",
+          "features": [
+            "Unlimited remote support",
+            "Automated onboarding and offboarding",
+            "Email security and anti-phishing",
+            "Microsoft 365 / Workspace backup",
+            "Office network and Wi-Fi ops",
+            "Named account manager"
+          ]
+        },
+        {
+          "id": "workplace-it-complete",
+          "name": "Complete",
+          "price": {
+            "type": "gbp",
+            "value": 44.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Your full IT department, with 24/7 helpdesk, device lifecycle and strategic advice.",
+          "inherits": "Everything in Business",
+          "features": [
+            "24/7 helpdesk with Tier 3 escalation",
+            "Zero-touch Intune / Jamf device lifecycle",
+            "On-site support, 1 visit a month",
+            "Quarterly vCIO review",
+            "Cyber Essentials certification support"
+          ]
+        },
+        {
+          "id": "workplace-it-complete-soc",
+          "name": "Complete + SOC",
+          "price": {
+            "type": "gbp",
+            "value": 59.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Everything in Complete, protected around the clock by our security operations centre.",
+          "inherits": "Everything in Complete",
+          "features": [
+            "24/7 SOC with managed detection and response",
+            "CrowdStrike or Defender for Endpoint",
+            "Security awareness training",
+            "Disaster recovery testing, twice a year"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Additional device (beyond 2 per user)",
+          "price": "\u00a38 per device / month"
+        },
+        {
+          "item": "On-premises server",
+          "price": "\u00a349 per server / month"
+        },
+        {
+          "item": "Firewall or Meraki / UniFi site management",
+          "price": "\u00a335 per site / month"
+        },
+        {
+          "item": "Microsoft 365 / Google Workspace licences",
+          "price": "At list price"
+        }
+      ]
+    },
+    {
+      "id": "co-managed-it",
+      "name": "Co-Managed IT",
+      "group": "workplace",
+      "headline": "Work alongside your IT team.",
+      "intro": "Our tools, engineers and 24/7 cover, added to the team you already have.",
+      "plans": [
+        {
+          "id": "co-managed-it-co-managed-tools",
+          "name": "Co-Managed Tools",
+          "price": {
+            "type": "gbp",
+            "value": 12.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Give your IT team our enterprise tool stack, fully maintained.",
+          "inherits": null,
+          "features": [
+            "Remote monitoring and management (RMM)",
+            "Automated patch management",
+            "Managed endpoint protection",
+            "Documentation and ticketing platform",
+            "Tool training for your team"
+          ]
+        },
+        {
+          "id": "co-managed-it-co-managed-plus",
+          "name": "Co-Managed Plus",
+          "price": {
+            "type": "gbp",
+            "value": 22.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": true,
+          "description": "Our engineers work alongside yours for overflow, escalations and holidays.",
+          "inherits": "Everything in Co-Managed Tools",
+          "features": [
+            "Overflow helpdesk when your team is busy",
+            "Tier 3 escalation to senior engineers",
+            "Holiday and sickness cover",
+            "24/7 out-of-hours cover",
+            "2 project days per quarter"
+          ]
+        },
+        {
+          "id": "co-managed-it-fully-outsourced-it",
+          "name": "Fully Outsourced IT",
+          "price": {
+            "type": "gbp",
+            "value": 35.0
+          },
+          "from": true,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "We become your IT department, on any of our Workplace IT plans.",
+          "inherits": null,
+          "features": [
+            "Choose Business, Complete or Complete + SOC",
+            "Smooth handover from your current team or provider",
+            "Named account manager",
+            "Quarterly service reviews"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Dedicated on-site engineer",
+          "price": "\u00a3650 per day"
+        },
+        {
+          "item": "Extra project days",
+          "price": "\u00a3650 per day"
+        },
+        {
+          "item": "IT manager (fractional)",
+          "price": "From \u00a31,950 per month"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-365-devices",
+      "name": "Microsoft 365 & Devices",
+      "group": "workplace",
+      "headline": "Microsoft 365, Intune and Cloud PCs.",
+      "intro": "Fixed-price Microsoft 365 migrations, Intune and Autopilot deployment, and Windows 365 pilots.",
+      "plans": [
+        {
+          "id": "microsoft-365-devices-windows-365-cloud-pc-pilot",
+          "name": "Windows 365 Cloud PC Pilot",
+          "price": {
+            "type": "gbp",
+            "value": 2450.0
+          },
+          "from": false,
+          "unit": "fixed \u00b7 3 days",
+          "minimum": null,
+          "popular": false,
+          "description": "Prove Cloud PCs work for your people before you roll out.",
+          "inherits": null,
+          "features": [
+            "Up to 10 pilot users",
+            "Licensing and sizing advice",
+            "Intune policies and security baseline",
+            "Pilot report and rollout plan"
+          ]
+        },
+        {
+          "id": "microsoft-365-devices-intune-endpoint-deployment",
+          "name": "Intune & Endpoint Deployment",
+          "price": {
+            "type": "gbp",
+            "value": 9950.0
+          },
+          "from": true,
+          "unit": "fixed \u00b7 4 weeks",
+          "minimum": null,
+          "popular": true,
+          "description": "Zero-touch Windows and Mac deployment with Intune and Autopilot.",
+          "inherits": null,
+          "features": [
+            "Intune assessment and design",
+            "Autopilot zero-touch provisioning",
+            "Compliance and Conditional Access policies",
+            "App packaging (up to 20 apps)",
+            "Up to 100 devices enrolled"
+          ]
+        },
+        {
+          "id": "microsoft-365-devices-microsoft-365-migration",
+          "name": "Microsoft 365 Migration",
+          "price": {
+            "type": "gbp",
+            "value": 6950.0
+          },
+          "from": true,
+          "unit": "fixed \u00b7 15 days",
+          "minimum": null,
+          "popular": false,
+          "description": "Move from Exchange, Google Workspace or another tenant with no lost email.",
+          "inherits": null,
+          "features": [
+            "Exchange, Google or tenant-to-tenant",
+            "Mail, OneDrive, SharePoint and Teams",
+            "Domain cut-over and defederation",
+            "Up to 100 mailboxes",
+            "Day-one user support"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Intune assessment",
+          "price": "\u00a31,950"
+        },
+        {
+          "item": "Microsoft 365 licence review (E3, E5, Copilot add-ons)",
+          "price": "\u00a32,950"
+        },
+        {
+          "item": "Teams Phone pilot",
+          "price": "\u00a32,950"
+        },
+        {
+          "item": "Teams Phone with Operator Connect",
+          "price": "From \u00a38 per user / month"
+        },
+        {
+          "item": "Microsoft Viva implementation (up to 4 modules, 8 days)",
+          "price": "\u00a37,950"
+        },
+        {
+          "item": "Viva Engage communications and communities programme",
+          "price": "From \u00a34,950"
+        },
+        {
+          "item": "Frontline worker modern workplace (8 weeks)",
+          "price": "From \u00a319,500"
+        },
+        {
+          "item": "Domain defederation (e.g. from GoDaddy-managed 365)",
+          "price": "\u00a3950"
+        },
+        {
+          "item": "Microsoft 365 management (standalone)",
+          "price": "\u00a35 per user / month"
+        },
+        {
+          "item": "Device lifecycle and Intune / Jamf (standalone)",
+          "price": "\u00a36 per device / month"
+        },
+        {
+          "item": "Zero-touch device provisioning",
+          "price": "\u00a345 per device, one-off"
+        },
+        {
+          "item": "Teams governance assessment (5 days)",
+          "price": "\u00a33,950"
+        },
+        {
+          "item": "Teams Rooms deployment",
+          "price": "From \u00a31,450 per room"
+        },
+        {
+          "item": "SharePoint intranet with Viva Connections",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Windows 11 upgrade programme",
+          "price": "From \u00a345 per device"
+        },
+        {
+          "item": "Microsoft 365 adoption and change management programme",
+          "price": "\u00a34,950"
+        },
+        {
+          "item": "Viva Insights proof of concept (5 weeks)",
+          "price": "\u00a37,950"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity-soc",
+      "name": "Cybersecurity & SOC",
+      "group": "security",
+      "headline": "24/7 SOC and managed detection.",
+      "intro": "Managed EDR, MDR with active containment, and SIEM for regulated organisations.",
+      "plans": [
+        {
+          "id": "cybersecurity-soc-protect",
+          "name": "Protect",
+          "price": {
+            "type": "gbp",
+            "value": 12.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Managed endpoint protection with 24/7 SOC monitoring and triage.",
+          "inherits": null,
+          "features": [
+            "Managed CrowdStrike or Defender EDR",
+            "24/7 SOC monitoring and alert triage",
+            "Quarterly vulnerability scanning",
+            "Monthly threat report"
+          ]
+        },
+        {
+          "id": "cybersecurity-soc-detect-respond",
+          "name": "Detect & Respond",
+          "price": {
+            "type": "gbp",
+            "value": 22.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": true,
+          "description": "Full MDR with active containment across endpoints, identity and email.",
+          "inherits": "Everything in Protect",
+          "features": [
+            "24/7 MDR with active containment",
+            "Microsoft 365 and Entra ID threat detection",
+            "Monthly vulnerability scanning",
+            "Phishing simulation and awareness training",
+            "Sub-15-minute critical response"
+          ]
+        },
+        {
+          "id": "cybersecurity-soc-enterprise-soc",
+          "name": "Enterprise SOC",
+          "price": {
+            "type": "custom"
+          },
+          "from": false,
+          "unit": "",
+          "minimum": null,
+          "popular": false,
+          "description": "SIEM, privileged access and compliance evidence for regulated organisations.",
+          "inherits": "Everything in Detect & Respond",
+          "features": [
+            "Microsoft Sentinel SIEM / XDR",
+            "CyberArk privileged access management",
+            "ISO 27001 and NHS DSPT evidence packs",
+            "Incident response retainer",
+            "Dedicated security lead"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Server or cloud workload protection",
+          "price": "\u00a315 per server / month"
+        },
+        {
+          "item": "External penetration test",
+          "price": "From \u00a33,950"
+        },
+        {
+          "item": "Incident response retainer (standalone)",
+          "price": "From \u00a31,250 / month"
+        },
+        {
+          "item": "Dark web credential monitoring",
+          "price": "\u00a395 per domain / month"
+        },
+        {
+          "item": "Vulnerability management (standalone)",
+          "price": "\u00a33 per device / month"
+        },
+        {
+          "item": "Entra ID security assessment",
+          "price": "\u00a32,950"
+        },
+        {
+          "item": "Conditional Access for Zero Trust",
+          "price": "\u00a34,950"
+        },
+        {
+          "item": "Microsoft 365 threat protection workshop",
+          "price": "\u00a31,950"
+        },
+        {
+          "item": "Microsoft Purview data security quick start",
+          "price": "\u00a36,950"
+        },
+        {
+          "item": "Microsoft 365 and Copilot AI penetration test",
+          "price": "\u00a35,950"
+        },
+        {
+          "item": "CMMC readiness for US defence suppliers",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Ransomware readiness assessment",
+          "price": "\u00a33,950"
+        },
+        {
+          "item": "Microsoft Sentinel deployment",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Microsoft Defender XDR deployment and policy review",
+          "price": "\u00a34,950"
+        },
+        {
+          "item": "Defender for Cloud (CSPM) implementation",
+          "price": "\u00a35,950"
+        },
+        {
+          "item": "Exchange Online security assessment",
+          "price": "\u00a31,950"
+        },
+        {
+          "item": "Purview insider risk and data loss prevention implementation",
+          "price": "From \u00a37,950"
+        },
+        {
+          "item": "Entra ID Governance and Privileged Identity Management",
+          "price": "\u00a36,950"
+        },
+        {
+          "item": "Microsoft Security Copilot onboarding",
+          "price": "\u00a33,950"
+        }
+      ]
+    },
+    {
+      "id": "servers-network-data",
+      "name": "Servers, Network & Data",
+      "group": "infrastructure",
+      "headline": "Servers, networks and databases.",
+      "intro": "Windows and Linux servers, Meraki, UniFi and Fortinet networks, and DBA cover.",
+      "plans": [
+        {
+          "id": "servers-network-data-server-management",
+          "name": "Server Management",
+          "price": {
+            "type": "gbp",
+            "value": 49.0
+          },
+          "from": true,
+          "unit": "per server / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Windows and Linux servers monitored, patched and hardened, on-premises or in the cloud.",
+          "inherits": null,
+          "features": [
+            "24/7 monitoring and alerting",
+            "OS and application patching",
+            "Security hardening (CIS baselines)",
+            "Backup job checks",
+            "Performance and capacity reports"
+          ]
+        },
+        {
+          "id": "servers-network-data-network-management",
+          "name": "Network Management",
+          "price": {
+            "type": "gbp",
+            "value": 35.0
+          },
+          "from": true,
+          "unit": "per site / month",
+          "minimum": null,
+          "popular": true,
+          "description": "Firewalls, switches and Wi-Fi from Cisco Meraki, Ubiquiti UniFi and Fortinet.",
+          "inherits": null,
+          "features": [
+            "Up to 10 network devices per site",
+            "24/7 uptime and bandwidth monitoring",
+            "Firmware updates and config backups",
+            "Firewall rule management",
+            "Internet failover tuning"
+          ]
+        },
+        {
+          "id": "servers-network-data-database-management",
+          "name": "Database Management",
+          "price": {
+            "type": "gbp",
+            "value": 295.0
+          },
+          "from": true,
+          "unit": "per instance / month",
+          "minimum": null,
+          "popular": false,
+          "description": "DBA cover for SQL Server, PostgreSQL, MySQL and cloud databases.",
+          "inherits": null,
+          "features": [
+            "Health, performance and query tuning",
+            "Patching and version upgrades",
+            "Backup and point-in-time restore tests",
+            "High availability and replication",
+            "Monthly DBA report"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Additional network device (beyond 10 per site)",
+          "price": "\u00a35 per device / month"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture",
+      "group": "cloud",
+      "headline": "Cloud architecture and landing zones.",
+      "intro": "Well-Architected reviews, landing zones as code, and a principal architect on retainer.",
+      "plans": [
+        {
+          "id": "architecture-well-architected-review",
+          "name": "Well-Architected Review",
+          "price": {
+            "type": "gbp",
+            "value": 3950.0
+          },
+          "from": false,
+          "unit": "fixed \u00b7 1 week",
+          "minimum": null,
+          "popular": false,
+          "description": "An independent review of one workload against the five Well-Architected pillars.",
+          "inherits": null,
+          "features": [
+            "Reliability, security, cost, performance and operations",
+            "Azure, AWS or Google Cloud",
+            "Tool-based scan plus architect interviews",
+            "Prioritised findings report",
+            "Fixed-price remediation quote"
+          ]
+        },
+        {
+          "id": "architecture-landing-zone-design-build",
+          "name": "Landing Zone Design & Build",
+          "price": {
+            "type": "gbp",
+            "value": 14950.0
+          },
+          "from": true,
+          "unit": "fixed \u00b7 3\u20134 weeks",
+          "minimum": null,
+          "popular": true,
+          "description": "A secure, governed cloud foundation, deployed with Terraform or Bicep.",
+          "inherits": "Everything in the Review",
+          "features": [
+            "Identity, management groups and policy",
+            "Hub-and-spoke networking and firewalls",
+            "Central logging, monitoring and backup",
+            "Cost guardrails and tagging",
+            "Infrastructure as Code you own"
+          ]
+        },
+        {
+          "id": "architecture-architect-as-a-service",
+          "name": "Architect as a Service",
+          "price": {
+            "type": "gbp",
+            "value": 3950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "A principal architect on retainer, acting as your design authority.",
+          "inherits": null,
+          "features": [
+            "4 architect days a month",
+            "Design reviews and sign-off",
+            "Architecture decision records",
+            "Technology roadmap and standards",
+            "Vendor and build-vs-buy advice"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Landing zone assessment (2 days)",
+          "price": "\u00a31,950"
+        },
+        {
+          "item": "Workload landing zone accelerators (AKS, AVD, SAP, AVS and more)",
+          "price": "From \u00a35,950 per workload"
+        },
+        {
+          "item": "Regulated and sovereign landing zones (AWS LZA, Azure sovereign)",
+          "price": "From \u00a319,950"
+        },
+        {
+          "item": "High- and low-level design documents (per solution)",
+          "price": "From \u00a32,950"
+        },
+        {
+          "item": "Detailed migration target architecture (complex or multi-cloud)",
+          "price": "From \u00a37,950"
+        },
+        {
+          "item": "SD-WAN and Zero Trust network design",
+          "price": "From \u00a37,950"
+        },
+        {
+          "item": "Security architecture review and threat model",
+          "price": "\u00a34,950"
+        },
+        {
+          "item": "Resilience and multi-region DR architecture",
+          "price": "From \u00a35,950"
+        },
+        {
+          "item": "Kubernetes platform architecture",
+          "price": "From \u00a36,950"
+        },
+        {
+          "item": "Hybrid and VMware exit architecture (Nutanix, Red Hat, Azure Local)",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Data platform architecture",
+          "price": "From \u00a35,950"
+        },
+        {
+          "item": "Enterprise architecture: capability map and target state",
+          "price": "From \u00a312,500"
+        },
+        {
+          "item": "Solution architect",
+          "price": "\u00a3800 per day"
+        },
+        {
+          "item": "Principal or enterprise architect",
+          "price": "\u00a3950 per day"
+        }
+      ]
+    },
+    {
+      "id": "migration-modernisation",
+      "name": "Migration & Modernisation",
+      "group": "cloud",
+      "headline": "Move to Azure and modernise.",
+      "intro": "Assessments, server migration waves and app and database re-platforming.",
+      "plans": [
+        {
+          "id": "migration-modernisation-azure-migrate-assessment",
+          "name": "Azure Migrate Assessment",
+          "price": {
+            "type": "gbp",
+            "value": 4950.0
+          },
+          "from": false,
+          "unit": "fixed \u00b7 2 weeks",
+          "minimum": null,
+          "popular": false,
+          "description": "Discovery, sizing and a business case before you move anything.",
+          "inherits": null,
+          "features": [
+            "Azure Migrate discovery and dependency mapping",
+            "Right-sized Azure costs and TCO",
+            "Migration waves and risks",
+            "Licensing savings (Azure Hybrid Benefit)",
+            "Fixed migration quote"
+          ]
+        },
+        {
+          "id": "migration-modernisation-server-vm-migration",
+          "name": "Server & VM Migration",
+          "price": {
+            "type": "gbp",
+            "value": 295.0
+          },
+          "from": true,
+          "unit": "per server",
+          "minimum": "Minimum \u00a35,950 per migration wave",
+          "popular": true,
+          "description": "Lift-and-shift of Windows and Linux servers, tested and cut over for you.",
+          "inherits": null,
+          "features": [
+            "Replication with Azure Migrate",
+            "Test migration and user acceptance",
+            "Planned cut-over and rollback plan",
+            "Backup and monitoring switched on",
+            "2 weeks of hypercare"
+          ]
+        },
+        {
+          "id": "migration-modernisation-app-database-modernisation",
+          "name": "App & Database Modernisation",
+          "price": {
+            "type": "gbp",
+            "value": 14950.0
+          },
+          "from": true,
+          "unit": "per application",
+          "minimum": null,
+          "popular": false,
+          "description": "Re-platform .NET and Java apps and their databases onto Azure PaaS.",
+          "inherits": null,
+          "features": [
+            ".NET and Java to App Service, Container Apps or AKS",
+            "SQL Server to Azure SQL or Managed Instance",
+            "CI/CD pipelines and Infrastructure as Code",
+            "Performance and security testing",
+            "Cost comparison before and after"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "SQL Server to Azure SQL migration",
+          "price": "From \u00a34,950 per database"
+        },
+        {
+          "item": "VMware to Azure VMware Solution migration",
+          "price": "From \u00a319,950"
+        },
+        {
+          "item": "Azure Virtual Desktop proof of concept (4 weeks)",
+          "price": "\u00a36,950"
+        },
+        {
+          "item": "Azure Virtual Desktop implementation",
+          "price": "From \u00a312,950"
+        },
+        {
+          "item": "Managed Azure Virtual Desktop",
+          "price": "From \u00a312 per user / month"
+        },
+        {
+          "item": "Oracle to Azure migration (incl. Oracle Database@Azure)",
+          "price": "From \u00a324,950"
+        },
+        {
+          "item": "SAP on Azure migration",
+          "price": "From \u00a349,500"
+        },
+        {
+          "item": "Azure Arc hybrid proof of concept",
+          "price": "\u00a33,950"
+        },
+        {
+          "item": "Azure Local (Stack HCI) deployment",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Data centre exit programme",
+          "price": "Fixed quote after assessment"
+        }
+      ]
+    },
+    {
+      "id": "managed-cloud",
+      "name": "Managed Cloud",
+      "group": "cloud",
+      "headline": "Azure, AWS and Google Cloud, run for you.",
+      "intro": "Priced as a percentage of your cloud bill, with a monthly minimum.",
+      "plans": [
+        {
+          "id": "managed-cloud-cloud-essentials",
+          "name": "Cloud Essentials",
+          "price": {
+            "type": "percent",
+            "value": 10.0
+          },
+          "from": false,
+          "unit": "of monthly cloud spend",
+          "minimum": "Minimum \u00a3750 / month",
+          "popular": false,
+          "description": "Monitoring, patching and backup for straightforward cloud estates.",
+          "inherits": null,
+          "features": [
+            "Azure, AWS or Google Cloud",
+            "Monitoring and alerting, 24/7",
+            "OS patching and backup management",
+            "Monthly cost and security posture report",
+            "Engineer support, business hours"
+          ]
+        },
+        {
+          "id": "managed-cloud-cloud-pro",
+          "name": "Cloud Pro",
+          "price": {
+            "type": "percent",
+            "value": 15.0
+          },
+          "from": false,
+          "unit": "of monthly cloud spend",
+          "minimum": "Minimum \u00a31,950 / month",
+          "popular": true,
+          "description": "Follow-the-sun operations with financially backed SLAs.",
+          "inherits": "Everything in Essentials",
+          "features": [
+            "24/7 follow-the-sun engineers",
+            "99.99% availability SLA (multi-zone)",
+            "Sub-15-minute critical response",
+            "Terraform-managed infrastructure",
+            "SRE dashboards and observability",
+            "Quarterly Well-Architected review"
+          ]
+        },
+        {
+          "id": "managed-cloud-cloud-enterprise",
+          "name": "Cloud Enterprise",
+          "price": {
+            "type": "gbp",
+            "value": 4950.0
+          },
+          "from": true,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "Multi-cloud, hybrid and Kubernetes platforms for complex or regulated estates.",
+          "inherits": "Everything in Cloud Pro",
+          "features": [
+            "Multi-cloud and hybrid (Red Hat, Nutanix, VMware)",
+            "Kubernetes platform ops with GitOps",
+            "Sovereign and regulated architectures",
+            "Dedicated principal architect and TAM"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Migration to Azure (assessment, servers, apps, databases)",
+          "price": "See Migration & Modernisation"
+        },
+        {
+          "item": "Managed Kubernetes cluster (on Cloud Pro)",
+          "price": "\u00a3650 per cluster / month"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-sre",
+      "name": "Kubernetes & SRE",
+      "group": "engineering",
+      "headline": "Kubernetes, pipelines and SRE.",
+      "intro": "Production clusters, CI/CD and observability, with 24/7 on-call.",
+      "plans": [
+        {
+          "id": "kubernetes-sre-ci-cd-pipeline-management",
+          "name": "CI/CD Pipeline Management",
+          "price": {
+            "type": "gbp",
+            "value": 950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "Keep builds and releases fast, secure and green.",
+          "inherits": null,
+          "features": [
+            "Up to 20 pipelines",
+            "GitHub Actions, GitLab CI or Azure DevOps",
+            "Runner and agent management",
+            "Security and dependency scanning",
+            "Release support in business hours"
+          ]
+        },
+        {
+          "id": "kubernetes-sre-sre-observability",
+          "name": "SRE & Observability",
+          "price": {
+            "type": "gbp",
+            "value": 2450.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": true,
+          "description": "SLOs, dashboards and on-call so incidents are caught and fixed fast.",
+          "inherits": null,
+          "features": [
+            "Up to 10 services",
+            "SLOs and error budgets",
+            "Grafana, Prometheus or Datadog dashboards",
+            "Alert tuning to cut noise",
+            "24/7 on-call and blameless post-mortems"
+          ]
+        },
+        {
+          "id": "kubernetes-sre-kubernetes-management",
+          "name": "Kubernetes Management",
+          "price": {
+            "type": "gbp",
+            "value": 1250.0
+          },
+          "from": true,
+          "unit": "per cluster / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Production clusters on AKS, EKS, GKE or OpenShift, run with GitOps.",
+          "inherits": null,
+          "features": [
+            "Zero-downtime version upgrades",
+            "GitOps with Argo CD or Flux",
+            "Policy, RBAC and image security",
+            "Autoscaling and cost tuning",
+            "24/7 monitoring and incident response"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Additional pipelines (blocks of 10)",
+          "price": "\u00a3350 per month"
+        },
+        {
+          "item": "Additional services under SRE",
+          "price": "\u00a3195 per service / month"
+        },
+        {
+          "item": "Kubernetes cluster on a Cloud Pro plan",
+          "price": "\u00a3650 per cluster / month"
+        },
+        {
+          "item": "Observability tooling licences",
+          "price": "At cost"
+        }
+      ]
+    },
+    {
+      "id": "devops-engineering",
+      "name": "DevOps Engineering",
+      "group": "engineering",
+      "headline": "A DevOps team on subscription.",
+      "intro": "Engineer days each month for pipelines, IaC and platform operations.",
+      "plans": [
+        {
+          "id": "devops-engineering-launch",
+          "name": "Launch",
+          "price": {
+            "type": "gbp",
+            "value": 2950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "For teams that need pipelines and IaC set up properly and kept healthy.",
+          "inherits": null,
+          "features": [
+            "5 engineer days a month",
+            "CI/CD pipeline build and upkeep",
+            "Terraform / Ansible Infrastructure as Code",
+            "Pull request and security reviews",
+            "Shared Slack or Teams channel"
+          ]
+        },
+        {
+          "id": "devops-engineering-scale",
+          "name": "Scale",
+          "price": {
+            "type": "gbp",
+            "value": 6950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": true,
+          "description": "A platform team for growing products running in production.",
+          "inherits": "Everything in Launch",
+          "features": [
+            "12 engineer days a month",
+            "Kubernetes platform ops with GitOps",
+            "SRE observability and alerting",
+            "On-call for production pipelines",
+            "Monthly platform roadmap"
+          ]
+        },
+        {
+          "id": "devops-engineering-embedded",
+          "name": "Embedded",
+          "price": {
+            "type": "gbp",
+            "value": 11950.0
+          },
+          "from": true,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "A dedicated senior engineer inside your team, with principal oversight.",
+          "inherits": "Everything in Scale",
+          "features": [
+            "Full-time senior DevOps engineer",
+            "Principal architect oversight",
+            "24/7 on-call rota",
+            "Team coaching and handover"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Senior DevOps / platform engineer",
+          "price": "\u00a3650 per day"
+        },
+        {
+          "item": "Principal architect / certified Kubernetes administrator",
+          "price": "\u00a3950 per day"
+        },
+        {
+          "item": "Infrastructure as Code accelerator",
+          "price": "From \u00a37,950"
+        },
+        {
+          "item": "GitHub Copilot rollout and enablement",
+          "price": "\u00a34,950"
+        },
+        {
+          "item": "GitHub Advanced Security implementation",
+          "price": "\u00a36,950"
+        },
+        {
+          "item": "Azure DevOps to GitHub migration",
+          "price": "From \u00a37,950"
+        }
+      ]
+    },
+    {
+      "id": "dynamics-365",
+      "name": "Dynamics 365",
+      "group": "business",
+      "headline": "Dynamics 365 ERP and CRM.",
+      "intro": "Business Central, Sales and Customer Service, and Finance & Operations assessments.",
+      "plans": [
+        {
+          "id": "dynamics-365-business-central",
+          "name": "Business Central",
+          "price": {
+            "type": "gbp",
+            "value": 24950.0
+          },
+          "from": true,
+          "unit": "fixed \u00b7 12 weeks",
+          "minimum": null,
+          "popular": false,
+          "description": "A complete ERP for growing businesses, live in one quarter.",
+          "inherits": null,
+          "features": [
+            "Finance, purchasing, sales and inventory",
+            "Data migration from Sage, Xero or QuickBooks",
+            "Up to 25 users configured",
+            "Power BI finance dashboards",
+            "Training and 30 days of hypercare"
+          ]
+        },
+        {
+          "id": "dynamics-365-sales-customer-service",
+          "name": "Sales & Customer Service",
+          "price": {
+            "type": "gbp",
+            "value": 29500.0
+          },
+          "from": true,
+          "unit": "fixed \u00b7 10\u201314 weeks",
+          "minimum": null,
+          "popular": true,
+          "description": "Dynamics 365 Sales and Customer Service with Copilot built in.",
+          "inherits": null,
+          "features": [
+            "Sales pipeline and forecasting",
+            "Case management and knowledge base",
+            "Outlook and Teams integration",
+            "Copilot for Sales and Service set-up",
+            "Data migration from your current CRM"
+          ]
+        },
+        {
+          "id": "dynamics-365-finance-operations",
+          "name": "Finance & Operations",
+          "price": {
+            "type": "gbp",
+            "value": 9950.0
+          },
+          "from": false,
+          "unit": "assessment \u00b7 4\u20136 weeks",
+          "minimum": null,
+          "popular": false,
+          "description": "An ERP modernisation assessment for complex, multi-entity businesses.",
+          "inherits": null,
+          "features": [
+            "Current-state and fit-gap analysis",
+            "Target architecture and integrations",
+            "Phased roadmap and business case",
+            "Fixed implementation quote"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Field Service implementation",
+          "price": "From \u00a334,500"
+        },
+        {
+          "item": "Contact Center implementation",
+          "price": "From \u00a349,500"
+        },
+        {
+          "item": "Project Operations implementation consultation",
+          "price": "\u00a32,950"
+        },
+        {
+          "item": "Business Central for construction",
+          "price": "From \u00a334,500"
+        },
+        {
+          "item": "Business Central upgrade analysis (5 days)",
+          "price": "\u00a33,450"
+        },
+        {
+          "item": "CRM migration (Salesforce, legacy CRM) to Dynamics 365",
+          "price": "From \u00a314,950"
+        },
+        {
+          "item": "Sustainability quick start (Microsoft Sustainability Manager)",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Dynamics 365 managed support",
+          "price": "From \u00a3950 per month"
+        },
+        {
+          "item": "Azure and Dynamics managed services assessment (1 day)",
+          "price": "\u00a31,450"
+        },
+        {
+          "item": "Dynamics GP to Business Central migration",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Customer Insights (customer data platform) implementation",
+          "price": "From \u00a324,950"
+        },
+        {
+          "item": "Supply Chain Management assessment",
+          "price": "From \u00a39,950"
+        },
+        {
+          "item": "Commerce (retail) implementation",
+          "price": "From \u00a349,500"
+        },
+        {
+          "item": "Customer Voice surveys set-up",
+          "price": "\u00a32,950"
+        }
+      ]
+    },
+    {
+      "id": "finops",
+      "name": "FinOps",
+      "group": "cloud",
+      "headline": "Cut cloud waste, and keep it down.",
+      "intro": "One-off review, continuous FinOps, or gain share with no fixed fee.",
+      "plans": [
+        {
+          "id": "finops-finops-review",
+          "name": "FinOps Review",
+          "price": {
+            "type": "gbp",
+            "value": 2950.0
+          },
+          "from": false,
+          "unit": "one-off",
+          "minimum": null,
+          "popular": false,
+          "description": "A two-week waste and rightsizing audit with a prioritised savings plan.",
+          "inherits": null,
+          "features": [
+            "Idle and oversized resource audit",
+            "Reservation and savings plan analysis",
+            "Quick wins applied with your approval",
+            "Savings report with \u00a3 estimates",
+            "Fee credited if you join FinOps Managed"
+          ]
+        },
+        {
+          "id": "finops-finops-managed",
+          "name": "FinOps Managed",
+          "price": {
+            "type": "percent",
+            "value": 3.0
+          },
+          "from": false,
+          "unit": "of monthly cloud spend",
+          "minimum": "Minimum \u00a3950 / month",
+          "popular": true,
+          "description": "Continuous cost optimisation, reporting and anomaly alerts.",
+          "inherits": "Everything in the Review",
+          "features": [
+            "Continuous rightsizing",
+            "Reservations and savings plans managed",
+            "Tagging, showback and budgets",
+            "Cost anomaly alerts",
+            "Monthly FinOps report"
+          ]
+        },
+        {
+          "id": "finops-gain-share",
+          "name": "Gain Share",
+          "price": {
+            "type": "percent",
+            "value": 25.0
+          },
+          "from": false,
+          "unit": "of verified savings",
+          "minimum": "For 12 months \u00b7 cloud spend over \u00a320k / month",
+          "popular": false,
+          "description": "No fixed fee. You pay only from the savings we prove.",
+          "inherits": null,
+          "features": [
+            "No savings, no fee",
+            "Savings verified against your baseline",
+            "Full FinOps Managed service included",
+            "Quarterly savings statement"
+          ]
+        }
+      ],
+      "addons": []
+    },
+    {
+      "id": "backup-dr",
+      "name": "Backup & DR",
+      "group": "security",
+      "headline": "Backup, recovery and DR as a service.",
+      "intro": "SaaS and server backup with immutable copies, and cloud failover with a 4-hour RTO.",
+      "plans": [
+        {
+          "id": "backup-dr-saas-backup",
+          "name": "SaaS Backup",
+          "price": {
+            "type": "gbp",
+            "value": 3.0
+          },
+          "from": false,
+          "unit": "per user / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Microsoft 365 or Google Workspace backup with unlimited retention.",
+          "inherits": null,
+          "features": [
+            "Mail, OneDrive, SharePoint and Teams",
+            "Unlimited retention",
+            "Self-service and engineer restores",
+            "Daily backup reports"
+          ]
+        },
+        {
+          "id": "backup-dr-server-vm-backup",
+          "name": "Server & VM Backup",
+          "price": {
+            "type": "gbp",
+            "value": 25.0
+          },
+          "from": false,
+          "unit": "per server / month",
+          "minimum": null,
+          "popular": true,
+          "description": "Image-level backup for servers and cloud VMs with immutable copies.",
+          "inherits": null,
+          "features": [
+            "Veeam or Acronis, fully managed",
+            "Immutable off-site copy",
+            "Daily monitoring and failed-job fixes",
+            "Quarterly test restores"
+          ]
+        },
+        {
+          "id": "backup-dr-dr-as-a-service",
+          "name": "DR as a Service",
+          "price": {
+            "type": "gbp",
+            "value": 65.0
+          },
+          "from": true,
+          "unit": "per protected VM / month",
+          "minimum": null,
+          "popular": false,
+          "description": "Fail over to the cloud and keep trading when your site goes down.",
+          "inherits": "Everything in Server & VM Backup",
+          "features": [
+            "4-hour recovery time objective",
+            "Documented DR runbooks",
+            "Full failover tests twice a year",
+            "Board-ready DR test report"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "Additional backup storage",
+          "price": "\u00a340 per TB / month"
+        },
+        {
+          "item": "Azure Backup and Site Recovery assessment (2 hours)",
+          "price": "Free"
+        },
+        {
+          "item": "Third-party Microsoft 365 backup (e.g. AvePoint) proof of concept",
+          "price": "\u00a31,950"
+        },
+        {
+          "item": "Disaster recovery to Azure proof of concept (1 week)",
+          "price": "\u00a32,950"
+        }
+      ]
+    },
+    {
+      "id": "managed-ai-ops",
+      "name": "Managed AI Ops",
+      "group": "engineering",
+      "headline": "Run AI in production.",
+      "intro": "Monitoring, evaluation and incident response for models and AI apps.",
+      "plans": [
+        {
+          "id": "managed-ai-ops-ai-ops-essentials",
+          "name": "AI Ops Essentials",
+          "price": {
+            "type": "gbp",
+            "value": 2950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "Upkeep for teams running their first AI apps in production.",
+          "inherits": null,
+          "features": [
+            "Up to 3 models or AI apps",
+            "Drift and hallucination alerts",
+            "Monthly evaluation and tuning",
+            "Engineer support, business hours"
+          ]
+        },
+        {
+          "id": "managed-ai-ops-ai-ops-pro",
+          "name": "AI Ops Pro",
+          "price": {
+            "type": "gbp",
+            "value": 6950.0
+          },
+          "from": false,
+          "unit": "per month",
+          "minimum": null,
+          "popular": true,
+          "description": "Round-the-clock operations for business-critical AI.",
+          "inherits": "Everything in Essentials",
+          "features": [
+            "Up to 10 models or AI apps",
+            "24/7 telemetry and incident response",
+            "Scheduled retraining",
+            "Prompt template governance",
+            "GPU and LLM cost optimisation"
+          ]
+        },
+        {
+          "id": "managed-ai-ops-ai-ops-enterprise",
+          "name": "AI Ops Enterprise",
+          "price": {
+            "type": "gbp",
+            "value": 14950.0
+          },
+          "from": true,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "Dedicated reliability engineering for large and regulated AI estates.",
+          "inherits": "Everything in AI Ops Pro",
+          "features": [
+            "Unlimited models and AI apps",
+            "Self-hosted LLM and GPU cluster ops",
+            "Continuous compliance monitoring",
+            "Dedicated tier-3 AI reliability engineer"
+          ]
+        }
+      ],
+      "addons": []
+    },
+    {
+      "id": "consulting",
+      "name": "Consulting",
+      "group": "business",
+      "headline": "Assessments, compliance and vCIO.",
+      "intro": "Cyber Essentials, vCIO advisory and audits.",
+      "plans": [
+        {
+          "id": "consulting-it-cloud-assessment",
+          "name": "IT & Cloud Assessment",
+          "price": {
+            "type": "free"
+          },
+          "from": false,
+          "unit": "no obligation",
+          "minimum": null,
+          "popular": false,
+          "description": "Senior architects review your IT, cloud, security and costs, and send an executive report.",
+          "inherits": null,
+          "features": [
+            "Vulnerability and risk audit",
+            "FinOps cloud cost review",
+            "Disaster recovery readiness check",
+            "Executive report and fixed quote",
+            "NDA covered"
+          ]
+        },
+        {
+          "id": "consulting-cyber-essentials",
+          "name": "Cyber Essentials",
+          "price": {
+            "type": "gbp",
+            "value": 1495.0
+          },
+          "from": true,
+          "unit": "fixed fee",
+          "minimum": null,
+          "popular": true,
+          "description": "We get you ready, fix the gaps and handle the submission.",
+          "inherits": null,
+          "features": [
+            "Readiness assessment",
+            "Remediation support",
+            "Question set completed with you",
+            "Certification body fee at cost",
+            "Cyber Essentials Plus from \u00a33,450"
+          ]
+        },
+        {
+          "id": "consulting-vcio-advisory",
+          "name": "vCIO Advisory",
+          "price": {
+            "type": "gbp",
+            "value": 995.0
+          },
+          "from": true,
+          "unit": "per month",
+          "minimum": null,
+          "popular": false,
+          "description": "A part-time technology leader for strategy, budgets and board reporting.",
+          "inherits": null,
+          "features": [
+            "2 days a month with a senior advisor",
+            "IT strategy and budget planning",
+            "Vendor and contract reviews",
+            "Board and audit reporting"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "item": "In-depth on-site audit with remediation roadmap",
+          "price": "From \u00a32,950"
+        },
+        {
+          "item": "Gap audit (ISO 27001 / NHS DSPT)",
+          "price": "From \u00a34,500"
+        },
+        {
+          "item": "Managed AI operations and strategy workshop",
+          "price": "From \u00a34,950"
+        },
+        {
+          "item": "Cloud migration",
+          "price": "Fixed quote after assessment"
+        }
+      ]
+    }
+  ],
+  "seatCalculator": {
+    "bands": [
+      {
+        "label": "1\u201324 users",
+        "min": 1,
+        "max": 24,
+        "discount": 0
+      },
+      {
+        "label": "25\u2013149 users",
+        "min": 25,
+        "max": 149,
+        "discount": 0.08
+      },
+      {
+        "label": "150\u2013499 users",
+        "min": 150,
+        "max": 499,
+        "discount": 0.15
+      },
+      {
+        "label": "500+ users",
+        "min": 500,
+        "max": null,
+        "discount": null,
+        "note": "Enterprise agreement, custom pricing"
+      }
+    ],
+    "minimumUsers": 5,
+    "minimumMonthly": 150,
+    "plans": [
+      {
+        "practice": "Workplace IT",
+        "plan": "Essentials",
+        "listPrice": 25.0
+      },
+      {
+        "practice": "Workplace IT",
+        "plan": "Business",
+        "listPrice": 35.0
+      },
+      {
+        "practice": "Workplace IT",
+        "plan": "Complete",
+        "listPrice": 44.0
+      },
+      {
+        "practice": "Workplace IT",
+        "plan": "Complete + SOC",
+        "listPrice": 59.0
+      },
+      {
+        "practice": "Co-Managed IT",
+        "plan": "Co-Managed Tools",
+        "listPrice": 12.0
+      },
+      {
+        "practice": "Co-Managed IT",
+        "plan": "Co-Managed Plus",
+        "listPrice": 22.0
+      },
+      {
+        "practice": "Co-Managed IT",
+        "plan": "Fully Outsourced IT",
+        "listPrice": 35.0
+      },
+      {
+        "practice": "Cybersecurity & SOC",
+        "plan": "Protect",
+        "listPrice": 12.0
+      },
+      {
+        "practice": "Cybersecurity & SOC",
+        "plan": "Detect & Respond",
+        "listPrice": 22.0
+      },
+      {
+        "practice": "Backup & DR",
+        "plan": "SaaS Backup",
+        "listPrice": 3.0
+      }
+    ]
+  },
+  "workplaceFeatures": {
+    "columns": [
+      "Essentials (\u00a325)",
+      "Business (\u00a335)",
+      "Complete (\u00a344)",
+      "Complete + SOC (\u00a359)"
+    ],
+    "rows": [
+      {
+        "feature": "24/7 monitoring and alerting",
+        "values": [
+          "Included",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Silent overnight patching",
+        "values": [
+          "Included",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Managed endpoint protection",
+        "values": [
+          "Included",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Microsoft 365 / Workspace admin",
+        "values": [
+          "Included",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Helpdesk",
+        "values": [
+          "Business hours",
+          "Unlimited",
+          "24/7",
+          "24/7"
+        ]
+      },
+      {
+        "feature": "Critical incident response",
+        "values": [
+          "1 hour",
+          "30 min",
+          "15 min",
+          "15 min"
+        ]
+      },
+      {
+        "feature": "Automated onboarding and offboarding",
+        "values": [
+          "\u2014",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Email security and anti-phishing",
+        "values": [
+          "\u2014",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Microsoft 365 / Workspace backup",
+        "values": [
+          "\u2014",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Office network and Wi-Fi ops",
+        "values": [
+          "\u2014",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Named account manager",
+        "values": [
+          "\u2014",
+          "Included",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Intune / Jamf device lifecycle",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "On-site support",
+        "values": [
+          "Day rate",
+          "Day rate",
+          "1 visit / month",
+          "1 visit / month"
+        ]
+      },
+      {
+        "feature": "vCIO technology review",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "Quarterly",
+          "Quarterly"
+        ]
+      },
+      {
+        "feature": "Cyber Essentials certification support",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "Included",
+          "Included"
+        ]
+      },
+      {
+        "feature": "24/7 SOC managed detection and response",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Security awareness training",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "Included"
+        ]
+      },
+      {
+        "feature": "Disaster recovery testing",
+        "values": [
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "Twice a year"
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "columns": [
+      "Devopstrio",
+      "Typical local IT firm",
+      "Typical national MSP"
+    ],
+    "rows": [
+      {
+        "criterion": "Prices published",
+        "values": [
+          "Every service, every tier",
+          "Often, for basic support",
+          "Usually quote only"
+        ]
+      },
+      {
+        "criterion": "Mid-tier support, per user",
+        "values": [
+          "\u00a335 with unlimited remote support",
+          "\u00a335\u2013\u00a350",
+          "\u00a350\u2013\u00a370"
+        ]
+      },
+      {
+        "criterion": "24/7 SOC and MDR",
+        "values": [
+          "In-house, from \u00a359 all-in",
+          "Rarely offered",
+          "Often an add-on, +\u00a315\u2013\u00a330 per user"
+        ]
+      },
+      {
+        "criterion": "Critical incident response",
+        "values": [
+          "Under 15 minutes, in contract",
+          "Rarely published",
+          "Varies by tier"
+        ]
+      },
+      {
+        "criterion": "Cover hours",
+        "values": [
+          "24/7 follow-the-sun (UK, US, India)",
+          "Usually business hours",
+          "24/7 on premium tiers"
+        ]
+      },
+      {
+        "criterion": "Cloud, DevOps and FinOps",
+        "values": [
+          "Same team, published prices",
+          "Not offered",
+          "Sometimes, quoted separately"
+        ]
+      },
+      {
+        "criterion": "Ownership and lock-in",
+        "values": [
+          "You own admin access and all IaC",
+          "Varies",
+          "Varies"
+        ]
+      }
+    ],
+    "why": [
+      {
+        "title": "Our own 24/7 SOC",
+        "text": "Managed detection and response is built into Complete + SOC, not resold or bolted on. Local firms rarely offer it at all."
+      },
+      {
+        "title": "IT, cloud and DevOps in one place",
+        "text": "The same engineers run your laptops, your Azure or AWS estate and your pipelines. No finger-pointing between three suppliers."
+      },
+      {
+        "title": "Follow-the-sun, contractual SLAs",
+        "text": "Engineers in London, the US and India, with a sub-15-minute critical response written into the contract."
+      }
+    ],
+    "footnote": "Competitor ranges are typical UK market prices from published provider price lists and industry pricing guides, November 2026. Individual providers vary."
+  },
+  "sla": [
+    {
+      "priority": "P1 \u00b7 CRITICAL",
+      "target": "< 15 min",
+      "meaning": "Service down or security incident. Senior engineer engaged immediately."
+    },
+    {
+      "priority": "P2 \u00b7 HIGH",
+      "target": "1 hour",
+      "meaning": "Major function degraded or a team blocked."
+    },
+    {
+      "priority": "P3 \u00b7 NORMAL",
+      "target": "4 hours",
+      "meaning": "A single user or non-urgent fault."
+    },
+    {
+      "priority": "P4 \u00b7 REQUEST",
+      "target": "Next day",
+      "meaning": "Changes, new starters and how-to questions."
+    }
+  ],
+  "onsiteRates": [
+    {
+      "item": "On-site field engineer",
+      "price": "\u00a3650 per day \u00b7 \u00a3350 half day"
+    },
+    {
+      "item": "Emergency on-site dispatch (4-hour arrival)",
+      "price": "\u00a3195 per hour, 2-hour minimum"
+    },
+    {
+      "item": "Out-of-hours non-critical work",
+      "price": "\u00a395 per hour"
+    },
+    {
+      "item": "Projects outside your plan",
+      "price": "Fixed-price quote"
+    }
+  ],
+  "discounts": [
+    "25\u2013150 seats: 8% off all per-user prices.",
+    "150\u2013500 seats: 15% off all per-user prices.",
+    "500+ seats: enterprise agreement with custom pricing.",
+    "Two or more service lines: 10% off the lower monthly fee.",
+    "36-month term: a further 5% off."
+  ],
+  "terms": [
+    "All prices in GBP, excluding VAT, on a 12-month term. Rolling monthly is available at 12% more, with 30 days' notice.",
+    "Workplace plans: minimum 5 users or \u00a3150 per month. Each user covers up to 2 devices.",
+    "Cloud fees are a percentage of your monthly cloud bill, subject to the minimum shown.",
+    "Onboarding: \u00a315 per user for workplace plans, waived on 12-month terms. Cloud onboarding is quoted after assessment.",
+    "Hardware, licences, cloud consumption, third-party software and certification body fees are not included.",
+    "Prices are reviewed each year in line with CPI. You own your code, IaC and admin access: no lock-in."
+  ],
+  "faq": [
+    {
+      "q": "Can I buy just one service?",
+      "a": "Yes. Every service line can be bought on its own. Combine two or more and you get 10% off the lower monthly fee."
+    },
+    {
+      "q": "We already have an IT team. Can you work alongside them?",
+      "a": "Yes. Co-managed plans give your team our tools, overflow helpdesk, Tier 3 escalation and 24/7 cover, from \u00a312 per user per month."
+    },
+    {
+      "q": "How is managed cloud priced?",
+      "a": "As a percentage of your monthly cloud bill, with a minimum monthly fee. As your estate grows or shrinks, the fee follows it. FinOps work usually pays for the management fee."
+    },
+    {
+      "q": "What counts as a user?",
+      "a": "One member of staff with their own login. Each user covers up to 2 devices. Extra devices are \u00a38 each per month."
+    },
+    {
+      "q": "Are there call-out or ticket fees?",
+      "a": "No ticket fees on any plan. On-site visits are included in Complete and Complete + SOC; on other plans they are charged at the day rate."
+    },
+    {
+      "q": "Will we be locked in?",
+      "a": "No. Your infrastructure is managed as code in your own repositories, and you keep root ownership of every account. If you leave, we hand everything over."
+    },
+    {
+      "q": "Do you work with regulated sectors?",
+      "a": "Yes, including banking, healthcare and the public sector. We are Cyber Essentials certified, ISO 27001 aligned, and support NHS DSPT readiness."
+    }
+  ],
+  "related": [
+    {
+      "name": "Architecture services pricing",
+      "text": "Landing zone accelerators, AI, security and enterprise architecture, from \u00a32,950.",
+      "url": "https://msp.devopstrio.co.uk/pricing/architecture"
+    },
+    {
+      "name": "AI services pricing",
+      "text": "AI strategy, pilots, agents, Copilot adoption and AI products.",
+      "url": "https://ai.devopstrio.co.uk/pricing"
+    }
+  ]
+}

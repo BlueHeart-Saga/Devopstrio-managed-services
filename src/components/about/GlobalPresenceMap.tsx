@@ -111,9 +111,9 @@ export const GlobalPresenceMap: React.FC = () => {
             className="opacity-90"
           />
 
-          {/* ─── 3. INDIA (Chennai & Bengaluru: Pin (535, 238) -> (565, 238) -> (585, 252) -> (610, 252)) ─── */}
+          {/* ─── 3. INDIA (Chennai & Bengaluru: Pin (500, 244) -> (530, 244) -> (555, 258) -> (585, 258)) ─── */}
           <path
-            d="M 535 238 L 565 238 L 585 252 L 610 252"
+            d="M 500 244 L 530 244 L 555 258 L 585 258"
             fill="none"
             stroke="url(#whiteLine)"
             strokeWidth="1.5"
@@ -179,9 +179,9 @@ export const GlobalPresenceMap: React.FC = () => {
         </div>
 
         {/* 3. INDIA (Chennai & Bengaluru - Geographically Aligned on Indian Peninsula) */}
-        {/* Dot at (535/735 = 72.79%, 238/433 = 54.97%) */}
+        {/* Dot moved left onto Indian subcontinent: (500/735 = 68.03%, 244/433 = 56.35%) */}
         <div
-          style={{ left: "72.79%", top: "54.97%" }}
+          style={{ left: "68.03%", top: "56.35%" }}
           className="absolute -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group pointer-events-auto"
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
         >
@@ -195,7 +195,7 @@ export const GlobalPresenceMap: React.FC = () => {
 
         {/* India Floating Pill Badge */}
         <div
-          style={{ left: "83.00%", top: "58.20%" }}
+          style={{ left: "79.59%", top: "59.58%" }}
           onClick={() => setActiveHub(PRIMARY_HUBS.india)}
           className="absolute -translate-y-1/2 z-20 cursor-pointer pointer-events-auto select-none"
         >
@@ -214,12 +214,6 @@ export const GlobalPresenceMap: React.FC = () => {
           <p className="text-xs sm:text-sm md:text-base text-zinc-300 font-light mt-0.5 sm:mt-1 leading-tight">
             Global Business Partners
           </p>
-        </div>
-
-        {/* ─── LEGEND (Bottom Right) ─── */}
-        <div className="absolute right-3 sm:right-6 md:right-8 bottom-3 sm:bottom-6 md:bottom-8 z-20 pointer-events-none select-none flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/80 border border-white/10 backdrop-blur-md">
-          <span className="w-2.5 h-2.5 rounded-full border border-white bg-white/40 animate-pulse shadow-[0_0_8px_#ffffff]" />
-          <span className="text-[10px] sm:text-xs text-zinc-300 font-light tracking-wide">Global presence</span>
         </div>
       </div>
 

@@ -15,7 +15,6 @@ import { ServiceCaseStudy } from "@/components/services/detail/ServiceCaseStudy"
 import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceRelated } from "@/components/services/detail/ServiceRelated";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
-import { ServiceStickyCta } from "@/components/services/detail/ServiceStickyCta";
 
 interface CloudServiceDetailViewProps {
   service: CloudServiceItem;
@@ -335,11 +334,6 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
           secondaryLabel: service.heroCtas?.secondary?.label || "Schedule 30-Min Architecture Discovery",
           secondaryHref: service.heroCtas?.secondary?.href || "/request-consultation",
         }}
-      />
-
-      {/* STICKY CTA */}
-      <ServiceStickyCta
-        serviceTitle={service.title}
       />
     </div>
   );

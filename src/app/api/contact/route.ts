@@ -14,24 +14,37 @@ export async function POST(req: Request) {
       type,
       name,
       fullName,
+      firstName,
+      lastName,
       email,
       workEmail,
       phone,
       company,
       companyName,
+      companyWebsite,
+      jobTitle,
       message,
       challenges,
+      projectRequirements,
+      conditionalDetails,
       country,
       businessSize,
       selectedServices,
       primaryCloud,
+      currentEnvironment,
+      existingInfrastructure,
+      budgetRange,
       timeline,
       meetingPreference,
+      preferredDateTime,
+      preferredDate,
+      preferredTime,
+      additionalComments,
       requestNda,
       toEmail
     } = body;
 
-    const contactName = fullName || name;
+    const contactName = fullName || (firstName && lastName ? `${firstName} ${lastName}` : firstName) || name;
     const contactEmail = workEmail || email;
     const targetCompany = companyName || company;
 
@@ -70,31 +83,46 @@ export async function POST(req: Request) {
 
     if (isConsultation) {
       const servicesArray = Array.isArray(selectedServices) ? selectedServices : (selectedServices ? [selectedServices] : ['Cloud Architecture & Ops']);
+      const formattedPreferredDate = preferredDateTime || (preferredDate ? `${preferredDate} ${preferredTime || ''}`.trim() : undefined);
+      
       htmlContent = generateConsultationEmailHtml({
         fullName: contactName,
         workEmail: contactEmail,
         phone,
         companyName: targetCompany || 'Not provided',
+        companyWebsite,
+        jobTitle,
         country: country || 'United Kingdom',
         businessSize: businessSize || 'Mid-Market',
         selectedServices: servicesArray,
         primaryCloud: primaryCloud || 'Multi-Cloud',
+        currentEnvironment: Array.isArray(currentEnvironment) ? currentEnvironment : (currentEnvironment ? [currentEnvironment] : undefined),
+        existingInfrastructure,
         timeline: timeline || 'Within 30 Days',
+        budgetRange,
         meetingPreference: meetingPreference || 'Video Conference (Teams / Meet)',
+        preferredDateTime: formattedPreferredDate,
         requestNda: Boolean(requestNda),
         challenges: challenges || message,
+        projectRequirements,
+        conditionalDetails,
+        additionalComments,
       });
 
-      emailSubject = `MSP Consultation Request: ${targetCompany || contactName}`;
+      emailSubject = `MSP Enterprise Consultation Request: ${targetCompany || contactName}`;
       thankYouFormType = 'Consultation Request';
       referenceDetails = [
         { label: 'Organization', value: targetCompany || 'Not provided' },
         { label: 'Work Email', value: contactEmail },
         ...(phone ? [{ label: 'Direct Phone', value: phone }] : []),
-        { label: 'Primary Cloud', value: primaryCloud || 'Multi-Cloud' },
-        { label: 'Timeline', value: timeline || 'Within 30 Days' },
+        ...(jobTitle ? [{ label: 'Role / Job Title', value: jobTitle }] : []),
         { label: 'Services Scope', value: servicesArray.join(', ') },
-        { label: 'NDA Requested', value: requestNda ? 'Yes' : 'Standard' },
+        { label: 'Primary Cloud', value: primaryCloud || 'Multi-Cloud' },
+        ...(budgetRange ? [{ label: 'Budget Range', value: budgetRange }] : []),
+        { label: 'Timeline', value: timeline || 'Within 30 Days' },
+        { label: 'Meeting Format', value: meetingPreference || 'Video Conference' },
+        ...(formattedPreferredDate ? [{ label: 'Preferred Schedule', value: formattedPreferredDate }] : []),
+        { label: 'NDA Status', value: requestNda ? 'Mutual NDA Requested' : 'Standard Confidentiality' },
       ];
     } else {
       const servicesList = selectedServices && (Array.isArray(selectedServices) ? selectedServices.join(', ') : selectedServices) || 'General Managed Services Inquiry';

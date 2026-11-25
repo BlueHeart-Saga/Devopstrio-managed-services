@@ -44,9 +44,12 @@ import {
   Sliders,
   PhoneCall,
   Mail,
-  HelpCircle
+  HelpCircle,
+  Compass,
+  FileText
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
+import { insightsApi } from "@/lib/insightsApi";
 
 export interface MegaMenuItem {
   name: string;
@@ -338,58 +341,60 @@ export interface SolutionTabItem {
 
 export const solutionsTabsData: SolutionTabItem[] = [
   {
-    id: "stage",
+    id: "scale",
     name: "Solutions by Business Scale",
     hasSubmenu: true,
     col3Title: "Stage & Growth Tier",
     col3Links: [
-      { name: "Startups", href: "/service-finder" },
-      { name: "SMBs", href: "/service-finder" },
-      { name: "Mid-Market", href: "/service-finder" },
-      { name: "Enterprise", href: "/service-finder" },
+      { name: "Startups & Scaleups", href: "/service-finder" },
+      { name: "Small & Mid-Sized Businesses", href: "/service-finder" },
+      { name: "Mid-Market Enterprises", href: "/service-finder" },
+      { name: "Global Enterprise Operations", href: "/service-finder" },
     ],
-    col4Title: "Operational Model",
+    col4Title: "Operational Delivery Model",
     col4Links: [
-      { name: "IT Outsourcing", href: "/managed-services/outsourced-it-support" },
-      { name: "Co-Managed IT", href: "/managed-services/managed-it-services" },
-      { name: "24/7 Dedicated NOC & SOC", href: "/managed-services/sre-observability" },
-      { name: "Device Management", href: "/managed-services/device-lifecycle-management" },
+      { name: "Fully Outsourced IT Support", href: "/managed-services/outsourced-it-support" },
+      { name: "Co-Managed IT & Escalations", href: "/managed-services/managed-it-services" },
+      { name: "24/7 Dedicated NOC & SOC Pods", href: "/managed-services/sre-observability" },
+      { name: "Device & Hardware Lifecycle", href: "/managed-services/device-lifecycle-management" },
     ],
   },
   {
-    id: "transformation",
-    name: "Strategic Transformation",
+    id: "tools",
+    name: "Assessment Tools & Calculators",
     hasSubmenu: true,
-    col3Title: "Cloud & Infrastructure",
+    col3Title: "Interactive Qualifiers",
     col3Links: [
-      { name: "Cloud Optimization", href: "/managed-services/managed-finops" },
-      { name: "Cloud Migration", href: "/managed-services/managed-cloud" },
-      { name: "Zero-Trust Workplace", href: "/managed-services/microsoft-365-management" },
-      { name: "High-Availability 99.99%", href: "/managed-services/sre-observability" },
+      { name: "Interactive Service Finder", href: "/service-finder" },
+      { name: "Free IT Infrastructure Audit", href: "/request-it-assessment" },
+      { name: "2026 Managed IT Pricing Guide", href: "/pricing" },
+      { name: "London Support Pricing Calculator", href: "/pricing/it-support-london-pricing" },
     ],
-    col4Title: "Security & Platforms",
+    col4Title: "Cloud & Security Diagnostics",
     col4Links: [
-      { name: "DevOps & CI/CD", href: "/managed-services/managed-devops" },
-      { name: "Kubernetes", href: "/managed-services/kubernetes-management" },
-      { name: "Disaster Recovery", href: "/managed-services/backup-disaster-recovery" },
-      { name: "Cyber Hardening", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Cloud Spend & FinOps Diagnostic", href: "/managed-services/managed-finops" },
+      { name: "Cyber Essentials Readiness", href: "/managed-services/cyber-essentials-certification" },
+      { name: "Backup & Disaster Recovery Audit", href: "/managed-services/backup-disaster-recovery" },
+      { name: "Cloud Migration Readiness Review", href: "/managed-services/managed-cloud" },
     ],
   },
   {
-    id: "framework",
-    name: "Delivery Framework & Governance",
+    id: "governance",
+    name: "Delivery Governance & SLAs",
     hasSubmenu: true,
     col3Title: "Operational Standards",
     col3Links: [
-      { name: "Our Method", href: "/how-we-work" },
-      { name: "SLAs", href: "/service-level-agreements" },
-      { name: "15-Minute SLA Response", href: "/service-level-agreements" },
+      { name: "Our Delivery Methodology", href: "/how-we-work" },
+      { name: "Guaranteed SLA Commitments", href: "/service-level-agreements" },
+      { name: "15-Minute Critical Incident SLA", href: "/service-level-agreements" },
+      { name: "ITIL-Aligned Service Management", href: "/how-we-work" },
     ],
-    col4Title: "Proof & Advisory",
+    col4Title: "Assurance & Locations",
     col4Links: [
-      { name: "Case Studies", href: "/case-studies" },
-      { name: "IT Health Audit", href: "/request-it-assessment" },
-      { name: "Consultation", href: "/request-consultation" },
+      { name: "Enterprise Case Studies", href: "/case-studies" },
+      { name: "London Field Support Locations", href: "/locations/it-support-london" },
+      { name: "99.99% High Availability SLAs", href: "/service-level-agreements" },
+      { name: "Global Operations & SOC Hubs", href: "/about" },
     ],
   },
   {
@@ -410,26 +415,26 @@ export const solutionsColumns: MegaMenuColumn[] = [
     subtitle: "Tailored to your operational scale",
     items: [
       {
-        name: "Startups",
+        name: "Startups & Scaleups",
         href: "/service-finder",
         description: "Lean, agile cloud foundations and security guardrails without heavy overhead.",
         icon: Zap,
         badge: "Agile",
       },
       {
-        name: "SMBs",
+        name: "Small & Mid-Sized Businesses",
         href: "/service-finder",
         description: "Complete outsourced IT management, device support & enterprise security.",
         icon: Building2,
       },
       {
-        name: "Mid-Market",
+        name: "Mid-Market Enterprises",
         href: "/service-finder",
         description: "Co-managed IT augmenting your internal team with 24/7 Tier 3 escalation.",
         icon: Workflow,
       },
       {
-        name: "Enterprise",
+        name: "Enterprise Operations",
         href: "/service-finder",
         description: "Dedicated multi-region SRE pods, multi-cloud governance & 24/7 SOC.",
         icon: Globe,
@@ -437,58 +442,68 @@ export const solutionsColumns: MegaMenuColumn[] = [
     ],
   },
   {
-    title: "Strategic Transformation",
-    subtitle: "Solving high-impact IT challenges",
+    title: "Assessments & Diagnostics",
+    subtitle: "Interactive qualification & tools",
     items: [
       {
-        name: "Cloud Optimization",
-        href: "/managed-services/managed-finops",
-        description: "Eliminate architectural waste, right-size instances & cut bills by 30%+.",
-        icon: Coins,
+        name: "Interactive Service Finder",
+        href: "/service-finder",
+        description: "60-second questionnaire matching your tech stack with the right MSP tier.",
+        icon: Compass,
+        badge: "Interactive",
       },
       {
-        name: "Zero-Trust Workplace",
-        href: "/managed-services/microsoft-365-management",
-        description: "Zero-Trust endpoint protection, Intune MDM, and secure hybrid access.",
-        icon: Laptop,
-      },
-      {
-        name: "High-Availability 99.99%",
-        href: "/managed-services/sre-observability",
-        description: "Eliminate unplanned downtime with automated failover & SRE runbooks.",
-        icon: Activity,
-      },
-      {
-        name: "Cyber Hardening",
-        href: "/managed-services/cyber-essentials-certification",
-        description: "UK Cyber Essentials Plus, ISO 27001 readiness & supply-chain audits.",
+        name: "Free IT Infrastructure Audit",
+        href: "/request-it-assessment",
+        description: "Comprehensive 360° audit of devices, cloud spend & security posture.",
         icon: ShieldCheck,
+        badge: "Free",
+      },
+      {
+        name: "2026 Managed IT Pricing Guide",
+        href: "/pricing",
+        description: "Transparent per-user and per-server monthly managed support pricing.",
+        icon: Coins,
+        badge: "Pricing",
+      },
+      {
+        name: "London Support Pricing Calculator",
+        href: "/pricing/it-support-london-pricing",
+        description: "On-site dispatch, SLA response times, and Central London coverage.",
+        icon: FileText,
       },
     ],
   },
   {
-    title: "Delivery Framework",
-    subtitle: "Proven operational methodology",
+    title: "Governance & Assurance",
+    subtitle: "Operational methodology & SLAs",
     items: [
       {
-        name: "Our Method",
+        name: "Our Delivery Method",
         href: "/how-we-work",
         description: "Discover, assess, stabilize, automate, secure, scale and continuously optimize.",
         icon: Boxes,
         badge: "Framework",
       },
       {
-        name: "SLAs",
+        name: "Guaranteed SLA Commitments",
         href: "/service-level-agreements",
         description: "Financially backed 15-minute emergency response and 99.99% uptime guarantees.",
         icon: Clock,
         badge: "15-Min SLA",
       },
       {
-        name: "Case Studies",
+        name: "Enterprise Case Studies",
         href: "/case-studies",
         description: "Quantitative business outcomes, cost savings, and successful migrations.",
         icon: Briefcase,
+      },
+      {
+        name: "Request Architecture Consultation",
+        href: "/request-consultation",
+        description: "Direct 1-on-1 strategic review with senior UK solutions architects.",
+        icon: CheckCircle2,
+        badge: "Expert",
       },
     ],
   },
@@ -790,21 +805,134 @@ export const resourcesPromo: PromoPanelData = {
 };
 
 // -------------------------------------------------------------
+// 5. INSIGHTS MEGA MENU DYNAMIC TYPES & DATA SEED
+// -------------------------------------------------------------
+export interface DynamicInsightCategory {
+  name: string;
+  slug: string;
+}
+
+export interface DynamicInsightSection {
+  id: string;
+  name: string;
+  slug: string;
+  categories: DynamicInsightCategory[];
+}
+
+export const initialDynamicInsights: DynamicInsightSection[] = [
+  {
+    id: "insights-knowledge",
+    name: "Insights & Knowledge",
+    slug: "insights-knowledge",
+    categories: [
+      { name: "Podcasts", slug: "podcasts" },
+      { name: "Blogs", slug: "blogs" },
+      { name: "Case Studies", slug: "case-studies" },
+      { name: "Newsletters", slug: "newsletters" },
+      { name: "White Paper", slug: "white-paper" },
+    ],
+  },
+  {
+    id: "news-events",
+    name: "News & Events",
+    slug: "news-events",
+    categories: [
+      { name: "Industry Events", slug: "industry-events" },
+      { name: "Achievements", slug: "achievements" },
+      { name: "Company Announcements", slug: "company-announcements" },
+      { name: "Awards & Milestones", slug: "awards-milestones" },
+    ],
+  },
+  {
+    id: "success-stories",
+    name: "Success Stories",
+    slug: "success-stories",
+    categories: [
+      { name: "Impact Metrics", slug: "impact-metrics" },
+      { name: "Testimonials", slug: "testimonials" },
+      { name: "Client Transformations", slug: "client-transformations" },
+    ],
+  },
+  {
+    id: "life-at",
+    name: "Life at Devopstrio MSP",
+    slug: "life-at",
+    categories: [
+      { name: "Team Culture", slug: "team-culture" },
+      { name: "Posters", slug: "posters" },
+      { name: "Celebrations", slug: "celebrations" },
+      { name: "Community", slug: "community" },
+    ],
+  },
+];
+
+// -------------------------------------------------------------
 // COMPONENT: MEGA MENU PANEL (SHARED FULL-WIDTH CONTAINER)
 // -------------------------------------------------------------
 interface MegaMenuProps {
-  type: "services" | "cloud" | "solutions" | "industries" | "resources";
+  type: "services" | "cloud" | "solutions" | "industries" | "resources" | "insights";
   onClose: () => void;
 }
 
 export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
-  const [activeSolutionTab, setActiveSolutionTab] = React.useState<number | null>(null);
-  const [activeResourceTab, setActiveResourceTab] = React.useState<number | null>(null);
-  
+  const [activeSolutionTab, setActiveSolutionTab] = React.useState<number | null>(0);
+  const [activeResourceTab, setActiveResourceTab] = React.useState<number | null>(0);
+  const [activeInsightTab, setActiveInsightTab] = React.useState<number | null>(0);
+  const [dynamicSections, setDynamicSections] = React.useState<DynamicInsightSection[]>(initialDynamicInsights);
+
+  // Dynamic fetch for insights sections and categories from CMS
+  React.useEffect(() => {
+    let isMounted = true;
+    async function loadDynamicInsights() {
+      try {
+        const sectionsRes = await insightsApi.getSections();
+        if (sectionsRes && Array.isArray(sectionsRes.sections) && sectionsRes.sections.length > 0) {
+          const fullStructure = await Promise.all(
+            sectionsRes.sections.map(async (sec: any) => {
+              try {
+                const catsRes = await insightsApi.getCategories(sec.slug);
+                const categories: DynamicInsightCategory[] = (catsRes?.categories || []).map((cat: any) => ({
+                  name: cat.name,
+                  slug: cat.slug,
+                }));
+                return {
+                  id: sec.id || sec.slug,
+                  name: sec.name,
+                  slug: sec.slug,
+                  categories,
+                };
+              } catch {
+                return {
+                  id: sec.id || sec.slug,
+                  name: sec.name,
+                  slug: sec.slug,
+                  categories: [],
+                };
+              }
+            })
+          );
+          if (isMounted) {
+            const valid = fullStructure.filter((s) => s.categories && s.categories.length > 0);
+            if (valid.length > 0) {
+              setDynamicSections(valid);
+            }
+          }
+        }
+      } catch (e) {
+        console.error("Error loading dynamic insights structure for navbar:", e);
+      }
+    }
+    loadDynamicInsights();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Reset active tab when menu changes
   React.useEffect(() => {
-    setActiveSolutionTab(null);
-    setActiveResourceTab(null);
+    setActiveSolutionTab(0);
+    setActiveResourceTab(0);
+    setActiveInsightTab(0);
   }, [type]);
 
   let columns: MegaMenuColumn[] = servicesColumns;
@@ -830,6 +958,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
     promo = resourcesPromo;
     allServicesLink = "/case-studies";
     allServicesText = "Explore Client Case Studies & Proof";
+  } else if (type === "insights") {
+    allServicesLink = "/insights";
+    allServicesText = "Explore All Insights & Engineering Publications";
   }
 
   return (
@@ -1434,6 +1565,127 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               </div>
             ) : (
               /* Clean empty area before hovering any category */
+              <div className="hidden lg:block lg:col-span-6 min-h-[220px]" />
+            )}
+
+          </div>
+        ) : type === "insights" ? (
+          /* INSIGHTS MEGA MENU (REDESIGNED MATCHING SOLUTIONS 4-COLUMN ARCHITECTURE) */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
+            
+            {/* Column 1: Strategic Hook / Spotlight Narrative (Left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col justify-between pr-4 border-r-0 lg:border-r border-white/[0.08] min-h-[220px]">
+              <div>
+                <h3 className="text-xl sm:text-2xl font-light text-white tracking-tight leading-snug">
+                  Engineering Insights &amp; Thought Leadership
+                </h3>
+                <p className="text-xs text-zinc-400 mt-2.5 leading-relaxed font-normal">
+                  Production SRE runbooks, multi-cloud architectural blueprints, FinOps benchmarks, and real-world engineering telemetry from our global operations centers.
+                </p>
+              </div>
+
+              <Link
+                href="/insights"
+                onClick={onClose}
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors group/cta"
+              >
+                <span>Browse All Publications</span>
+                <ArrowRight className="w-4 h-4 group-hover/cta:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Column 2: Master Category Selector Tabs (Center-left ~25% width) */}
+            <div className="lg:col-span-3 flex flex-col divide-y divide-white/[0.08]">
+              {dynamicSections.map((sec, idx) => {
+                const isActive = activeInsightTab === idx;
+                return (
+                  <button
+                    key={sec.slug}
+                    type="button"
+                    onMouseEnter={() => setActiveInsightTab(idx)}
+                    onClick={() => setActiveInsightTab(idx)}
+                    className={`w-full flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-left transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-white/[0.08] text-white shadow-sm font-medium"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span>{sec.name}</span>
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "text-red-500 translate-x-0.5" : "text-zinc-500"}`} />
+                  </button>
+                );
+              })}
+
+              <Link
+                href="/insights"
+                onClick={onClose}
+                className="flex items-center justify-between py-3 px-3 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.04] transition-all"
+              >
+                <span>Explore All Publications</span>
+                <ArrowUpRight className="w-4 h-4 text-zinc-500" />
+              </Link>
+            </div>
+
+            {/* Columns 3 & 4: Two-Column Subcategory Links (Right ~50% width) */}
+            {activeInsightTab !== null && dynamicSections[activeInsightTab] ? (() => {
+              const activeSec = dynamicSections[activeInsightTab];
+              const cats = activeSec?.categories || [];
+              const mid = Math.ceil(cats.length / 2);
+              const col3Cats = cats.slice(0, mid);
+              const col4Cats = cats.slice(mid);
+
+              return (
+                <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8 pl-0 lg:pl-4 animate-fadeIn">
+                  {/* Sub-column 1 */}
+                  <div className="flex flex-col">
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        {activeSec.name}
+                      </h4>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      {col3Cats.map((cat) => (
+                        <Link
+                          key={cat.slug}
+                          href={`/insights/${cat.slug}`}
+                          onClick={onClose}
+                          className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                        >
+                          <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                            {cat.name}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-red-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Sub-column 2 */}
+                  <div className="flex flex-col">
+                    <div className="mb-2.5 pb-1.5 border-b border-white/[0.08]">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                        Categories &amp; Topics
+                      </h4>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      {col4Cats.map((cat) => (
+                        <Link
+                          key={cat.slug}
+                          href={`/insights/${cat.slug}`}
+                          onClick={onClose}
+                          className="group flex items-center justify-between py-1.5 px-2 rounded-lg text-[15px] font-normal text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                        >
+                          <span className="group-hover:translate-x-1 transition-transform duration-150 leading-snug">
+                            {cat.name}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-red-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })() : (
               <div className="hidden lg:block lg:col-span-6 min-h-[220px]" />
             )}
 

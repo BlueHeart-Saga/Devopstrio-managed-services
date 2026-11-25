@@ -29,37 +29,38 @@ export const FREE_SERVICES_MSP = [
   {
     "title": "IT & Cloud Assessment",
     "badge": "FREE",
-    "price": "£0",
+    "price": "\u00a30",
     "unit": "no obligation",
     "description": "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
     "features": [
       "Vulnerability and risk audit (external perimeter scan)",
-      "FinOps cloud cost review, often finding 20–40% savings",
+      "FinOps cloud cost review, often finding 20\u201340% savings",
       "Disaster recovery and ransomware readiness check",
       "Executive report and fixed quote"
     ],
-    "ctaText": "Explore Service →",
-    "ctaHref": "/request-consultation"
+    "ctaText": "Explore Service \u2192",
+    "ctaHref": "/request-it-assessment"
   },
   {
     "title": "Technical Consultation",
     "badge": "FREE",
-    "price": "£0",
+    "price": "\u00a30",
     "unit": "no obligation",
     "description": "A discovery session with certified cloud architects and SRE leads, not sales reps.",
     "features": [
       "Honest scoping of your cloud, DevOps or security needs",
       "Bottlenecks, blind spots and waste identified up front",
+      "Free 60-minute architecture clinic",
       "Reply within 2 hours in business hours",
       "Mutual NDA as standard"
     ],
-    "ctaText": "Explore Service →",
+    "ctaText": "Explore Service \u2192",
     "ctaHref": "/request-consultation"
   },
   {
     "title": "Service Finder",
     "badge": "FREE",
-    "price": "£0",
+    "price": "\u00a30",
     "unit": "no obligation",
     "description": "Answer four quick questions online and get a recommended service package for your size and challenge.",
     "features": [
@@ -68,13 +69,13 @@ export const FREE_SERVICES_MSP = [
       "Recommended plan and SLA in minutes",
       "No sign-up needed"
     ],
-    "ctaText": "Explore Service →",
-    "ctaHref": "/request-consultation"
+    "ctaText": "Explore Service \u2192",
+    "ctaHref": "/service-finder"
   },
   {
     "title": "Fixed Quote & Onboarding",
     "badge": "FREE",
-    "price": "£0",
+    "price": "\u00a30",
     "unit": "no obligation",
     "description": "A clear, fixed monthly price within 48 hours, and no onboarding fee on 12-month terms.",
     "features": [
@@ -83,7 +84,22 @@ export const FREE_SERVICES_MSP = [
       "Handover from your current provider managed for you",
       "No call-out or ticket fees, ever"
     ],
-    "ctaText": "Explore Service →",
+    "ctaText": "Explore Service \u2192",
+    "ctaHref": "/request-consultation"
+  },
+  {
+    "title": "Microsoft Briefings & Workshops",
+    "badge": "FREE",
+    "price": "\u00a30",
+    "unit": "no obligation",
+    "description": "Short, no-cost sessions to explore Dynamics 365 and Microsoft 365 with a certified consultant.",
+    "features": [
+      "Dynamics 365 Finance & Operations: 1-hour briefing",
+      "Business Central discovery workshop",
+      "Business Central: 2-hour demo on your processes",
+      "Microsoft 365 licence and security quick check"
+    ],
+    "ctaText": "Explore Service \u2192",
     "ctaHref": "/request-consultation"
   }
 ];
@@ -163,7 +179,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       {
         "name": "Essentials",
         "isPopular": false,
-        "price": "£25",
+        "price": "\u00a325",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Keep every device monitored, patched and protected, with a helpdesk when you need it.",
@@ -177,9 +193,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Business",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£35",
+        "price": "\u00a335",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Unlimited support plus the security, backup and network care most businesses need.",
@@ -191,12 +206,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Office network and Wi-Fi ops",
           "Named account manager"
         ],
+        "badge": "MOST POPULAR",
         "leadFeature": "Everything in Essentials, plus:"
       },
       {
         "name": "Complete",
         "isPopular": false,
-        "price": "£44",
+        "price": "\u00a344",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Your full IT department, with 24/7 helpdesk, device lifecycle and strategic advice.",
@@ -212,7 +228,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       {
         "name": "Complete + SOC",
         "isPopular": false,
-        "price": "£59",
+        "price": "\u00a359",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Everything in Complete, protected around the clock by our security operations centre.",
@@ -228,35 +244,34 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Additional device (beyond 2 per user)",
-        "price": "£8 per device / month"
+        "price": "\u00a38 per device / month"
       },
       {
         "service": "On-premises server",
-        "price": "£49 per server / month"
+        "price": "\u00a349 per server / month"
       },
       {
         "service": "Firewall or Meraki / UniFi site management",
-        "price": "£35 per site / month"
+        "price": "\u00a335 per site / month"
       },
       {
         "service": "Microsoft 365 / Google Workspace licences",
         "price": "At list price"
       }
-    ],
-    "note": "Per user, per month, excluding VAT. Minimum 5 users or £150 per month."
+    ]
   },
   {
     "id": "msp-comanaged",
     "part": "msp",
     "name": "Co-Managed IT",
-    "categoryTag": "CO-MANAGED & OUTSOURCED IT",
-    "heading": "Co-Managed IT: Back up your in-house IT team, or replace the gaps",
-    "intro": "Keep your own IT people and add our tools, engineers and 24/7 cover around them. Or hand us the whole department.",
+    "categoryTag": "MODERN WORKPLACE & IT SUPPORT",
+    "heading": "Co-Managed IT: Work alongside your IT team",
+    "intro": "Our tools, engineers and 24/7 cover, added to the team you already have.",
     "plans": [
       {
         "name": "Co-Managed Tools",
         "isPopular": false,
-        "price": "£12",
+        "price": "\u00a312",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Give your IT team our enterprise tool stack, fully maintained.",
@@ -270,9 +285,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Co-Managed Plus",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£22",
+        "price": "\u00a322",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Our engineers work alongside yours for overflow, escalations and holidays.",
@@ -283,12 +297,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "24/7 out-of-hours cover",
           "2 project days per quarter"
         ],
+        "badge": "MOST POPULAR",
         "leadFeature": "Everything in Co-Managed Tools, plus:"
       },
       {
         "name": "Fully Outsourced IT",
         "isPopular": false,
-        "price": "£35",
+        "price": "\u00a335",
         "billingUnit": "per user / month",
         "fromPrefix": true,
         "description": "We become your IT department, on any of our Workplace IT plans.",
@@ -303,31 +318,155 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Dedicated on-site engineer",
-        "price": "£650 per day"
+        "price": "\u00a3650 per day"
       },
       {
         "service": "Extra project days",
-        "price": "£650 per day"
+        "price": "\u00a3650 per day"
       },
       {
         "service": "IT manager (fractional)",
-        "price": "From £1,950 per month"
+        "price": "From \u00a31,950 per month"
+      }
+    ]
+  },
+  {
+    "id": "msp-m365",
+    "part": "msp",
+    "name": "Microsoft 365 & Devices",
+    "categoryTag": "MODERN WORKPLACE & IT SUPPORT",
+    "heading": "Microsoft 365 & Devices: Microsoft 365, Intune and Cloud PCs",
+    "intro": "Fixed-price Microsoft 365 migrations, Intune and Autopilot deployment, and Windows 365 pilots.",
+    "plans": [
+      {
+        "name": "Windows 365 Cloud PC Pilot",
+        "isPopular": false,
+        "price": "\u00a32450",
+        "billingUnit": "fixed \u00b7 3 days",
+        "fromPrefix": false,
+        "description": "Prove Cloud PCs work for your people before you roll out.",
+        "features": [
+          "Up to 10 pilot users",
+          "Licensing and sizing advice",
+          "Intune policies and security baseline",
+          "Pilot report and rollout plan"
+        ]
+      },
+      {
+        "name": "Intune & Endpoint Deployment",
+        "isPopular": true,
+        "price": "\u00a39950",
+        "billingUnit": "fixed \u00b7 4 weeks",
+        "fromPrefix": true,
+        "description": "Zero-touch Windows and Mac deployment with Intune and Autopilot.",
+        "features": [
+          "Intune assessment and design",
+          "Autopilot zero-touch provisioning",
+          "Compliance and Conditional Access policies",
+          "App packaging (up to 20 apps)",
+          "Up to 100 devices enrolled"
+        ],
+        "badge": "MOST POPULAR"
+      },
+      {
+        "name": "Microsoft 365 Migration",
+        "isPopular": false,
+        "price": "\u00a36950",
+        "billingUnit": "fixed \u00b7 15 days",
+        "fromPrefix": true,
+        "description": "Move from Exchange, Google Workspace or another tenant with no lost email.",
+        "features": [
+          "Exchange, Google or tenant-to-tenant",
+          "Mail, OneDrive, SharePoint and Teams",
+          "Domain cut-over and defederation",
+          "Up to 100 mailboxes",
+          "Day-one user support"
+        ]
       }
     ],
-    "note": "Per user, per month, excluding VAT. Minimum 10 users for co-managed plans."
+    "addOns": [
+      {
+        "service": "Intune assessment",
+        "price": "\u00a31,950"
+      },
+      {
+        "service": "Microsoft 365 licence review (E3, E5, Copilot add-ons)",
+        "price": "\u00a32,950"
+      },
+      {
+        "service": "Teams Phone pilot",
+        "price": "\u00a32,950"
+      },
+      {
+        "service": "Teams Phone with Operator Connect",
+        "price": "From \u00a38 per user / month"
+      },
+      {
+        "service": "Microsoft Viva implementation (up to 4 modules, 8 days)",
+        "price": "\u00a37,950"
+      },
+      {
+        "service": "Viva Engage communications and communities programme",
+        "price": "From \u00a34,950"
+      },
+      {
+        "service": "Frontline worker modern workplace (8 weeks)",
+        "price": "From \u00a319,500"
+      },
+      {
+        "service": "Domain defederation (e.g. from GoDaddy-managed 365)",
+        "price": "\u00a3950"
+      },
+      {
+        "service": "Microsoft 365 management (standalone)",
+        "price": "\u00a35 per user / month"
+      },
+      {
+        "service": "Device lifecycle and Intune / Jamf (standalone)",
+        "price": "\u00a36 per device / month"
+      },
+      {
+        "service": "Zero-touch device provisioning",
+        "price": "\u00a345 per device, one-off"
+      },
+      {
+        "service": "Teams governance assessment (5 days)",
+        "price": "\u00a33,950"
+      },
+      {
+        "service": "Teams Rooms deployment",
+        "price": "From \u00a31,450 per room"
+      },
+      {
+        "service": "SharePoint intranet with Viva Connections",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Windows 11 upgrade programme",
+        "price": "From \u00a345 per device"
+      },
+      {
+        "service": "Microsoft 365 adoption and change management programme",
+        "price": "\u00a34,950"
+      },
+      {
+        "service": "Viva Insights proof of concept (5 weeks)",
+        "price": "\u00a37,950"
+      }
+    ]
   },
   {
     "id": "msp-security",
     "part": "msp",
     "name": "Cybersecurity & SOC",
-    "categoryTag": "MANAGED CYBERSECURITY & SOC",
-    "heading": "Cybersecurity & SOC: 24/7 detection and response, without building a SOC",
-    "intro": "For organisations with their own IT team or another provider. Our SOC watches your endpoints, identities and email around the clock and acts within minutes.",
+    "categoryTag": "SECURITY, SOC & COMPLIANCE",
+    "heading": "Cybersecurity & SOC: 24/7 SOC and managed detection",
+    "intro": "Managed EDR, MDR with active containment, and SIEM for regulated organisations.",
     "plans": [
       {
         "name": "Protect",
         "isPopular": false,
-        "price": "£12",
+        "price": "\u00a312",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Managed endpoint protection with 24/7 SOC monitoring and triage.",
@@ -340,9 +479,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Detect & Respond",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£22",
+        "price": "\u00a322",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Full MDR with active containment across endpoints, identity and email.",
@@ -353,6 +491,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Phishing simulation and awareness training",
           "Sub-15-minute critical response"
         ],
+        "badge": "MOST POPULAR",
         "leadFeature": "Everything in Protect, plus:"
       },
       {
@@ -369,45 +508,101 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Incident response retainer",
           "Dedicated security lead"
         ],
-        "leadFeature": "Everything in Detect & Respond, plus:"
+        "leadFeature": "Everything in Detect & Respond, plus:",
+        "ctaText": "Talk to us"
       }
     ],
     "addOns": [
       {
         "service": "Server or cloud workload protection",
-        "price": "£15 per server / month"
+        "price": "\u00a315 per server / month"
       },
       {
         "service": "External penetration test",
-        "price": "From £3,950"
+        "price": "From \u00a33,950"
       },
       {
         "service": "Incident response retainer (standalone)",
-        "price": "From £1,250 / month"
+        "price": "From \u00a31,250 / month"
       },
       {
         "service": "Dark web credential monitoring",
-        "price": "£95 per domain / month"
+        "price": "\u00a395 per domain / month"
       },
       {
         "service": "Vulnerability management (standalone)",
-        "price": "£3 per device / month"
+        "price": "\u00a33 per device / month"
+      },
+      {
+        "service": "Entra ID security assessment",
+        "price": "\u00a32,950"
+      },
+      {
+        "service": "Conditional Access for Zero Trust",
+        "price": "\u00a34,950"
+      },
+      {
+        "service": "Microsoft 365 threat protection workshop",
+        "price": "\u00a31,950"
+      },
+      {
+        "service": "Microsoft Purview data security quick start",
+        "price": "\u00a36,950"
+      },
+      {
+        "service": "Microsoft 365 and Copilot AI penetration test",
+        "price": "\u00a35,950"
+      },
+      {
+        "service": "CMMC readiness for US defence suppliers",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Ransomware readiness assessment",
+        "price": "\u00a33,950"
+      },
+      {
+        "service": "Microsoft Sentinel deployment",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Microsoft Defender XDR deployment and policy review",
+        "price": "\u00a34,950"
+      },
+      {
+        "service": "Defender for Cloud (CSPM) implementation",
+        "price": "\u00a35,950"
+      },
+      {
+        "service": "Exchange Online security assessment",
+        "price": "\u00a31,950"
+      },
+      {
+        "service": "Purview insider risk and data loss prevention implementation",
+        "price": "From \u00a37,950"
+      },
+      {
+        "service": "Entra ID Governance and Privileged Identity Management",
+        "price": "\u00a36,950"
+      },
+      {
+        "service": "Microsoft Security Copilot onboarding",
+        "price": "\u00a33,950"
       }
-    ],
-    "note": "Per user, per month, excluding VAT. Minimum 10 users. Security tool licences included unless stated."
+    ]
   },
   {
     "id": "msp-infra",
     "part": "msp",
     "name": "Servers, Network & Data",
-    "categoryTag": "INFRASTRUCTURE MANAGEMENT",
-    "heading": "Servers, Network & Data: Servers, networks and databases, run like a data centre",
-    "intro": "Proactive 24/7 management for on-premises and cloud infrastructure, priced per item so you only pay for what you run.",
+    "categoryTag": "CORE INFRASTRUCTURE & NETWORK",
+    "heading": "Servers, Network & Data: Servers, networks and databases",
+    "intro": "Windows and Linux servers, Meraki, UniFi and Fortinet networks, and DBA cover.",
     "plans": [
       {
         "name": "Server Management",
         "isPopular": false,
-        "price": "£49",
+        "price": "\u00a349",
         "billingUnit": "per server / month",
         "fromPrefix": true,
         "description": "Windows and Linux servers monitored, patched and hardened, on-premises or in the cloud.",
@@ -421,9 +616,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Network Management",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£35",
+        "price": "\u00a335",
         "billingUnit": "per site / month",
         "fromPrefix": true,
         "description": "Firewalls, switches and Wi-Fi from Cisco Meraki, Ubiquiti UniFi and Fortinet.",
@@ -433,12 +627,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Firmware updates and config backups",
           "Firewall rule management",
           "Internet failover tuning"
-        ]
+        ],
+        "badge": "MOST POPULAR"
       },
       {
         "name": "Database Management",
         "isPopular": false,
-        "price": "£295",
+        "price": "\u00a3295",
         "billingUnit": "per instance / month",
         "fromPrefix": true,
         "description": "DBA cover for SQL Server, PostgreSQL, MySQL and cloud databases.",
@@ -454,34 +649,231 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Additional network device (beyond 10 per site)",
-        "price": "£5 per device / month"
+        "price": "\u00a35 per device / month"
+      }
+    ]
+  },
+  {
+    "id": "msp-architecture",
+    "part": "msp",
+    "name": "Architecture",
+    "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
+    "heading": "Architecture: Cloud architecture and landing zones",
+    "intro": "Well-Architected reviews, landing zones as code, and a principal architect on retainer.",
+    "plans": [
+      {
+        "name": "Well-Architected Review",
+        "isPopular": false,
+        "price": "\u00a33950",
+        "billingUnit": "fixed \u00b7 1 week",
+        "fromPrefix": false,
+        "description": "An independent review of one workload against the five Well-Architected pillars.",
+        "features": [
+          "Reliability, security, cost, performance and operations",
+          "Azure, AWS or Google Cloud",
+          "Tool-based scan plus architect interviews",
+          "Prioritised findings report",
+          "Fixed-price remediation quote"
+        ]
       },
       {
-        "service": "Microsoft 365 management (standalone)",
-        "price": "£5 per user / month"
+        "name": "Landing Zone Design & Build",
+        "isPopular": true,
+        "price": "\u00a314950",
+        "billingUnit": "fixed \u00b7 3\u20134 weeks",
+        "fromPrefix": true,
+        "description": "A secure, governed cloud foundation, deployed with Terraform or Bicep.",
+        "features": [
+          "Identity, management groups and policy",
+          "Hub-and-spoke networking and firewalls",
+          "Central logging, monitoring and backup",
+          "Cost guardrails and tagging",
+          "Infrastructure as Code you own"
+        ],
+        "badge": "MOST POPULAR",
+        "leadFeature": "Everything in the Review, plus:"
       },
       {
-        "service": "Device lifecycle and Intune / Jamf (standalone)",
-        "price": "£6 per device / month"
-      },
-      {
-        "service": "Zero-touch device provisioning",
-        "price": "£45 per device, one-off"
-      },
-      {
-        "service": "Vulnerability management (standalone)",
-        "price": "£3 per device / month"
+        "name": "Architect as a Service",
+        "isPopular": false,
+        "price": "\u00a33950",
+        "billingUnit": "per month",
+        "fromPrefix": false,
+        "description": "A principal architect on retainer, acting as your design authority.",
+        "features": [
+          "4 architect days a month",
+          "Design reviews and sign-off",
+          "Architecture decision records",
+          "Technology roadmap and standards",
+          "Vendor and build-vs-buy advice"
+        ]
       }
     ],
-    "note": "Prices exclude VAT and hardware. Server and database prices are for standard workloads; clusters are quoted."
+    "addOns": [
+      {
+        "service": "Landing zone assessment (2 days)",
+        "price": "\u00a31,950"
+      },
+      {
+        "service": "Workload landing zone accelerators (AKS, AVD, SAP, AVS and more)",
+        "price": "From \u00a35,950 per workload"
+      },
+      {
+        "service": "Regulated and sovereign landing zones (AWS LZA, Azure sovereign)",
+        "price": "From \u00a319,950"
+      },
+      {
+        "service": "High- and low-level design documents (per solution)",
+        "price": "From \u00a32,950"
+      },
+      {
+        "service": "Detailed migration target architecture (complex or multi-cloud)",
+        "price": "From \u00a37,950"
+      },
+      {
+        "service": "SD-WAN and Zero Trust network design",
+        "price": "From \u00a37,950"
+      },
+      {
+        "service": "Security architecture review and threat model",
+        "price": "\u00a34,950"
+      },
+      {
+        "service": "Resilience and multi-region DR architecture",
+        "price": "From \u00a35,950"
+      },
+      {
+        "service": "Kubernetes platform architecture",
+        "price": "From \u00a36,950"
+      },
+      {
+        "service": "Hybrid and VMware exit architecture (Nutanix, Red Hat, Azure Local)",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Data platform architecture",
+        "price": "From \u00a35,950"
+      },
+      {
+        "service": "Enterprise architecture: capability map and target state",
+        "price": "From \u00a312,500"
+      },
+      {
+        "service": "Solution architect",
+        "price": "\u00a3800 per day"
+      },
+      {
+        "service": "Principal or enterprise architect",
+        "price": "\u00a3950 per day"
+      }
+    ]
+  },
+  {
+    "id": "msp-migration",
+    "part": "msp",
+    "name": "Migration & Modernisation",
+    "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
+    "heading": "Migration & Modernisation: Move to Azure and modernise",
+    "intro": "Assessments, server migration waves and app and database re-platforming.",
+    "plans": [
+      {
+        "name": "Azure Migrate Assessment",
+        "isPopular": false,
+        "price": "\u00a34950",
+        "billingUnit": "fixed \u00b7 2 weeks",
+        "fromPrefix": false,
+        "description": "Discovery, sizing and a business case before you move anything.",
+        "features": [
+          "Azure Migrate discovery and dependency mapping",
+          "Right-sized Azure costs and TCO",
+          "Migration waves and risks",
+          "Licensing savings (Azure Hybrid Benefit)",
+          "Fixed migration quote"
+        ]
+      },
+      {
+        "name": "Server & VM Migration",
+        "isPopular": true,
+        "price": "\u00a3295",
+        "billingUnit": "per server",
+        "fromPrefix": true,
+        "description": "Lift-and-shift of Windows and Linux servers, tested and cut over for you.",
+        "features": [
+          "Replication with Azure Migrate",
+          "Test migration and user acceptance",
+          "Planned cut-over and rollback plan",
+          "Backup and monitoring switched on",
+          "2 weeks of hypercare"
+        ],
+        "badge": "MOST POPULAR",
+        "minimum": "Minimum \u00a35,950 per migration wave"
+      },
+      {
+        "name": "App & Database Modernisation",
+        "isPopular": false,
+        "price": "\u00a314950",
+        "billingUnit": "per application",
+        "fromPrefix": true,
+        "description": "Re-platform .NET and Java apps and their databases onto Azure PaaS.",
+        "features": [
+          ".NET and Java to App Service, Container Apps or AKS",
+          "SQL Server to Azure SQL or Managed Instance",
+          "CI/CD pipelines and Infrastructure as Code",
+          "Performance and security testing",
+          "Cost comparison before and after"
+        ]
+      }
+    ],
+    "addOns": [
+      {
+        "service": "SQL Server to Azure SQL migration",
+        "price": "From \u00a34,950 per database"
+      },
+      {
+        "service": "VMware to Azure VMware Solution migration",
+        "price": "From \u00a319,950"
+      },
+      {
+        "service": "Azure Virtual Desktop proof of concept (4 weeks)",
+        "price": "\u00a36,950"
+      },
+      {
+        "service": "Azure Virtual Desktop implementation",
+        "price": "From \u00a312,950"
+      },
+      {
+        "service": "Managed Azure Virtual Desktop",
+        "price": "From \u00a312 per user / month"
+      },
+      {
+        "service": "Oracle to Azure migration (incl. Oracle Database@Azure)",
+        "price": "From \u00a324,950"
+      },
+      {
+        "service": "SAP on Azure migration",
+        "price": "From \u00a349,500"
+      },
+      {
+        "service": "Azure Arc hybrid proof of concept",
+        "price": "\u00a33,950"
+      },
+      {
+        "service": "Azure Local (Stack HCI) deployment",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Data centre exit programme",
+        "price": "Fixed quote after assessment"
+      }
+    ]
   },
   {
     "id": "msp-cloud",
     "part": "msp",
     "name": "Managed Cloud",
-    "categoryTag": "24/7 MANAGED CLOUD SERVICES",
-    "heading": "Managed Cloud: Azure, AWS, Google Cloud and hybrid, run for you 24/7",
-    "intro": "Priced as a percentage of your monthly cloud bill, so the fee scales with your estate. Every environment is managed as code, and you keep full root ownership.",
+    "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
+    "heading": "Managed Cloud: Azure, AWS and Google Cloud, run for you",
+    "intro": "Priced as a percentage of your cloud bill, with a monthly minimum.",
     "plans": [
       {
         "name": "Cloud Essentials",
@@ -489,7 +881,6 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "10%",
         "billingUnit": "of monthly cloud spend",
         "fromPrefix": false,
-        "minimum": "Minimum £750 / month",
         "description": "Monitoring, patching and backup for straightforward cloud estates.",
         "features": [
           "Azure, AWS or Google Cloud",
@@ -497,16 +888,15 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "OS patching and backup management",
           "Monthly cost and security posture report",
           "Engineer support, business hours"
-        ]
+        ],
+        "minimum": "Minimum \u00a3750 / month"
       },
       {
         "name": "Cloud Pro",
-        "badge": "MOST POPULAR",
         "isPopular": true,
         "price": "15%",
         "billingUnit": "of monthly cloud spend",
         "fromPrefix": false,
-        "minimum": "Minimum £1,950 / month",
         "description": "Follow-the-sun operations with financially backed SLAs.",
         "features": [
           "24/7 follow-the-sun engineers",
@@ -516,12 +906,14 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "SRE dashboards and observability",
           "Quarterly Well-Architected review"
         ],
+        "badge": "MOST POPULAR",
+        "minimum": "Minimum \u00a31,950 / month",
         "leadFeature": "Everything in Essentials, plus:"
       },
       {
         "name": "Cloud Enterprise",
         "isPopular": false,
-        "price": "£4,950",
+        "price": "\u00a34950",
         "billingUnit": "per month",
         "fromPrefix": true,
         "description": "Multi-cloud, hybrid and Kubernetes platforms for complex or regulated estates.",
@@ -536,32 +928,27 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     ],
     "addOns": [
       {
-        "service": "Cloud assessment and migration plan",
-        "price": "From £3,950"
-      },
-      {
-        "service": "Migration project",
-        "price": "Fixed quote after assessment"
+        "service": "Migration to Azure (assessment, servers, apps, databases)",
+        "price": "See Migration & Modernisation"
       },
       {
         "service": "Managed Kubernetes cluster (on Cloud Pro)",
-        "price": "£650 per cluster / month"
+        "price": "\u00a3650 per cluster / month"
       }
-    ],
-    "note": "Cloud consumption is billed by your provider, or through us at cost. Fees exclude VAT."
+    ]
   },
   {
     "id": "msp-platform",
     "part": "msp",
     "name": "Kubernetes & SRE",
-    "categoryTag": "PLATFORM OPERATIONS",
-    "heading": "Kubernetes & SRE: Kubernetes, pipelines and observability, kept healthy 24/7",
-    "intro": "Zero-downtime GitOps for your clusters, reliable CI/CD, and SRE practices that catch problems before your customers do.",
+    "categoryTag": "DEVOPS, SRE & AI PLATFORM",
+    "heading": "Kubernetes & SRE: Kubernetes, pipelines and SRE",
+    "intro": "Production clusters, CI/CD and observability, with 24/7 on-call.",
     "plans": [
       {
         "name": "CI/CD Pipeline Management",
         "isPopular": false,
-        "price": "£950",
+        "price": "\u00a3950",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "Keep builds and releases fast, secure and green.",
@@ -575,9 +962,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "SRE & Observability",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£2,450",
+        "price": "\u00a32450",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "SLOs, dashboards and on-call so incidents are caught and fixed fast.",
@@ -587,12 +973,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Grafana, Prometheus or Datadog dashboards",
           "Alert tuning to cut noise",
           "24/7 on-call and blameless post-mortems"
-        ]
+        ],
+        "badge": "MOST POPULAR"
       },
       {
         "name": "Kubernetes Management",
         "isPopular": false,
-        "price": "£1,250",
+        "price": "\u00a31250",
         "billingUnit": "per cluster / month",
         "fromPrefix": true,
         "description": "Production clusters on AKS, EKS, GKE or OpenShift, run with GitOps.",
@@ -608,35 +995,34 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Additional pipelines (blocks of 10)",
-        "price": "£350 per month"
+        "price": "\u00a3350 per month"
       },
       {
         "service": "Additional services under SRE",
-        "price": "£195 per service / month"
+        "price": "\u00a3195 per service / month"
       },
       {
         "service": "Kubernetes cluster on a Cloud Pro plan",
-        "price": "£650 per cluster / month"
+        "price": "\u00a3650 per cluster / month"
       },
       {
         "service": "Observability tooling licences",
         "price": "At cost"
       }
-    ],
-    "note": "Prices exclude VAT and cloud or tooling consumption."
+    ]
   },
   {
     "id": "msp-devops",
     "part": "msp",
     "name": "DevOps Engineering",
-    "categoryTag": "DEVOPS & PLATFORM ENGINEERING",
-    "heading": "DevOps Engineering: Senior DevOps engineers on a monthly retainer",
-    "intro": "Ship faster with automated pipelines, Infrastructure as Code and production-grade Kubernetes, delivered by certified engineers without the hiring cost.",
+    "categoryTag": "DEVOPS, SRE & AI PLATFORM",
+    "heading": "DevOps Engineering: A DevOps team on subscription",
+    "intro": "Engineer days each month for pipelines, IaC and platform operations.",
     "plans": [
       {
         "name": "Launch",
         "isPopular": false,
-        "price": "£2,950",
+        "price": "\u00a32950",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "For teams that need pipelines and IaC set up properly and kept healthy.",
@@ -650,9 +1036,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Scale",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£6,950",
+        "price": "\u00a36950",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "A platform team for growing products running in production.",
@@ -663,12 +1048,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "On-call for production pipelines",
           "Monthly platform roadmap"
         ],
+        "badge": "MOST POPULAR",
         "leadFeature": "Everything in Launch, plus:"
       },
       {
         "name": "Embedded",
         "isPopular": false,
-        "price": "£11,950",
+        "price": "\u00a311950",
         "billingUnit": "per month",
         "fromPrefix": true,
         "description": "A dedicated senior engineer inside your team, with principal oversight.",
@@ -684,31 +1070,155 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Senior DevOps / platform engineer",
-        "price": "£650 per day"
+        "price": "\u00a3650 per day"
       },
       {
         "service": "Principal architect / certified Kubernetes administrator",
-        "price": "£950 per day"
+        "price": "\u00a3950 per day"
       },
       {
         "service": "Infrastructure as Code accelerator",
-        "price": "From £7,500 fixed"
+        "price": "From \u00a37,950"
+      },
+      {
+        "service": "GitHub Copilot rollout and enablement",
+        "price": "\u00a34,950"
+      },
+      {
+        "service": "GitHub Advanced Security implementation",
+        "price": "\u00a36,950"
+      },
+      {
+        "service": "Azure DevOps to GitHub migration",
+        "price": "From \u00a37,950"
+      }
+    ]
+  },
+  {
+    "id": "msp-dynamics",
+    "part": "msp",
+    "name": "Dynamics 365",
+    "categoryTag": "BUSINESS APPLICATIONS & ADVISORY",
+    "heading": "Dynamics 365: Dynamics 365 ERP and CRM",
+    "intro": "Business Central, Sales and Customer Service, and Finance & Operations assessments.",
+    "plans": [
+      {
+        "name": "Business Central",
+        "isPopular": false,
+        "price": "\u00a324950",
+        "billingUnit": "fixed \u00b7 12 weeks",
+        "fromPrefix": true,
+        "description": "A complete ERP for growing businesses, live in one quarter.",
+        "features": [
+          "Finance, purchasing, sales and inventory",
+          "Data migration from Sage, Xero or QuickBooks",
+          "Up to 25 users configured",
+          "Power BI finance dashboards",
+          "Training and 30 days of hypercare"
+        ]
+      },
+      {
+        "name": "Sales & Customer Service",
+        "isPopular": true,
+        "price": "\u00a329500",
+        "billingUnit": "fixed \u00b7 10\u201314 weeks",
+        "fromPrefix": true,
+        "description": "Dynamics 365 Sales and Customer Service with Copilot built in.",
+        "features": [
+          "Sales pipeline and forecasting",
+          "Case management and knowledge base",
+          "Outlook and Teams integration",
+          "Copilot for Sales and Service set-up",
+          "Data migration from your current CRM"
+        ],
+        "badge": "MOST POPULAR"
+      },
+      {
+        "name": "Finance & Operations",
+        "isPopular": false,
+        "price": "\u00a39950",
+        "billingUnit": "assessment \u00b7 4\u20136 weeks",
+        "fromPrefix": false,
+        "description": "An ERP modernisation assessment for complex, multi-entity businesses.",
+        "features": [
+          "Current-state and fit-gap analysis",
+          "Target architecture and integrations",
+          "Phased roadmap and business case",
+          "Fixed implementation quote"
+        ]
       }
     ],
-    "note": "Unused engineer days roll over for one month. Prices exclude VAT."
+    "addOns": [
+      {
+        "service": "Field Service implementation",
+        "price": "From \u00a334,500"
+      },
+      {
+        "service": "Contact Center implementation",
+        "price": "From \u00a349,500"
+      },
+      {
+        "service": "Project Operations implementation consultation",
+        "price": "\u00a32,950"
+      },
+      {
+        "service": "Business Central for construction",
+        "price": "From \u00a334,500"
+      },
+      {
+        "service": "Business Central upgrade analysis (5 days)",
+        "price": "\u00a33,450"
+      },
+      {
+        "service": "CRM migration (Salesforce, legacy CRM) to Dynamics 365",
+        "price": "From \u00a314,950"
+      },
+      {
+        "service": "Sustainability quick start (Microsoft Sustainability Manager)",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Dynamics 365 managed support",
+        "price": "From \u00a3950 per month"
+      },
+      {
+        "service": "Azure and Dynamics managed services assessment (1 day)",
+        "price": "\u00a31,450"
+      },
+      {
+        "service": "Dynamics GP to Business Central migration",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Customer Insights (customer data platform) implementation",
+        "price": "From \u00a324,950"
+      },
+      {
+        "service": "Supply Chain Management assessment",
+        "price": "From \u00a39,950"
+      },
+      {
+        "service": "Commerce (retail) implementation",
+        "price": "From \u00a349,500"
+      },
+      {
+        "service": "Customer Voice surveys set-up",
+        "price": "\u00a32,950"
+      }
+    ]
   },
   {
     "id": "msp-finops",
     "part": "msp",
     "name": "FinOps",
-    "categoryTag": "MANAGED FINOPS & COST SAVINGS",
-    "heading": "FinOps: Cut cloud waste, typically by 30% or more",
-    "intro": "We find and remove cloud waste, then keep it gone. Choose a one-off review, a managed service, or pay only from the savings we deliver.",
+    "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
+    "heading": "FinOps: Cut cloud waste, and keep it down",
+    "intro": "One-off review, continuous FinOps, or gain share with no fixed fee.",
     "plans": [
       {
         "name": "FinOps Review",
         "isPopular": false,
-        "price": "£2,950",
+        "price": "\u00a32950",
         "billingUnit": "one-off",
         "fromPrefix": false,
         "description": "A two-week waste and rightsizing audit with a prioritised savings plan.",
@@ -716,18 +1226,16 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Idle and oversized resource audit",
           "Reservation and savings plan analysis",
           "Quick wins applied with your approval",
-          "Savings report with £ estimates",
+          "Savings report with \u00a3 estimates",
           "Fee credited if you join FinOps Managed"
         ]
       },
       {
         "name": "FinOps Managed",
-        "badge": "MOST POPULAR",
         "isPopular": true,
         "price": "3%",
         "billingUnit": "of monthly cloud spend",
         "fromPrefix": false,
-        "minimum": "Minimum £950 / month",
         "description": "Continuous cost optimisation, reporting and anomaly alerts.",
         "features": [
           "Continuous rightsizing",
@@ -736,6 +1244,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Cost anomaly alerts",
           "Monthly FinOps report"
         ],
+        "badge": "MOST POPULAR",
+        "minimum": "Minimum \u00a3950 / month",
         "leadFeature": "Everything in the Review, plus:"
       },
       {
@@ -744,30 +1254,30 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "25%",
         "billingUnit": "of verified savings",
         "fromPrefix": false,
-        "minimum": "For 12 months · cloud spend over £20k / month",
         "description": "No fixed fee. You pay only from the savings we prove.",
         "features": [
           "No savings, no fee",
           "Savings verified against your baseline",
           "Full FinOps Managed service included",
           "Quarterly savings statement"
-        ]
+        ],
+        "minimum": "For 12 months \u00b7 cloud spend over \u00a320k / month"
       }
     ],
-    "note": "Savings vary by estate. Prices exclude VAT."
+    "addOns": []
   },
   {
     "id": "msp-backup",
     "part": "msp",
     "name": "Backup & DR",
-    "categoryTag": "BACKUP & DISASTER RECOVERY",
-    "heading": "Backup & DR: Recover anything, from one mailbox to your whole estate",
-    "intro": "Veeam and Acronis backups with immutable off-site copies, plus documented and tested disaster recovery.",
+    "categoryTag": "SECURITY, SOC & COMPLIANCE",
+    "heading": "Backup & DR: Backup, recovery and DR as a service",
+    "intro": "SaaS and server backup with immutable copies, and cloud failover with a 4-hour RTO.",
     "plans": [
       {
         "name": "SaaS Backup",
         "isPopular": false,
-        "price": "£3",
+        "price": "\u00a33",
         "billingUnit": "per user / month",
         "fromPrefix": false,
         "description": "Microsoft 365 or Google Workspace backup with unlimited retention.",
@@ -780,9 +1290,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Server & VM Backup",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£25",
+        "price": "\u00a325",
         "billingUnit": "per server / month",
         "fromPrefix": false,
         "description": "Image-level backup for servers and cloud VMs with immutable copies.",
@@ -791,12 +1300,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Immutable off-site copy",
           "Daily monitoring and failed-job fixes",
           "Quarterly test restores"
-        ]
+        ],
+        "badge": "MOST POPULAR"
       },
       {
         "name": "DR as a Service",
         "isPopular": false,
-        "price": "£65",
+        "price": "\u00a365",
         "billingUnit": "per protected VM / month",
         "fromPrefix": true,
         "description": "Fail over to the cloud and keep trading when your site goes down.",
@@ -812,23 +1322,34 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "Additional backup storage",
-        "price": "£40 per TB / month"
+        "price": "\u00a340 per TB / month"
+      },
+      {
+        "service": "Azure Backup and Site Recovery assessment (2 hours)",
+        "price": "Free"
+      },
+      {
+        "service": "Third-party Microsoft 365 backup (e.g. AvePoint) proof of concept",
+        "price": "\u00a31,950"
+      },
+      {
+        "service": "Disaster recovery to Azure proof of concept (1 week)",
+        "price": "\u00a32,950"
       }
-    ],
-    "note": "Prices exclude VAT. Backup storage up to 500 GB per server included."
+    ]
   },
   {
     "id": "msp-aiops",
     "part": "msp",
     "name": "Managed AI Ops",
-    "categoryTag": "MANAGED AI OPERATIONS",
-    "heading": "Managed AI Ops: MLOps and LLMOps for AI in production",
-    "intro": "Monitoring, drift detection, retraining, prompt governance and GPU cost control for your models and AI apps. Full AI pricing is at ai.devopstrio.co.uk.",
+    "categoryTag": "DEVOPS, SRE & AI PLATFORM",
+    "heading": "Managed AI Ops: Run AI in production",
+    "intro": "Monitoring, evaluation and incident response for models and AI apps.",
     "plans": [
       {
         "name": "AI Ops Essentials",
         "isPopular": false,
-        "price": "£2,950",
+        "price": "\u00a32950",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "Upkeep for teams running their first AI apps in production.",
@@ -841,9 +1362,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "AI Ops Pro",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£6,950",
+        "price": "\u00a36950",
         "billingUnit": "per month",
         "fromPrefix": false,
         "description": "Round-the-clock operations for business-critical AI.",
@@ -854,12 +1374,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Prompt template governance",
           "GPU and LLM cost optimisation"
         ],
+        "badge": "MOST POPULAR",
         "leadFeature": "Everything in Essentials, plus:"
       },
       {
         "name": "AI Ops Enterprise",
         "isPopular": false,
-        "price": "£14,950",
+        "price": "\u00a314950",
         "billingUnit": "per month",
         "fromPrefix": true,
         "description": "Dedicated reliability engineering for large and regulated AI estates.",
@@ -872,20 +1393,20 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "leadFeature": "Everything in AI Ops Pro, plus:"
       }
     ],
-    "note": "12-month term. Prices exclude VAT and GPU, LLM and cloud consumption."
+    "addOns": []
   },
   {
     "id": "msp-consulting",
     "part": "msp",
     "name": "Consulting",
-    "categoryTag": "TECHNOLOGY CONSULTING",
-    "heading": "Consulting: Fixed-price consulting, led by principal engineers",
-    "intro": "Clear scope, fixed fee, written deliverables. The IT & Cloud Assessment is free. Paid audit fees are credited if you go on to a managed service within 90 days.",
+    "categoryTag": "BUSINESS APPLICATIONS & ADVISORY",
+    "heading": "Consulting: Assessments, compliance and vCIO",
+    "intro": "Cyber Essentials, vCIO advisory and audits.",
     "plans": [
       {
         "name": "IT & Cloud Assessment",
         "isPopular": false,
-        "price": "Free",
+        "price": "\u00a30",
         "billingUnit": "no obligation",
         "fromPrefix": false,
         "description": "Senior architects review your IT, cloud, security and costs, and send an executive report.",
@@ -899,9 +1420,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
       },
       {
         "name": "Cyber Essentials",
-        "badge": "MOST POPULAR",
         "isPopular": true,
-        "price": "£1,495",
+        "price": "\u00a31495",
         "billingUnit": "fixed fee",
         "fromPrefix": true,
         "description": "We get you ready, fix the gaps and handle the submission.",
@@ -910,13 +1430,14 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Remediation support",
           "Question set completed with you",
           "Certification body fee at cost",
-          "Cyber Essentials Plus from £3,450"
-        ]
+          "Cyber Essentials Plus from \u00a33,450"
+        ],
+        "badge": "MOST POPULAR"
       },
       {
         "name": "vCIO Advisory",
         "isPopular": false,
-        "price": "£995",
+        "price": "\u00a3995",
         "billingUnit": "per month",
         "fromPrefix": true,
         "description": "A part-time technology leader for strategy, budgets and board reporting.",
@@ -931,26 +1452,21 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "addOns": [
       {
         "service": "In-depth on-site audit with remediation roadmap",
-        "price": "From £2,950"
+        "price": "From \u00a32,950"
       },
       {
         "service": "Gap audit (ISO 27001 / NHS DSPT)",
-        "price": "From £4,500"
-      },
-      {
-        "service": "Infrastructure as Code accelerator",
-        "price": "From £7,500"
+        "price": "From \u00a34,500"
       },
       {
         "service": "Managed AI operations and strategy workshop",
-        "price": "From £4,950"
+        "price": "From \u00a34,950"
       },
       {
         "service": "Cloud migration",
         "price": "Fixed quote after assessment"
       }
-    ],
-    "note": "Fixed fees exclude VAT and travel outside the M25."
+    ]
   }
 ];
 
@@ -1680,140 +2196,283 @@ export const ALL_PRICING_CATEGORIES: PricingCategory[] = [
 ];
 
 export const SEAT_BAND_DATA = [
-  { service: "Workplace IT Essentials", plan: "Essentials", band1: "£25", band2: "£23", band3: "£21" },
-  { service: "Workplace IT Business", plan: "Business", band1: "£35", band2: "£32", band3: "£30" },
-  { service: "Workplace IT Complete", plan: "Complete", band1: "£44", band2: "£40", band3: "£37" },
-  { service: "Workplace IT Complete + SOC", plan: "Complete + SOC", band1: "£59", band2: "£54", band3: "£50" },
-  { service: "Co-Managed IT Tools", plan: "Co-Managed Tools", band1: "£12", band2: "£11", band3: "£10" },
-  { service: "Co-Managed IT Plus", plan: "Co-Managed Plus", band1: "£22", band2: "£20", band3: "£19" },
-  { service: "Co-Managed Fully Outsourced", plan: "Fully Outsourced IT", band1: "£35", band2: "£32", band3: "£30" },
-  { service: "Cybersecurity Protect", plan: "Protect", band1: "£12", band2: "£11", band3: "£10" },
-  { service: "Cybersecurity Detect & Respond", plan: "Detect & Respond", band1: "£22", band2: "£20", band3: "£19" },
-  { service: "Backup & DR SaaS Backup", plan: "SaaS Backup", band1: "£3", band2: "£3", band3: "£3" },
+  { users: "1–24", discount: "Standard list price", note: "Core baseline pricing" },
+  { users: "25–149", discount: "8% flat discount", note: "Applied automatically across all per-user services" },
+  { users: "150–499", discount: "15% flat discount", note: "Applied automatically across all per-user services" },
+  { users: "500+", discount: "Custom Enterprise Agreement", note: "Custom discounted rate card + dedicated TAM" },
 ];
 
 export const MARKET_COMPARISON_DATA = [
   {
-    criterion: "Prices Published Online",
-    devopstrio: "Every service & tier published with 100% transparency",
-    localFirm: "Often published for basic helpdesk only",
-    nationalMsp: "Rarely published · Quote-only gated behind sales calls",
+    "criterion": "Prices published",
+    "devopstrio": "Every service, every tier",
+    "localFirm": "Often, for basic support",
+    "nationalMsp": "Usually quote only"
   },
   {
-    criterion: "Mid-Tier Support (per user/mo)",
-    devopstrio: "£35 with unlimited remote support & named account manager",
-    localFirm: "£35–£50 with basic ticketing",
-    nationalMsp: "£50–£70+ with high management overhead",
+    "criterion": "Mid-tier support, per user",
+    "devopstrio": "\u00a335 with unlimited remote support",
+    "localFirm": "\u00a335\u2013\u00a350",
+    "nationalMsp": "\u00a350\u2013\u00a370"
   },
   {
-    criterion: "In-House 24/7 SOC & MDR",
-    devopstrio: "Built-in dedicated SOC from £59 all-inclusive",
-    localFirm: "Rarely offered or outsourced to third parties",
-    nationalMsp: "Usually expensive bolt-on (+£15–£30 per user)",
+    "criterion": "24/7 SOC and MDR",
+    "devopstrio": "In-house, from \u00a359 all-in",
+    "localFirm": "Rarely offered",
+    "nationalMsp": "Often an add-on, +\u00a315\u2013\u00a330 per user"
   },
   {
-    criterion: "P1 Critical Response SLA",
-    devopstrio: "Contractually backed < 15 minutes",
-    localFirm: "Rarely published or best-efforts",
-    nationalMsp: "Varies significantly by tier (often 1-2 hours)",
+    "criterion": "Critical incident response",
+    "devopstrio": "Under 15 minutes, in contract",
+    "localFirm": "Rarely published",
+    "nationalMsp": "Varies by tier"
   },
   {
-    criterion: "Engineering Coverage Hours",
-    devopstrio: "24/7/365 follow-the-sun (London, US, India)",
-    localFirm: "Usually business hours only (9 to 5)",
-    nationalMsp: "24/7 only on expensive enterprise tiers",
+    "criterion": "Cover hours",
+    "devopstrio": "24/7 follow-the-sun (UK, US, India)",
+    "localFirm": "Usually business hours",
+    "nationalMsp": "24/7 on premium tiers"
   },
   {
-    criterion: "Cloud, DevOps & FinOps Included",
-    devopstrio: "Same unified team across workplace, cloud & Kubernetes",
-    localFirm: "Not offered · Stop at office helpdesk",
-    nationalMsp: "Quoted separately by fragmented subsidiaries",
+    "criterion": "Cloud, DevOps and FinOps",
+    "devopstrio": "Same team, published prices",
+    "localFirm": "Not offered",
+    "nationalMsp": "Sometimes, quoted separately"
   },
   {
-    criterion: "Root Ownership & Lock-In",
-    devopstrio: "100% client root ownership of tenants & all IaC",
-    localFirm: "Variable · Sometimes vendor locked",
-    nationalMsp: "Frequently locked into proprietary portals",
-  },
+    "criterion": "Ownership and lock-in",
+    "devopstrio": "You own admin access and all IaC",
+    "localFirm": "Varies",
+    "nationalMsp": "Varies"
+  }
 ];
 
 export const SLA_TIERS_DATA = [
   {
-    tier: "P1 · CRITICAL",
-    sla: "< 15 min",
-    description: "Service down, ransomware, or security breach. Senior SRE/Security Engineer engaged immediately.",
+    "tier": "P1 \u00b7 CRITICAL",
+    "sla": "< 15 min",
+    "description": "Service down or security incident. Senior engineer engaged immediately."
   },
   {
-    tier: "P2 · HIGH",
-    sla: "1 hour",
-    description: "Major business function degraded or a complete department blocked from operating.",
+    "tier": "P2 \u00b7 HIGH",
+    "sla": "1 hour",
+    "description": "Major function degraded or a team blocked."
   },
   {
-    tier: "P3 · NORMAL",
-    sla: "4 hours",
-    description: "A single user fault, non-urgent software error, or standard technical issue.",
+    "tier": "P3 \u00b7 NORMAL",
+    "sla": "4 hours",
+    "description": "A single user or non-urgent fault."
   },
   {
-    tier: "P4 · REQUEST",
-    sla: "Next day",
-    description: "Routine changes, new employee onboarding, provisioning, and general guidance.",
-  },
+    "tier": "P4 \u00b7 REQUEST",
+    "sla": "Next day",
+    "description": "Changes, new starters and how-to questions."
+  }
 ];
 
 export const ENGAGEMENT_MODELS_DATA = [
   {
-    title: "Fixed-Price Project",
-    tagline: "For pilots, builds, migrations and reviews",
-    description: "Agreed scope, agreed milestone deliverables, fixed commercial price. Zero overrun risk.",
-    terms: "50% upfront, 50% on milestone sign-off. NDA covered.",
+    "title": "Per-User Support",
+    "tagline": "Modern workplace & security",
+    "description": "Unlimited remote IT support, device lifecycle, patch management and 24/7 SOC detection, priced per user.",
+    "terms": "12-month term \u00b7 Rolling monthly +12% \u00b7 No ticket fees"
   },
   {
-    title: "Dedicated AI & DevOps Pod",
-    tagline: "For rapid product development and scaling",
-    description: "Cross-functional engineering squad (AI engineers, MLOps, DevOps, SRE) embedded in your sprints.",
-    terms: "Monthly retainer on 3, 6 or 12-month terms. Unused days roll over.",
+    "title": "% of Cloud Spend",
+    "tagline": "Managed cloud & FinOps",
+    "description": "Follow-the-sun operations across Azure, AWS, and GCP with automated cost governance and 99.99% availability SLAs.",
+    "terms": "Transparent % rate \u00b7 Minimum monthly fee \u00b7 Continuous rightsizing"
   },
   {
-    title: "24/7 Managed Retainer",
-    tagline: "For round-the-clock operations and SRE",
-    description: "Follow-the-sun monitoring, model drift detection, automated retraining, and sub-15-minute SLA.",
-    terms: "12-month term, billed monthly in advance. Rolling 30-day option available (+12%).",
+    "title": "Fixed-Price Outcomes",
+    "tagline": "Migrations & landing zones",
+    "description": "Discovery, sizing, landing zone deployment, and server or application migrations with fixed scope and timeline.",
+    "terms": "Fixed quote in 48 hours \u00b7 Milestone sign-off \u00b7 2 weeks hypercare"
   },
   {
-    title: "SaaS Subscriptions",
-    tagline: "For ready-made AI products",
-    description: "Instant access to Assistant AI, Document AI, DevOps Copilot, and Brio AI platform.",
-    terms: "Per-seat or per-document monthly billing. Volume discounts from 50+ seats.",
-  },
+    "title": "Retainers & Day Rates",
+    "tagline": "Platform & vCIO leadership",
+    "description": "Dedicated senior DevOps engineers, Kubernetes specialists, DBAs, and vCIO advisors embedded directly into your teams.",
+    "terms": "Monthly engineer days \u00b7 Senior oversight \u00b7 No vendor lock-in"
+  }
 ];
 
-export const PRICING_FAQS = [
+export interface PricingFaqItem {
+  question: string;
+  answer: string;
+  tags?: string[];
+}
+
+export const PRICING_FAQS: PricingFaqItem[] = [
   {
-    question: "Can I buy just one service, or do I have to buy a bundle?",
-    answer: "Yes. Every Devopstrio service line can be bought on its own. Combine two or more and you receive an automatic 10% discount off the lower monthly fee.",
+    question: "Can I buy just one service?",
+    answer: "Yes. Every service line can be bought on its own. Combine two or more and you get 10% off the lower monthly fee.",
+    tags: ["Modular Procurement", "10% Multi-Service Discount", "No Bundling Required"],
   },
   {
-    question: "We already have an in-house IT team. Can you work alongside them?",
-    answer: "Yes. Co-managed plans give your team our tools, overflow helpdesk, Tier 3 escalation, and 24/7 cover from £12 per user per month.",
+    question: "We already have an IT team. Can you work alongside them?",
+    answer: "Yes. Co-managed plans give your team our tools, overflow helpdesk, Tier 3 escalation and 24/7 cover, from £12 per user per month.",
+    tags: ["Co-Managed Model", "Tier 3 Escalation Desk", "Team Augmentation"],
   },
   {
     question: "How is managed cloud priced?",
-    answer: "As a percentage of your monthly cloud bill (10% Essentials, 15% Pro with 99.99% multi-zone SLA), subject to the minimum shown. As your estate scales, the fee follows it. FinOps savings usually offset the fee.",
+    answer: "As a percentage of your monthly cloud bill, with a minimum monthly fee. As your estate grows or shrinks, the fee follows it. FinOps work usually pays for the management fee.",
+    tags: ["Elastic % of Spend", "FinOps Included", "Cloud Cost Optimization"],
   },
   {
     question: "What counts as a user?",
     answer: "One member of staff with their own login. Each user covers up to 2 devices. Extra devices are £8 each per month.",
+    tags: ["Up to 2 Devices/User", "Clear Seat Definition", "Modular Expansion"],
   },
   {
     question: "Are there call-out or ticket fees?",
-    answer: "No ticket fees on any plan. On-site visits are included in Complete and Complete + SOC; on other plans they are charged at the transparent day rate of £650.",
+    answer: "No ticket fees on any plan. On-site visits are included in Complete and Complete + SOC; on other plans they are charged at the day rate.",
+    tags: ["Zero Ticket Fees", "Unlimited Support", "Included On-Site Available"],
   },
   {
-    question: "Will we be locked into proprietary tools?",
-    answer: "No. Your infrastructure is managed 100% as code (Terraform, Bicep) in your own repositories, and you keep root ownership of every account. If you leave, we hand everything over.",
+    question: "Will we be locked in?",
+    answer: "No. Your infrastructure is managed as code in your own repositories, and you keep root ownership of every account. If you leave, we hand everything over.",
+    tags: ["Zero Vendor Lock-in", "100% Client Sovereignty", "Root Ownership"],
   },
   {
     question: "Do you work with regulated sectors?",
-    answer: "Yes, including banking (FCA), healthcare (NHS DSPT), legal, and defense suppliers. We are Cyber Essentials certified, ISO 27001 aligned, and build compliance guardrails into every architecture.",
+    answer: "Yes, including banking, healthcare and the public sector. We are Cyber Essentials certified, ISO 27001 aligned, and support NHS DSPT readiness.",
+    tags: ["ISO 27001 Aligned", "Cyber Essentials Certified", "NHS DSPT Ready"],
+  },
+  {
+    question: "What are your standard contract terms and notice periods?",
+    answer: "Standard agreements run for 12 months with annual reviews. Rolling monthly terms are available on all workplace and cloud plans for a +12% flex premium with 30 days' notice. 36-month commitments benefit from an additional 10% fixed term discount.",
+    tags: ["12-Month Standard", "Rolling Monthly +12%", "36-Month 10% Discount"],
+  },
+  {
+    question: "How does onboarding work and are there setup fees?",
+    answer: "Onboarding is £15 per user for workplace plans, but this fee is 100% waived on any 12-month agreement. Cloud and infrastructure onboarding is scoped and fixed up front following your initial free technical assessment.",
+    tags: ["Setup Fee Waived", "7–14 Day Transition", "Free Architecture Audit"],
+  },
+  {
+    question: "What contractual SLAs do you commit to for critical incidents?",
+    answer: "We commit to under 15-minute response times for critical P1 production outages across all managed plans, with 24/7 UK-based SOC and engineering escalations backed by formal Service Level Agreement credits.",
+    tags: ["< 15-Min P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
+  },
+  {
+    question: "How do seat-band volume discounts work as our company grows?",
+    answer: "Our seat-band volume discounts apply automatically to your billable headcount: 25+ users receive an 8% flat discount, 150+ users receive a 15% flat discount, and 500+ users qualify for dedicated enterprise pricing with bespoke architecture pods.",
+    tags: ["Automatic Volume Bands", "8% at 25+ Seats", "15% at 150+ Seats"],
+  },
+];
+
+export interface StationPriceItem {
+  id: string;
+  name: string;
+  headline: string;
+  fromPrice: string;
+  unit: string;
+}
+
+export const STATION_PRICE_BOARD: StationPriceItem[] = [
+  {
+    id: "msp-workplace",
+    name: "Workplace IT",
+    headline: "Your complete IT department, priced per user.",
+    fromPrice: "£25",
+    unit: "per user / month",
+  },
+  {
+    id: "msp-comanaged",
+    name: "Co-Managed IT",
+    headline: "Work alongside your IT team.",
+    fromPrice: "£12",
+    unit: "per user / month",
+  },
+  {
+    id: "msp-m365",
+    name: "Microsoft 365 & Devices",
+    headline: "Microsoft 365, Intune and Cloud PCs.",
+    fromPrice: "£2,450",
+    unit: "fixed · 3 days",
+  },
+  {
+    id: "msp-security",
+    name: "Cybersecurity & SOC",
+    headline: "24/7 SOC and managed detection.",
+    fromPrice: "£12",
+    unit: "per user / month",
+  },
+  {
+    id: "msp-infra",
+    name: "Servers, Network & Data",
+    headline: "Servers, networks and databases.",
+    fromPrice: "£35",
+    unit: "per site / month",
+  },
+  {
+    id: "msp-architecture",
+    name: "Architecture",
+    headline: "Cloud architecture and landing zones.",
+    fromPrice: "£3,950",
+    unit: "fixed · 1 week",
+  },
+  {
+    id: "msp-migration",
+    name: "Migration & Modernisation",
+    headline: "Move to Azure and modernise.",
+    fromPrice: "£295",
+    unit: "per server",
+  },
+  {
+    id: "msp-cloud",
+    name: "Managed Cloud",
+    headline: "Azure, AWS and Google Cloud, run for you.",
+    fromPrice: "10%",
+    unit: "of monthly cloud spend",
+  },
+  {
+    id: "msp-platform",
+    name: "Kubernetes & SRE",
+    headline: "Kubernetes, pipelines and SRE.",
+    fromPrice: "£950",
+    unit: "per month",
+  },
+  {
+    id: "msp-devops",
+    name: "DevOps Engineering",
+    headline: "A DevOps team on subscription.",
+    fromPrice: "£2,950",
+    unit: "per month",
+  },
+  {
+    id: "msp-dynamics",
+    name: "Dynamics 365",
+    headline: "Dynamics 365 ERP and CRM.",
+    fromPrice: "£9,950",
+    unit: "assessment · 4–6 weeks",
+  },
+  {
+    id: "msp-finops",
+    name: "FinOps",
+    headline: "Cut cloud waste, and keep it down.",
+    fromPrice: "3%",
+    unit: "of monthly cloud spend",
+  },
+  {
+    id: "msp-backup",
+    name: "Backup & DR",
+    headline: "Backup, recovery and DR as a service.",
+    fromPrice: "£3",
+    unit: "per user / month",
+  },
+  {
+    id: "msp-aiops",
+    name: "Managed AI Ops",
+    headline: "Run AI in production.",
+    fromPrice: "£2,950",
+    unit: "per month",
+  },
+  {
+    id: "msp-consulting",
+    name: "Consulting",
+    headline: "Assessments, compliance and vCIO.",
+    fromPrice: "£995",
+    unit: "per month",
   },
 ];

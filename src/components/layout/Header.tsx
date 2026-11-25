@@ -25,15 +25,14 @@ import {
   servicesCol4,
   servicesColumns, 
   solutionsColumns, 
-  industriesColumns, 
-  resourcesColumns 
+  industriesColumns 
 } from "./MegaMenu";
 import { companyData } from "@/data/companyData";
 
 export default function Header() {
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
-  const [activeMenu, setActiveMenu] = useState<"services" | "solutions" | "industries" | "resources" | null>(null);
+  const [activeMenu, setActiveMenu] = useState<"services" | "solutions" | "industries" | "insights" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -86,7 +85,7 @@ export default function Header() {
   }, [mobileOpen]);
 
   // Smooth hover intent with debounce
-  const handleMouseEnter = (menu: "services" | "solutions" | "industries" | "resources") => {
+  const handleMouseEnter = (menu: "services" | "solutions" | "industries" | "insights") => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
@@ -262,37 +261,6 @@ export default function Header() {
               </button>
             </div>
 
-            {/* 4. Resources */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter("resources")}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
-                aria-expanded={activeMenu === "resources"}
-                aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
-                  activeMenu === "resources"
-                    ? "text-white"
-                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
-                }`}
-              >
-                <span>Resources</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeMenu === "resources" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
-                  }`}
-                />
-                <span
-                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
-                    activeMenu === "resources"
-                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
-                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
-                  }`}
-                />
-              </button>
-            </div>
 
             {/* 5. Pricing (Direct Link) */}
             <Link
@@ -314,25 +282,37 @@ export default function Header() {
               />
             </Link>
 
-            {/* 6. Insights (Direct Link) */}
-            <Link
-              href="/insights"
-              onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
-                pathname === "/insights" || pathname.startsWith("/insights/")
-                  ? "text-white font-medium"
-                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
-              }`}
+            {/* 6. Insights */}
+            <div
+              className="relative"
+              onMouseEnter={() => handleMouseEnter("insights")}
             >
-              <span>Insights</span>
-              <span
-                className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
-                  pathname === "/insights" || pathname.startsWith("/insights/")
-                    ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
-                    : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === "insights" ? null : "insights")}
+                aria-expanded={activeMenu === "insights"}
+                aria-haspopup="true"
+                className={`relative flex items-center gap-1.5 px-3 py-2 text-[15px] font-normal rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                  activeMenu === "insights" || pathname === "/insights" || pathname.startsWith("/insights/")
+                    ? "text-white font-medium"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
-              />
-            </Link>
+              >
+                <span>Insights</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    activeMenu === "insights" ? "rotate-180 text-red-500" : "text-zinc-400 group-hover:text-zinc-200"
+                  }`}
+                />
+                <span
+                  className={`absolute bottom-0 inset-x-2 h-[2px] rounded-full transition-all duration-200 ${
+                    activeMenu === "insights" || pathname === "/insights" || pathname.startsWith("/insights/")
+                      ? "bg-red-500 opacity-100 shadow-[0_0_10px_rgba(239,68,68,0.9)]"
+                      : "bg-red-500/80 opacity-0 group-hover:opacity-100 shadow-[0_0_8px_rgba(239,68,68,0.7)]"
+                  }`}
+                />
+              </button>
+            </div>
 
             {/* 7. About Us (Direct Link) */}
             <Link
@@ -652,44 +632,6 @@ export default function Header() {
               )}
             </div>
 
-            {/* 4. Resources Accordion */}
-            <div className="py-2.5">
-              <button
-                type="button"
-                onClick={() => toggleMobileAccordion("resources")}
-                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
-              >
-                <span>Resources</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
-                    mobileExpanded === "resources" ? "rotate-180 text-red-500" : ""
-                  }`}
-                />
-              </button>
-              {mobileExpanded === "resources" && (
-                <div className="pt-2 pb-3 space-y-4 pl-2">
-                  {resourcesColumns.map((col, idx) => (
-                    <div key={idx}>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-red-400 block mb-1.5">
-                        {col.title}
-                      </span>
-                      <div className="space-y-1 pl-2 border-l border-white/[0.1]">
-                        {col.items.map((item) => (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
 
             {/* Direct Links */}
             <div className="py-2.5">
@@ -701,14 +643,71 @@ export default function Header() {
                 Pricing Guide
               </Link>
             </div>
+            {/* 5. Insights Accordion */}
             <div className="py-2.5">
-              <Link
-                href="/insights"
-                onClick={() => setMobileOpen(false)}
-                className="block py-2 text-base font-bold text-white hover:text-red-400"
+              <button
+                type="button"
+                onClick={() => toggleMobileAccordion("insights")}
+                className="w-full flex items-center justify-between py-2 text-base font-bold text-white hover:text-red-400 transition-colors"
               >
-                Insights
-              </Link>
+                <span>Insights</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
+                    mobileExpanded === "insights" ? "rotate-180 text-red-500" : ""
+                  }`}
+                />
+              </button>
+              {mobileExpanded === "insights" && (
+                <div className="pt-2 pb-3 space-y-3 pl-2">
+                  <div className="pb-1 border-b border-white/[0.08]">
+                    <Link
+                      href="/insights"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors"
+                    >
+                      <span>Explore All Insights & Hubs</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                  <div className="space-y-1 pl-2 border-l border-white/[0.1]">
+                    <Link
+                      href="/insights/blogs"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                    >
+                      Blogs & Architecture Logs
+                    </Link>
+                    <Link
+                      href="/insights/case-studies"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                    >
+                      Case Studies & Migrations
+                    </Link>
+                    <Link
+                      href="/insights/white-paper"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                    >
+                      White Papers & Blueprints
+                    </Link>
+                    <Link
+                      href="/insights/newsletters"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                    >
+                      Newsletters & Tech Digests
+                    </Link>
+                    <Link
+                      href="/insights/podcasts"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                    >
+                      Engineering Podcasts
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="py-2.5">
               <Link

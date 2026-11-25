@@ -95,8 +95,8 @@ export default function AboutPage() {
 
         {/* Bottom: Feel-Good Heading (Centered, Clean, No Wordy Paragraph) */}
         <div className="text-center max-w-4xl mx-auto pt-4 sm:pt-6">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-rose-500 tracking-tight leading-tight">
-            Shaping the future of managed cloud and enterprise IT
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Shaping the future of managed cloud and enterprise <span className="font-light text-rose-500">IT&rdquo;</span>
           </h2>
         </div>
       </section>
@@ -111,8 +111,8 @@ export default function AboutPage() {
             <div className="inline-flex items-center gap-2 text-rose-500 text-sm sm:text-base font-semibold uppercase tracking-wider">
               <span>Our Story</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-tight">
-              Bridging Traditional IT Support &amp; <span className="font-normal text-rose-500">Elite Cloud Engineering</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+              &ldquo;Bridging traditional IT support with elite cloud <span className="font-light text-rose-500">engineering&rdquo;</span>
             </h2>
             <div className="text-zinc-200 font-normal leading-relaxed text-base sm:text-lg lg:text-xl">
               <p>
@@ -264,9 +264,9 @@ export default function AboutPage() {
           SECTION 05: Why Choose Devopstrio (Six Differentiators)
       ───────────────────────────────────────────────────────────── */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Why Businesses Choose <span className="font-normal text-rose-500">Devopstrio</span>
+        <div className="text-center max-w-4xl mx-auto mb-10">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Why leading enterprises choose <span className="font-light text-rose-500">Devopstrio&rdquo;</span>
           </h2>
         </div>
 

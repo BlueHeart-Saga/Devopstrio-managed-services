@@ -202,40 +202,80 @@ export function generateConsultationEmailHtml(data: {
   workEmail: string;
   phone?: string;
   companyName: string;
+  companyWebsite?: string;
+  jobTitle?: string;
   country: string;
   businessSize: string;
   selectedServices: string[];
   primaryCloud: string;
+  currentEnvironment?: string[];
+  existingInfrastructure?: string;
   timeline: string;
+  budgetRange?: string;
   meetingPreference: string;
-  requestNda: boolean;
+  preferredDateTime?: string;
+  requestNda?: boolean;
   challenges?: string;
+  projectRequirements?: string;
+  conditionalDetails?: string;
+  additionalComments?: string;
 }) {
   const tableRows: Array<{ label: string; value: string; isLink?: boolean; linkUrl?: string }> = [
-    { label: 'Lead Architect / Contact', value: data.fullName },
+    { label: 'Lead Contact', value: data.fullName },
     { label: 'Corporate Email', value: data.workEmail, isLink: true, linkUrl: `mailto:${data.workEmail}` },
   ];
 
   if (data.phone && data.phone.trim()) {
-    tableRows.push({ label: 'Phone Number', value: data.phone, isLink: true, linkUrl: `tel:${data.phone}` });
+    tableRows.push({ label: 'Direct Phone', value: data.phone, isLink: true, linkUrl: `tel:${data.phone}` });
+  }
+  if (data.jobTitle && data.jobTitle.trim()) {
+    tableRows.push({ label: 'Job Title / Role', value: data.jobTitle });
+  }
+  tableRows.push({ label: 'Company / Org', value: data.companyName });
+  if (data.companyWebsite && data.companyWebsite.trim()) {
+    const url = data.companyWebsite.startsWith('http') ? data.companyWebsite : `https://${data.companyWebsite}`;
+    tableRows.push({ label: 'Company Website', value: data.companyWebsite, isLink: true, linkUrl: url });
   }
   tableRows.push(
-    { label: 'Company Name', value: data.companyName },
     { label: 'Location / Region', value: data.country },
-    { label: 'Business Scale', value: data.businessSize },
-    { label: 'Primary Cloud Environment', value: data.primaryCloud },
-    { label: 'Engagement Timeline', value: data.timeline },
-    { label: 'Meeting Format', value: data.meetingPreference },
-    { label: 'Mutual NDA Requested', value: data.requestNda ? 'Yes — Prepare Mutual NDA' : 'Standard Confidentiality' },
-    { label: 'Services Scope', value: data.selectedServices.join(', ') }
+    { label: 'Organization Scale', value: data.businessSize },
+    { label: 'Services Scope', value: data.selectedServices.join(', ') },
+    { label: 'Primary Cloud', value: data.primaryCloud }
   );
 
+  if (data.currentEnvironment && data.currentEnvironment.length > 0) {
+    tableRows.push({ label: 'Technology Environment', value: data.currentEnvironment.join(', ') });
+  }
+  if (data.existingInfrastructure) {
+    tableRows.push({ label: 'Existing Infrastructure', value: data.existingInfrastructure });
+  }
+  if (data.budgetRange) {
+    tableRows.push({ label: 'Budget Range', value: data.budgetRange });
+  }
+  tableRows.push(
+    { label: 'Engagement Timeline', value: data.timeline },
+    { label: 'Meeting Format', value: data.meetingPreference }
+  );
+  if (data.preferredDateTime) {
+    tableRows.push({ label: 'Preferred Date & Time', value: data.preferredDateTime });
+  }
+  if (data.requestNda !== undefined) {
+    tableRows.push({ label: 'Mutual NDA Status', value: data.requestNda ? 'Requested — Prepare Mutual NDA' : 'Standard Confidentiality' });
+  }
+
+  const combinedNotes = [
+    data.challenges ? `Challenges:\n${data.challenges}` : '',
+    data.projectRequirements ? `Project Requirements:\n${data.projectRequirements}` : '',
+    data.conditionalDetails ? `Technical Specifications:\n${data.conditionalDetails}` : '',
+    data.additionalComments ? `Additional Comments:\n${data.additionalComments}` : '',
+  ].filter(Boolean).join('\n\n');
+
   return renderBaseTemplate({
-    title: `Consultation Discovery Request: ${data.companyName}`,
+    title: `Enterprise Consultation Request: ${data.companyName}`,
     badgeText: 'MSP Technical Discovery',
     tableRows,
-    messageTitle: 'Technology Challenges & Infrastructure Scope',
-    messageContent: data.challenges || 'No specific challenges detailed.',
+    messageTitle: 'Technology Scope & Technical Requirements',
+    messageContent: combinedNotes || 'No specific challenges detailed.',
   });
 }
 

@@ -7,7 +7,11 @@ const SwarmCursor = dynamic(() => import("@/components/ui/SwarmCursor"), {
   ssr: false,
 });
 
-export function ConsultationHero() {
+interface ConsultationHeroProps {
+  children?: React.ReactNode;
+}
+
+export function ConsultationHero({ children }: ConsultationHeroProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -15,14 +19,14 @@ export function ConsultationHero() {
   }, []);
 
   return (
-    <div className="relative w-full min-h-[500px] sm:min-h-[580px] md:min-h-[620px] overflow-hidden flex items-center justify-center bg-black">
-      {/* Interactive SwarmCursor WebGL Canvas */}
+    <div className="relative w-full bg-black overflow-hidden pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-20">
+      {/* Interactive SwarmCursor WebGL Canvas (Spans entire Hero + Form) */}
       {mounted && (
-        <div className="absolute inset-0 w-full h-full pointer-events-auto">
+        <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <SwarmCursor
-            count={900}
+            count={1000}
             size={2.8}
-            spread={100}
+            spread={110}
             swirl={0.65}
             clickEffect="burst"
             color="#ffffff"
@@ -37,27 +41,25 @@ export function ConsultationHero() {
       )}
 
       {/* Subtle Top & Bottom Gradient Masks to blend flawlessly into pure black */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/70 to-transparent pointer-events-none z-10" />
-      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-20 sm:h-32 bg-gradient-to-t from-black via-black/90 to-transparent pointer-events-none z-10" />
 
-      {/* Feel-Good Simple Quote & Managed Services Heading */}
-      <div className="relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pointer-events-none select-none py-16 sm:py-20">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-          <span>Strategic Technology Advisory</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white tracking-tight leading-[1.08] drop-shadow-[0_4px_32px_rgba(0,0,0,0.95)]">
-          Building the tech foundation <br className="hidden sm:inline" />
-          <span className="font-normal text-rose-500">
-            that keeps you one jump ahead.
-          </span>
+      {/* Feel-Good Short Quote Heading */}
+      <div className="relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pointer-events-none select-none pb-4 sm:pb-8">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white tracking-tight leading-tight drop-shadow-[0_4px_32px_rgba(0,0,0,0.95)]">
+          &ldquo;Let&apos;s Talk About Your <span className="font-light text-white">Technology Goals.&rdquo;</span>
         </h1>
-
-        <p className="mt-5 sm:mt-7 text-base sm:text-lg md:text-xl text-zinc-300 font-normal max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-          &ldquo;Great technology operations should be seamless and dependable. Partner with Devopstrio to accelerate your cloud, automate delivery pipelines, and secure 24/7 peace of mind.&rdquo;
+        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg text-white/90 font-light italic max-w-xl mx-auto tracking-wide drop-shadow-md">
+          &ldquo;Great partnerships create extraordinary futures.&rdquo;
         </p>
       </div>
+
+      {/* Embedded Form Section (Covered seamlessly by the same interactive background) */}
+      {children && (
+        <div className="relative z-20 pointer-events-auto">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

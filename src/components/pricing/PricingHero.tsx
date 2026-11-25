@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ChevronDown } from "lucide-react";
 
 const GridScan = dynamic(() => import("@/components/ui/GridScan"), {
   ssr: false,
@@ -15,15 +14,8 @@ export const PricingHero: React.FC = () => {
     setMounted(true);
   }, []);
 
-  const scrollToPricing = () => {
-    const el = document.getElementById("pricing-content");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="relative w-full h-screen min-h-[100dvh] overflow-hidden flex flex-col justify-between items-center text-center -mt-24 pt-24 pb-8">
+    <section className="relative w-full overflow-hidden flex flex-col justify-center items-center text-center -mt-24 pt-36 sm:pt-40 md:pt-44 pb-12 sm:pb-16 min-h-[60vh] sm:min-h-[68vh]">
       {/* 3D WebGL GridScan Background */}
       <div className="absolute inset-0 w-full h-full pointer-events-auto">
         {mounted && (
@@ -46,13 +38,10 @@ export const PricingHero: React.FC = () => {
       {/* Atmospheric center brand glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[450px] bg-rose-600/10 blur-[160px] rounded-full pointer-events-none" />
 
-      {/* Spacer to push content to true center */}
-      <div className="w-full h-4" />
-
-      {/* Hero Content Container - Vertically & Horizontally Centered */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none my-auto">
+      {/* Hero Content Container - Centered */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-none">
         {/* Simple Premium Heading Title */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white tracking-wide leading-[1.12] drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)] mb-8">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-white tracking-wide leading-[1.12] drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)] mb-6 sm:mb-8">
           Transparent Pricing. <br className="hidden sm:inline" />
           <span className="font-normal text-rose-500">Zero Surprises.</span>
         </h1>
@@ -63,25 +52,8 @@ export const PricingHero: React.FC = () => {
         </blockquote>
       </div>
 
-      {/* Bottom Scroll Indicator & Seamless Vignette */}
-      <div className="relative z-10 pointer-events-auto flex flex-col items-center justify-center mb-4">
-        <button
-          onClick={scrollToPricing}
-          aria-label="Scroll to pricing plans"
-          className="flex flex-col items-center gap-2.5 text-zinc-400 hover:text-white transition-all group focus:outline-none"
-        >
-          <span className="text-xs font-light tracking-[0.25em] uppercase text-zinc-400 group-hover:text-rose-400 transition-colors">
-            Explore Published Rates
-          </span>
-          <div className="w-5 h-9 rounded-full border border-zinc-700/80 group-hover:border-rose-500/60 flex items-start justify-center p-1.5 transition-colors">
-            <div className="w-1 h-2 rounded-full bg-rose-500 animate-bounce" />
-          </div>
-          <ChevronDown className="w-4 h-4 text-zinc-500 group-hover:text-rose-400 group-hover:translate-y-0.5 transition-all -mt-1" />
-        </button>
-      </div>
-
       {/* Bottom Deep Black Gradient Vignette for Seamless Transition into Pricing Content */}
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none z-[5]" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none z-[5]" />
     </section>
   );
 };

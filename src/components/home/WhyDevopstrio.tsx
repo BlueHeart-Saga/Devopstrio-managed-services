@@ -46,10 +46,9 @@ export const WhyDevopstrio: React.FC = () => {
     <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-black relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-light text-white tracking-wide leading-[1.25] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Why Modern Businesses Choose Devopstrio
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Why modern businesses partner with <span className="font-light text-rose-500">Devopstrio&rdquo;</span>
           </h2>
-         
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

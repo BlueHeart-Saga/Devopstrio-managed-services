@@ -70,39 +70,8 @@ export function BusinessPillars() {
         {/* Top Tagline */}
         <div className="text-center max-w-4xl mx-auto mb-6 sm:mb-8">
           <div className="relative inline-block w-full">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-wide text-white font-sans leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              Three Ways We{" "}
-              <span className="relative inline-block text-white px-1 whitespace-nowrap">
-                <span className="font-normal text-rose-500 relative z-10">
-                  Support Your Business
-                </span>
-                {/* Modern Pencil Art Hand-Sketched Underline */}
-                <svg
-                  className="absolute -bottom-3 left-0 w-full h-4 text-rose-500 pointer-events-none overflow-visible z-0"
-                  viewBox="0 0 250 20"
-                  preserveAspectRatio="none"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Primary artistic pencil stroke */}
-                  <path
-                    d="M 3 14 C 50 6, 130 17, 245 9"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    className="opacity-90 filter drop-shadow-[0_0_10px_rgba(244,63,94,0.6)]"
-                  />
-                  {/* Secondary graphite texture pencil stroke overlay */}
-                  <path
-                    d="M 12 17 C 75 11, 165 18, 238 12"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeDasharray="6 3 14 4"
-                    className="opacity-75 filter drop-shadow-[0_0_5px_rgba(244,63,94,0.4)]"
-                  />
-                </svg>
-              </span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+              &ldquo;Three ways we support your <span className="font-light text-rose-500">business&rdquo;</span>
             </h2>
           </div>
         </div>

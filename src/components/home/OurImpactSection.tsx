@@ -84,10 +84,8 @@ export const OurImpactSection: React.FC = () => {
         
         {/* Main Zoho-Style Headline matching Black & Red Theme */}
         <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-white tracking-wide leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-            Made with Expertise.
-            <br />
-            <span className="font-normal text-rose-500">Made for the World.</span>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            &ldquo;Made with expertise. Made for the <span className="font-light text-rose-500">world.&rdquo;</span>
           </h2>
           
           {/* Signature Accent Red Pill */}
