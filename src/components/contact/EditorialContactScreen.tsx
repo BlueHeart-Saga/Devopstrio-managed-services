@@ -39,7 +39,7 @@ const officeLocations: OfficePin[] = [
     city: "London",
     role: "Global Headquarters",
     address: "128 City Road, London, EC1V 2NX",
-    phone: "+44 20 7946 0192",
+    phone: "+44 1784 640216",
     email: "info@devopstrioglobal.com",
     country: "United Kingdom",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5272749,-0.0913978,646m/data=!3m2!1e3!4b1!4m6!3m5!1s0x48761de53ed821b3:0x76b8b1beb8ae8846!8m2!3d51.5272749!4d-0.0888229!16s%2Fg%2F11xl88t9lx",
