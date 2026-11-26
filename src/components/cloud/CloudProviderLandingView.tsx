@@ -30,6 +30,14 @@ const ENGAGEMENT_STEPS = [
 const GLASS_CARD =
   "glass-card glass-card-hover border border-white/[0.08] hover:border-white/[0.16] transition-colors";
 
+/** Height + shade per hero stat tile, giving the staggered look. */
+const STAT_TILES = [
+  "h-44 md:h-64 bg-zinc-900",
+  "h-44 md:h-48 bg-zinc-800/70",
+  "h-44 md:h-64 bg-zinc-900",
+  "h-44 md:h-56 bg-zinc-800/70",
+];
+
 interface CloudProviderLandingViewProps {
   providerSlug: string;
 }
@@ -67,11 +75,11 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
         {/* Centred heading, short subheading and actions */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 text-center space-y-6">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.1] text-balance">
-            {provider.heroHeadline}
+            {provider.heroTitle}
           </h1>
 
-          <p className="text-lg sm:text-xl text-zinc-300 font-light leading-relaxed max-w-3xl mx-auto">
-            {provider.heroSubheadline}
+          <p className="text-lg sm:text-xl text-zinc-300 font-light leading-relaxed max-w-2xl mx-auto">
+            {provider.heroSummary}
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
@@ -93,14 +101,21 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
 
       {/* Key metrics */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {/* Staggered tiles: alternating heights and shades, bottom-aligned */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-end">
           {provider.stats.map((stat, idx) => (
-            <div key={idx} className={`${GLASS_CARD} p-5 sm:p-7 text-center space-y-2`}>
-              <p className="text-3xl sm:text-4xl font-light text-white tracking-tight">{stat.value}</p>
-              <p className="text-base sm:text-lg text-zinc-200">{stat.label}</p>
-              {stat.disclaimer && (
-                <p className="text-sm text-zinc-400 font-light leading-relaxed">{stat.disclaimer}</p>
-              )}
+            <div
+              key={stat.label}
+              title={stat.disclaimer}
+              className={`flex flex-col justify-between rounded-lg p-5 sm:p-6 ${STAT_TILES[idx % STAT_TILES.length]}`}
+            >
+              <p className="text-4xl sm:text-5xl lg:text-6xl font-light text-zinc-100 tracking-tight">
+                {stat.value}
+              </p>
+              <p className="flex items-center gap-2.5 text-sm sm:text-base text-zinc-300 font-light">
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-zinc-400" />
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
@@ -126,14 +141,9 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {provider.pillars.map((pillar) => (
               <div key={pillar.title} className={`${GLASS_CARD} p-6 sm:p-7 space-y-4`}>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   {pillar.logos.map((src) => (
-                    <div
-                      key={src}
-                      className="h-11 w-11 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center"
-                    >
-                      <Image src={src} alt="" width={26} height={26} className="h-6 w-6 object-contain" />
-                    </div>
+                    <Image key={src} src={src} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                   ))}
                 </div>
                 <div className="space-y-2">

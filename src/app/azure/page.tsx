@@ -3,7 +3,7 @@ import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandin
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Azure Cloud Solutions & Practice | Devopstrio";
+  const title = "Devopstrio | Azure Managed Service Provider (MSP)";
   const description =
     "Enterprise Microsoft Azure solutions, cloud migration, and architecture consulting. Scalable cloud infrastructure designed and run by certified architects.";
 
