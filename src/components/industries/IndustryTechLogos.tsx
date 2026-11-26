@@ -34,45 +34,64 @@ export const IndustryTechLogos: React.FC<IndustryTechLogosProps> = ({ slug, indu
   const logos = vendorLogos(keys);
 
   return (
-    <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-sm font-light uppercase tracking-widest text-rose-500">Technology</span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight text-balance">
-          Technology We Run for <span className="font-normal text-rose-500">{industryName}</span>
-        </h2>
-        <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-          The platforms our engineers manage, secure and support every day for {industryName.toLowerCase()} organisations.
-        </p>
-      </div>
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-6xl mx-auto">
+        {/* Clean title only, same as the homepage logo grid */}
+        <div className="text-center mx-auto mb-10 sm:mb-12">
+          <h2 className="text-[1.65rem] leading-tight sm:text-4xl md:text-5xl font-light text-white tracking-tight whitespace-nowrap">
+            Technologies We <span className="font-normal text-rose-500">Manage</span>
+          </h2>
+        </div>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" aria-label={`Technology we manage for ${industryName}`}>
-        {logos.map((logo) => (
-          <li
-            key={logo.key}
-            title={logo.name}
-            className="group h-24 sm:h-28 lg:h-32 rounded-xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.07] hover:border-white/[0.12] transition-colors flex items-center justify-center px-4"
-          >
-            {logo.src.includes("/si-") ? (
-              // Symbol-only icons are paired with the brand name so they read like wordmarks.
-              <span className="flex items-center gap-2.5 max-w-full">
-                <Image src={logo.src} alt="" width={28} height={28} unoptimized className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />
-                <span className="text-base sm:text-lg font-semibold tracking-tight text-zinc-100 truncate">
-                  {logo.short ?? logo.name}
-                </span>
-              </span>
-            ) : (
-              <Image
-                src={logo.src}
-                alt={logo.name}
-                width={140}
-                height={50}
-                unoptimized
-                className="max-h-8 sm:max-h-10 w-auto max-w-[70%] object-contain brightness-95 group-hover:brightness-110 transition-[filter] duration-300"
-              />
-            )}
-          </li>
-        ))}
-      </ul>
+        {/* 4 × 3 checkerboard mosaic (3 × 4 on tablet, 2 × 6 on mobile), matching the homepage TrustBar */}
+        <div className="border-t border-l border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl bg-black/50">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" aria-label={`Technologies we manage for ${industryName}`}>
+            {logos.map((logo, idx) => {
+              const light4 = (Math.floor(idx / 4) + (idx % 4)) % 2 === 0;
+              const light3 = idx % 2 === 0;
+              const light2 = (Math.floor(idx / 2) + (idx % 2)) % 2 === 0;
+              return (
+                <li
+                  key={logo.key}
+                  title={logo.name}
+                  className={`group h-28 sm:h-32 md:h-36 lg:h-40 flex items-center justify-center p-4 sm:p-6 lg:p-8 border-r border-b border-white/[0.08] transition-colors duration-300 ${
+                    light4 ? "lg:bg-white/[0.055] lg:hover:bg-white/[0.09]" : "lg:bg-white/[0.018] lg:hover:bg-white/[0.06]"
+                  } ${
+                    light3
+                      ? "sm:max-lg:bg-white/[0.055] sm:max-lg:hover:bg-white/[0.09]"
+                      : "sm:max-lg:bg-white/[0.018] sm:max-lg:hover:bg-white/[0.06]"
+                  } ${
+                    light2
+                      ? "max-sm:bg-white/[0.055] max-sm:hover:bg-white/[0.09]"
+                      : "max-sm:bg-white/[0.018] max-sm:hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <div className="relative h-12 sm:h-14 md:h-16 w-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    {logo.src.includes("/si-") ? (
+                      // Symbol-only icons are paired with the brand name so they read like wordmarks.
+                      <span className="flex items-center gap-2.5 max-w-full">
+                        <Image src={logo.src} alt="" width={32} height={32} unoptimized className="h-7 w-7 sm:h-8 sm:w-8 shrink-0" />
+                        <span className="text-base sm:text-lg md:text-xl font-semibold tracking-tight text-zinc-100 truncate">
+                          {logo.short ?? logo.name}
+                        </span>
+                      </span>
+                    ) : (
+                      <Image
+                        src={logo.src}
+                        alt={logo.name}
+                        width={140}
+                        height={50}
+                        unoptimized
+                        className="max-h-9 sm:max-h-11 md:max-h-12 w-auto max-w-[76%] object-contain brightness-95 group-hover:brightness-110 transition-[filter] duration-300"
+                      />
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 };

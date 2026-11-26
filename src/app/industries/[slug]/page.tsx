@@ -9,6 +9,7 @@ import Image from "next/image";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { IndustryTechLogos } from "@/components/industries/IndustryTechLogos";
+import { IndustryCompliance } from "@/components/industries/IndustryCompliance";
 
 /** Short, reassuring lines under each "What We Deliver" card (by position). */
 const DELIVER_NOTES = [
@@ -328,39 +329,34 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         </div>
       </section>
 
-      {/* 6. CAPABILITIES AND COMPLIANCE */}
+      {/* 6. CAPABILITIES: heading left, numbered columns with thin dividers */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className={`${GLASS} p-7 sm:p-9 space-y-6`}>
-            <div className="space-y-2">
-              <span className="text-sm font-light uppercase tracking-widest text-rose-500">Capabilities</span>
-              <h2 className="text-2xl sm:text-3xl font-light text-white">What Our Team Runs</h2>
-            </div>
-            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {industry.keyCapabilities.map((cap) => (
-                <li key={cap} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
-                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                  {cap}
-                </li>
-              ))}
-            </ul>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
+          <div className="lg:col-span-4 flex flex-col justify-between gap-8">
+            <h2 className="text-4xl sm:text-5xl font-light text-white tracking-tight leading-[1.1]">
+              What Our <br className="hidden lg:inline" />
+              Team Runs
+            </h2>
+            <p className="text-base sm:text-lg font-light text-zinc-300 leading-relaxed max-w-sm">
+              The capabilities our engineers deliver for {industry.name.toLowerCase()} every day, under one SLA.
+            </p>
           </div>
-          <div className={`${GLASS} p-7 sm:p-9 space-y-6`}>
-            <div className="space-y-2">
-              <span className="text-sm font-light uppercase tracking-widest text-rose-500">Compliance</span>
-              <h2 className="text-2xl sm:text-3xl font-light text-white">Standards We Work To</h2>
-            </div>
-            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {industry.compliance.map((comp) => (
-                <li key={comp} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
-                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
-                  {comp}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ol className={`lg:col-span-8 grid grid-cols-1 ${industry.keyCapabilities.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+            {industry.keyCapabilities.map((cap, i) => (
+              <li
+                key={cap}
+                className="flex flex-col justify-between gap-10 border-t lg:border-t-0 lg:border-l border-white/15 py-6 lg:py-2 lg:px-5 lg:min-h-[20rem]"
+              >
+                <span className="text-sm font-light text-zinc-500">{String(i + 1).padStart(2, "0")}</span>
+                <p className="text-lg sm:text-xl font-light text-white leading-snug">{cap}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
+
+      {/* COMPLIANCE: scrolling framework strip */}
+      <IndustryCompliance frameworks={industry.compliance} />
 
       {/* 7. TECHNOLOGY WE RUN (12 vendor logos, full rows) */}
       <IndustryTechLogos slug={industry.slug} industryName={industry.name} />
