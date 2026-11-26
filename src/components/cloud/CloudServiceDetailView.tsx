@@ -50,10 +50,15 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
     "areaServed": ["United Kingdom", "United States", "India", "Global"],
   };
 
-  // Related Services in same cloud provider
+  // Related services in the same cloud provider: the service's own
+  // relatedServices list first (unknown slugs skipped), topped up to 3 with
+  // the provider's other services.
   const providerServices = getProviderServices(service.providerSlug);
-  const relatedServices = providerServices
-    .filter((s) => s.slug !== service.slug)
+  const others = providerServices.filter((s) => s.slug !== service.slug);
+  const curated = (service.relatedServices ?? [])
+    .map((slug) => others.find((s) => s.slug === slug))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const relatedServices = [...curated, ...others.filter((s) => !curated.includes(s))]
     .slice(0, 3)
     .map((s) => ({
       slug: `${s.providerSlug}/${s.slug}`,
