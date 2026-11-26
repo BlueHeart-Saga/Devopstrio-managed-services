@@ -4,8 +4,8 @@ import Image from "next/image";
 import { Metadata } from "next";
 import { industriesData } from "@/data/industriesData";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
-import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
+import { ServiceCta } from "@/components/services/detail/ServiceCta";
 
 export const metadata: Metadata = {
   title: "Industry Managed Services & Cloud Operations | Devopstrio",
@@ -109,113 +109,184 @@ const INDUSTRIES_FAQS: FaqItemWithTags[] = [
   },
 ];
 
+/** Staggered stat tiles (same style as the cloud pages). */
+const HUB_STATS = [
+  { value: String(industriesData.length), label: "Industries served", tile: "h-40 md:h-56 bg-zinc-900" },
+  { value: "< 15 min", label: "P1 incident response", tile: "h-40 md:h-44 bg-zinc-800/70" },
+  { value: "99.99%", label: "Target availability", tile: "h-40 md:h-56 bg-zinc-900" },
+  { value: "24/7/365", label: "Operations coverage", tile: "h-40 md:h-48 bg-zinc-800/70" },
+];
+
+/** Extra tiles so the industry grid fills every row (13 + 3 = 16 = 4 × 4). */
+const ACTION_TILES = [
+  { title: "Not listed?", text: "Tell us about your sector and we will map our service to it.", href: "/request-consultation", cta: "Talk to an expert" },
+  { title: "Free IT assessment", text: "A review of your IT, cloud and security against your sector's rules.", href: "/request-it-assessment", cta: "Request assessment" },
+  { title: "All managed services", text: "Browse every service we run, from IT support to cloud and security.", href: "/managed-services", cta: "View services" },
+];
+
+const SECTOR_CHALLENGES = [
+  { title: "Regulation keeps changing", text: "FCA, NHS DSPT, PCI-DSS and UK GDPR each set their own rules for data, access and evidence. Keeping up is a job in itself." },
+  { title: "Downtime costs more than IT", text: "A trading desk, clinic or checkout that stops loses revenue and trust in minutes, not days." },
+  { title: "Attacks target your sector", text: "Ransomware and phishing campaigns are tuned to each industry's systems, suppliers and busy periods." },
+  { title: "Legacy systems hold you back", text: "Older line-of-business apps and on-premises kit make cloud moves, security and audits harder." },
+];
+
+const COMPLIANCE_FRAMEWORKS = ["FCA", "NHS DSPT", "PCI-DSS", "Cyber Essentials Plus", "ISO 27001", "UK GDPR"];
+
+const TAILOR_STEPS = [
+  { step: "01", title: "Assess your sector's rules", text: "We map the regulations, contracts and uptime targets that apply to your business." },
+  { step: "02", title: "Set a secure baseline", text: "Identity, devices, cloud and networks are configured to those rules from day one." },
+  { step: "03", title: "Run it 24/7", text: "Monitoring, patching, backups and incident response under one SLA and one team." },
+  { step: "04", title: "Stay audit-ready", text: "Monthly reports and evidence packs your auditors and board can use as they are." },
+];
+
+const GLASS = "glass-card glass-card-hover border border-white/[0.08] hover:border-white/[0.16] transition-colors";
+
 export default function IndustriesIndexPage() {
   return (
     <div className="bg-black min-h-screen text-white font-sans">
-      {/* 1. Main Industries Page Hero with React Bits <GridMotion /> */}
+      {/* 1. HERO */}
       <IndustriesHero />
 
-      {/* 2. Industries Portfolio Grid */}
-      <section className="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      {/* 2. STATS STRIP */}
+      <section className="pt-12 sm:pt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-end">
+          {HUB_STATS.map((s) => (
+            <div key={s.label} className={`flex flex-col justify-between rounded-lg p-5 sm:p-6 ${s.tile}`}>
+              <p className="text-3xl sm:text-5xl lg:text-6xl font-light text-zinc-100 tracking-tight whitespace-nowrap">{s.value}</p>
+              <p className="flex items-center gap-2.5 text-sm sm:text-base text-zinc-300 font-light">
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-zinc-400" />
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. INDUSTRY CARDS (13 industries + 3 action tiles = full rows) */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide">
-            Enterprise Solutions by <span className="font-normal text-rose-500">Industry Sector</span>
+          <span className="text-sm font-light uppercase tracking-widest text-rose-500">Industries</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+            Choose Your <span className="font-normal text-rose-500">Industry</span>
           </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-normal">
-            Every sector operates under distinct compliance mandates, uptime tolerances, and data governance frameworks. Select your industry to review our dedicated engineering capabilities.
+          <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+            Each sector has its own rules, risks and uptime needs. Pick yours to see how we run IT for it.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {industriesData.map((ind) => (
+            <Link key={ind.slug} href={`/industries/${ind.slug}`} className={`${GLASS} group flex flex-col overflow-hidden`}>
+              <div className="relative h-44 w-full overflow-hidden">
+                <Image
+                  src={ind.image}
+                  alt={ind.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6 gap-2">
+                <h3 className="text-lg sm:text-xl font-normal text-white leading-snug group-hover:text-rose-400 transition-colors">
+                  {ind.name}
+                </h3>
+                <p className="text-sm sm:text-base font-light text-zinc-400 leading-relaxed line-clamp-2">{ind.tagline}</p>
+                <span className="mt-auto pt-3 text-sm font-light text-zinc-300 group-hover:text-white transition-colors">
+                  View industry
+                </span>
+              </div>
+            </Link>
+          ))}
+          {ACTION_TILES.map((t) => (
             <Link
-              key={ind.slug}
-              href={`/industries/${ind.slug}`}
-              className="group relative flex flex-col justify-between rounded-2xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/40 p-6 sm:p-7 transition-all duration-300 hover:shadow-[0_0_30px_rgba(244,63,94,0.12)] overflow-hidden"
+              key={t.title}
+              href={t.href}
+              className="group flex flex-col justify-between rounded-3xl border border-dashed border-white/15 hover:border-rose-500/50 bg-white/[0.02] p-6 transition-colors min-h-[16rem]"
             >
-              {/* Subtle Ambient Hover Glow */}
-              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-36 h-36 bg-rose-600/10 rounded-full blur-3xl group-hover:bg-rose-600/20 transition-all pointer-events-none" />
-
-              <div className="space-y-5">
-                {/* Image preview */}
-                <div className="relative w-full h-48 rounded-xl overflow-hidden border border-white/[0.06] bg-zinc-900">
-                  <Image
-                    src={ind.image}
-                    alt={ind.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* SLA Badge in Corner */}
-                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 border border-white/10 text-[11px] font-medium text-rose-400 backdrop-blur-md">
-                    {ind.slaTag}
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[11px] uppercase tracking-wider text-rose-400 font-medium">
-                    {ind.category}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-light text-white group-hover:text-rose-400 transition-colors mt-1">
-                    {ind.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal line-clamp-3 leading-relaxed">
-                    {ind.tagline}
-                  </p>
-                </div>
-
-                {/* Highlights tags */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {ind.highlights.slice(0, 3).map((h, i) => (
-                    <span
-                      key={i}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] text-zinc-300"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
+              <div className="space-y-2">
+                <h3 className="text-lg sm:text-xl font-normal text-white">{t.title}</h3>
+                <p className="text-sm sm:text-base font-light text-zinc-400 leading-relaxed">{t.text}</p>
               </div>
-
-              {/* Bottom CTA Action */}
-              <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between text-xs sm:text-sm font-medium text-rose-500 group-hover:text-rose-400">
-                <span>{ind.btnText}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </div>
+              <span className="text-sm font-normal text-rose-400 group-hover:text-rose-300 transition-colors">{t.cta}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 3. Universal Regulatory Standards Banner */}
-      <section className="py-16 bg-zinc-950/60 border-t border-b border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h3 className="text-2xl sm:text-3xl font-light text-white">
-              Enterprise Compliance & Accreditation Guarantee
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-2">
-              Every managed deployment is hardened against industry-specific audits and regulatory oversight frameworks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
-            {["FCA Regulated", "NHS DSPT", "PCI-DSS Level 1", "Cyber Essentials Plus", "ISO 27001", "SOC 2 Type II"].map((item, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-zinc-900/60 border border-white/[0.06] flex flex-col items-center justify-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-rose-500" />
-                <span className="text-xs font-medium text-zinc-300">{item}</span>
-              </div>
-            ))}
-          </div>
+      {/* 4. COMMON CHALLENGES */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="text-sm font-light uppercase tracking-widest text-rose-500">Why Sector Expertise</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+            Challenges Every Industry Shares
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SECTOR_CHALLENGES.map((c) => (
+            <div key={c.title} className={`${GLASS} p-6 sm:p-7 space-y-3`}>
+              <h3 className="text-lg sm:text-xl font-normal text-white leading-snug">{c.title}</h3>
+              <p className="text-base font-light text-zinc-300 leading-relaxed">{c.text}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* 4. Industry Hub FAQ Section */}
-      <section className="border-t border-white/[0.08]">
-        <AccordionFaqSection items={INDUSTRIES_FAQS} />
+      {/* 5. COMPLIANCE WE WORK TO */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="text-sm font-light uppercase tracking-widest text-rose-500">Compliance</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+            Frameworks We Work To
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+            We align your IT, cloud and security operations with the standards your sector is measured against.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px rounded-2xl overflow-hidden bg-white/[0.08]">
+          {COMPLIANCE_FRAMEWORKS.map((f) => (
+            <li key={f} className="bg-black flex items-center justify-center text-center px-4 py-7 text-base sm:text-lg font-light text-zinc-200">
+              {f}
+            </li>
+          ))}
+        </ul>
       </section>
+
+      {/* 6. HOW WE TAILOR BY INDUSTRY */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="text-sm font-light uppercase tracking-widest text-rose-500">How We Work</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
+            Tailored to Your Sector in 4 Steps
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {TAILOR_STEPS.map((s) => (
+            <div key={s.step} className={`${GLASS} p-6 sm:p-7 space-y-3`}>
+              <span className="block text-sm font-mono text-rose-400">{s.step}</span>
+              <h3 className="text-lg sm:text-xl font-normal text-white leading-snug">{s.title}</h3>
+              <p className="text-base font-light text-zinc-300 leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. FAQ */}
+      <AccordionFaqSection items={INDUSTRIES_FAQS} />
+
+      {/* 8. FINAL CTA */}
+      <ServiceCta
+        serviceTitle="Industry IT"
+        finalCta={{
+          heading: "Not Sure Where to Start?",
+          description: "Book a 30-minute call with an engineer who knows your sector, or request a free assessment of your IT, cloud and security.",
+          primaryLabel: "Book a 30-Minute Call",
+          primaryHref: "/request-consultation",
+          secondaryLabel: "Get a Free IT Assessment",
+          secondaryHref: "/request-it-assessment",
+        }}
+      />
     </div>
   );
 }
