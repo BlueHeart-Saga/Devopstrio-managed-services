@@ -27,23 +27,23 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "Azure Cloud Adoption Framework (CAF)",
-        description: "Standardized enterprise landing zones, management groups, subscription topologies, and policy guardrails.",
-        icon: "ShieldCheck",
+        description: "Landing zones, management groups and policy guardrails.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
       },
       {
         title: "AKS & Cloud-Native Modernization",
-        description: "Zero-downtime Kubernetes cluster management, automated node pools, ingress controllers, and GitOps pipelines.",
-        icon: "Boxes",
+        description: "Managed Kubernetes clusters with GitOps delivery.",
+        logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
         title: "Microsoft Sentinel & Defender for Cloud",
-        description: "Unified cloud security posture management (CSPM), automated threat detection, and continuous compliance audit.",
-        icon: "Lock",
+        description: "Threat detection, posture management and compliance.",
+        logos: ["/assets/tech-logos/microsoft-defender.svg"],
       },
       {
         title: "Continuous Azure FinOps Optimization",
-        description: "Proactive rightsizing, Azure Hybrid Benefit licensing, reservation scheduling, and automated waste elimination.",
-        icon: "TrendingUp",
+        description: "Rightsizing, reservations and Hybrid Benefit savings.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
       },
     ],
     faqs: [
@@ -91,23 +91,23 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "AWS Well-Architected Governance",
-        description: "Aligning your infrastructure against the 6 pillars of Operational Excellence, Security, Reliability, Performance, Cost, and Sustainability.",
-        icon: "ShieldCheck",
+        description: "Governance across all six Well-Architected pillars.",
+        logos: ["/assets/tech-logos/AWS.svg"],
       },
       {
         title: "Amazon EKS & Serverless Scale",
-        description: "Production Kubernetes cluster management, Karpenter intelligent autoscaling, AWS Lambda, and ECS Fargate workloads.",
-        icon: "Boxes",
+        description: "EKS, Lambda and Fargate workloads at scale.",
+        logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
         title: "Automated AWS Threat Detection",
-        description: "Continuous surveillance with AWS Security Hub, Amazon GuardDuty, AWS WAF, and IAM Identity Center zero-trust policies.",
-        icon: "Lock",
+        description: "Security Hub, GuardDuty, WAF and zero-trust IAM.",
+        logos: ["/assets/tech-logos/AWS.svg"],
       },
       {
         title: "FinOps & Graviton Modernization",
-        description: "Optimizing cloud compute by migrating workloads to AWS Graviton processors and orchestrating 1-year and 3-year Savings Plans.",
-        icon: "TrendingUp",
+        description: "Graviton migrations and Savings Plans management.",
+        logos: ["/assets/tech-logos/AWS.svg"],
       },
     ],
     faqs: [
@@ -155,23 +155,23 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "GKE Autopilot & Platform Engineering",
-        description: "Turnkey cluster administration, multi-cluster ingress, Anthos service meshes, and GitOps release pipelines.",
-        icon: "Boxes",
+        description: "Managed GKE clusters, service mesh and GitOps.",
+        logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
         title: "BigQuery & Data Lakehouse Ops",
-        description: "Partitioning, clustering, reservation slots optimization, and automated pipeline maintenance for high-scale analytics.",
-        icon: "Activity",
+        description: "Tuned, cost-controlled analytics pipelines.",
+        logos: ["/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Google Security Command Center",
-        description: "Unified asset discovery, vulnerability management, Cloud DLP sensitive data protection, and Zero-Trust BeyondCorp.",
-        icon: "Lock",
+        description: "Asset discovery, vulnerability and data protection.",
+        logos: ["/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "GCP FinOps & CUD Management",
-        description: "Active commitment modeling for Compute Engine and Cloud SQL, reducing compute bills without service degradation.",
-        icon: "TrendingUp",
+        description: "Committed-use discounts without performance loss.",
+        logos: ["/assets/tech-logos/Google_Cloud.svg"],
       },
     ],
     faqs: [
@@ -219,23 +219,23 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "Unified Hybrid Control Plane",
-        description: "Deploying Azure Arc, Google Distributed Cloud, and central monitoring to manage on-premises servers as first-class cloud resources.",
-        icon: "Layers",
+        description: "Run on-premises servers as cloud resources.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Dedicated Interconnect & SD-WAN",
-        description: "High-speed ExpressRoute, Direct Connect, and redundant IPSec VPN tunnels ensuring low-latency data replication.",
-        icon: "Globe",
+        description: "ExpressRoute, Direct Connect and resilient VPNs.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg"],
       },
       {
         title: "Hybrid Backup & Ransomware Defense",
-        description: "Air-gapped, immutable cloud backups for on-premises databases and virtual machines with automated disaster recovery failover.",
-        icon: "ShieldCheck",
+        description: "Immutable backups with automated failover.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
       },
       {
         title: "Phased Modernization & Migration",
-        description: "Safely transitioning workloads from aging hardware to cloud services without disrupting daily business operations.",
-        icon: "Workflow",
+        description: "Move off ageing hardware without disruption.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
     ],
     faqs: [
@@ -283,23 +283,23 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "Cross-Cloud FinOps & Arbitrage",
-        description: "Unified billing analytics, multi-cloud commitment optimization, and automated workload placement based on cost and performance.",
-        icon: "TrendingUp",
+        description: "One view of spend and commitments across clouds.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Unified Observability & SRE",
-        description: "Centralizing telemetry from CloudWatch, Azure Monitor, and Google Cloud Monitoring into a single high-fidelity incident queue.",
-        icon: "Activity",
+        description: "Every cloud's telemetry in one incident queue.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Cross-Cloud Security & CSPM",
-        description: "Universal compliance enforcement, centralized identity governance, and federated Zero-Trust access control across all clouds.",
-        icon: "Lock",
+        description: "Consistent compliance and zero-trust access.",
+        logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Cloud-Agnostic Platform Engineering",
-        description: "Deploying reusable Terraform and OpenTofu modules, portable Kubernetes architectures, and standardized CI/CD pipelines.",
-        icon: "Terminal",
+        description: "Portable Terraform, Kubernetes and CI/CD.",
+        logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
     ],
     faqs: [

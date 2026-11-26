@@ -22,7 +22,8 @@ export interface CloudProviderInfo {
   pillars: {
     title: string;
     description: string;
-    icon: string;
+    /** Official logo marks (paths under /public) shown on the pillar card. */
+    logos: string[];
   }[];
   faqs: {
     question: string;

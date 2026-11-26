@@ -2,41 +2,32 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { 
-  ArrowRight, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Boxes, 
-  Lock, 
-  TrendingUp, 
-  Activity, 
-  Workflow, 
-  Server, 
-  Globe, 
-  Layers, 
-  Terminal,
-  ExternalLink,
-  PhoneCall,
-  Clock,
-  Sparkles
-} from "lucide-react";
 import { getProvider, getProviderServices } from "@/data/cloud";
-import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  ShieldCheck,
-  Boxes,
-  Lock,
-  TrendingUp,
-  Activity,
-  Workflow,
-  Server,
-  Globe,
-  Layers,
-  Terminal,
-};
+const ENGAGEMENT_STEPS = [
+  {
+    title: "Discovery Audit",
+    description: "A non-intrusive review of your estate under mutual NDA: architecture, security posture, spend and operational gaps.",
+  },
+  {
+    title: "Baseline & Landing Zone",
+    description: "We codify guardrails, identity, networking and monitoring as Infrastructure as Code, so the estate is reproducible.",
+  },
+  {
+    title: "Onboard to 24/7 Operations",
+    description: "Runbooks, alert routing and escalation paths go live, typically within 7–14 business days.",
+  },
+  {
+    title: "Continuous Optimisation",
+    description: "Monthly service reviews covering reliability, FinOps savings, patch compliance and roadmap.",
+  },
+];
+
+/** Shared glass surface for every card on the page. */
+const GLASS_CARD =
+  "glass-card glass-card-hover border border-white/[0.08] hover:border-white/[0.16] transition-colors";
 
 interface CloudProviderLandingViewProps {
   providerSlug: string;
@@ -85,29 +76,30 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               href="/request-it-assessment"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-medium hover:bg-zinc-200 transition-colors text-sm"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black font-medium hover:bg-zinc-200 transition-colors text-base"
             >
-              <span>Request {provider.name} Audit</span>
-              <ArrowRight className="w-4 h-4 text-black" />
+              Request {provider.name} Audit
             </Link>
             <Link
               href="/request-consultation"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.08] text-white font-medium hover:bg-white/[0.14] transition-colors text-sm"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/[0.08] text-white font-medium hover:bg-white/[0.14] transition-colors text-base"
             >
-              <span>Schedule 30-Min Architecture Discovery</span>
+              Schedule 30-Min Architecture Discovery
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Key metrics (moved out of the hero to keep it simple) */}
+      {/* Key metrics */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           {provider.stats.map((stat, idx) => (
-            <div key={idx} className="p-5 sm:p-6 rounded-3xl glass-card text-center space-y-1.5">
+            <div key={idx} className={`${GLASS_CARD} p-5 sm:p-7 text-center space-y-2`}>
               <p className="text-3xl sm:text-4xl font-light text-white tracking-tight">{stat.value}</p>
-              <p className="text-sm sm:text-[15px] text-zinc-400">{stat.label}</p>
-              {stat.disclaimer && <p className="text-xs text-zinc-500 leading-snug">{stat.disclaimer}</p>}
+              <p className="text-base sm:text-lg text-zinc-200">{stat.label}</p>
+              {stat.disclaimer && (
+                <p className="text-sm text-zinc-400 font-light leading-relaxed">{stat.disclaimer}</p>
+              )}
             </div>
           ))}
         </div>
@@ -116,42 +108,43 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       {/* ─── 2. PRACTICE OVERVIEW & PILLARS ─── */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs font-light uppercase tracking-widest text-rose-500">
-              Practice Leadership
-            </span>
+          <div className="lg:col-span-5 space-y-5">
             <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
               Enterprise Engineering <br />
               <span className="font-normal text-white">Built for High Availability</span>
             </h2>
-            <p className="text-base text-zinc-300 font-light leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
               {provider.overviewDescription}
             </p>
-            <blockquote className="p-4 rounded-2xl bg-zinc-950 border-l-2 border-rose-500 text-xs sm:text-sm text-zinc-300 font-light italic leading-relaxed">
+            {/* Sharp pull quote: straight accent rule, no rounded card */}
+            <blockquote className="border-l-2 border-rose-500 bg-white/[0.03] py-5 pl-6 pr-5 text-base text-zinc-200 font-light italic leading-relaxed">
               &ldquo;{provider.marketLeadershipQuote}&rdquo;
             </blockquote>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {provider.pillars.map((pillar, idx) => {
-              const PillarIcon = ICON_MAP[pillar.icon] || ShieldCheck;
-              return (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-zinc-950 border border-zinc-900 hover:border-zinc-800 transition-all space-y-3 group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center text-rose-500 group-hover:scale-110 transition-transform">
-                    <PillarIcon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base font-normal text-white tracking-wide">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {provider.pillars.map((pillar) => (
+              <div key={pillar.title} className={`${GLASS_CARD} p-6 sm:p-7 space-y-4`}>
+                <div className="flex items-center gap-2">
+                  {pillar.logos.map((src) => (
+                    <div
+                      key={src}
+                      className="h-11 w-11 rounded-xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center"
+                    >
+                      <Image src={src} alt="" width={26} height={26} className="h-6 w-6 object-contain" />
+                    </div>
+                  ))}
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm font-light text-zinc-400 leading-relaxed">
+                  <p className="text-base font-light text-zinc-300 leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -159,14 +152,14 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       {/* ─── 3. DEDICATED SERVICES PORTFOLIO DIRECTORY ─── */}
       <section className="py-20 border-t border-zinc-900 bg-zinc-950/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-light uppercase tracking-widest text-rose-500">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="text-sm font-light uppercase tracking-widest text-rose-500">
               Complete Portfolio
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
               {provider.name} <span className="font-normal text-rose-500">Services Directory</span>
             </h2>
-            <p className="text-base text-zinc-400 font-light">
+            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
               Explore our comprehensive range of specialized managed services, consulting, security, and platform engineering for {provider.name}.
             </p>
           </div>
@@ -176,42 +169,70 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
               <Link
                 key={service.id}
                 href={`/${service.providerSlug}/${service.slug}`}
-                className="p-7 rounded-3xl bg-zinc-950 border border-zinc-900 hover:border-zinc-700 hover:bg-zinc-900/60 transition-all flex flex-col justify-between group shadow-lg"
+                className={`${GLASS_CARD} p-7 flex flex-col justify-between group`}
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span 
-                      className="text-xs px-3 py-1 rounded-full font-light border"
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className="text-sm px-3 py-1 rounded-full font-light border"
                       style={{
-                        backgroundColor: `${provider.accentColor}15`,
-                        borderColor: `${provider.accentColor}40`,
-                        color: "#ffffff"
+                        backgroundColor: `${provider.accentColor}1A`,
+                        borderColor: `${provider.accentColor}55`,
+                        color: "#ffffff",
                       }}
                     >
                       {service.badge || provider.name}
                     </span>
-                    <span className="text-xs font-mono text-zinc-300 font-light">
+                    <span className="text-sm font-mono text-zinc-300 font-light">
                       {service.slaTier ? service.slaTier.split(" - ")[0] : "SLA 99.99%"}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-normal text-white group-hover:text-rose-400 transition-colors tracking-wide leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-normal text-white group-hover:text-rose-400 transition-colors tracking-wide leading-snug">
                     {service.title}
                   </h3>
 
-                  <p className="text-sm font-light text-zinc-400 leading-relaxed line-clamp-3">
+                  <p className="text-base font-light text-zinc-300 leading-relaxed line-clamp-4">
                     {service.shortDescription}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-zinc-900 flex items-center justify-between text-xs font-light text-zinc-300 group-hover:text-white transition-colors">
-                  <span className="flex items-center gap-1.5 font-normal">
-                    Explore Service Scope
-                    <ArrowRight className="w-3.5 h-3.5 text-rose-500 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                  <span className="text-zinc-300">P1 &lt; 15m SLA</span>
+                <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between text-sm font-light text-zinc-300 group-hover:text-white transition-colors">
+                  <span className="font-normal">Explore Service Scope</span>
+                  <span>P1 &lt; 15m SLA</span>
                 </div>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3b. ENGAGEMENT MODEL ─── */}
+      <section className="py-20 border-t border-zinc-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="text-sm font-light uppercase tracking-widest text-rose-500">
+              Getting Started
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
+              From First Call to <span className="font-normal text-white">Fully Managed</span>
+            </h2>
+            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+              How we onboard your {provider.name} environment without disrupting your teams.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ENGAGEMENT_STEPS.map((step, idx) => (
+              <div key={step.title} className={`${GLASS_CARD} p-6 sm:p-7 space-y-3`}>
+                <span className="block text-sm font-mono text-rose-400">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide leading-snug">
+                  {step.title}
+                </h3>
+                <p className="text-base font-light text-zinc-300 leading-relaxed">{step.description}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -220,28 +241,25 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       {/* ─── 4. FREQUENTLY ASKED QUESTIONS ─── */}
       <section className="py-20 border-t border-zinc-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-3">
-            <span className="text-xs font-light uppercase tracking-widest text-rose-500">
+          <div className="text-center space-y-4">
+            <span className="text-sm font-light uppercase tracking-widest text-rose-500">
               Common Inquiries
             </span>
             <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
               Frequently Asked <span className="font-normal text-white">Questions</span>
             </h2>
-            <p className="text-sm text-zinc-400 font-light">
+            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
               Clear answers regarding our {provider.name} onboarding, access protocols, billing sovereignty, and SLAs.
             </p>
           </div>
 
           <div className="space-y-4">
             {provider.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-zinc-950 border border-zinc-900 space-y-2.5"
-              >
-                <h3 className="text-base font-normal text-white tracking-wide">
+              <div key={idx} className={`${GLASS_CARD} p-6 sm:p-7 space-y-3`}>
+                <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide leading-snug">
                   {faq.question}
                 </h3>
-                <p className="text-sm font-light text-zinc-400 leading-relaxed">
+                <p className="text-base font-light text-zinc-300 leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
