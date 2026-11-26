@@ -1,6 +1,31 @@
 import React from "react";
 import { industriesData } from "@/data/industriesData";
+import { industryLinks } from "@/data/navigation";
 import { IndustriesCarousel, type IndustryCard } from "./IndustriesCarousel";
+
+/** Map a free-text industry name from service data to a navbar industry slug. */
+const NAME_KEYWORDS: [RegExp, string][] = [
+  [/bank|financ|fintech|insur/i, "financial-services"],
+  [/health|life science|clinic|nhs|pharma/i, "healthcare"],
+  [/legal|law|professional/i, "professional-services"],
+  [/public sector|government|council/i, "public-sector"],
+  [/non-profit|nonprofit|charit|third sector/i, "non-profit-charities"],
+  [/educat|academ|school|universit/i, "education"],
+  [/tech|saas|software|scaleup/i, "technology-software"],
+  [/retail|e-commerce|ecommerce/i, "retail-ecommerce"],
+  [/media|entertain|creative/i, "media-entertainment"],
+  [/manufactur|industrial/i, "manufacturing"],
+  [/logistic|supply chain|transport/i, "logistics-transportation"],
+  [/energy|utilit|cleantech/i, "energy-utilities"],
+  [/construct|real estate|property/i, "construction-engineering"],
+];
+const slugForIndustryName = (name: string) => NAME_KEYWORDS.find(([re]) => re.test(name))?.[1];
+
+/** "NHS Data Security and Protection Toolkit (DSPT)" -> "DSPT"; keeps short tags as-is. */
+const shortTag = (tag: string) => {
+  const abbr = tag.match(/\(([^)]+)\)/)?.[1];
+  return tag.length > 18 && abbr ? abbr : tag;
+};
 
 export interface IndustryApplication {
   name: string;
@@ -31,16 +56,28 @@ export const ServiceIndustries: React.FC<ServiceIndustriesProps> = ({
   subheading = "Every sector requires distinct security baselines, regulatory compliance, and workplace operational workflows.",
   industries,
 }) => {
-  if (industries.length === 0) return null;
+  // Every service page shows all 13 navbar industries. The page's own
+  // industries come first (with their page-specific compliance tags); the rest
+  // follow in navbar order.
+  const pageTags = new Map<string, string[]>();
+  for (const ind of industries) {
+    const slug = ind.slug || slugForIndustryName(ind.name);
+    if (slug && !pageTags.has(slug) && ind.complianceTags?.length) pageTags.set(slug, ind.complianceTags);
+    else if (slug && !pageTags.has(slug)) pageTags.set(slug, []);
+  }
+  const navOrder = industryLinks.map((l) => l.href.split("/").pop() as string);
+  const ordered = [...navOrder.filter((s) => pageTags.has(s)), ...navOrder.filter((s) => !pageTags.has(s))];
 
-  const cards: IndustryCard[] = industries.map((ind, idx) => {
-    const match = ind.slug ? industriesData.find((i) => i.slug === ind.slug) : undefined;
+  const cards: IndustryCard[] = ordered.map((slug) => {
+    const data = industriesData.find((i) => i.slug === slug);
+    const nav = industryLinks.find((l) => l.href.endsWith(`/${slug}`));
+    const tags = pageTags.get(slug)?.length ? pageTags.get(slug)! : (data?.compliance ?? []).map(shortTag);
     return {
-      key: ind.slug || `${idx}-${ind.name}`,
-      name: ind.name,
-      href: ind.href || (ind.slug ? `/industries/${ind.slug}` : "/industries"),
-      image: match?.image || FALLBACK_IMAGE,
-      label: ind.complianceTags && ind.complianceTags.length > 0 ? ind.complianceTags.slice(0, 2).join(" · ") : "Industry",
+      key: slug,
+      name: nav?.name || data?.name || slug,
+      href: `/industries/${slug}`,
+      image: data?.image || FALLBACK_IMAGE,
+      label: tags.length > 0 ? tags.slice(0, 2).join(" · ") : "Industry",
     };
   });
 

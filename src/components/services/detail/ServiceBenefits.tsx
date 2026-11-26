@@ -43,7 +43,13 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
               className="p-8 rounded-3xl glass-card glass-card-hover flex flex-col justify-between text-center space-y-4 group"
             >
               <div>
-                <p className="text-3xl sm:text-4xl lg:text-5xl font-light text-rose-500 tracking-tight leading-none mb-3">
+                <p
+                  className={`${
+                    benefit.metric.length > 7
+                      ? "text-2xl sm:text-3xl lg:text-3xl xl:text-4xl"
+                      : "text-3xl sm:text-4xl lg:text-5xl"
+                  } font-light text-rose-500 tracking-tight leading-none mb-3 break-words`}
+                >
                   {benefit.metric}
                   {/* Typical client results are marked; see the footnote under the cards */}
                   {benefit.classification === "representative" && (
