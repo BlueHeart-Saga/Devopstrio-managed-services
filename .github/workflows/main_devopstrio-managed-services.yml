@@ -1,28 +1,56 @@
-# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
-# More GitHub Actions for Azure: https://github.com/Azure/actions
+# Build and deploy the Next.js site to Azure Web App.
+#
+# The same workflow lives in both repositories and picks its target from the
+# repository it runs in:
+#
+#   Devopstrio/Devopstrio-managed-services-QA  (git remote "origin")  -> QA web app
+#   Devopstrio/Devopstrio-managed-services     (git remote "company") -> production web app
+#
+# Secrets (Settings -> Secrets and variables -> Actions, in each repository):
+#   QA repo:          AZUREAPPSERVICE_PUBLISHPROFILE_QA   = QA web app publish profile
+#   Production repo:  AZUREAPPSERVICE_PUBLISHPROFILE      = production web app publish profile
+#
+# App name, Kudu URL and site URL are read from the publish profile, so nothing
+# here is tied to one web app. Any other repository (e.g. a fork) skips deploy.
 
-name: Build and deploy Node.js app to Azure Web App - devopstrio-managed-services
+name: Build and deploy to Azure Web App
 
 on:
   push:
     branches:
-      - 'main'
+      - main
   workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
+    if: github.repository == 'Devopstrio/Devopstrio-managed-services-QA' || github.repository == 'Devopstrio/Devopstrio-managed-services'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    environment:
+      name: ${{ github.repository == 'Devopstrio/Devopstrio-managed-services-QA' && 'qa' || 'production' }}
+      url: ${{ steps.target.outputs.site_url }}
+    env:
+      # QA repo uses the QA profile; production repo uses the production profile.
+      PROFILE: ${{ github.repository == 'Devopstrio/Devopstrio-managed-services-QA' && secrets.AZUREAPPSERVICE_PUBLISHPROFILE_QA || secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js version
+      - name: Resolve deploy target from publish profile
+        id: target
+        run: python3 .github/scripts/azure_kudu.py target
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22.x'
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -30,194 +58,24 @@ jobs:
       - name: Build Next.js application
         run: |
           npm run build
-          echo "Generated BUILD_ID is $(cat .next/BUILD_ID)"
+          echo "BUILD_ID: $(cat .next/BUILD_ID)"
 
       - name: Prepare deployment package
-        run: |
-          zip -qq -r deploy.zip . -x "*.git*" "deploy.zip"
+        run: zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*"
 
-      - name: Purge stale Azure Web App build cache
-        env:
-          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
-        run: |
-          python3 -c "
-          import xml.etree.ElementTree as ET, urllib.request, base64, json, os
-          xml_str = os.environ.get('PROFILE', '')
-          if not xml_str:
-              print('No profile found')
-              exit(0)
-          root = ET.fromstring(xml_str)
-          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
-          user = prof.attrib['userName']
-          pwd = prof.attrib['userPWD']
-          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
-          base_kudu = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net'
-
-          for cmd in ['rm -rf /home/site/wwwroot/.next', 'rm -rf /home/site/wwwroot/.next_cache']:
-              try:
-                  cmd_req = urllib.request.Request(
-                      f'{base_kudu}/api/command',
-                      data=json.dumps({'command': cmd, 'dir': '/home/site/wwwroot'}).encode('utf-8'),
-                      headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
-                      method='POST'
-                  )
-                  with urllib.request.urlopen(cmd_req, timeout=15) as cr:
-                      print(f'Purge command [{cmd}] result:', cr.read().decode('utf-8'))
-              except Exception as e:
-                  print(f'Purge command [{cmd}] note:', e)
-          "
+      - name: Purge stale build output on the web app
+        run: python3 .github/scripts/azure_kudu.py purge
 
       - name: Deploy to Azure Web App
-        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'devopstrio-managed-services'
+          app-name: ${{ steps.target.outputs.app_name }}
           package: deploy.zip
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+          publish-profile: ${{ env.PROFILE }}
 
-      - name: Restart Azure Web App
-        env:
-          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
-        run: |
-          python3 -c "
-          import xml.etree.ElementTree as ET, urllib.request, base64, json, os, time
-          xml_str = os.environ.get('PROFILE', '')
-          if not xml_str:
-              print('No publish profile secret found')
-              exit(0)
-          root = ET.fromstring(xml_str)
-          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
-          user = prof.attrib['userName']
-          pwd = prof.attrib['userPWD']
-          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
+      - name: Restart and warm up
+        run: python3 .github/scripts/azure_kudu.py restart
 
-          base_kudu = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net'
-
-          # Check environment and settings
-          try:
-              req_env = urllib.request.Request(f'{base_kudu}/api/environment')
-              req_env.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_env, timeout=15) as er:
-                  env_data = json.loads(er.read())
-                  print('System info:', env_data.get('system_info'))
-                  print('App settings:', {k: v for k, v in env_data.get('app_settings', {}).items() if 'secret' not in k.lower() and 'pwd' not in k.lower() and 'key' not in k.lower()})
-          except Exception as e:
-              print('Error reading environment:', e)
-
-          # Check index.html on site/wwwroot
-          try:
-              req_html = urllib.request.Request(f'{base_kudu}/api/vfs/site/wwwroot/.next/server/app/index.html')
-              req_html.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_html, timeout=15) as r:
-                  html_disk = r.read().decode('utf-8', errors='ignore')
-                  print('Azure disk index.html length:', len(html_disk), 'Has tech-logos:', 'tech-logos' in html_disk, 'Has AWS.svg:', 'AWS.svg' in html_disk)
-          except Exception as e:
-              print('Error reading Azure disk index.html:', e)
-
-          # Check and kill processes via Kudu /api/processes
-          try:
-              req_proc = urllib.request.Request(f'{base_kudu}/api/processes')
-              req_proc.add_header('Authorization', f'Basic {auth}')
-              with urllib.request.urlopen(req_proc, timeout=15) as pr:
-                  procs = json.loads(pr.read())
-                  print('Running processes on Azure:', [(p.get('id'), p.get('name'), p.get('command_line')) for p in procs])
-                  for p in procs:
-                      p_name = (p.get('name') or '').lower()
-                      p_cmd = (p.get('command_line') or '').lower()
-                      if 'node' in p_name or 'node' in p_cmd or 'next' in p_name:
-                          pid = p.get('id')
-                          print(f'Terminating process {pid} ({p_name})...')
-                          del_req = urllib.request.Request(f'{base_kudu}/api/processes/{pid}', method='DELETE')
-                          del_req.add_header('Authorization', f'Basic {auth}')
-                          try:
-                              with urllib.request.urlopen(del_req, timeout=10) as dr:
-                                  print(f'Process {pid} delete status:', dr.status)
-                          except Exception as de:
-                              print(f'Failed to delete process {pid}:', de)
-          except Exception as e:
-              print('Error checking processes:', e)
-
-          # Clear Next.js cache and ensure processes are terminated cleanly
-          for cmd in ['rm -rf /home/site/wwwroot/.next/cache', 'killall node']:
-              try:
-                  cmd_req = urllib.request.Request(
-                      f'{base_kudu}/api/command',
-                      data=json.dumps({'command': cmd, 'dir': '/home/site/wwwroot'}).encode('utf-8'),
-                      headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'},
-                      method='POST'
-                  )
-                  with urllib.request.urlopen(cmd_req, timeout=15) as cr:
-                      print(f'Kudu command [{cmd}] output:', cr.read().decode('utf-8'))
-              except Exception as ce:
-                  print(f'Kudu command [{cmd}] result/error:', ce)
-
-          # Trigger Kudu restart if available
-          try:
-              restart_req = urllib.request.Request(
-                  f'{base_kudu}/api/restart',
-                  headers={'Authorization': f'Basic {auth}'},
-                  method='POST'
-              )
-              with urllib.request.urlopen(restart_req, timeout=15) as rr:
-                  print('Kudu /api/restart status:', rr.status)
-          except Exception as re:
-              print('Kudu /api/restart note:', re)
-
-          print('Waiting 25 seconds for container restart and warm-up...')
-          time.sleep(25)
-
-          try:
-              probe_url = f'https://devopstrio-managed-services-a7gtcxf0ameneneb.southindia-01.azurewebsites.net/?warmup={time.time()}'
-              req_site = urllib.request.Request(probe_url)
-              with urllib.request.urlopen(req_site, timeout=30) as sr:
-                  html = sr.read().decode('utf-8', errors='ignore')
-                  print('Direct site status:', sr.status, 'Length:', len(html), 'Has tech-logos:', 'tech-logos' in html)
-
-              # Probe service sub-page to confirm old navbar is gone
-              sub_url = f'https://devopstrio-managed-services-a7gtcxf0ameneneb.southindia-01.azurewebsites.net/managed-services/managed-it-services?warmup={time.time()}'
-              req_sub = urllib.request.Request(sub_url)
-              with urllib.request.urlopen(req_sub, timeout=30) as subr:
-                  sub_html = subr.read().decode('utf-8', errors='ignore')
-                  has_old_nav = 'text-xs text-zinc-400 py-2 px-4' in sub_html
-                  print('Subpage /managed-it-services status:', subr.status, 'Length:', len(sub_html), 'Has old top bar:', has_old_nav)
-          except Exception as se:
-              print('Direct site probe result:', se)
-          "
-
-      - name: Fetch Azure App Service Docker Logs
+      - name: Show latest container logs
         if: always()
-        env:
-          PROFILE: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
-        run: |
-          python3 -c "
-          import xml.etree.ElementTree as ET, urllib.request, base64, json, os
-          xml_str = os.environ.get('PROFILE', '')
-          if not xml_str:
-              print('No publish profile secret found')
-              exit(0)
-          root = ET.fromstring(xml_str)
-          prof = root.find('.//publishProfile[@publishMethod=\"MSDeploy\"]') or root.find('.//publishProfile')
-          user = prof.attrib['userName']
-          pwd = prof.attrib['userPWD']
-          auth = base64.b64encode(f'{user}:{pwd}'.encode()).decode()
-          
-          url = 'https://devopstrio-managed-services-a7gtcxf0ameneneb.scm.southindia-01.azurewebsites.net/api/vfs/LogFiles/'
-          req = urllib.request.Request(url)
-          req.add_header('Authorization', f'Basic {auth}')
-          try:
-              with urllib.request.urlopen(req) as r:
-                  files = json.loads(r.read())
-                  docker_logs = [f for f in files if 'docker' in f['name'].lower()]
-                  print('Docker log files:', [f['name'] for f in docker_logs])
-                  if docker_logs:
-                      latest = sorted(docker_logs, key=lambda x: x['mtime'])[-1]
-                      print('Reading latest log:', latest['name'])
-                      log_req = urllib.request.Request(latest['href'])
-                      log_req.add_header('Authorization', f'Basic {auth}')
-                      with urllib.request.urlopen(log_req) as lr:
-                          content = lr.read().decode('utf-8', errors='ignore')
-                          print('--- DOCKER LOG TAIL (LAST 60 LINES) ---')
-                          print('\n'.join(content.splitlines()[-60:]))
-          except Exception as e:
-              print('Error fetching logs:', e)
-          "
+        run: python3 .github/scripts/azure_kudu.py logs
