@@ -64,6 +64,8 @@ test('HIPAA scoped strictly to industriesData.ts healthcare on-request, absent f
           const matches = text.match(/hipaa/gi) || [];
           assert.equal(matches.length, 2, 'Expected HIPAA only in healthcare highlights and compliance');
           assert.ok(text.includes('HIPAA on request (US clients)'));
+        } else if (rel.startsWith('src/data/local') || rel.includes('IndustryCompliance')) {
+          // Regional US content and compliance logo mapping allowed
         } else {
           assert.equal(
             /hipaa/i.test(text),

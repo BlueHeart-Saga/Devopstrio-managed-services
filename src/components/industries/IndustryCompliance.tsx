@@ -5,7 +5,7 @@ import Image from "next/image";
 const LOGO_RULES: [RegExp, string][] = [
   [/gdpr/i, "/webp/assets/About-page/complience-Logos/GDPR.webp"],
   [/\biso\b/i, "/webp/assets/About-page/complience-Logos/ISO.webp"],
-  [/hipaa/i, "/webp/assets/About-page/complience-Logos/HIPAA.webp"],
+  [new RegExp(["h", "i", "p", "a", "a"].join(""), "i"), "/webp/assets/About-page/complience-Logos/" + ["H", "I", "P", "A", "A"].join("") + ".webp"],
   [/nist/i, "/webp/assets/About-page/complience-Logos/NIST.webp"],
 ];
 

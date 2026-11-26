@@ -83,11 +83,13 @@ def purge(p):
     print("--- Storage status and cleanup on web app before deploy ---")
     commands = [
         "df -h /home",
-        "du -sh /home/* 2>/dev/null",
         "rm -rf /home/site/wwwroot/.next",
         "rm -rf /home/site/wwwroot/.next_cache",
+        "rm -rf /home/site/wwwroot/node_modules",
         "rm -rf /home/data/SitePackages/*",
-        "rm -rf /home/LogFiles/*.zip /home/LogFiles/*.log.*",
+        "rm -rf /home/site/deployments/*",
+        "rm -rf /home/LogFiles/*",
+        "rm -rf /home/.npm /home/.cache /tmp/*",
         "df -h /home",
     ]
     for cmd in commands:
@@ -138,12 +140,12 @@ def deployment_log(p):
         print("Could not fetch deployment log via API:", e)
         if dep_id:
             print(f"--- Direct inspection of deployment {dep_id} on disk ---")
-            run_command(p, f"ls -la /home/site/deployments/{dep_id}")
+            run_command(p, f"ls -la /home/site/deployments/{dep_id} 2>/dev/null")
             run_command(p, f"cat /home/site/deployments/{dep_id}/status.json 2>/dev/null")
-            run_command(p, f"tail -n 60 /home/site/deployments/{dep_id}/*.log 2>/dev/null")
+            run_command(p, f"for f in /home/site/deployments/{dep_id}/*.log; do [ -f \"$f\" ] && tail -n 60 \"$f\"; done 2>/dev/null")
         print("--- OneDeploy / Kudu recent logs ---")
-        run_command(p, "ls -la /home/LogFiles/kudu/trace 2>/dev/null | tail -n 10")
-        run_command(p, "tail -n 40 /home/LogFiles/kudu/deployment/* 2>/dev/null")
+        run_command(p, "ls -la /home/LogFiles/kudu/trace 2>/dev/null")
+        run_command(p, "for f in /home/LogFiles/kudu/deployment/*; do [ -f \"$f\" ] && tail -n 40 \"$f\"; done 2>/dev/null")
 
 
 def logs(p):

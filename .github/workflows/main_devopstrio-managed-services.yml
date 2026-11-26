@@ -73,12 +73,16 @@ jobs:
           rm -rf .next/cache
           # Prune devDependencies to keep package lean and fast to deploy
           npm prune --omit=dev
+          # Remove SWC compiler native binaries (saves ~140MB, only needed during build, not at runtime)
+          rm -rf node_modules/@next/swc-*
+          # Clean docs, test files, and source maps from node_modules
+          find node_modules -type f \( -name "*.md" -o -name "*.ts" ! -name "*.d.ts" -o -name "*.map" \) -delete 2>/dev/null || true
           # Package application
-          zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*" "scratch/*" "tests/*" ".claude/*" ".originkit/*"
+          zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*" "scratch/*" "tests/*" ".claude/*" ".originkit/*" "pricing-pack/*"
           echo "=== Deployment package size ==="
           ls -lh deploy.zip
           echo "=== Key files in deployment package ==="
-          unzip -l deploy.zip | grep -E "server.js|.next/BUILD_ID|.next/server/app" | head -n 10
+          (unzip -l deploy.zip | grep -E "server.js|.next/BUILD_ID|.next/server/app" | head -n 10) || true
 
       - name: Purge stale build output and check storage on web app
         run: python3 .github/scripts/azure_kudu.py purge

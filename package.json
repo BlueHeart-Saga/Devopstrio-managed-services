@@ -12,15 +12,13 @@
     "check:todos": "node scripts/check-no-todo-in-strings.mjs"
   },
   "dependencies": {
-    "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
     "next": "^15.1.7",
     "nodemailer": "^10.6.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwind-merge": "^3.0.1",
-    "three": "^0.187.0"
+    "tailwind-merge": "^3.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
