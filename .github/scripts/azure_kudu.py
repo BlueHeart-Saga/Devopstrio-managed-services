@@ -52,8 +52,20 @@ def kudu(p, path, method="GET", body=None, timeout=20):
 
 def run_command(p, cmd):
     try:
-        status, out = kudu(p, "/api/command", "POST", {"command": cmd, "dir": "/home/site/wwwroot"})
-        print(f"[{cmd}] -> {status} {out.decode(errors='ignore')[:300]}")
+        status, raw = kudu(p, "/api/command", "POST", {"command": cmd, "dir": "/home/site/wwwroot"})
+        try:
+            data = json.loads(raw)
+            out = data.get("Output", "").strip()
+            err = data.get("Error", "").strip()
+            code = data.get("ExitCode", 0)
+            if out:
+                print(f"[{cmd}] (exit {code}):\n{out[:1000]}")
+            if err:
+                print(f"[{cmd}] stderr:\n{err[:500]}")
+            if not out and not err:
+                print(f"[{cmd}] -> status {status} (exit {code})")
+        except Exception:
+            print(f"[{cmd}] -> {status} {raw.decode(errors='ignore')[:300]}")
     except Exception as e:  # noqa: BLE001 - best effort, never fail the deploy here
         print(f"[{cmd}] note: {e}")
 
@@ -68,7 +80,17 @@ def target(p):
 
 
 def purge(p):
-    for cmd in ["rm -rf /home/site/wwwroot/.next", "rm -rf /home/site/wwwroot/.next_cache"]:
+    print("--- Storage status and cleanup on web app before deploy ---")
+    commands = [
+        "df -h /home",
+        "du -sh /home/* 2>/dev/null",
+        "rm -rf /home/site/wwwroot/.next",
+        "rm -rf /home/site/wwwroot/.next_cache",
+        "rm -rf /home/data/SitePackages/*",
+        "rm -rf /home/LogFiles/*.zip /home/LogFiles/*.log.*",
+        "df -h /home",
+    ]
+    for cmd in commands:
         run_command(p, cmd)
 
 
@@ -94,12 +116,14 @@ def restart(p):
 
 def deployment_log(p):
     """Print the latest Kudu deployment and its log (explains ZIP/OneDeploy failures)."""
+    dep_id = None
     try:
         _, raw = kudu(p, "/api/deployments/latest")
         dep = json.loads(raw)
-        print(f"--- Latest deployment {dep.get('id')}: status={dep.get('status')} "
+        dep_id = dep.get("id")
+        print(f"--- Latest deployment {dep_id}: status={dep.get('status')} "
               f"complete={dep.get('complete')} message={dep.get('message')!r} ---")
-        _, raw = kudu(p, f"/api/deployments/{dep['id']}/log")
+        _, raw = kudu(p, f"/api/deployments/{dep_id}/log")
         for entry in json.loads(raw):
             print(f"{entry.get('log_time', '')}  {entry.get('message', '')}")
             if entry.get("details_url"):
@@ -111,7 +135,15 @@ def deployment_log(p):
                 except Exception as e:  # noqa: BLE001
                     print(f"    (details unavailable: {e})")
     except Exception as e:  # noqa: BLE001
-        print("Could not fetch deployment log:", e)
+        print("Could not fetch deployment log via API:", e)
+        if dep_id:
+            print(f"--- Direct inspection of deployment {dep_id} on disk ---")
+            run_command(p, f"ls -la /home/site/deployments/{dep_id}")
+            run_command(p, f"cat /home/site/deployments/{dep_id}/status.json 2>/dev/null")
+            run_command(p, f"tail -n 60 /home/site/deployments/{dep_id}/*.log 2>/dev/null")
+        print("--- OneDeploy / Kudu recent logs ---")
+        run_command(p, "ls -la /home/LogFiles/kudu/trace 2>/dev/null | tail -n 10")
+        run_command(p, "tail -n 40 /home/LogFiles/kudu/deployment/* 2>/dev/null")
 
 
 def logs(p):

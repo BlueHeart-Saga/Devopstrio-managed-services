@@ -60,10 +60,27 @@ jobs:
           npm run build
           echo "BUILD_ID: $(cat .next/BUILD_ID)"
 
-      - name: Prepare deployment package
-        run: zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*"
+      - name: Verify build output
+        run: |
+          test -f .next/BUILD_ID || { echo "ERROR: .next/BUILD_ID missing"; exit 1; }
+          test -d .next/static || { echo "ERROR: .next/static missing"; exit 1; }
+          test -d .next/server || { echo "ERROR: .next/server missing"; exit 1; }
+          echo "Verified Next.js build output exists."
 
-      - name: Purge stale build output on the web app
+      - name: Prepare deployment package
+        run: |
+          # Remove compiler cache (saves ~230MB)
+          rm -rf .next/cache
+          # Prune devDependencies to keep package lean and fast to deploy
+          npm prune --omit=dev
+          # Package application
+          zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*" "scratch/*" "tests/*" ".claude/*" ".originkit/*"
+          echo "=== Deployment package size ==="
+          ls -lh deploy.zip
+          echo "=== Key files in deployment package ==="
+          unzip -l deploy.zip | grep -E "server.js|.next/BUILD_ID|.next/server/app" | head -n 10
+
+      - name: Purge stale build output and check storage on web app
         run: python3 .github/scripts/azure_kudu.py purge
 
       - name: Deploy to Azure Web App
