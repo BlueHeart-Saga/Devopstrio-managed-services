@@ -104,6 +104,7 @@ export const azureServices: CloudServiceItem[] = [
       { question: "How does Devopstrio connect to our Azure environment?", answer: "We access your tenant securely using Azure Lighthouse or dedicated delegated admin privileges with conditional access and MFA. You maintain full audit logs and root control." },
       { question: "Do you support hybrid environments connected via ExpressRoute or VPN?", answer: "Yes. Our team manages on-premises to Azure hybrid connections, including ExpressRoute circuits, Site-to-Site VPNs, and Azure Arc deployments." },
       { question: "Can you manage Azure environments in specific sovereign or regional data centres?", answer: "Yes. We support all global Azure commercial regions, including UK South, UK West, US East/West, and EU regions with strict data sovereignty compliance." },
+      { question: "What does a typical month of Azure managed operations include?", answer: "Each month covers 24/7 monitoring and incident response, scheduled patch rings through Azure Update Manager, backup and restore checks, Azure Policy compliance review and a health and performance report. Each quarter we add an architecture review with prioritised recommendations." },
     ],
     businessChallenges: ["Unpredictable downtime", "Lack of internal Azure specialists", "Inconsistent patch management"],
     devopstrioSolution: "Enterprise managed services offering 24/7 SRE coverage, automated maintenance, and contractual SLAs.",
@@ -141,6 +142,7 @@ export const azureServices: CloudServiceItem[] = [
       { value: "100%", label: "Independent Guidance", classification: "operational", disclaimer: "Zero proprietary software vendor lock-in.", approved: true },
       { value: "100%", label: "Well-Architected Alignment", classification: "operational", disclaimer: "Rigorous evaluation across all 5 Azure WAF pillars.", approved: true },
       { value: "30-50%", label: "Faster Implementation", classification: "representative", disclaimer: "Using production-tested Bicep/Terraform blueprints.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "All designs, diagrams and Infrastructure as Code are delivered into client-owned repositories and subscriptions.", approved: true },
     ],
     overviewParagraphs: [
       "Successful cloud initiatives require deep architectural clarity before deploying workloads. Suboptimal design leads to operational fragility, unexpected egress costs, and security compliance gaps that are costly to remediate post-launch.",
@@ -190,6 +192,7 @@ export const azureServices: CloudServiceItem[] = [
     inclusions: [
       { title: "Architecture Deliverables", description: "Core documentation and technical diagrams.", items: ["HLD and LLD architecture diagrams", "Capacity and sizing models", "Infrastructure as Code repositories", "Security baseline definitions"] },
       { title: "Executive Engagement", description: "Strategic alignment and stakeholder workshops.", items: ["vCTO / principal architect workshops", "Vendor licensing reviews", "Executive steering committee presentations", "Engineering handover sessions"] },
+      { title: "Technical Assurance", description: "Independent validation of designs and code.", items: ["Well-Architected re-assessment after remediation", "Design authority reviews for new workloads", "Bicep and Terraform pull request reviews", "Azure Policy and security baseline validation"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Discovery & Objective Alignment", description: "Reviewing business objectives, current architecture, compliance mandates, and budgetary constraints.", outcome: "Architecture Discovery Brief." },
@@ -209,10 +212,13 @@ export const azureServices: CloudServiceItem[] = [
     industries: [
       { name: "Financial Services", description: "Resilient Azure architectures designed for FCA and PCI-DSS compliance.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
       { name: "Legal & Professional", description: "Secure, high-availability document and case management cloud platforms.", complianceTags: ["GDPR", "Cyber Essentials Plus"], iconType: "legal" },
+      { name: "Technology & SaaS", description: "Multi-tenant Azure reference architectures, deployment stamps and availability zone designs reviewed against the Well-Architected Framework.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "What is the typical duration of an Azure Architecture Review?", answer: "A focused Well-Architected assessment typically spans 1 to 2 weeks, resulting in an executive briefing and an actionable technical remediation roadmap." },
       { question: "Do you deliver code or just PowerPoint recommendations?", answer: "We deliver production-ready Infrastructure as Code (Bicep or Terraform) along with comprehensive architecture blueprints so your team can deploy immediately." },
+      { question: "Can you review a single workload rather than our whole Azure estate?", answer: "Yes. Most Well-Architected reviews are scoped to one or a small number of business-critical workloads, using the Azure Well-Architected Review assessment and Azure Advisor findings, then extended to further workloads if needed." },
+      { question: "Can our engineers deploy and maintain the landing zone you design?", answer: "Yes. We build landing zones on the Azure Landing Zones accelerators and Azure Verified Modules in Bicep or Terraform, hand over the repository with pipelines and documentation, and run walkthrough sessions so your team can operate and extend it." },
     ],
     businessChallenges: ["Architectural uncertainty", "Cloud sprawl", "Migration risk"],
     devopstrioSolution: "Principal-led advisory delivering WAF assessments, CAF landing zones, and production IaC blueprints.",
@@ -364,6 +370,7 @@ export const azureServices: CloudServiceItem[] = [
       { value: "25-45%", label: "Average Cost Reduction", classification: "representative", disclaimer: "Demonstrated across client production Azure environments.", approved: true },
       { value: "100%", label: "Zero Disruption", classification: "operational", disclaimer: "Optimization executed without impacting system performance or availability.", approved: true },
       { value: "30 Days", label: "Average Payback Target", classification: "representative", disclaimer: "Identified waste reduction typically offsets advisory fees in month one.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Savings delivered with native Azure tooling; reservations and savings plans are purchased in your own billing account.", approved: true },
     ],
     overviewParagraphs: [
       "As Azure environments expand, cloud waste accelerates. Over-provisioned virtual machines, orphaned disks, unutilized App Service plans, and neglected snapshot retention can rapidly inflate monthly expenditure without improving application performance.",
@@ -413,6 +420,7 @@ export const azureServices: CloudServiceItem[] = [
     inclusions: [
       { title: "Optimization Deliverables", description: "Direct actions to lower bills.", items: ["Monthly cost reduction audits", "Reservation portfolio management", "Licensing & Azure Hybrid Benefit optimization", "Automated shutdown runbooks"] },
       { title: "FinOps Governance", description: "Ongoing financial control.", items: ["Cost allocation tagging schemas", "Budget alerting & anomaly detection", "Executive monthly briefing", "Quarterly FinOps maturity review"] },
+      { title: "Engineering Remediation", description: "Hands-on changes that realise the savings.", items: ["Rightsizing changes in agreed maintenance windows", "Orphaned disk, snapshot and public IP removal", "Storage tier and lifecycle policy changes", "Dev and test shutdown schedules"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Comprehensive Spend Analysis", description: "Connecting to Azure Cost Management to identify immediate quick-win savings and anomalies.", outcome: "Azure Cost Optimization Report with immediate savings targets." },
@@ -432,10 +440,13 @@ export const azureServices: CloudServiceItem[] = [
     industries: [
       { name: "Technology & SaaS", description: "Scaling infrastructure profitably by reducing cloud COGS.", complianceTags: ["FinOps Foundation"], iconType: "tech" },
       { name: "Financial Services", description: "Eliminating cloud waste while maintaining strict high-availability SLAs.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Reducing Azure spend on clinical and research platforms without compromising availability, data residency or retention obligations.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "Will rightsizing our virtual machines impact application performance?", answer: "No. We analyze granular 30-day telemetry (P95/P99 CPU, memory, and IOPS) and execute rightsizing in controlled maintenance windows with instant rollback capability." },
       { question: "How does Azure Hybrid Benefit reduce our costs?", answer: "If you own existing Windows Server or SQL Server licenses with Software Assurance, Azure Hybrid Benefit allows you to run Azure VMs at the reduced base Linux compute rate, saving up to 40-55%." },
+      { question: "Should we buy Azure Reservations or an Azure savings plan for compute?", answer: "Reservations give the deepest discount for stable workloads on a specific VM family and region. A savings plan for compute applies an hourly commitment across eligible compute services and regions, so it suits estates that change shape. Most clients use a blend, which we model from your usage history before any purchase." },
+      { question: "How is this service different from your Azure FinOps service?", answer: "Cost optimisation is about direct savings actions: rightsizing, waste removal, storage tiering, licensing and commitment purchasing. Our Azure FinOps service runs the ongoing practice of allocation, showback, budgets and forecasting. Many clients start here and move to FinOps once the quick wins are banked." },
     ],
     businessChallenges: ["Runaway cloud spending", "Lack of cost visibility", "Unused commitments"],
     devopstrioSolution: "Managed FinOps providing continuous rightsizing, reservation optimization, and tagging governance.",
@@ -586,6 +597,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-AZ Azure network and compute architecture.", approved: true },
       { value: "< 15 min", label: "Critical Incident Response", classification: "contractual", disclaimer: "Direct senior SRE network and compute triage.", approved: true },
+      { value: "24/7/365", label: "Infrastructure Monitoring", classification: "operational", disclaimer: "Continuous Azure Monitor telemetry across compute and storage with senior engineer escalation.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Client retains ownership of all subscriptions, resources and Infrastructure as Code repositories.", approved: true },
     ],
     overviewParagraphs: [
       "A scalable Azure cloud environment requires a rock-solid infrastructure foundation. Suboptimal VNet topologies, unmanaged routing tables, and misconfigured load balancers introduce latency, compromise security, and limit operational agility.",
@@ -595,6 +608,7 @@ export const azureServices: CloudServiceItem[] = [
       "Complex network topologies causing routing conflicts and unpredictable latency.",
       "Security gaps in Network Security Group (NSG) configurations exposing internal services.",
       "Difficulty sizing and scaling storage accounts and compute instances for bursty workloads.",
+      "Configuration drift between environments because infrastructure changes are made by hand in the portal.",
     ],
     solutionHeading: "Enterprise Azure Infrastructure Stewardship",
     solutionDescription:
@@ -603,14 +617,18 @@ export const azureServices: CloudServiceItem[] = [
       "Hub-and-spoke VNet architectures with automated routing and inspection",
       "Zero-downtime Application Gateway and Load Balancer SSL/TLS certificate rotation",
       "Proactive capacity forecasting preventing disk exhaustion and quota limits",
+      "All infrastructure changes delivered as Bicep or Terraform through peer-reviewed pipelines",
     ],
     capabilities: [
       { number: "01", title: "Virtual Network Architecture & Peering", description: "Design, implementation, and maintenance of hub-and-spoke VNets, subnets, and peering connections.", deliverables: ["VNet topology documentation", "Peering throughput validation", "Private Link configuration"] },
       { number: "02", title: "Azure Firewall & NSG Administration", description: "Centralized firewall rules, threat intelligence filtering, and NSG microsegmentation.", deliverables: ["Application and network rule maintenance", "Threat intelligence logging", "Perimeter security audits"] },
       { number: "03", title: "Load Balancing & Traffic Distribution", description: "Managing Azure Front Door, Application Gateway, and Standard Load Balancers for global and regional routing.", deliverables: ["Health probe configuration", "WAF policy tuning", "SSL offloading and cert renewal"] },
+      { number: "04", title: "Compute and Storage Capacity Management", description: "Operating VM fleets, Virtual Machine Scale Sets, managed disks and storage accounts, with autoscale rules, quota tracking and capacity forecasting.", deliverables: ["Autoscale and availability zone configuration", "Quarterly capacity and quota forecast", "Disk performance tier and storage redundancy reviews"] },
     ],
     inclusions: [
       { title: "Core Infrastructure Management", description: "Daily operations of foundational components.", items: ["VNet and subnet routing", "ExpressRoute and VPN maintenance", "Disk and Blob storage lifecycle", "Compute capacity planning"] },
+      { title: "Compute Operations", description: "Day-to-day running of VM and scale set fleets.", items: ["VM and scale set health monitoring", "Autoscale rule tuning", "Availability set and zone placement", "Azure Update Manager patch scheduling"] },
+      { title: "Configuration and Resilience", description: "Keeping infrastructure consistent and recoverable.", items: ["Infrastructure as Code drift detection", "Storage redundancy (LRS, ZRS, GRS) reviews", "Azure Backup policy alignment", "Monthly infrastructure health report"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Network & Compute Audit", description: "Assessing routing tables, NSG rules, and compute utilization.", outcome: "Infrastructure baseline report." },
@@ -620,16 +638,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Networking", technologies: ["Azure Virtual Network", "Azure Firewall", "ExpressRoute", "Application Gateway", "Private Link"] },
       { groupName: "Compute & Storage", technologies: ["Azure VMs", "Managed Disks", "Azure Files", "Blob Storage"] },
+      { groupName: "Operations and Automation", technologies: ["Azure Monitor", "Azure Update Manager", "Azure Resource Graph", "Bicep", "Terraform"] },
     ],
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "High availability across availability zones.", classification: "contractual" },
       { metric: "100%", label: "Private Connectivity", description: "Secure access without public internet exposure.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Incident SLA", description: "Senior engineers triage critical compute and storage incidents around the clock.", classification: "contractual" },
     ],
     industries: [
       { name: "Financial Services", description: "Secure, isolated network perimeters meeting regulatory compliance.", complianceTags: ["PCI-DSS", "FCA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Resilient, zone-redundant compute and storage for clinical and research workloads hosted in UK Azure regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Autoscaling compute and storage capacity planning that keeps multi-tenant platforms responsive during demand peaks.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Do you manage Azure ExpressRoute and hybrid connections?", answer: "Yes. We manage ExpressRoute circuits, partner interconnects, and redundant Site-to-Site VPN failover tunnels." },
+      { question: "Do you manage our infrastructure through Infrastructure as Code?", answer: "Yes. We bring existing resources under Bicep or Terraform, run changes through peer-reviewed pipelines and check regularly for drift, so the code remains an accurate record of your environment." },
+      { question: "How do you prevent capacity and quota problems?", answer: "We track VM, disk and storage utilisation in Azure Monitor alongside subscription quotas, tune autoscale rules and produce a quarterly capacity forecast so quota increases are requested before they are needed." },
+      { question: "Who handles day-to-day network monitoring and firewall changes?", answer: "Ongoing network monitoring, incident response and controlled network change sit with our Azure network operations service. This service focuses on the compute, storage and infrastructure foundation those networks connect." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
     devopstrioSolution: "24/7 Azure Virtual Network, ExpressRoute, and compute operations engineered for 99.99% availability using Azure Monitor and Policy.",
@@ -780,6 +805,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Rigorous pre-cutover verification, automated continuous replication, and transactional rollback protection.", approved: true },
       { value: "< 2 hrs", label: "Average Cutover Window", classification: "representative", disclaimer: "Scheduled out-of-hours delta sync minimizing business interruption.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Workloads are migrated into client-owned subscriptions and landing zones from day one.", approved: true },
+      { value: "Tested", label: "Rollback Plan Per Wave", classification: "operational", disclaimer: "Every wave is preceded by a test migration and a documented, rehearsed rollback procedure.", approved: true },
     ],
     overviewParagraphs: [
       "Migrating enterprise workloads to Microsoft Azure unlocks scalability, modern security, and operational agility. However, without systematic planning, migrations risk unexpected downtime, broken application dependencies, and budget overruns.",
@@ -789,6 +816,7 @@ export const azureServices: CloudServiceItem[] = [
       "Complex inter-application dependencies risking operational failure post-migration.",
       "Fear of protracted downtime during cutover affecting revenue and customer trust.",
       "Lack of internal Azure expertise to architect modern cloud-native landing zones.",
+      "Ageing VMware or Hyper-V hosts and expiring data centre contracts forcing a migration deadline.",
     ],
     solutionHeading: "Methodical Azure Migration Framework",
     solutionDescription:
@@ -797,14 +825,18 @@ export const azureServices: CloudServiceItem[] = [
       "Comprehensive dependency mapping using Azure Migrate and network traffic analysis",
       "Continuous background block-level replication minimizing final cutover windows",
       "Automated test failovers validating application integrity before production cutover",
+      "Wave plans agreed with application owners, with business sign-off before every production cutover",
     ],
     capabilities: [
       { number: "01", title: "Discovery & Dependency Mapping", description: "Automated agentless discovery of server inventory, resource utilization, and application dependencies.", deliverables: ["Application dependency map", "Migration readiness assessment", "Wave planning schedule"] },
       { number: "02", title: "Landing Zone Preparation", description: "Building secure, compliant Azure landing zones with networking, RBAC, and policy guardrails prior to migration.", deliverables: ["Bicep/Terraform landing zone", "ExpressRoute/VPN connectivity", "Security baseline setup"] },
       { number: "03", title: "Replication & Cutover Execution", description: "Continuous data replication with Azure Migrate and Database Migration Service, followed by coordinated cutovers.", deliverables: ["Test failover validation", "Zero-data-loss production cutover", "Post-migration hypercare support"] },
+      { number: "04", title: "VMware and Hyper-V Estate Migration", description: "Rehosting virtualised estates using Azure Migrate agentless VMware replication and Hyper-V replication, or Azure VMware Solution where workloads must stay on vSphere.", deliverables: ["Host and cluster migration runbooks", "Azure VMware Solution suitability assessment", "Decommissioning checklist for source infrastructure"] },
     ],
     inclusions: [
       { title: "Migration Phases", description: "Comprehensive transition coverage.", items: ["Inventory discovery & TCO modeling", "Pilot wave execution", "Production wave migrations", "30-day post-migration hypercare"] },
+      { title: "Data and File Migration", description: "Moving data safely alongside servers.", items: ["SQL Server migration with Azure DMS", "File share migration with Azure Storage Mover", "Offline bulk transfer with Azure Data Box", "Post-move data integrity checks"] },
+      { title: "Cutover Governance", description: "Controls around every production move.", items: ["Go and no-go criteria per wave", "Stakeholder communication plans", "Rehearsed rollback procedures", "Handover to 24/7 managed operations"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Assess & Plan", description: "Discovery, dependency mapping, and business case justification.", outcome: "Detailed Migration Strategy & Waves." },
@@ -814,16 +846,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Migration Tools", technologies: ["Azure Migrate", "Azure Database Migration Service (DMS)", "Azure Site Recovery (ASR)"] },
       { groupName: "Automation", technologies: ["Bicep", "Terraform", "PowerShell", "Azure DevOps"] },
+      { groupName: "Data Transfer", technologies: ["Azure Storage Mover", "Azure Data Box", "AzCopy", "Azure VMware Solution"] },
     ],
     benefits: [
       { metric: "Zero", label: "Data Loss", description: "Continuous replication safeguards all transaction logs.", classification: "contractual" },
       { metric: "100%", label: "Rollback Ready", description: "Proven rollback procedures for every cutover wave.", classification: "operational" },
+      { metric: "24/7/365", label: "Post-Migration Operations", description: "Migrated workloads move straight into round-the-clock monitoring and incident response.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Low-risk migration of core financial systems under strict regulatory audit.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Migration of clinical and research systems into UK Azure regions with planned downtime agreed around patient services.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Data centre exit and rehosting of production platforms with continuous replication and short, rehearsed cutovers.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How long does a typical migration to Azure take?", answer: "A pilot migration typically executes in 3-4 weeks. Enterprise estates of 50-200 VMs are delivered in structured waves over 2-4 months." },
+      { question: "Can you migrate VMware workloads without changing them?", answer: "Yes. Azure Migrate can replicate VMware VMs agentlessly and rehost them as Azure VMs. Where workloads must remain on vSphere, Azure VMware Solution lets you move them with VMware HCX and keep existing tooling." },
+      { question: "What happens if a cutover does not go to plan?", answer: "Each wave has agreed go and no-go criteria and a rehearsed rollback procedure. Because source systems remain intact until sign-off, we can fail back within the cutover window if validation tests fail." },
+      { question: "Do you refactor applications during the migration?", answer: "This service focuses on rehosting servers and data into Azure with minimal change. Refactoring and re-platforming onto Azure PaaS is handled by our Azure application modernisation service, typically once workloads are stable in Azure." },
     ],
     businessChallenges: ["Downtime risks", "Legacy hardware dependency", "Cloud skill gaps"],
     devopstrioSolution: "Structured Azure Migrate framework ensuring zero data loss and minimal cutover windows.",
@@ -981,6 +1020,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Critical Threat Triage SLA", classification: "contractual", disclaimer: "24/7 continuous SOC surveillance and automated containment.", approved: true },
       { value: "100%", label: "Zero-Trust Alignment", classification: "operational", disclaimer: "Identity, endpoint, and network access validation.", approved: true },
+      { value: "24/7/365", label: "Cloud Security Monitoring", classification: "operational", disclaimer: "Continuous monitoring of Defender for Cloud alerts and posture changes with senior engineer escalation.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Built on native Microsoft security tooling deployed in your own tenant.", approved: true },
     ],
     overviewParagraphs: [
       "Securing Microsoft Azure requires moving beyond traditional perimeter firewalls to a comprehensive Zero-Trust architecture. Cloud environments face sophisticated credential theft, API misconfigurations, and advanced persistent threats that exploit unmonitored services.",
@@ -990,6 +1031,7 @@ export const azureServices: CloudServiceItem[] = [
       "Alert fatigue from thousands of unprioritized security notifications.",
       "Over-privileged IAM roles and unmanaged service principals creating privilege escalation risks.",
       "Compliance audit failures due to non-standardized configurations and missing security logs.",
+      "Unpatched vulnerabilities and exposed secrets in VMs, containers and application configuration.",
     ],
     solutionHeading: "24/7 Managed Azure Threat Defense",
     solutionDescription:
@@ -998,14 +1040,18 @@ export const azureServices: CloudServiceItem[] = [
       "Turnkey Microsoft Sentinel integration with custom KQL detection analytics",
       "Automated threat containment playbooks isolating compromised VMs and revoking compromised tokens",
       "Continuous compliance mapping against CIS Azure, NIST, and ISO 27001 standards",
+      "Workload protection enabled per resource type, so Defender plan spend matches actual risk",
     ],
     capabilities: [
       { number: "01", title: "Microsoft Sentinel SIEM / SOAR Operations", description: "24/7 security log collection, correlation analytics, and automated response playbooks.", deliverables: ["Custom KQL analytic rules", "Automated incident triage playbooks", "24/7 SOC incident escalation"] },
       { number: "02", title: "Defender for Cloud & CSPM", description: "Continuous posture assessment, Secure Score optimization, and workload protection across VMs, containers, and databases.", deliverables: ["Secure Score remediation plans", "Vulnerability assessment automation", "Cloud security benchmark enforcement"] },
       { number: "03", title: "Identity Governance & Privileged Access (PIM)", description: "Microsoft Entra ID Privileged Identity Management, Conditional Access, and Just-In-Time access controls.", deliverables: ["PIM role activation workflows", "Conditional Access policy hardening", "Service principal credential audits"] },
+      { number: "04", title: "Workload Protection and Secrets Management", description: "Operating Defender for Servers, Containers, Databases and Storage, and securing keys, secrets and certificates in Azure Key Vault.", deliverables: ["Defender plan coverage matrix", "Vulnerability remediation tracking", "Key Vault access and rotation policies"] },
     ],
     inclusions: [
       { title: "Managed Security Services", description: "Core security operational deliverables.", items: ["Microsoft Sentinel 24/7 monitoring", "Defender for Cloud administration", "Weekly vulnerability reports", "Monthly executive compliance reviews"] },
+      { title: "Workload Protection", description: "Threat protection for running resources.", items: ["Defender for Servers onboarding", "Container image and runtime scanning", "Database and storage threat protection", "Vulnerability remediation tracking"] },
+      { title: "Identity and Secrets Hardening", description: "Reducing credential and key exposure.", items: ["Conditional Access policy reviews", "Managed identity adoption", "Key Vault secret and certificate rotation", "Service principal credential audits"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Security Baseline Audit", description: "Assessing current Secure Score, IAM roles, and log coverage.", outcome: "Azure Security Posture & Gap Report." },
@@ -1015,16 +1061,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "SIEM & Posture", technologies: ["Microsoft Sentinel", "Microsoft Defender for Cloud", "Azure Network Watcher", "Log Analytics"] },
       { groupName: "Identity & Access", technologies: ["Microsoft Entra ID", "Entra PIM", "Conditional Access", "Azure Key Vault"] },
+      { groupName: "Workload Protection", technologies: ["Defender for Servers", "Defender for Containers", "Defender for Databases", "Defender for Storage", "Defender CSPM"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Threat Triage SLA", description: "Rapid response to critical cloud alerts.", classification: "contractual" },
       { metric: "85%+", label: "Secure Score Target", description: "Substantial increase in Azure defensive posture.", classification: "representative" },
+      { metric: "24/7/365", label: "Security Monitoring", description: "Defender for Cloud alerts reviewed and escalated around the clock.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant cloud security monitoring.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Protection of patient and research data in Azure with hardened identity, encryption key management and workload threat detection.", complianceTags: ["NHS DSPT", "UK GDPR", "Cyber Essentials Plus"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Container and workload protection for multi-tenant platforms, with posture evidence that supports customer security reviews.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does Devopstrio manage Microsoft Sentinel data ingestion costs?", answer: "We optimize Sentinel costs by configuring data collection rules (DCRs) to filter redundant event logs and utilize Azure Monitor Basic/Archive logs for long-term compliance retention." },
+      { question: "Which Defender for Cloud plans do we need?", answer: "It depends on your workloads. We assess your estate and enable plans such as Defender for Servers, Containers, Databases, Storage and Defender CSPM only where they add value, then review coverage and cost each quarter." },
+      { question: "How do you improve our Secure Score without disrupting production?", answer: "We prioritise recommendations by risk and effort, test changes in non-production first and apply them through Infrastructure as Code during agreed change windows, tracking Secure Score progress monthly." },
+      { question: "Do you also run Microsoft Sentinel and Azure Policy governance?", answer: "Those are delivered by dedicated services: our managed Microsoft Sentinel SIEM service for detection and SOC response, and our Azure governance service for policy, RBAC and compliance reporting. This service focuses on Defender for Cloud posture, workload protection and identity hardening." },
     ],
     businessChallenges: ["Cloud breaches", "Compliance audit failures", "Alert fatigue"],
     devopstrioSolution: "24/7 Sentinel SIEM/SOAR and Defender for Cloud management providing continuous threat containment.",
@@ -1285,11 +1338,11 @@ export const azureServices: CloudServiceItem[] = [
     providerName: "Microsoft Azure",
     title: "Azure DevOps Services",
     category: "devops",
-    badge: "Platform Engineering",
+    badge: "DevOps Practice",
     iconName: "Terminal",
     shortDescription:
       "Enterprise Azure DevOps, GitHub Enterprise administration, CI/CD pipeline automation, Infrastructure as Code with Bicep/Terraform, and developer platform management.",
-    slaTier: "Platform Engineering",
+    slaTier: "DevOps Operations",
     seoTitle: "Azure DevOps Services UK | Devopstrio",
     seoDescription:
       "Enterprise Azure DevOps management services UK. Automated CI/CD pipelines, GitHub Actions, Terraform and Bicep automation, and internal platform tooling.",
@@ -1298,11 +1351,13 @@ export const azureServices: CloudServiceItem[] = [
       "Accelerate release velocity, automate deployment governance, and standardize cloud infrastructure with modern GitOps and Azure Pipelines.",
     heroCtas: {
       primary: { label: "Request DevOps Assessment", href: "/request-it-assessment" },
-      secondary: { label: "Schedule Platform Consultation", href: "/request-consultation" },
+      secondary: { label: "Schedule DevOps Consultation", href: "/request-consultation" },
     },
     claims: [
       { value: "10x", label: "Deployment Frequency", classification: "representative", disclaimer: "Enabled via standardized automated CI/CD release pipelines.", approved: true },
       { value: "100%", label: "Infrastructure as Code", classification: "operational", disclaimer: "Zero manual portal changes; all resources declared in code.", approved: true },
+      { value: "< 15 min", label: "P1 Pipeline Incident SLA", classification: "contractual", disclaimer: "Contractual response commitment for P1 incidents affecting production release pipelines or build infrastructure.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Pipelines, infrastructure code and runner configuration are stored in your own repositories and organisations.", approved: true },
     ],
     overviewParagraphs: [
       "Modern engineering organizations require automated, reliable deployment pipelines to deliver software at speed. Manual deployments, fragile build agents, and unversioned infrastructure configs create bottlenecks and introduce production outages.",
@@ -1312,22 +1367,27 @@ export const azureServices: CloudServiceItem[] = [
       "Slow, manual deployment processes delaying feature delivery to customers.",
       "Configuration drift caused by developers making direct portal edits without code reviews.",
       "Lack of automated security scanning (SAST/DAST) in deployment pipelines.",
+      "Fragile self-hosted build agents and unmanaged service connections causing failed builds and stalled releases.",
     ],
-    solutionHeading: "Turnkey Platform Engineering",
+    solutionHeading: "Managed Azure DevOps Operations",
     solutionDescription:
       "We establish secure, scalable developer platforms that empower your engineers to deploy safely with automated governance.",
     differentiatorBullets: [
       "Standardized multi-stage pipelines with automated approval gates and canary rollouts",
       "GitOps-driven infrastructure management using Terraform and Azure Bicep",
       "Integrated pipeline security scanning using GitHub Advanced Security and Defender for DevOps",
+      "Workload identity federation (OpenID Connect) replacing long-lived secrets in pipeline service connections",
     ],
     capabilities: [
       { number: "01", title: "CI/CD Pipeline Engineering", description: "Designing and maintaining production pipelines in Azure DevOps and GitHub Actions with automated testing.", deliverables: ["Multi-stage pipeline templates", "Automated artifact publishing", "Zero-downtime release strategies"] },
       { number: "02", title: "Infrastructure as Code (IaC) Automation", description: "Modular Bicep and Terraform architectures with automated state management and drift detection.", deliverables: ["Modular IaC component libraries", "Automated plan/apply pipelines", "Drift detection reporting"] },
       { number: "03", title: "DevSecOps & Supply Chain Security", description: "Embedding secret scanning, dependency analysis, and container vulnerability scanning into the build lifecycle.", deliverables: ["Automated SAST/SCA gate enforcement", "Container image signing (Notary/Cosign)", "Secret rotation pipelines"] },
+      { number: "04", title: "Azure DevOps and GitHub Administration", description: "Administering organisations, projects, permissions, branch policies and build agent pools across Azure DevOps and GitHub Enterprise.", deliverables: ["Organisation, project and permission model", "Branch protection and pull request policies", "Managed DevOps Pools and GitHub runner scaling"] },
     ],
     inclusions: [
       { title: "Platform Management", description: "Comprehensive DevOps operations.", items: ["Azure DevOps/GitHub administration", "Self-hosted runner pool management", "Pipeline troubleshooting support", "IaC repository maintenance"] },
+      { title: "Pipeline Engineering", description: "Build and release automation.", items: ["Reusable YAML pipeline templates", "Multi-stage release approvals and environment checks", "Automated test and quality gates", "Release failure root-cause analysis"] },
+      { title: "Security and IaC Governance", description: "Secure, code-driven change.", items: ["Secret, dependency and code scanning in every pipeline", "Workload identity federation for service connections", "Terraform state and Bicep deployment management", "Infrastructure drift detection and remediation"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "DevOps Maturity Assessment", description: "Auditing release frequency, pipeline reliability, and security gates.", outcome: "DevOps Modernization Roadmap." },
@@ -1342,12 +1402,18 @@ export const azureServices: CloudServiceItem[] = [
     benefits: [
       { metric: "10x", label: "Release Velocity", description: "Accelerate software delivery to production.", classification: "representative" },
       { metric: "Zero", label: "Configuration Drift", description: "100% Infrastructure as Code enforcement.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Response", description: "Contractual response for incidents that block production releases.", classification: "contractual" },
     ],
     industries: [
       { name: "Technology & SaaS", description: "Continuous delivery architectures for high-velocity software engineering.", complianceTags: ["SOC 2", "ISO 27001"], iconType: "tech" },
+      { name: "Financial Services", description: "Auditable release pipelines with enforced approvals, segregation of duties and change records for FCA-regulated systems.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Pipeline controls and infrastructure as code that keep patient data workloads in UK regions with a traceable change history.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "Do you support GitHub Actions as well as Azure DevOps?", answer: "Yes. We support both Azure DevOps Pipelines and GitHub Actions, including enterprise runner scaling and hybrid workflows." },
+      { question: "Can you migrate us from Jenkins or Azure DevOps to GitHub?", answer: "Yes. We migrate repositories and pipelines using GitHub Enterprise Importer and GitHub Actions Importer, convert pipeline logic to reusable workflows, and run both systems in parallel until every team has moved over." },
+      { question: "How do you remove secrets from our pipelines?", answer: "We replace stored credentials with workload identity federation for Azure service connections and OpenID Connect for GitHub Actions, move any remaining secrets into Azure Key Vault, and enable secret scanning with push protection so new secrets do not reach your repositories." },
+      { question: "Do you manage Terraform state and Bicep deployments?", answer: "Yes. We store Terraform state in secured, versioned Azure Storage with state locking, run plan and apply through pipelines with approval gates, and use Bicep deployment stacks or what-if checks so every infrastructure change is reviewed before it reaches production." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
     devopstrioSolution: "Managed platform engineering delivering automated Azure DevOps Pipelines, GitHub Actions, and production-ready Bicep and Terraform IaC.",
@@ -1505,6 +1571,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "Zero Downtime", label: "Cluster Upgrades", classification: "operational", disclaimer: "Rolling upgrades with automated validation and node cordon/drain.", approved: true },
       { value: "< 15 min", label: "P1 Incident Triage SLA", classification: "contractual", disclaimer: "Contractual commitment for production cluster outages.", approved: true },
+      { value: "99.99%", label: "Target Platform Availability", classification: "contractual", disclaimer: "Target availability for production container platforms deployed across availability zones with redundant node pools.", approved: true },
+      { value: "24/7/365", label: "Container SRE Coverage", classification: "operational", disclaimer: "Continuous monitoring and on-call engineering for production AKS clusters.", approved: true },
     ],
     overviewParagraphs: [
       "Running Kubernetes in production requires deep expertise in cluster networking, storage classes, security policies, and continuous lifecycle maintenance. As Kubernetes releases new versions every four months, falling behind risks end-of-support and security vulnerabilities.",
@@ -1514,6 +1582,7 @@ export const azureServices: CloudServiceItem[] = [
       "Fear of breaking production workloads during mandatory quarterly AKS version upgrades.",
       "High compute costs caused by inefficient pod resource requests and unoptimized node pools.",
       "Networking bottlenecks and IP exhaustion issues with legacy Azure CNI configurations.",
+      "Inconsistent security controls, with workloads running privileged containers and images that have never been scanned.",
     ],
     solutionHeading: "24/7 Production AKS Stewardship",
     solutionDescription:
@@ -1522,14 +1591,18 @@ export const azureServices: CloudServiceItem[] = [
       "Automated blue/green and canary cluster upgrade validation eliminating downtime",
       "Modern Azure CNI Overlay networking preventing virtual network IP exhaustion",
       "Integration of GitOps workflows using ArgoCD or Flux for automated application delivery",
+      "Workload Identity, Azure Policy for Kubernetes and Defender for Containers applied as a standard security baseline",
     ],
     capabilities: [
       { number: "01", title: "Cluster Lifecycle & Version Upgrades", description: "Automated testing and execution of quarterly Kubernetes minor version upgrades with zero downtime.", deliverables: ["Pre-upgrade API deprecation audits", "Node cordon and drain validation", "Automated cluster rollback capabilities"] },
       { number: "02", title: "Node Pool Optimization & Autoscaling", description: "Configuring spot node pools, system node isolation, and Cluster Autoscaler / Karpenter for cost-efficient compute.", deliverables: ["Workload rightsizing reports", "Spot instance node configurations", "Autoscaling latency tuning"] },
       { number: "03", title: "Ingress & Service Mesh Management", description: "Configuring Application Gateway Ingress Controller (AGIC), NGINX ingress, cert-manager SSL automation, and Istio.", deliverables: ["Automated Let's Encrypt / Key Vault SSL certs", "WAF ingress protection", "Traffic routing rules"] },
+      { number: "04", title: "Cluster Security and Workload Identity", description: "Hardening clusters with Microsoft Entra ID integration, Kubernetes RBAC, Workload Identity, Azure Policy for Kubernetes and container image scanning.", deliverables: ["Entra ID and Kubernetes RBAC model", "Pod security and admission policy baseline", "Container image vulnerability reporting"] },
     ],
     inclusions: [
       { title: "Managed AKS Deliverables", description: "End-to-end container cluster support.", items: ["24/7 cluster monitoring & alerting", "Node OS security patch management", "Backup & restore via Velero/Azure Backup", "Monthly capacity & cost optimization"] },
+      { title: "Cluster Operations", description: "Day-to-day platform running.", items: ["Planned control plane and node pool upgrades", "Node image auto-upgrade and maintenance windows", "Add-on and extension lifecycle management", "Incident response and root-cause analysis"] },
+      { title: "Security and Cost Control", description: "Protecting and right-sizing the platform.", items: ["Defender for Containers alert triage", "Azure Policy for Kubernetes compliance reporting", "Pod request and limit right-sizing", "Spot and reserved capacity recommendations"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Cluster Health Audit", description: "Assessing API deprecations, resource limits, and network architecture.", outcome: "AKS Health Scorecard." },
@@ -1544,12 +1617,18 @@ export const azureServices: CloudServiceItem[] = [
     benefits: [
       { metric: "Zero", label: "Upgrade Downtime", description: "Rolling maintenance cycles with health verification.", classification: "operational" },
       { metric: "40%", label: "Compute Savings", description: "Intelligent autoscaling and spot node pool optimization.", classification: "representative" },
+      { metric: "< 15 min", label: "P1 Triage", description: "Contractual triage commitment for production cluster outages.", classification: "contractual" },
     ],
     industries: [
       { name: "Technology & SaaS", description: "Scalable microservices infrastructure for cloud-native software products.", complianceTags: ["SOC 2", "ISO 27001"], iconType: "tech" },
+      { name: "Financial Services", description: "Hardened AKS clusters with private API servers, network policies and audit logging for regulated trading and payments workloads.", complianceTags: ["FCA", "PCI-DSS", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Private, UK-region AKS clusters with encryption and workload isolation for clinical and research applications.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "How do you handle AKS version end-of-life deprecations?", answer: "We track Kubernetes release cycles proactively, audit client code for deprecated APIs, and execute scheduled minor version upgrades well before Microsoft's end-of-life dates." },
+      { question: "Do you manage AKS Automatic as well as AKS Standard clusters?", answer: "Yes. AKS Automatic takes on more node and configuration management, which suits many new workloads, while AKS Standard gives full control over node pools and networking. We help you decide where each fits and operate both, covering upgrades, security policy, monitoring and cost." },
+      { question: "Can you take over clusters we built ourselves?", answer: "Yes. We start with a cluster health audit covering version support, API deprecations, networking, identity, security policy and backups, remediate the critical findings and then bring the cluster under managed operations." },
+      { question: "Which monitoring tools do you use for AKS?", answer: "We typically use Azure Monitor managed service for Prometheus, Azure Managed Grafana and Container insights, and can integrate with an existing Prometheus, Grafana or third-party observability stack you already run." },
     ],
     businessChallenges: ["Kubernetes complexity", "Version deprecations", "Runaway cluster costs"],
     devopstrioSolution: "Managed AKS operations ensuring zero-downtime upgrades and optimized cluster scaling.",
@@ -1586,6 +1665,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "40-60%", label: "VDI Cost Reduction", classification: "representative", disclaimer: "Multi-session host pooling vs dedicated single-user VDI VMs.", approved: true },
       { value: "< 15 min", label: "P1 Incident Triage SLA", classification: "contractual", disclaimer: "Rapid recovery for session host and broker outages.", approved: true },
+      { value: "24/7/365", label: "Session Host Monitoring", classification: "operational", disclaimer: "Continuous monitoring of host pools, session hosts and FSLogix profile storage.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Host pools, images and profile data remain in your own Azure tenant and subscriptions.", approved: true },
     ],
     overviewParagraphs: [
       "Modern hybrid teams require secure, high-performance access to corporate applications from anywhere. Traditional on-premises VDI solutions (Citrix/VMware Horizon) involve expensive hardware refreshes and complex maintenance.",
@@ -1595,6 +1676,7 @@ export const azureServices: CloudServiceItem[] = [
       "High virtual desktop costs due to idle session hosts running 24/7.",
       "Slow user logins and profile corruption caused by unoptimized FSLogix configurations.",
       "Security concerns regarding remote workers accessing sensitive data from unmanaged personal devices.",
+      "Golden images that drift out of date, leaving session hosts unpatched and applications inconsistent between users.",
     ],
     solutionHeading: "Turnkey Managed AVD",
     solutionDescription:
@@ -1603,14 +1685,18 @@ export const azureServices: CloudServiceItem[] = [
       "Automated scaling plans powering down idle session hosts during off-peak hours",
       "FSLogix profile containers configured on Azure Files Premium with Cloud Cache redundancy",
       "Seamless integration with Microsoft 365 Apps and Teams optimization",
+      "Golden images built and patched through Azure VM Image Builder and versioned in Azure Compute Gallery",
     ],
     capabilities: [
       { number: "01", title: "Host Pool Engineering & Scaling", description: "Designing multi-session and personal host pools with automated scaling plans to match user demand curves.", deliverables: ["Automated scaling plans", "Golden image management", "Automated session host provisioning"] },
       { number: "02", title: "FSLogix Profile Optimization", description: "Configuring and maintaining FSLogix profile containers for rapid, sub-15-second user logon times.", deliverables: ["Azure Files Premium storage sizing", "Profile disk compaction scripts", "Redundant Cloud Cache setup"] },
       { number: "03", title: "Workplace Security & Compliance", description: "Securing virtual desktops with Microsoft Entra ID Conditional Access, multi-factor authentication, and screen capture protection.", deliverables: ["Watermarking & anti-screen capture", "Endpoint compliance validation", "Session idle timeout policies"] },
+      { number: "04", title: "Monitoring and User Experience", description: "Tracking connection reliability, logon duration and session host health with Azure Virtual Desktop Insights, Azure Monitor and connection diagnostics.", deliverables: ["Azure Virtual Desktop Insights configuration", "Logon duration and connection quality reporting", "Session host health alerting"] },
     ],
     inclusions: [
       { title: "AVD Operational Deliverables", description: "Ongoing virtual desktop stewardship.", items: ["Monthly golden image patching", "FSLogix storage capacity monitoring", "Host pool scaling optimization", "24/7 session host infrastructure support"] },
+      { title: "Image and Host Management", description: "Keeping session hosts current.", items: ["Golden image builds with Azure VM Image Builder", "Image versioning in Azure Compute Gallery", "Session host replacement and drain mode management", "Application delivery through app attach"] },
+      { title: "Security and Access", description: "Protecting remote access.", items: ["Conditional Access and MFA policies for AVD", "RDP Shortpath and network configuration", "Defender for Servers protection on session hosts", "Monthly access and licence review"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "VDI Assessment", description: "Auditing user concurrency, application requirements, and network latency.", outcome: "AVD Sizing & Architecture Plan." },
@@ -1620,16 +1706,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Virtual Desktop Core", technologies: ["Azure Virtual Desktop (AVD)", "Windows 11 Multi-Session", "FSLogix", "Windows 365 Cloud PC"] },
       { groupName: "Storage & Security", technologies: ["Azure Files Premium", "Microsoft Entra ID", "Conditional Access", "Azure Bastion"] },
+      { groupName: "Operations and Monitoring", technologies: ["Azure Virtual Desktop Insights", "Azure Monitor", "Azure VM Image Builder", "Azure Compute Gallery"] },
     ],
     benefits: [
       { metric: "50%", label: "Lower VDI Cost", description: "Multi-session density and automated power management.", classification: "representative" },
       { metric: "< 15s", label: "Logon Time", description: "Optimized FSLogix profile architecture.", classification: "operational" },
+      { metric: "24/7/365", label: "Platform Coverage", description: "Continuous monitoring and support for session hosts, host pools and profile storage.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Secure virtual desktops for remote bankers and traders with zero local data caching.", complianceTags: ["FCA", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Secure clinical and administrative desktops available from any approved location, with patient data kept in UK Azure regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Legal & Professional Services", description: "Secure access to document management and practice systems for fee earners working from home, court or client sites.", complianceTags: ["SRA", "ISO 27001"], iconType: "legal" },
     ],
     faqs: [
       { question: "Can we use our existing Microsoft 365 licenses with Azure Virtual Desktop?", answer: "Yes. Microsoft 365 E3/E5, Business Premium, and Windows Enterprise E3/E5 licenses include Windows 10/11 multi-session usage rights at no extra OS license cost." },
+      { question: "Should we choose Azure Virtual Desktop or Windows 365?", answer: "Azure Virtual Desktop suits pooled, multi-session desktops and variable usage where you want control over sizing and scaling. Windows 365 provides a dedicated Cloud PC per user at a fixed monthly price, with less infrastructure to manage. Many organisations use both, and we manage either." },
+      { question: "How do you keep AVD costs under control?", answer: "We use AVD scaling plans to deallocate idle session hosts, size host pools to measured user concurrency, use multi-session hosts where applications allow, and apply reservations or savings plans to the baseline capacity that runs every day." },
+      { question: "Can we run legacy line-of-business applications on AVD?", answer: "In most cases, yes. We test applications during the pilot, deliver them in the golden image or through app attach, and publish them as RemoteApps where users only need individual applications rather than a full desktop." },
     ],
     businessChallenges: ["Legacy VDI expense", "Slow login times", "Remote security risks"],
     devopstrioSolution: "Managed AVD providing multi-session scaling, FSLogix optimization, and 24/7 support.",
@@ -1666,6 +1759,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-region failover groups and zone-redundant deployments.", approved: true },
       { value: "< 15 min", label: "Critical DBA Triage", classification: "contractual", disclaimer: "Direct intervention by certified Azure Database Administrators.", approved: true },
+      { value: "24/7/365", label: "DBA Monitoring Coverage", classification: "operational", disclaimer: "Continuous monitoring of database availability, performance and backup health.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Native Azure database services and tooling, with runbooks and scripts handed over to you.", approved: true },
     ],
     overviewParagraphs: [
       "Enterprise applications require fast, reliable database performance. Slow queries, unindexed tables, and locking bottlenecks degrade user experience and inflate cloud compute costs.",
@@ -1675,6 +1770,7 @@ export const azureServices: CloudServiceItem[] = [
       "Frequent query timeouts and database deadlocks during peak business transactions.",
       "Lack of internal DBA specialists to monitor index fragmentation and optimize execution plans.",
       "Unverified backup restores risking data loss during ransomware or hardware corruption incidents.",
+      "Over-provisioned vCores and DTUs inflating database spend without improving performance.",
     ],
     solutionHeading: "24/7 Proactive Database Stewardship",
     solutionDescription:
@@ -1683,14 +1779,18 @@ export const azureServices: CloudServiceItem[] = [
       "Continuous query execution plan analysis and automated missing index recommendations",
       "Automated point-in-time restore (PITR) testing validating recovery capabilities",
       "Zero-downtime database scaling matching compute tiers to workload requirements",
+      "Database cost reviews covering service tiers, elastic pools, serverless compute and reserved capacity",
     ],
     capabilities: [
       { number: "01", title: "Query Performance Tuning & Optimization", description: "Analyzing Query Store telemetry, eliminating blocking queries, and tuning indexing strategies.", deliverables: ["Query Store bottleneck analysis", "Index maintenance automation", "Execution plan optimization"] },
       { number: "02", title: "High Availability & Failover Groups", description: "Configuring auto-failover groups, zone-redundant storage, and geo-replication for business continuity.", deliverables: ["Auto-failover group configuration", "Quarterly disaster recovery testing", "Geo-replication latency monitoring"] },
       { number: "03", title: "Database Security & Transparent Encryption", description: "Implementing Transparent Data Encryption (TDE), Dynamic Data Masking, and Azure Private Endpoints.", deliverables: ["Customer-managed Key Vault TDE", "Sensitive data discovery & classification", "Auditing and vulnerability assessments"] },
+      { number: "04", title: "Database Cost and Capacity Management", description: "Right-sizing service tiers, consolidating databases into elastic pools and applying reserved capacity and Azure Hybrid Benefit.", deliverables: ["Service tier and vCore right-sizing report", "Elastic pool and serverless recommendations", "Reserved capacity and licence position review"] },
     ],
     inclusions: [
       { title: "Managed DBA Services", description: "Ongoing operational coverage.", items: ["24/7 database availability monitoring", "Automated point-in-time backups", "Monthly performance & index optimization", "Quarterly DR failover drills"] },
+      { title: "Performance and Capacity", description: "Keeping databases fast and right-sized.", items: ["Query Store and wait statistics review", "Index and statistics maintenance", "Monthly capacity and cost report", "Service tier and scaling recommendations"] },
+      { title: "Security and Compliance", description: "Protecting data at rest and in transit.", items: ["Microsoft Entra authentication and least-privilege access", "Private endpoints and network isolation", "Defender for SQL alert triage", "Auditing and vulnerability assessment reporting"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Database Health Review", description: "Evaluating wait statistics, query bottlenecks, and backup integrity.", outcome: "Azure DBA Health Scorecard." },
@@ -1700,16 +1800,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Databases", technologies: ["Azure SQL Database", "Azure SQL Managed Instance", "Azure Cosmos DB", "Azure Database for PostgreSQL"] },
       { groupName: "Performance & Tools", technologies: ["Query Store", "Azure SQL Analytics", "SQL Server Management Studio (SSMS)", "Azure Data Studio"] },
+      { groupName: "Security and Resilience", technologies: ["Microsoft Defender for SQL", "Transparent Data Encryption", "Azure Private Link", "Auto-Failover Groups"] },
     ],
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "Ensured by active geo-replication.", classification: "contractual" },
       { metric: "60%", label: "Faster Queries", description: "Systematic index and execution plan tuning.", classification: "representative" },
+      { metric: "< 15 min", label: "Critical Triage", description: "Contractual triage commitment for P1 database incidents.", classification: "contractual" },
     ],
     industries: [
       { name: "Financial Services", description: "Ultra-low-latency transaction processing with strict audit logging.", complianceTags: ["PCI-DSS", "FCA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Encrypted, private Azure SQL and PostgreSQL databases with audited access for patient and clinical systems.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Scalable Azure SQL, Cosmos DB and PostgreSQL tiers that support multi-tenant SaaS growth without runaway database cost.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Do you support Azure Cosmos DB as well as relational SQL databases?", answer: "Yes. We manage Azure Cosmos DB, tuning request units (RU/s), partition key strategies, and global multi-region replication." },
+      { question: "Can you migrate our on-premises SQL Server databases to Azure?", answer: "Yes. We assess compatibility with Azure Migrate and the Azure SQL migration extension, choose between Azure SQL Database, SQL Managed Instance and SQL Server on Azure VMs, and use online migration where supported to keep downtime to a minimum." },
+      { question: "Do you manage Azure Database for PostgreSQL and MySQL?", answer: "Yes. We manage Azure Database for PostgreSQL and Azure Database for MySQL flexible servers, including high availability, read replicas, parameter tuning, maintenance windows, backups and major version upgrades." },
+      { question: "Who has access to our databases?", answer: "Access uses Microsoft Entra authentication with named, least-privilege accounts, and privileged access is granted just in time and logged. Your data stays in your own subscriptions and you retain full ownership of it." },
     ],
     businessChallenges: ["Slow queries", "Unverified backups", "High database licensing"],
     devopstrioSolution: "24/7 Azure DBA management providing performance tuning and high-availability operations.",
@@ -1867,6 +1974,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Target RPO", classification: "contractual", disclaimer: "Continuous replication for critical database and transactional services.", approved: true },
       { value: "< 1 hour", label: "Target RTO", classification: "contractual", disclaimer: "Automated Azure Site Recovery failover orchestration.", approved: true },
+      { value: "24/7/365", label: "Backup Job Monitoring", classification: "operational", disclaimer: "Continuous monitoring of backup jobs, vault alerts and protection coverage.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Vaults, backup data and encryption keys remain in your own Azure tenant.", approved: true },
     ],
     overviewParagraphs: [
       "In an era of rising ransomware threats and hardware outages, unverified backups are an existential risk. Many enterprises only discover that their backup snapshots are corrupted or unrecoverable during an actual disaster.",
@@ -1876,6 +1985,7 @@ export const azureServices: CloudServiceItem[] = [
       "Uncertainty whether existing backups can be restored within acceptable business timeframes.",
       "Vulnerability to ransomware deleting or encrypting backup snapshots stored in the same subscription.",
       "Lack of automated failover runbooks requiring frantic manual configuration during outages.",
+      "Gaps in backup coverage, with new VMs, databases and file shares never added to a backup policy.",
     ],
     solutionHeading: "Guaranteed Business Continuity",
     solutionDescription:
@@ -1884,14 +1994,18 @@ export const azureServices: CloudServiceItem[] = [
       "Immutable vaults with multi-user authorization (MUA) preventing unauthorized deletion",
       "Automated quarterly non-disruptive DR test failovers into isolated test VNets",
       "Contractual RTO and RPO commitments backed by financial service credits",
+      "Azure Policy enrolling every in-scope resource into backup automatically, with protection coverage tracked in backup reports",
     ],
     capabilities: [
       { number: "01", title: "Azure Site Recovery (ASR) Orchestration", description: "Configuring continuous replication between Azure regions (or on-prem to Azure) with automated recovery plans.", deliverables: ["ASR recovery plan runbooks", "Automated VNet failover mapping", "Continuous replication health monitoring"] },
       { number: "02", title: "Immutable Ransomware Backup Vaults", description: "Deploying air-gapped Azure Backup vaults with immutability policies, soft delete, and Multi-User Authorization (MUA).", deliverables: ["Immutability lock configuration", "MUA security guardrails", "Daily backup job verification"] },
       { number: "03", title: "Quarterly Disaster Recovery Drills", description: "Conducting end-to-end simulated disaster recovery tests to validate application integrity and RTO/RPO compliance.", deliverables: ["Isolated test network failover", "Executive DR audit report", "Recovery playbook refinement"] },
+      { number: "04", title: "Backup Policy and Coverage Management", description: "Defining backup and retention policies by workload tier and enforcing them across VMs, SQL Server, SAP HANA, Azure Files, Blob Storage and managed disks.", deliverables: ["Backup and retention policy design", "Azure Policy auto-enrolment of new resources", "Monthly protection coverage report"] },
     ],
     inclusions: [
       { title: "DR Deliverables", description: "Complete continuity coverage.", items: ["Daily backup verification", "Failed backup remediation within 2 hours", "Quarterly non-disruptive test failovers", "Annual DR executive audit report"] },
+      { title: "Backup Operations", description: "Day-to-day protection.", items: ["Backup job monitoring and alert response", "Failed job investigation and re-run", "Protection of new resources as they are deployed", "Retention and long-term archive management"] },
+      { title: "Restore and Assurance", description: "Proving recovery works.", items: ["Scheduled file, VM and database test restores", "Restore requests handled by our engineers", "Vault security and immutability reviews", "Backup storage and cost optimisation"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "BIA & RTO/RPO Definition", description: "Mapping application tiers to business impact and defining recovery objectives.", outcome: "Business Continuity Strategy Document." },
@@ -1901,16 +2015,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Disaster Recovery", technologies: ["Azure Site Recovery (ASR)", "Azure Backup", "Recovery Services Vault", "Azure Automation"] },
       { groupName: "Security & Storage", technologies: ["Immutable Storage", "Multi-User Authorization (MUA)", "Geo-Redundant Storage (GRS)"] },
+      { groupName: "Workload Protection", technologies: ["Azure VM Backup", "SQL Server in Azure VM Backup", "Azure Files Backup", "Azure Blob Backup"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Target RPO", description: "Minimal data loss for critical services.", classification: "contractual" },
       { metric: "< 1 hour", label: "Target RTO", classification: "contractual", description: "Rapid service restoration during outages." },
+      { metric: "100%", label: "Data Ownership", description: "Backup vaults, recovery points and keys remain in your own tenant.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA-compliant operational resilience and continuous disaster recovery testing.", complianceTags: ["FCA", "ISO 22301", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Immutable, UK-region backups of patient and clinical systems with tested restores and auditable retention.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Policy-driven backup for production databases, storage accounts and platform components, with restore test evidence for SOC 2 audits.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Can we test Azure Site Recovery without disrupting live production users?", answer: "Yes. Azure Site Recovery features non-disruptive test failover capabilities, spinning up replica VMs in an isolated test VNet while production remains unaffected." },
+      { question: "Which workloads can Azure Backup protect?", answer: "Azure Backup protects Azure VMs, managed disks, Azure Files, Blob Storage, SQL Server and SAP HANA running in Azure VMs, Azure Database for PostgreSQL and AKS clusters. On-premises servers can be protected with the MARS agent or Microsoft Azure Backup Server." },
+      { question: "How do immutable vaults protect against ransomware?", answer: "Immutability stops recovery points being deleted or having their retention shortened before they expire. Combined with soft delete and Multi-User Authorization, it means an attacker who gains access to your subscription cannot destroy your backups. Once immutability is locked, it cannot be turned off." },
+      { question: "How often do you test restores?", answer: "We agree a schedule with you, typically monthly sample file and VM restores and quarterly restores of critical databases, and record the results and restore times as evidence for auditors and insurers." },
     ],
     businessChallenges: ["Ransomware backup deletion", "Unverified recovery", "Lengthy downtime"],
     devopstrioSolution: "Managed ASR and immutable Azure Backup vaults with automated quarterly failover testing.",
@@ -2068,6 +2189,8 @@ export const azureServices: CloudServiceItem[] = [
     claims: [
       { value: "100%", label: "Unified Governance", classification: "operational", disclaimer: "Single control plane managing on-premises and cloud servers.", approved: true },
       { value: "Single Pane", label: "Security Visibility", classification: "operational", disclaimer: "Defender for Cloud extending to all physical and virtual nodes.", approved: true },
+      { value: "< 15 min", label: "P1 Incident SLA", classification: "contractual", disclaimer: "Contractual response for P1 incidents affecting hybrid connectivity or critical on-premises and Azure workloads.", approved: true },
+      { value: "24/7/365", label: "Hybrid Operations Coverage", classification: "operational", disclaimer: "Continuous monitoring of hybrid connectivity, identity synchronisation and workloads.", approved: true },
     ],
     overviewParagraphs: [
       "Most established enterprises operate hybrid environments, balancing on-premises data centre investments with public cloud agility. Managing separate tools for on-prem servers and cloud resources creates operational silos and fragmented security.",
@@ -2077,6 +2200,7 @@ export const azureServices: CloudServiceItem[] = [
       "Fragmented management tools between on-premises VMware/Hyper-V and public cloud.",
       "Inconsistent security patching and compliance visibility across physical and virtual fleets.",
       "Difficulty managing Kubernetes clusters distributed across edge locations and cloud regions.",
+      "Unreliable or under-sized connectivity between data centres and Azure, with no clear owner when links fail.",
     ],
     solutionHeading: "Unified Hybrid Control Plane",
     solutionDescription:
@@ -2085,14 +2209,18 @@ export const azureServices: CloudServiceItem[] = [
       "Azure Arc agent deployment and lifecycle management across all on-premises servers",
       "Unified Azure Policy and compliance auditing across on-prem and cloud nodes",
       "Azure Extended Security Updates (ESU) delivery for legacy Windows Server workloads via Arc",
+      "ExpressRoute, site-to-site VPN and Microsoft Entra hybrid identity monitored and operated as one service",
     ],
     capabilities: [
       { number: "01", title: "Azure Arc-Enabled Servers", description: "Connecting on-premises Windows and Linux servers to Azure for unified inventory, tagging, and monitoring.", deliverables: ["Automated Arc agent onboarding", "Centralized inventory tagging", "Azure Monitor agent configuration"] },
       { number: "02", title: "Unified Patch Management", description: "Utilizing Azure Update Manager to orchestrate patch cycles across on-premises and Azure VMs simultaneously.", deliverables: ["Cross-environment patch schedules", "Unified compliance reporting", "Automated rollback verification"] },
       { number: "03", title: "Azure Arc-Enabled Kubernetes", description: "Standardizing Kubernetes cluster configurations across edge, on-prem, and clouds using GitOps and Azure Policy.", deliverables: ["GitOps configuration management", "Cluster inventory and health tracking", "Container security policy enforcement"] },
+      { number: "04", title: "Hybrid Connectivity and Identity", description: "Designing and operating ExpressRoute and VPN connectivity, hybrid DNS and Microsoft Entra hybrid identity between your data centres and Azure.", deliverables: ["ExpressRoute and VPN Gateway design and monitoring", "Hybrid DNS with Azure DNS Private Resolver", "Entra Connect Sync or Cloud Sync health management"] },
     ],
     inclusions: [
       { title: "Hybrid Operational Coverage", description: "End-to-end management.", items: ["Arc agent lifecycle management", "Unified patch management", "Cross-environment Defender security", "Monthly hybrid health reporting"] },
+      { title: "Hybrid Connectivity", description: "Reliable links between sites and Azure.", items: ["ExpressRoute circuit and gateway monitoring", "Site-to-site VPN failover configuration", "Hybrid DNS resolution management", "Bandwidth and latency reporting"] },
+      { title: "Workload Placement and Identity", description: "Running each workload in the right place.", items: ["Workload placement reviews across on-premises and Azure", "Microsoft Entra hybrid identity synchronisation", "Azure File Sync for branch and file server data", "Azure VMware Solution operations where used"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Hybrid Estate Discovery", description: "Auditing on-premises VMware/Hyper-V server fleets and network connectivity.", outcome: "Hybrid Architecture & Arc Plan." },
@@ -2102,16 +2230,23 @@ export const azureServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Hybrid Platform", technologies: ["Azure Arc", "Azure Arc-Enabled Servers", "Azure Arc-Enabled Kubernetes", "Azure Update Manager"] },
       { groupName: "On-Premises", technologies: ["VMware vSphere", "Microsoft Hyper-V", "Windows Server", "RHEL / Ubuntu"] },
+      { groupName: "Connectivity and Identity", technologies: ["Azure ExpressRoute", "Azure VPN Gateway", "Azure DNS Private Resolver", "Microsoft Entra Connect"] },
     ],
     benefits: [
       { metric: "100%", label: "Centralized Visibility", description: "Manage on-prem nodes directly in Azure Portal.", classification: "operational" },
       { metric: "50%", label: "Faster Patch Cycles", description: "Unified Azure Update Manager automation.", classification: "representative" },
+      { metric: "< 15 min", label: "P1 Response", description: "Contractual response for incidents affecting hybrid connectivity and critical workloads.", classification: "contractual" },
     ],
     industries: [
       { name: "Financial Services", description: "Maintaining compliance across legacy mainframe/on-prem systems and Azure.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Hybrid estates that keep clinical systems on-premises where required while extending new services into UK Azure regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Consistent operations for platforms that combine colocation hardware, edge sites and Azure regions.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Do we need an ExpressRoute connection to use Azure Arc?", answer: "No. Azure Arc communicates securely with Azure over outbound HTTPS (port 443). ExpressRoute or dedicated VPNs are supported but not required." },
+      { question: "Should we use ExpressRoute or a site-to-site VPN?", answer: "A site-to-site VPN over the internet is quicker and cheaper to set up and suits lower-bandwidth or less critical traffic. ExpressRoute provides private, predictable connectivity for production and latency-sensitive workloads. Many hybrid estates use ExpressRoute with a VPN as a backup path, and we design and monitor both." },
+      { question: "Can you help decide which workloads stay on-premises?", answer: "Yes. We review each workload against latency, data residency, licensing, hardware dependencies and cost, then recommend whether it stays on-premises, moves to Azure or runs on a hybrid platform such as Azure Local or Azure VMware Solution." },
+      { question: "Do you manage hybrid identity?", answer: "Yes. We operate Microsoft Entra Connect Sync or Entra Cloud Sync, monitor synchronisation health, manage password hash synchronisation or pass-through authentication, and keep on-premises Active Directory and Microsoft Entra ID consistent." },
     ],
     businessChallenges: ["Hybrid silos", "Inconsistent patching", "Fragmented monitoring"],
     devopstrioSolution: "Enterprise Azure Arc stewardship providing a single control plane across all servers.",

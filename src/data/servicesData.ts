@@ -1299,6 +1299,87 @@ export const servicesData: ServiceItem[] = [
       primary: { label: "Get a Cloud Assessment", href: "/request-it-assessment" },
       secondary: { label: "Talk to a Cloud Engineer", href: "/request-consultation" },
     },
+    claims: [
+      { value: "24/7/365", label: "Monitoring and Response", classification: "operational", disclaimer: "Alerts from monitored cloud resources are received and actioned by on-shift engineers around the clock, including weekends and UK bank holidays.", approved: true },
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents on in-scope cloud services, as defined in the service agreement.", approved: true },
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Availability target for in-scope managed services where the architecture is deployed across multiple availability zones and agreed in the service agreement.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Cloud tenants, subscriptions, accounts and projects remain in the client's name; Devopstrio works through revocable role-based access.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Running a cloud platform well is continuous work. Virtual machines need patching, backups need testing, alerts need someone to respond at 3am, security settings drift as teams make changes, and the monthly bill creeps up unless someone is watching it. Most organisations do not have enough cloud engineers to cover all of this every day, and the work tends to slip behind project delivery.",
+      "Devopstrio's cloud managed services take over that daily operation across Microsoft Azure, AWS and Google Cloud. We onboard your environment, fix the urgent gaps, then run it to an agreed service level: 24/7 monitoring and incident response, scheduled patching, verified backups, a maintained security baseline, change management and monthly cost and health reviews. Everything stays in your accounts, documented and codified, with one team accountable whichever cloud you use.",
+    ],
+    challenges: [
+      "No dedicated cloud operations team, so monitoring, patching and backups depend on whoever has time that week.",
+      "Alerts arriving out of hours with nobody on call to investigate, leaving issues to be found by users the next morning.",
+      "Security posture and configuration drifting from the original design as resources are added through the portal.",
+      "Running more than one cloud, with different tools, consoles and skills needed for each and no single view of health or cost.",
+    ],
+    solutionHeading: "One Team Running Your Cloud Every Day",
+    solutionDescription:
+      "We become your cloud operations team. Your environment is onboarded into our monitoring, patching and backup processes, documented in a runbook, and managed through Infrastructure as Code where possible. Incidents, changes and service requests go through one service desk, and you get a monthly report and review covering health, security, changes and cost across every cloud we manage.",
+    differentiatorBullets: [
+      "Certified engineers across Azure, AWS and Google Cloud under one contract, one SLA and one service desk",
+      "Native cloud monitoring, backup and security tooling configured in your own accounts, so nothing is lost if you leave",
+      "Restore tests on a schedule, with results recorded, rather than assuming backups work",
+      "Changes made through change control and Infrastructure as Code to prevent configuration drift",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "24/7 Monitoring and Incident Response",
+        description: "Health, performance and availability monitoring across virtual machines, databases, networks and platform services, with alerts routed to on-shift engineers who investigate, resolve and escalate under defined runbooks.",
+        deliverables: ["Alert rules and thresholds tuned per workload", "Incident runbooks and escalation paths", "Post-incident reports for P1 and P2 incidents"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Patching and Configuration Management",
+        description: "Scheduled operating system and platform updates using Azure Update Manager, AWS Systems Manager Patch Manager and Google Cloud VM Manager, with configuration held in Terraform or Bicep and checked for drift.",
+        deliverables: ["Agreed patch schedules and maintenance windows", "Monthly patch compliance report", "Configuration drift detection and remediation"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Backup, Recovery and Security Baseline",
+        description: "Automated backups with immutable or soft-delete protection where supported, scheduled restore tests, and a security baseline covering identity and access, network controls and posture findings from Microsoft Defender for Cloud, AWS Security Hub and Google Security Command Center.",
+        deliverables: ["Backup policy and retention aligned to recovery objectives", "Recorded restore test results", "Prioritised security posture remediation log"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Cost Control and Service Reporting",
+        description: "Monthly cost reviews with rightsizing and reservation advice, budget alerts, and a service report covering incidents, changes, availability, security findings and spend, discussed in a regular review call.",
+        deliverables: ["Budget alerts per subscription, account or project", "Monthly health, cost and incident report", "Service review with agreed improvement actions"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Operate", description: "Keeping the platform running.", items: ["24/7 monitoring and alert response", "Incident, change and service request handling", "Scheduled patching in agreed windows", "Runbooks for every managed workload"] },
+      { title: "Protect", description: "Keeping it secure and recoverable.", items: ["Automated backups with scheduled restore tests", "Identity and access reviews", "Security posture monitoring and remediation", "Configuration drift detection"] },
+      { title: "Improve", description: "Keeping it efficient.", items: ["Monthly cost and rightsizing review", "Budget and anomaly alerts", "Monthly service report and review call", "Prioritised improvement backlog"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Cloud Assessment", description: "Reviewing your current Azure, AWS or Google Cloud setup, covering architecture, security, backups, monitoring and cost.", outcome: "Assessment report with urgent gaps and an agreed service scope." },
+      { step: "02", title: "Onboarding and Remediation", description: "Setting up role-based access, monitoring, backup and patching, documenting the environment and fixing the urgent gaps found in the assessment.", outcome: "Environment ready for managed operation, with runbooks in place." },
+      { step: "03", title: "Steady-State Operations", description: "Running the environment day to day: alert response, patching, backups, changes and service requests through one service desk.", outcome: "Stable, monitored platform operated to the agreed SLA." },
+      { step: "04", title: "Review and Improvement", description: "Monthly reporting and service reviews covering health, incidents, security and cost, with improvements agreed and scheduled.", outcome: "Continuous improvement in reliability, security and spend." },
+    ],
+    techGroups: [
+      { groupName: "Cloud Platforms", technologies: ["Microsoft Azure", "AWS", "Google Cloud"] },
+      { groupName: "Monitoring and Security", technologies: ["Azure Monitor", "Amazon CloudWatch", "Google Cloud Observability", "Microsoft Defender for Cloud", "AWS Security Hub", "Security Command Center"] },
+      { groupName: "Automation, Patching and Backup", technologies: ["Terraform", "Azure Update Manager", "AWS Systems Manager", "Azure Backup", "AWS Backup", "Google Cloud Backup and DR"] },
+    ],
+    benefits: [
+      { metric: "24/7/365", label: "Cloud Operations Cover", description: "Engineers monitoring and responding to alerts around the clock, including weekends and bank holidays.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Response SLA", description: "Contractual response time for Priority 1 incidents on in-scope cloud services.", classification: "contractual" },
+      { metric: "100%", label: "Account Sovereignty", description: "Every tenant, subscription, account and project stays in your name.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Cloud operations run through documented change control, with incident records, backup test evidence and access reviews available for operational resilience and audit requirements.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Day-to-day management of clinical and research platforms with data kept in approved UK regions, tested backups and security baselines aligned to NHS data security expectations.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Round-the-clock operation of customer-facing production platforms across one or more clouds, so your engineers can focus on the product rather than patching and alert response.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "No in-house cloud specialists to look after servers, networks, and storage day to day.",
       "Cloud bills rising every month with little visibility of what is driving the cost.",
@@ -2910,6 +2991,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Complete Microsoft 365 Administration & Enterprise Security",
     heroSubheadline:
       "Unlock the full power of Microsoft 365. Protect business emails against phishing, manage mobile devices with Intune, and maintain seamless collaboration.",
+    heroCtas: {
+      primary: { label: "Get a Microsoft 365 Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to an M365 Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents affecting in-scope Microsoft 365 services, as defined in the service agreement.", approved: true },
+      { value: "24/7/365", label: "Security Alert Cover", classification: "operational", disclaimer: "High-severity alerts from Microsoft Defender and Entra ID sign-in risk detections are monitored and actioned around the clock under the agreed service scope.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "The Microsoft 365 tenant, licences and data remain owned by the client; Devopstrio administers through delegated, role-based access that can be revoked at any time.", approved: true },
+      { value: "Monthly", label: "Secure Score Review", classification: "operational", disclaimer: "Microsoft Secure Score and tenant configuration are reviewed each month, with recommended improvements tracked to completion.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Microsoft 365 is where most organisations keep their email, files, meetings and identities, which makes it the first target for attackers and the first place where untidy administration causes problems. Weak email authentication lets spoofed messages through, missing conditional access leaves accounts exposed to password attacks, unmanaged phones sync company files, and SharePoint and Teams permissions spread until nobody knows who can see what.",
+      "Devopstrio manages and secures your Microsoft 365 tenant as an ongoing service. We harden Exchange Online and Defender for Office 365, set up Microsoft Entra ID conditional access and phishing-resistant MFA, manage devices and apps through Intune, govern SharePoint and Teams, and handle the daily administration: joiners and leavers, licences, mailboxes, groups and support requests. Each month we review Secure Score, sign-in risk and licence use with you.",
+    ],
+    challenges: [
+      "Phishing and business email compromise reaching users because SPF, DKIM and DMARC are not fully enforced.",
+      "Accounts protected only by passwords or SMS codes, with no conditional access policies blocking risky sign-ins.",
+      "Company data on personal and unmanaged phones and laptops with no compliance or app protection policies.",
+      "Teams and SharePoint sites with broad or external sharing nobody has reviewed, creating oversharing risk ahead of Microsoft 365 Copilot adoption.",
+    ],
+    solutionHeading: "A Secure, Well-Run Microsoft 365 Tenant",
+    solutionDescription:
+      "We start with a tenant security and configuration review, fix the high-risk gaps first, and then run the tenant for you. Security policies are applied in report-only mode before enforcement, changes are documented, and daily administration is handled through our service desk, so your users get fast help and your tenant stays aligned to Microsoft's recommended baselines.",
+    differentiatorBullets: [
+      "Email authentication taken all the way to an enforced DMARC policy, not left at monitoring only",
+      "Conditional access and phishing-resistant MFA tested in report-only mode before enforcement to avoid locking users out",
+      "Intune compliance and app protection policies that cover company-owned and personal devices",
+      "Joiners, movers and leavers handled to an agreed checklist, with licences reclaimed when people leave",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Email Security and Exchange Online",
+        description: "Configuring SPF, DKIM and DMARC through to enforcement, Defender for Office 365 Safe Links, Safe Attachments and anti-phishing policies, and managing mailboxes, shared mailboxes, distribution lists and mail flow rules.",
+        deliverables: ["SPF, DKIM and DMARC enforcement plan with reporting", "Defender for Office 365 policy configuration", "Mailbox and mail flow administration"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Identity and Access with Entra ID",
+        description: "Designing conditional access policies, rolling out phishing-resistant MFA such as passkeys and Microsoft Authenticator, enabling self-service password reset, and reviewing privileged roles and guest accounts.",
+        deliverables: ["Conditional access policy set tested in report-only mode", "MFA and passwordless rollout plan", "Quarterly privileged role and guest access review"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Device and App Management with Intune",
+        description: "Enrolling Windows, macOS, iOS and Android devices, enforcing compliance policies including disk encryption, deploying apps and configuration profiles, and applying app protection policies to personal devices.",
+        deliverables: ["Compliance and configuration profiles per platform", "App protection policies for personal devices", "Remote wipe and lost device procedure"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "SharePoint, Teams and Daily Administration",
+        description: "Setting Teams creation and external sharing policies, tidying SharePoint permissions, applying retention and sensitivity labels, and handling joiners, leavers, licence assignment and day-to-day user requests.",
+        deliverables: ["Teams and SharePoint governance policy", "Sharing and permissions review with remediation", "Joiner, mover and leaver process with licence reclaim"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Secure", description: "Protecting identities, email and data.", items: ["Conditional access and MFA policies", "Defender for Office 365 anti-phishing configuration", "DMARC enforcement and reporting", "Monthly Secure Score review"] },
+      { title: "Manage", description: "Running the tenant day to day.", items: ["User, group and mailbox administration", "Licence assignment and reclaim", "Intune device enrolment and compliance", "Service desk support for Microsoft 365 issues"] },
+      { title: "Govern", description: "Keeping collaboration under control.", items: ["Teams creation and naming policy", "SharePoint and external sharing review", "Retention and sensitivity labels", "Guest account and access reviews"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Tenant Review", description: "Assessing identity, email security, device management, sharing settings, licences and Secure Score across your Microsoft 365 tenant.", outcome: "Prioritised list of security and configuration gaps." },
+      { step: "02", title: "Hardening", description: "Fixing the high-risk gaps first: MFA and conditional access, email authentication, Defender policies and external sharing settings.", outcome: "Tenant aligned to Microsoft recommended security baselines." },
+      { step: "03", title: "Onboarding to Managed Service", description: "Setting up delegated access, documenting the tenant, agreeing joiner and leaver processes and connecting alerts to our service desk.", outcome: "Tenant ready for day-to-day managed administration." },
+      { step: "04", title: "Ongoing Management", description: "Daily administration, security alert handling, policy updates as Microsoft releases changes, and monthly reviews of Secure Score and licence use.", outcome: "A secure, tidy tenant that stays that way." },
+    ],
+    techGroups: [
+      { groupName: "Productivity and Collaboration", technologies: ["Microsoft 365", "Exchange Online", "SharePoint", "Microsoft Teams", "OneDrive"] },
+      { groupName: "Identity and Devices", technologies: ["Microsoft Entra ID", "Microsoft Intune", "Conditional Access", "Windows Autopilot"] },
+      { groupName: "Security and Compliance", technologies: ["Defender for Office 365", "Microsoft Defender XDR", "Microsoft Purview", "Microsoft Secure Score"] },
+    ],
+    benefits: [
+      { metric: "< 15 min", label: "P1 Response SLA", description: "Contractual response time for Priority 1 incidents affecting Microsoft 365 services.", classification: "contractual" },
+      { metric: "24/7/365", label: "Security Alert Cover", description: "High-severity Defender and sign-in risk alerts handled around the clock.", classification: "operational" },
+      { metric: "100%", label: "Tenant Sovereignty", description: "Your tenant, licences and data stay yours, administered through revocable delegated access.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Conditional access, retention policies and email security configured to support record-keeping, data protection and operational resilience expectations, with evidence available for audit.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Legal & Professional Services", description: "Protecting client confidentiality with sensitivity labels, controlled external sharing in Teams and SharePoint, and strong defences against invoice fraud and email impersonation.", complianceTags: ["SRA", "Cyber Essentials"], iconType: "legal" },
+      { name: "Healthcare & Life Sciences", description: "Secure email, managed devices and controlled sharing for clinical and administrative staff handling patient information.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+    ],
     businessChallenges: [
       "Frequent phishing and business email compromise (BEC) attacks targeting employee inboxes.",
       "Unmanaged mobile devices accessing corporate SharePoint files without encryption.",
@@ -2932,7 +3098,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "M365 Support - P1 < 15m",
     faqs: [
       { question: "Can you help us migrate from Google Workspace to Microsoft 365?", answer: "Yes. We have executed hundreds of seamless mailbox, calendar, contacts, and drive migrations with zero message loss or downtime." },
+      { question: "Which Microsoft 365 licences do we need for these security features?", answer: "Microsoft 365 Business Premium covers most needs for organisations up to 300 users, including Intune, Entra ID P1 conditional access and Defender for Office 365 Plan 1. Larger organisations typically use Microsoft 365 E3 or E5, with E5 adding Entra ID P2 risk-based policies and Defender for Office 365 Plan 2. We review your current licences and recommend only what you need." },
+      { question: "Will enforcing MFA and conditional access disrupt our users?", answer: "We roll policies out in report-only mode first, review the sign-in logs to see who would be affected, communicate the change, and then enforce in stages. Break-glass accounts are set up and excluded so administrators cannot be locked out." },
+      { question: "Do you handle day-to-day user administration?", answer: "Yes. Joiners, movers and leavers, licence changes, mailbox and shared mailbox requests, group and Teams membership, and password or MFA resets are all handled through our service desk under the agreed SLA." },
+      { question: "Do we keep ownership of our Microsoft 365 tenant?", answer: "Yes. The tenant, its data and its licences remain yours. We work through delegated, role-based administrative access with least privilege, which you can review or remove at any time." },
     ],
+    finalCta: {
+      heading: "Secure and Simplify Your Microsoft 365 Tenant",
+      description: "Get a review of your tenant's identity, email security, devices and sharing settings, with a prioritised list of fixes. Start with a Microsoft 365 assessment or a 30-minute call with an engineer.",
+      primaryLabel: "Get a Microsoft 365 Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to an M365 Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "managed-finops",
@@ -2949,6 +3127,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Slash Cloud Invoices by 30% to 45% with Managed FinOps",
     heroSubheadline:
       "Stop leaking budget on idle cloud infrastructure. Devopstrio combines FinOps certified practitioners with automated tooling to maximize cloud efficiency.",
+    heroCtas: {
+      primary: { label: "Get a FinOps Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a FinOps Practitioner", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "30-45%", label: "Typical Savings Identified", classification: "representative", disclaimer: "Representative range based on Devopstrio cost assessments, 2025–2026. Savings vary by estate, commitment appetite and workload profile.", approved: true },
+      { value: "Monthly", label: "FinOps Review Cadence", classification: "operational", disclaimer: "Cost, budget, forecast and allocation reporting is reviewed with finance and engineering stakeholders every month as standard.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Billing accounts, subscriptions, projects and any commitments purchased remain in the client's name.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "The FinOps practice is built on native cloud billing tools, FOCUS-format billing data and open-source tooling that the client keeps.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Cutting a cloud bill once is not enough. New projects launch, teams scale up, commitments expire and prices change, so without an ongoing practice the savings fade within a year. Finance sees one large invoice it cannot break down, engineering teams never see what their services cost, and budget overruns are discovered at month end rather than when they start.",
+      "Devopstrio's Managed FinOps service runs that ongoing practice for you, following the FinOps Foundation framework of Inform, Optimise and Operate. We put cost allocation and tagging in place, give every team showback or chargeback reporting, set budgets and anomaly alerts, forecast spend, track unit costs, govern commitment coverage and run a monthly review with finance and engineering. Hands-on savings engineering is delivered through our Cloud Cost Optimization service.",
+    ],
+    challenges: [
+      "Cloud spend that cannot be attributed to teams, products or customers because tagging is incomplete or inconsistent.",
+      "Budget overruns and cost spikes discovered when the invoice arrives, weeks after they started.",
+      "Finance and engineering working from different numbers, with no shared forecast or review process.",
+      "Reservations and Savings Plans bought once and then left unmonitored, expiring or sitting underused.",
+    ],
+    solutionHeading: "An Ongoing FinOps Practice, Run for You",
+    solutionDescription:
+      "We act as your FinOps team. We define the allocation model and tagging policy, enforce it with cloud policies, build reporting each team can use, set budgets and anomaly alerts, and forecast spend with finance. Every month we review cost, unit economics, commitment coverage and open optimisation actions with your stakeholders, so cost becomes a routine part of how engineering and finance work.",
+    differentiatorBullets: [
+      "Cost allocation and tagging enforced through Azure Policy, AWS tag policies and Google Cloud labels, not left to goodwill",
+      "Showback or chargeback reporting built on FOCUS-format billing data across every cloud",
+      "Anomaly alerts routed to the owning team so spikes are investigated within days, not at month end",
+      "A monthly review cadence with finance and engineering, run by FinOps Certified Practitioners",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Cost Allocation and Tagging",
+        description: "Designing an allocation model by business unit, product, environment and cost centre, defining a mandatory tagging and labelling policy, enforcing it with cloud policies, and allocating shared and untaggable costs fairly.",
+        deliverables: ["Allocation model and tagging policy", "Policy-based tag enforcement and compliance report", "Shared cost allocation rules"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Budgets, Forecasting and Anomaly Detection",
+        description: "Setting budgets per team, subscription, account or project, building rolling forecasts with finance, and configuring cost anomaly detection in Microsoft Cost Management, AWS Cost Anomaly Detection and Google Cloud budgets.",
+        deliverables: ["Budgets and alert thresholds per cost owner", "Rolling monthly and annual spend forecast", "Anomaly alerts routed to owning teams"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Showback, Chargeback and Unit Economics",
+        description: "Building cost reports and dashboards for each team, setting up showback or chargeback to cost centres, and tracking unit costs such as cost per customer, per transaction or per environment.",
+        deliverables: ["Team-level cost dashboards", "Showback or chargeback reports for finance", "Unit cost metrics and trend tracking"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "FinOps Governance and Commitment Oversight",
+        description: "Running the monthly FinOps review, tracking optimisation actions to their owners, maintaining cost guardrails, and monitoring the utilisation, coverage and expiry dates of existing Reservations, Savings Plans and Committed Use Discounts.",
+        deliverables: ["Monthly FinOps review pack and action log", "Commitment utilisation, coverage and expiry tracker", "Cost guardrails and policy exceptions register"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Inform", description: "Making cloud cost visible.", items: ["Billing data ingestion across Azure, AWS and Google Cloud", "Allocation model and tagging policy", "Team and cost centre dashboards", "Unit cost metrics"] },
+      { title: "Plan", description: "Keeping spend predictable.", items: ["Budgets per cost owner", "Rolling spend forecasts with finance", "Cost anomaly detection and alerting", "Commitment coverage and expiry tracking"] },
+      { title: "Operate", description: "Making cost part of how you work.", items: ["Monthly FinOps review with stakeholders", "Optimisation action tracking by owner", "Tagging compliance and guardrail reporting", "FinOps maturity assessment and roadmap"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "FinOps Assessment", description: "Reviewing billing data, tagging coverage, budgets, commitments and current reporting, and assessing FinOps maturity across your teams.", outcome: "Maturity baseline and a prioritised FinOps roadmap." },
+      { step: "02", title: "Visibility and Allocation", description: "Setting up billing exports, defining the allocation model and tagging policy, enforcing tags and building team-level dashboards.", outcome: "Every pound of cloud spend attributed to an owner." },
+      { step: "03", title: "Budgets and Guardrails", description: "Agreeing budgets and forecasts with finance, configuring anomaly alerts and putting cost guardrails and commitment tracking in place.", outcome: "Predictable spend with early warning of overruns." },
+      { step: "04", title: "Monthly FinOps Operations", description: "Running the monthly review, tracking actions, reporting unit costs and maturing the practice over time.", outcome: "An embedded, ongoing FinOps practice." },
+    ],
+    techGroups: [
+      { groupName: "Native Cloud Billing", technologies: ["Microsoft Cost Management", "AWS Cost Explorer", "AWS Cost and Usage Reports", "AWS Cost Anomaly Detection", "Google Cloud Billing"] },
+      { groupName: "Allocation and Governance", technologies: ["Azure Policy", "AWS Organizations Tag Policies", "Google Cloud Labels", "FOCUS Billing Data", "Terraform"] },
+      { groupName: "Reporting and Kubernetes Cost", technologies: ["Power BI", "Looker Studio", "Kubecost", "OpenCost", "Datadog FinOps"] },
+    ],
+    benefits: [
+      { metric: "30-45%", label: "Typical Savings Identified", description: "Representative range from Devopstrio cost assessments, 2025–2026; actual savings vary by estate.", classification: "representative" },
+      { metric: "Monthly", label: "FinOps Reviews", description: "A regular review of cost, forecasts, unit economics and actions with finance and engineering.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Native billing tools and open data formats you keep after the engagement.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Cloud spend allocated to business lines and cost centres, with forecasts and budget controls that give finance teams the predictability and audit trail they expect.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Showback for clinical, research and corporate workloads, so grant-funded and project budgets can be tracked accurately against actual cloud consumption.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Unit economics such as cost per customer and cost per tenant, giving product and finance teams the data they need to protect gross margin as the platform grows.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Monthly cloud bills growing much faster than actual business revenue.",
       "Lack of visibility into which teams or microservices are driving cloud cost surges.",
@@ -2971,7 +3234,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "FinOps Optimization - Monthly Audits",
     faqs: [
       { question: "Does FinOps optimization require system downtime?", answer: "No. Rightsizing and reservation conversions are executed during scheduled maintenance windows or online without disrupting end users." },
+      { question: "How is Managed FinOps different from Cloud Cost Optimization?", answer: "Managed FinOps is the ongoing practice: cost allocation, tagging, showback and chargeback, budgets, forecasting, anomaly alerts, unit economics and a monthly review cadence. Cloud Cost Optimization is the hands-on engineering that reduces spend. Many clients run both, with the FinOps practice keeping savings from drifting back." },
+      { question: "Which clouds does Managed FinOps cover?", answer: "Microsoft Azure, AWS and Google Cloud, plus Kubernetes cost allocation through OpenCost or Kubecost. Where you run more than one cloud, billing data is normalised using the FinOps Open Cost and Usage Specification (FOCUS) so you get one consistent view." },
+      { question: "Who from our side needs to be involved?", answer: "Typically a finance contact for budgets and forecasts, and a named owner for each major team or product who receives their cost reports and anomaly alerts. We run the monthly review and do the analysis; your stakeholders make the decisions." },
+      { question: "Do we need to buy a third-party FinOps platform?", answer: "Not usually. Native billing tools, billing exports and a reporting layer such as Power BI or Looker Studio cover most organisations. If you already use a third-party platform, we run the practice on it." },
     ],
+    finalCta: {
+      heading: "Put Your Cloud Spend Under Control",
+      description: "We will review your billing data, tagging and budgets and show you what an ongoing FinOps practice would look like for your organisation. Start with a FinOps assessment or a 30-minute call.",
+      primaryLabel: "Get a FinOps Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a FinOps Practitioner",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["cloud-cost-optimization"],
   },
   {
@@ -3130,6 +3405,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Accelerate Software Releases with Managed DevOps Services",
     heroSubheadline:
       "Transform your development lifecycle with automated delivery pipelines, resilient container platforms, and embedded platform engineering that frees your developers to code.",
+    heroCtas: {
+      primary: { label: "Get a DevOps Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a DevOps Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents affecting in-scope pipelines, deployment tooling and production environments, as defined in the service agreement.", approved: true },
+      { value: "24/7/365", label: "Production Release Support", classification: "operational", disclaimer: "On-call DevOps engineers are available around the clock for production incidents and agreed out-of-hours releases.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Source repositories, pipelines, container registries and cloud accounts remain in the client's name and organisation.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Pipelines and infrastructure are built on open, widely used tooling and documented in your own repositories.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Many engineering teams still release software through a mix of manual steps, fragile scripts and tribal knowledge. Deployments happen out of hours because they feel risky, environments drift apart so bugs appear only in production, security checks are run occasionally rather than on every change, and when a pipeline breaks the developers have to stop feature work to fix it.",
+      "Devopstrio's Managed DevOps service takes ownership of your delivery pipeline and the infrastructure it deploys to. We build and run CI/CD pipelines in GitHub Actions, GitLab CI or Azure DevOps, manage infrastructure as code in Terraform or OpenTofu, deploy through GitOps with Argo CD, embed security scanning and supply chain controls in every build, and monitor releases in production. Your developers push code; we keep the path to production fast, safe and working.",
+    ],
+    challenges: [
+      "Manual or partly scripted deployments that need a specific person, take hours and often end in rollback.",
+      "Test, staging and production environments built by hand and drifting apart over time.",
+      "Security scanning, secrets handling and dependency checks missing from the pipeline, so vulnerabilities reach production.",
+      "No clear view of deployment frequency, lead time, change failure rate or recovery time to show whether delivery is improving.",
+    ],
+    solutionHeading: "Your Path to Production, Managed",
+    solutionDescription:
+      "We assess your current delivery process, then rebuild and run it: pipelines as code, infrastructure as code, GitOps deployments with progressive rollout, and security gates on every change. Our engineers maintain the pipelines and runners, handle failures and releases, keep tooling patched and report DORA metrics monthly, so delivery keeps improving without pulling your developers away from product work.",
+    differentiatorBullets: [
+      "Pipelines, infrastructure and deployment configuration kept as code in your own repositories",
+      "Blue/green and canary releases with automated rollback on failed health checks",
+      "Security and supply chain checks in every build, including SAST, dependency scanning, image scanning and secret detection",
+      "DORA metrics reported monthly so you can see delivery speed and stability improving",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "CI/CD Pipeline Management",
+        description: "Designing, building and maintaining pipelines in GitHub Actions, GitLab CI or Azure DevOps, with reusable templates, caching, managed runners and automated test stages, and fixing pipeline failures as they happen.",
+        deliverables: ["Pipeline templates for build, test and release", "Runner and agent management with patching", "Pipeline failure triage and resolution"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Infrastructure as Code and Environments",
+        description: "Codifying cloud infrastructure in Terraform, OpenTofu or Pulumi with reusable modules, remote state, plan reviews in pull requests and drift detection, so every environment is built the same way from code.",
+        deliverables: ["Version-controlled infrastructure modules", "Plan and apply workflow with pull request review", "Scheduled drift detection and reporting"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "GitOps Deployment and Release Management",
+        description: "Deploying to Kubernetes and cloud platforms through Argo CD, with blue/green and canary rollouts, automated health checks and rollback, release scheduling and support for production releases.",
+        deliverables: ["GitOps repository structure and Argo CD configuration", "Progressive delivery with automated rollback", "Release runbooks and out-of-hours release support"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "DevSecOps and Delivery Observability",
+        description: "Adding SAST, dependency and container image scanning, secret detection, image signing and SBOM generation to pipelines, and monitoring deployments with Prometheus, Grafana and tracing to catch regressions early.",
+        deliverables: ["Security gates with agreed severity thresholds", "SBOM and signed artefacts for each release", "Monthly DORA metrics and pipeline health report"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Build", description: "Automating the path to production.", items: ["CI/CD pipelines as code", "Infrastructure as code modules", "GitOps deployment configuration", "Automated test and quality stages"] },
+      { title: "Secure", description: "Protecting every change.", items: ["Static code and dependency scanning", "Container image scanning and signing", "Secret detection and secrets management", "Branch protection and approval rules"] },
+      { title: "Run", description: "Keeping delivery working.", items: ["Pipeline and runner maintenance", "Release support including out of hours", "Deployment monitoring and rollback", "Monthly DORA metrics report"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "DevOps Assessment", description: "Reviewing your repositories, pipelines, environments, deployment process, security checks and current DORA metrics.", outcome: "Baseline metrics and a prioritised improvement plan." },
+      { step: "02", title: "Pipeline and Infrastructure Build", description: "Codifying infrastructure, building pipeline templates and moving services onto automated build, test and deploy workflows.", outcome: "Repeatable, automated delivery for priority services." },
+      { step: "03", title: "Secure and Progressive Delivery", description: "Adding security gates, GitOps deployment, blue/green or canary rollouts and automated rollback.", outcome: "Safer releases with fewer failed deployments." },
+      { step: "04", title: "Managed Operations", description: "Running pipelines and tooling day to day, supporting releases, resolving failures and reporting delivery metrics monthly.", outcome: "Delivery that keeps improving without distracting developers." },
+    ],
+    techGroups: [
+      { groupName: "CI/CD and GitOps", technologies: ["GitHub Actions", "GitLab CI", "Azure DevOps", "ArgoCD"] },
+      { groupName: "Infrastructure and Containers", technologies: ["Terraform", "OpenTofu", "Kubernetes", "Docker", "Helm"] },
+      { groupName: "Security and Observability", technologies: ["Trivy", "SonarQube", "Sigstore Cosign", "Prometheus", "Grafana", "OpenTelemetry"] },
+    ],
+    benefits: [
+      { metric: "< 15 min", label: "P1 Response SLA", description: "Contractual response time for Priority 1 incidents affecting pipelines and production deployments.", classification: "contractual" },
+      { metric: "24/7/365", label: "Release Support", description: "On-call engineers for production incidents and agreed out-of-hours releases.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Open tooling with all pipelines and infrastructure code kept in your repositories.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Automated pipelines with approval gates, segregation of duties and a full audit trail of every change, supporting change management and operational resilience requirements.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Controlled, repeatable releases for clinical and research applications, with security scanning and documented change records for each deployment.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Frequent, low-risk releases through GitOps and progressive delivery, so product teams can ship features daily without risking customer-facing outages.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Slow, manual, and error-prone deployment processes causing frequent rollback panics.",
       "Developers bogged down by complex infrastructure tasks instead of shipping features.",
@@ -3156,7 +3516,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "DevOps Operations - P1 < 15 min",
     faqs: [
       { question: "How does Managed DevOps work with our internal software developers?", answer: "We act as your dedicated Platform Engineering and DevOps team. We build the self-service tooling, pipelines, and infrastructure so your developers simply push code and let our automated pipelines handle the rest." },
+      { question: "Which CI/CD tools do you support?", answer: "We work with GitHub Actions, GitLab CI and Azure DevOps Pipelines, and can maintain Jenkins where it is already in place. We usually keep the tool you already use and improve how it is used, rather than forcing a migration." },
+      { question: "Can you manage our existing pipelines rather than rebuild them?", answer: "Yes. We start by reviewing what you have, take over maintenance of working pipelines, and refactor or replace the parts that are fragile, slow or insecure in a planned order agreed with your team." },
+      { question: "How do you measure whether delivery is improving?", answer: "We report the four DORA metrics each month: deployment frequency, lead time for changes, change failure rate and time to restore service, alongside pipeline duration and failure rates, measured against the baseline taken at the start." },
+      { question: "Do we keep ownership of our code and pipelines?", answer: "Yes. Repositories, pipeline definitions, infrastructure code, container registries and cloud accounts all stay in your organisation. Everything we build is documented in your repositories, so you can take it in-house at any time." },
     ],
+    finalCta: {
+      heading: "Make Every Release Routine",
+      description: "We will review your pipelines, environments and release process and show you where automation and security gates will make the biggest difference. Start with a DevOps assessment or a 30-minute call.",
+      primaryLabel: "Get a DevOps Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a DevOps Engineer",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["platform-engineering"],
   },
   {
@@ -3315,6 +3687,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Enterprise Managed Kubernetes (AKS, EKS & GKE)",
     heroSubheadline:
       "Run your microservices on production-hardened Kubernetes clusters designed, secured, and operated 24/7 by certified Kubernetes administrators (CKA).",
+    heroCtas: {
+      primary: { label: "Get a Kubernetes Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Kubernetes Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Availability target for in-scope production clusters deployed across multiple availability zones, as defined in the service agreement.", approved: true },
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents affecting in-scope Kubernetes clusters, as defined in the service agreement.", approved: true },
+      { value: "24/7/365", label: "Cluster Operations", classification: "operational", disclaimer: "Cluster, node and workload alerts are monitored and actioned by on-shift engineers around the clock.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Clusters are managed with upstream Kubernetes and CNCF tooling, with all configuration held in the client's Git repositories.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Kubernetes gives teams a consistent way to run containers, but operating it in production is demanding. A new minor version arrives roughly every four months, each with API removals to plan around; autoscaling, networking and ingress need careful tuning; security depends on RBAC, network policies and admission controls being set up correctly; and when something fails at night, someone has to understand both the cluster and the workloads on it.",
+      "Devopstrio manages the full lifecycle of your clusters on Amazon EKS, Azure AKS, Google GKE or self-hosted Kubernetes. We plan and run version upgrades before support ends, tune pod and node autoscaling, harden security, operate ingress, Gateway API and service mesh, manage cluster add-ons and backups, and monitor clusters and workloads 24/7. Cluster configuration is held in Git and applied through GitOps, so every change is reviewed and repeatable.",
+    ],
+    challenges: [
+      "Clusters falling behind the supported Kubernetes versions, leading to extended support charges or rushed upgrades blocked by deprecated APIs.",
+      "Autoscaling that reacts too slowly or overprovisions nodes, causing either latency under load or wasted capacity.",
+      "Over-permissive RBAC, no network policies and no admission controls, leaving a compromised pod free to move across the cluster.",
+      "Ingress controllers and add-ons left unmaintained, including clusters still relying on the retired community ingress-nginx project.",
+    ],
+    solutionHeading: "Production Kubernetes Operated by Specialists",
+    solutionDescription:
+      "We take operational ownership of your clusters. After a health and security review, we bring clusters onto supported versions, codify their configuration in Git, harden security and tune scaling. From then on our CKA-certified engineers run upgrades, manage add-ons, handle incidents and capacity, and report on cluster health, security and cost every month.",
+    differentiatorBullets: [
+      "Upgrades planned against deprecated API scans and rehearsed in non-production before touching production",
+      "Cluster configuration and add-ons managed through GitOps, so every cluster can be rebuilt from code",
+      "Security hardening with Pod Security Standards, network policies, policy-as-code admission control and runtime detection",
+      "Support for EKS, AKS, GKE and self-hosted clusters under one service and one SLA",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Cluster Upgrades and Lifecycle",
+        description: "Tracking Kubernetes and provider support windows, scanning for deprecated APIs, upgrading control planes and node pools in rehearsed stages with pod disruption budgets, and keeping add-ons such as CoreDNS, CNI and CSI drivers current.",
+        deliverables: ["Version lifecycle calendar per cluster", "Deprecated API scan and remediation report", "Staged upgrade runbook with rollback plan"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Autoscaling and Capacity Management",
+        description: "Tuning resource requests and limits, Horizontal Pod Autoscaler and KEDA event-driven scaling, and node scaling with Karpenter, AKS node auto-provisioning or Cluster Autoscaler, balancing performance against cost.",
+        deliverables: ["Requests and limits recommendations per workload", "Pod and node autoscaling configuration", "Monthly capacity and cluster cost report"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Kubernetes Security and Hardening",
+        description: "Applying least-privilege RBAC, Pod Security Standards, Cilium network policies, Kyverno or OPA Gatekeeper admission policies, workload identity for cloud access, image scanning and Falco runtime threat detection.",
+        deliverables: ["RBAC and namespace access review", "Network and admission policy baseline", "CIS Kubernetes Benchmark assessment and remediation"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Traffic, Add-ons and Cluster Operations",
+        description: "Operating ingress controllers and Gateway API, cert-manager TLS automation and service mesh, managing cluster add-ons through GitOps, backing up cluster state and volumes with Velero, and responding to cluster and workload incidents 24/7.",
+        deliverables: ["Ingress or Gateway API configuration with automated TLS", "GitOps-managed add-on catalogue", "Cluster backup and tested restore procedure"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Operate", description: "Keeping clusters healthy.", items: ["24/7 cluster and workload monitoring", "Incident response for nodes, networking and workloads", "Cluster backup and restore testing", "Capacity and autoscaling management"] },
+      { title: "Maintain", description: "Keeping clusters current.", items: ["Control plane and node pool upgrades", "Deprecated API detection and remediation", "Add-on and ingress controller updates", "Node image and OS patching"] },
+      { title: "Secure", description: "Keeping clusters protected.", items: ["RBAC and access reviews", "Pod Security Standards and network policies", "Admission control with policy as code", "Runtime threat detection and image scanning"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Cluster Health Review", description: "Assessing versions, add-ons, autoscaling, security configuration, observability and backup across every cluster in scope.", outcome: "Health and security report with prioritised remediation." },
+      { step: "02", title: "Stabilise and Codify", description: "Bringing clusters onto supported versions, fixing critical findings and moving cluster configuration and add-ons into Git with GitOps.", outcome: "Supported, reproducible clusters managed from code." },
+      { step: "03", title: "Harden and Tune", description: "Applying security baselines, tuning requests, limits and autoscaling, and setting up monitoring, alerting and backups.", outcome: "Secure, right-sized clusters with full visibility." },
+      { step: "04", title: "Managed Operations", description: "Running upgrades, patching, add-on updates and incident response, with monthly reporting on health, security and capacity.", outcome: "Production Kubernetes operated to an agreed SLA." },
+    ],
+    techGroups: [
+      { groupName: "Kubernetes Platforms", technologies: ["Kubernetes", "Amazon EKS", "Azure AKS", "Google GKE", "RKE2", "k3s"] },
+      { groupName: "Delivery and Scaling", technologies: ["Helm", "ArgoCD", "Karpenter", "KEDA", "Gateway API", "cert-manager"] },
+      { groupName: "Security and Operations", technologies: ["Cilium", "Kyverno", "Falco", "Velero", "Prometheus", "Grafana"] },
+    ],
+    benefits: [
+      { metric: "99.99%", label: "Target Availability", description: "Contractual availability target for multi-zone production clusters in scope.", classification: "contractual" },
+      { metric: "< 15 min", label: "P1 Response SLA", description: "Contractual response time for Priority 1 cluster incidents.", classification: "contractual" },
+      { metric: "24/7/365", label: "Cluster Operations", description: "Engineers monitoring and responding to cluster and workload alerts around the clock.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Hardened, highly available clusters with documented upgrade and change records, network segmentation and access reviews that support operational resilience and audit requirements.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Secure container platforms for clinical and research workloads, with namespace isolation, encrypted storage and clusters hosted in approved UK regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Multi-tenant clusters that scale with customer demand, with upgrades and add-on maintenance handled so product teams can keep shipping.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Severe operational complexity and steep learning curve of running Kubernetes in production.",
       "Risk of cluster outages during major version upgrades and API deprecation cycles.",
@@ -3337,7 +3794,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Kubernetes Ops - P1 < 15m",
     faqs: [
       { question: "Do you support self-hosted Kubernetes on bare-metal or VMs?", answer: "Yes, we support both managed cloud Kubernetes (EKS, AKS, GKE) and on-premise clusters using kubeadm, RKE2, and k3s." },
+      { question: "How do you upgrade clusters without disrupting workloads?", answer: "We scan for deprecated APIs, check add-on compatibility and rehearse the upgrade in non-production first. In production we upgrade the control plane, then roll node pools using surge capacity, cordon and drain, and pod disruption budgets, with health checks at each stage and a rollback plan." },
+      { question: "Our clusters use the community ingress-nginx controller. What should we do?", answer: "The Kubernetes project retired ingress-nginx in March 2026, so it no longer receives releases or security fixes. We assess your ingress rules and annotations and migrate to a maintained option, typically a Gateway API implementation or your cloud provider's supported ingress controller, with traffic switched over in stages." },
+      { question: "Do we keep control of our clusters?", answer: "Yes. Clusters run in your cloud accounts or data centres, configuration lives in your Git repositories, and our access is role-based and revocable. You can bring operations in-house or move to another provider at any time." },
     ],
+    finalCta: {
+      heading: "Run Production Kubernetes With Confidence",
+      description: "We will review your clusters' versions, security, scaling and add-ons and give you a prioritised plan. Start with a Kubernetes assessment or a 30-minute call with a Kubernetes engineer.",
+      primaryLabel: "Get a Kubernetes Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Kubernetes Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "cicd-pipeline-management",
@@ -3354,6 +3822,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Automated CI/CD Pipeline Management & Continuous Delivery",
     heroSubheadline:
       "Ship software faster, safer, and with complete confidence. Devopstrio designs and maintains automated CI/CD workflows that turn code commits into production value.",
+    heroCtas: {
+      primary: { label: "Get a Pipeline Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a DevOps Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "75%", label: "Faster Build Times", classification: "representative", disclaimer: "Representative improvement from Devopstrio pipeline optimisation engagements. Results vary by codebase, test suite and runner capacity.", approved: true },
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response target for priority 1 incidents, such as a production deployment pipeline outage, under the managed service agreement.", approved: true },
+      { value: "100%", label: "Client Repository Sovereignty", classification: "operational", disclaimer: "Repositories, pipeline definitions, runners, registries and secrets remain in the client's own Git organisation and cloud accounts.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Pipelines are written as standard YAML on the client's chosen CI platform using open-source build and scanning tools.", approved: true },
+    ],
+    overviewParagraphs: [
+      "A slow or fragile pipeline taxes every engineer on every commit. Builds that rebuild every container layer from scratch, test suites that run in a single serial job, flaky tests that fail at random and manual release steps that only one person understands all add up to lost hours each week and releases that teams are nervous to ship.",
+      "Devopstrio's CI/CD pipeline management service takes ownership of that delivery path. We baseline your current pipelines on GitHub Actions, GitLab CI or Azure DevOps, cut build times through caching and parallel execution, add security and quality gates that fail fast, and put blue/green or canary releases with automated rollback in front of production. We then run and tune the pipelines, runners and registries as a managed service.",
+    ],
+    challenges: [
+      "Builds that take 30 minutes or more because container layers, dependencies and test results are never cached.",
+      "Flaky tests and brittle pipeline configuration causing broken builds that block releases for hours.",
+      "Container images pushed to production registries without vulnerability, licence or secret scanning.",
+      "Manual, ticket-driven deployments with no consistent way to roll back when a release causes errors.",
+    ],
+    solutionHeading: "Fast, Gated Pipelines Your Engineers Trust",
+    solutionDescription:
+      "We treat your pipelines as production systems. Every workflow is version-controlled, measured and owned: we fix the slowest stages first, add scanning and quality gates where they catch real problems, standardise release patterns across services, and keep runners, caches and registries healthy so engineers can merge and deploy without waiting.",
+    differentiatorBullets: [
+      "Build time baselined per pipeline before any change, so every improvement is measured",
+      "Security scanning built into the pipeline with severity thresholds agreed with your team, not bolted on later",
+      "Reusable workflow templates so new services inherit the same caching, gates and release pattern",
+      "Cloud credentials issued to pipelines through OIDC federation rather than long-lived secrets",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Pipeline Performance and Caching",
+        description: "Profiling each pipeline stage, then applying Docker BuildKit layer caching, dependency caching and test sharding so builds finish in minutes rather than tens of minutes.",
+        deliverables: ["Build time baseline and bottleneck analysis per pipeline", "BuildKit layer and dependency cache configuration", "Test sharding and parallel job matrix design"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Security and Quality Gates",
+        description: "Adding SonarQube static analysis, Trivy container and dependency scanning, secret detection and automated dependency updates, with clear pass and fail thresholds at each stage.",
+        deliverables: ["SonarQube quality gate with coverage thresholds", "Trivy image scanning with fail-on-severity policy", "Dependabot or Renovate dependency update workflow"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Release Governance and Rollback",
+        description: "Standardising blue/green and canary releases, environment protection rules and approval gates, with automated rollback when error rates or health checks breach agreed thresholds.",
+        deliverables: ["Blue/green and canary deployment workflows", "Automated rollback triggers on error-rate breach", "Environment protection rules and approval gates"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Runner Fleet and Pipeline Operations",
+        description: "Running autoscaling self-hosted runners, managing artifact and container registries, and triaging pipeline failures so the delivery platform stays fast and available.",
+        deliverables: ["Autoscaling self-hosted runners on Kubernetes or ephemeral VMs", "Artifact and image retention policies", "Pipeline health dashboard with failure triage"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Build Performance", description: "Making every build faster.", items: ["Per-pipeline build time baseline", "Layer, dependency and test result caching", "Parallel and sharded test execution", "Flaky test detection and quarantine"] },
+      { title: "Pipeline Security", description: "Stopping problems before production.", items: ["Container and dependency vulnerability scanning", "Static analysis and quality gates", "Secret detection on every commit", "OIDC federation for cloud deployment credentials"] },
+      { title: "Ongoing Operations", description: "Keeping delivery running.", items: ["Self-hosted runner scaling and patching", "Registry and artifact retention management", "Pipeline failure triage and fixes", "Monthly pipeline performance report"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Pipeline Audit", description: "Reviewing existing workflows, build times, failure rates, runners and release steps across your repositories.", outcome: "Measured baseline and a ranked list of pipeline improvements." },
+      { step: "02", title: "Design and Standards", description: "Agreeing reusable workflow templates, gate thresholds, release patterns and runner architecture with your engineering leads.", outcome: "Approved pipeline standard and rollout plan." },
+      { step: "03", title: "Implementation and Migration", description: "Applying caching, gates and release automation service by service, through pull requests your team reviews.", outcome: "Faster, gated pipelines in production without a delivery freeze." },
+      { step: "04", title: "Run and Improve", description: "Operating runners and registries, fixing pipeline failures and reviewing build metrics each month.", outcome: "Pipelines that stay fast as the codebase grows." },
+    ],
+    techGroups: [
+      { groupName: "CI Platforms", technologies: ["GitHub Actions", "GitLab CI", "Azure DevOps Pipelines", "Actions Runner Controller"] },
+      { groupName: "Build and Delivery", technologies: ["Docker", "BuildKit", "Argo CD", "Helm"] },
+      { groupName: "Security and Quality", technologies: ["Trivy", "SonarQube", "Dependabot", "Renovate"] },
+    ],
+    benefits: [
+      { metric: "75%", label: "Faster Build Times", description: "Representative improvement from multi-stage layer caching and runner parallelisation; results vary by codebase.", classification: "representative" },
+      { metric: "100%", label: "Automated Rollbacks", description: "Production releases revert automatically when agreed error thresholds are breached.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Standard pipeline definitions on your own CI platform, with open-source tooling you keep.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Release pipelines with enforced approval gates, segregation of duties and a full audit trail of who changed what and when, supporting change management and operational resilience reviews.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Validated, repeatable deployments with scanning and approval evidence for clinical and research systems that handle patient and trial data.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Fast feedback on every pull request and safe canary releases, so product teams can deploy many times a day without risking customer-facing outages.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Slow, sluggish build times wasting hours of engineering team productivity each week.",
       "Broken builds blocking releases due to brittle configuration and flaky tests.",
@@ -3375,7 +3928,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "CI/CD Support - Same Day Fixes",
     faqs: [
       { question: "Can we use our existing GitHub or GitLab repositories?", answer: "Yes. We plug directly into your current Git provider and optimize your existing workflow without requiring codebase restructuring." },
+      { question: "Do you manage self-hosted runners?", answer: "Yes. We run autoscaling self-hosted runners on Kubernetes using Actions Runner Controller or GitLab Runner, or as ephemeral cloud VMs, so jobs start quickly, each run gets a clean environment and you only pay for capacity while builds are running." },
+      { question: "Will adding security scanning slow our builds down?", answer: "Not noticeably when it is set up well. Scans run in parallel with tests, results are cached between runs, and thresholds are agreed with your team so only critical and high findings block a merge while lower findings are reported for triage." },
+      { question: "Can you set up GitOps deployments to Kubernetes?", answer: "Yes. We use Argo CD so the cluster state is driven from Git: the CI pipeline builds and scans the image and updates the manifest, and Argo CD syncs the change, with drift detection and a simple rollback to any previous commit." },
+      { question: "Who owns the pipelines after the engagement?", answer: "You do. Every workflow, template and runner configuration lives in your own repositories and cloud accounts, documented and reviewed by your team, so you can take the pipelines in-house at any time." },
     ],
+    finalCta: {
+      heading: "Make Every Release Fast and Safe",
+      description: "Give us read access to a few representative repositories and we will baseline your build times, failure rates and release process, then show you where the biggest gains are. Start with a pipeline assessment or a 30-minute call.",
+      primaryLabel: "Get a Pipeline Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a DevOps Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "infrastructure-as-code",
@@ -3392,6 +3957,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Infrastructure as Code (IaC) Architecture & Automation",
     heroSubheadline:
       "Treat your servers, networks, and cloud policies like software code. Version-controlled, peer-reviewed, and automated infrastructure provisioning.",
+    heroCtas: {
+      primary: { label: "Get an IaC Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to an IaC Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response target for priority 1 incidents, such as a failed production infrastructure deployment, under the managed service agreement.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Code repositories, remote state, modules and cloud accounts remain owned by and in the name of the client.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Infrastructure is written in open tooling such as Terraform, OpenTofu, Ansible and Bicep that the client's own team can maintain.", approved: true },
+      { value: "Audit-ready", label: "Change History", classification: "operational", disclaimer: "Every infrastructure change is a reviewed pull request with plan output, approver and apply log recorded in Git and the pipeline.", approved: true },
+    ],
+    overviewParagraphs: [
+      "When infrastructure is built by hand in cloud consoles, nobody can say with confidence what is running, why it is configured that way or how to rebuild it. Small manual fixes accumulate into drift between environments, outages take longer to recover from, and auditors receive screenshots instead of evidence.",
+      "Devopstrio's Infrastructure as Code service puts your cloud estate under version control. We design reusable Terraform and OpenTofu modules, import existing resources without downtime, run every change through pull request review with automated security and policy checks, and detect drift on a schedule. We then manage the codebase, state and pipelines as an ongoing service so your infrastructure stays codified as it grows.",
+    ],
+    challenges: [
+      "Manual changes in cloud consoles creating untracked drift between development, staging and production.",
+      "No reliable way to rebuild an environment quickly after a regional outage or for testing.",
+      "Infrastructure changes made without peer review, security checks or an audit trail.",
+      "Terraform state files stored locally or without locking, risking corruption and exposed secrets.",
+    ],
+    solutionHeading: "Your Infrastructure, Reviewed Like Code",
+    solutionDescription:
+      "We build a modular, tested IaC codebase and the workflow around it. Engineers propose changes as pull requests, automated checks scan the plan for security and policy issues, a reviewer approves, and the pipeline applies it. Scheduled drift detection flags anything changed outside that path so it can be reverted or codified.",
+    differentiatorBullets: [
+      "Existing resources imported into code without rebuilding or interrupting live services",
+      "Versioned module registry so teams reuse approved patterns instead of copying code",
+      "Policy as code checks on every plan, not just a security review at the end",
+      "Remote state encrypted and locked, with secrets injected from a vault rather than stored in code",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Module Architecture and Registry",
+        description: "Designing clean, versioned Terraform and OpenTofu modules for networking, Kubernetes, databases and identity, published to a private registry with documented inputs and outputs.",
+        deliverables: ["Module library for core platform components", "Private module registry with semantic versioning", "Environment composition using Terragrunt or workspaces"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Drift Detection and Remediation",
+        description: "Running scheduled plans against every environment to flag changes made outside code, then reverting them or bringing them into code through a reviewed pull request.",
+        deliverables: ["Scheduled drift detection pipeline per environment", "Drift alerts routed to the owning team", "Remediation runbook for revert or codify decisions"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "State and Secrets Governance",
+        description: "Moving state to encrypted remote backends with locking, separating state by environment and blast radius, and injecting credentials from HashiCorp Vault or the cloud provider's secret store.",
+        deliverables: ["Encrypted remote state with locking per environment", "State access controls and backup policy", "Vault or cloud secret store integration for providers"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Import and Pull Request Workflows",
+        description: "Bringing manually built resources under code with import blocks and generated configuration, and setting up a pull request workflow with plan output, security linting and approval before apply.",
+        deliverables: ["Import plan and codified inventory of existing resources", "Pull request pipeline with plan, lint and policy checks", "Branch protection and apply approval rules"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Codify", description: "Getting the estate into code.", items: ["Inventory of existing cloud resources", "Zero-downtime import into Terraform or OpenTofu", "Reusable module library", "Environment layout and naming standards"] },
+      { title: "Govern", description: "Controlling how changes happen.", items: ["Pull request review with plan output", "Security linting and policy as code checks", "Encrypted, locked remote state", "Vault-backed secrets injection"] },
+      { title: "Operate", description: "Keeping code and reality aligned.", items: ["Scheduled drift detection and alerting", "Provider and module version upgrades", "Pipeline maintenance and failure fixes", "Monthly IaC health report"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Estate Discovery", description: "Inventorying cloud resources, existing scripts and templates, and how changes are made today.", outcome: "Clear view of what is codified, what is not and where drift exists." },
+      { step: "02", title: "Module and Workflow Design", description: "Agreeing module structure, state layout, policy checks and the pull request workflow with your engineering leads.", outcome: "Approved IaC standard and import plan." },
+      { step: "03", title: "Import and Automation", description: "Importing resources environment by environment, building modules and enabling the plan and apply pipeline.", outcome: "Live infrastructure managed from Git without service interruption." },
+      { step: "04", title: "Run and Govern", description: "Detecting drift, reviewing changes, upgrading providers and keeping modules current.", outcome: "Infrastructure that stays codified and auditable over time." },
+    ],
+    techGroups: [
+      { groupName: "Provisioning", technologies: ["HashiCorp Terraform", "OpenTofu", "Terragrunt", "Azure Bicep", "AWS CDK"] },
+      { groupName: "Configuration and Secrets", technologies: ["Ansible", "HashiCorp Vault", "Azure Key Vault", "AWS Secrets Manager"] },
+      { groupName: "Testing and Policy", technologies: ["Trivy", "Checkov", "Open Policy Agent", "terraform test"] },
+    ],
+    benefits: [
+      { metric: "100%", label: "Environment Parity", description: "Identical development, staging and production environments built from the same modules.", classification: "operational" },
+      { metric: "Zero", label: "Console Drift", description: "Changes outside code are detected on a schedule and reverted or codified.", classification: "operational" },
+      { metric: "Audit-ready", label: "Change History", description: "Every change reviewed, approved and recorded in your Git history.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Peer-reviewed infrastructure changes with a complete Git audit trail, supporting change management, operational resilience testing and the ability to rebuild critical services on demand.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Codified, repeatable environments with policy checks that keep patient and research data in approved regions and enforce encryption by default.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Reusable modules that let platform teams stand up new environments and regions quickly, with consistent security baselines across every customer-facing service.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Manual changes in cloud consoles leading to catastrophic untracked configuration drift.",
       "Inability to recreate environments quickly during regional cloud outages or testing.",
@@ -3413,7 +4063,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "IaC Governance - Continuous Support",
     faqs: [
       { question: "What if our existing infrastructure was built manually?", answer: "We reverse-engineer and import your existing cloud resources into Terraform cleanly without causing any service interruption." },
+      { question: "Should we use Terraform or OpenTofu?", answer: "Both work well and share the same language and most providers. Terraform is licensed under the Business Source Licence, while OpenTofu is an open-source fork governed by the Linux Foundation. We help you choose based on licensing, features such as state encryption, and your existing tooling, and we can migrate between them." },
+      { question: "Do you support Bicep and AWS CDK as well as Terraform?", answer: "Yes. Many Azure-only estates use Bicep and some AWS teams prefer CDK. We work in the tool that suits your platform and team, and apply the same pull request review, policy checks and drift detection whichever you use." },
+      { question: "How do you stop secrets ending up in state files or code?", answer: "Credentials are pulled at run time from HashiCorp Vault, Azure Key Vault or AWS Secrets Manager, pipelines authenticate to the cloud through OIDC federation, and state is stored in an encrypted, access-controlled remote backend. Secret scanning runs on every pull request." },
+      { question: "What happens when someone makes a change in the console?", answer: "Scheduled drift detection compares live resources with the code and alerts the owning team. The change is then either reverted by re-applying the code or, if it was intentional, written into code through a normal pull request." },
     ],
+    finalCta: {
+      heading: "Put Your Infrastructure Under Version Control",
+      description: "We will review how your cloud estate is built and changed today, show you how much is already codified and where drift sits, and set out a zero-downtime path to full Infrastructure as Code. Start with an assessment or a 30-minute call.",
+      primaryLabel: "Get an IaC Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to an IaC Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "managed-cybersecurity",
@@ -3430,6 +4092,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Proactive Managed Cybersecurity & 24/7 SOC Services",
     heroSubheadline:
       "Protect your business data, users, and infrastructure with multi-layered Zero-Trust cybersecurity, real-time threat hunting, and rapid incident containment.",
+    heroCtas: {
+      primary: { label: "Get a Security Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Security Specialist", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "Critical Incident Response", classification: "contractual", disclaimer: "Contractual response target for critical security incidents, as set out in the Security SLA.", approved: true },
+      { value: "24/7/365", label: "SOC Monitoring", classification: "operational", disclaimer: "Security telemetry is monitored by Devopstrio analysts around the clock, including weekends and UK bank holidays.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Security tooling, logs, detections and licences remain in the client's own tenants and accounts.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Detection rules, playbooks and log data stay in the client's SIEM and security tools and can be handed over at any time.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Most organisations now hold more security tooling than they can watch. Firewalls, email filters, identity logs, cloud audit trails and vulnerability scanners all generate alerts, but without analysts reviewing them around the clock, a phishing compromise or suspicious sign-in can go unnoticed until data has gone or ransomware has run.",
+      "Devopstrio's managed cybersecurity service is the security programme that sits across all of it. Our SOC monitors identity, email, network and cloud telemetry 24/7, hunts for threats, triages vulnerabilities, hardens email and identity, and leads incident response with documented root cause analysis. Endpoint detection and response is delivered through our dedicated Managed Detection and Response service, and certification work through Cyber Essentials Certification Support, so each is scoped and reported clearly.",
+    ],
+    challenges: [
+      "Phishing, business email compromise and ransomware campaigns that target users and identities first.",
+      "Security logs collected but not reviewed out of hours, leaving attackers unnoticed for weeks or months.",
+      "Compliance frameworks such as ISO 27001 and UK GDPR requiring evidence of monitoring and controls.",
+      "Too few qualified analysts to investigate alerts, tune detections and separate real threats from noise.",
+    ],
+    solutionHeading: "One Security Programme, Watched Around the Clock",
+    solutionDescription:
+      "We connect your identity, email, network and cloud telemetry to a SIEM, tune detections to your environment, and staff it with analysts 24/7. Alerts are investigated and either closed with a reason or escalated with clear actions, vulnerabilities are prioritised by real exposure, and incidents are run to a documented playbook from containment to lessons learned.",
+    differentiatorBullets: [
+      "Analyst-reviewed alerts with a recorded outcome, not raw tool notifications forwarded to your inbox",
+      "Detections tuned to your environment and mapped to the MITRE ATT&CK framework",
+      "Vulnerabilities prioritised by exploitability and exposure, not CVSS score alone",
+      "Monthly security report with trends, open risks and recommended actions for leadership",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "SOC Monitoring and Threat Hunting",
+        description: "Collecting identity, email, network and cloud audit logs into Microsoft Sentinel or Wazuh, running tuned analytics rules, and carrying out proactive hunts for attacker behaviour that rules miss.",
+        deliverables: ["SIEM onboarding of priority log sources", "Tuned detection rules mapped to MITRE ATT&CK", "Monthly threat hunt summary"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Vulnerability and Patch Triage",
+        description: "Scanning external IP ranges and internal systems on a recurring schedule with Tenable Nessus, then ranking findings by exploitability and exposure so remediation effort goes where it matters.",
+        deliverables: ["Recurring external and internal vulnerability scans", "Risk-ranked remediation backlog with owners", "Patch compliance tracking against agreed timescales"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Email and Identity Protection",
+        description: "Hardening Microsoft 365 email with anti-phishing and impersonation policies, and protecting identities with Conditional Access, phishing-resistant MFA and alerts for impossible travel and risky sign-ins.",
+        deliverables: ["Email authentication review covering SPF, DKIM and DMARC", "Conditional Access and MFA policy baseline", "Risky sign-in and impossible travel alerting"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Incident Response and Recovery",
+        description: "Leading containment, investigation and recovery when an incident is confirmed, preserving evidence, coordinating with your team and insurers, and documenting root cause and improvements.",
+        deliverables: ["Incident response plan and playbooks", "Containment within the Security SLA", "Root cause analysis and lessons learned report"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Monitor", description: "Watching your environment 24/7.", items: ["24/7/365 SOC analyst coverage", "SIEM log collection and retention", "Tuned analytics and alert triage", "Proactive threat hunting"] },
+      { title: "Protect", description: "Reducing the attack surface.", items: ["Recurring vulnerability scanning", "Risk-ranked remediation guidance", "Email anti-phishing and impersonation policies", "Identity hardening and Conditional Access"] },
+      { title: "Respond", description: "Acting when something happens.", items: ["Incident containment under the Security SLA", "Forensic evidence preservation", "Root cause analysis", "Monthly security posture report"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Security Assessment", description: "Reviewing your current tooling, log sources, identity and email configuration, and known vulnerabilities.", outcome: "Baseline security posture and a prioritised onboarding plan." },
+      { step: "02", title: "Onboarding and Tuning", description: "Connecting log sources to the SIEM, deploying detection rules, agreeing escalation contacts and tuning out noise.", outcome: "Live monitoring with alerts that reflect real risk." },
+      { step: "03", title: "Monitoring and Response", description: "Analysts investigate alerts 24/7, hunt for threats and lead containment when an incident is confirmed.", outcome: "Threats found and contained before they become breaches." },
+      { step: "04", title: "Review and Improve", description: "Monthly reporting on alerts, vulnerabilities and incidents, with detection and control improvements agreed each cycle.", outcome: "A security posture that strengthens over time." },
+    ],
+    techGroups: [
+      { groupName: "SIEM and Monitoring", technologies: ["Microsoft Sentinel", "Wazuh", "Microsoft Defender"] },
+      { groupName: "Detection and Response", technologies: ["SentinelOne", "CrowdStrike", "Microsoft Defender XDR"] },
+      { groupName: "Exposure and Edge Protection", technologies: ["Tenable Nessus", "Cloudflare", "Microsoft Defender for Office 365", "Microsoft Entra ID Protection"] },
+    ],
+    benefits: [
+      { metric: "< 15m", label: "Threat Containment", description: "Contractual response target for critical security incidents, with analyst-led containment.", classification: "contractual" },
+      { metric: "24/7/365", label: "SOC Coverage", description: "Analysts monitoring your environment every hour of every day.", classification: "operational" },
+      { metric: "100%", label: "Audit Readiness", description: "Monitoring and incident evidence ready for ISO 27001, Cyber Essentials and UK GDPR reviews.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "24/7 monitoring, tested incident response and evidence of control effectiveness to support operational resilience obligations and regulator expectations.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Protecting patient and research data with continuous monitoring, email and identity hardening, and incident handling aligned to UK data protection reporting duties.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Security operations that give customers and auditors confidence, with monitoring of cloud control planes and identities and the evidence needed for security questionnaires.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Rising threats from sophisticated phishing, ransomware, and business email compromise.",
       "Inability to monitor security logs 24/7, leaving attackers unnoticed inside networks for months.",
@@ -3456,7 +4203,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Security SLA - Critical Breach < 15 min",
     faqs: [
       { question: "What is the difference between Managed IT and Managed Cybersecurity?", answer: "Managed IT ensures your systems and employees can work smoothly and productively. Managed Cybersecurity acts as an independent defense shield, monitoring all systems 24/7 for malicious actors, vulnerabilities, and regulatory compliance." },
+      { question: "How does this service relate to your MDR service?", answer: "Managed cybersecurity is the wider programme: SIEM monitoring across identity, email, network and cloud, vulnerability triage, email and identity hardening and incident response. Managed Detection and Response focuses specifically on endpoint telemetry, host isolation and ransomware rollback. Many clients take both, with one SOC handling the alerts." },
+      { question: "Do you replace our internal IT or security team?", answer: "No. We work alongside them. Your team keeps ownership of systems and decisions, while our analysts provide 24/7 monitoring, investigation and response capacity, and agreed escalation paths make sure the right people are called at the right time." },
+      { question: "Which security tools do you work with?", answer: "We commonly run Microsoft Sentinel and the Microsoft Defender suite, SentinelOne, CrowdStrike, Wazuh, Tenable Nessus and Cloudflare. Where you already have licences, we use and tune what you own rather than asking you to replace it." },
+      { question: "What happens when you detect a real incident?", answer: "An analyst confirms the threat, contains it within the Security SLA, for example by disabling a compromised account or blocking an IP, and calls your named contacts. We then investigate scope and root cause, support recovery and deliver a written incident report with recommended improvements." },
     ],
+    finalCta: {
+      heading: "Get Your Security Watched Around the Clock",
+      description: "We will review your current tooling, log coverage, email and identity controls and open vulnerabilities, and show you where the gaps are and what 24/7 monitoring would cover. Start with a security assessment or a 30-minute call.",
+      primaryLabel: "Get a Security Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Security Specialist",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "managed-detection-response",
@@ -3473,6 +4232,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "24/7 Managed Detection & Response (MDR)",
     heroSubheadline:
       "Stop modern attackers before they move laterally. Devopstrio combines behavioral EDR telemetry with 24/7 human security analysts to isolate threats instantly.",
+    heroCtas: {
+      primary: { label: "Get an MDR Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Security Analyst", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "Host Isolation SLA", classification: "contractual", disclaimer: "Contractual target for isolating a host after a critical threat is confirmed, as set out in the MDR Critical SLA.", approved: true },
+      { value: "24/7/365", label: "Analyst Coverage", classification: "operational", disclaimer: "Escalated EDR detections are investigated by Devopstrio analysts around the clock, including weekends and UK bank holidays.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "EDR consoles, licences, telemetry and policies remain in the client's own tenant.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "MDR runs on the client's chosen EDR platform, including existing SentinelOne, CrowdStrike or Microsoft Defender licences.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Modern attacks rarely look like a virus. They use stolen credentials, fileless techniques, legitimate admin tools and memory injection to blend in, and they move laterally within hours. Signature-based antivirus misses most of this, and an EDR console nobody watches at 3am only records what happened.",
+      "Devopstrio's Managed Detection and Response service pairs behavioural EDR from SentinelOne, CrowdStrike or Microsoft Defender for Endpoint with 24/7 analysts. Our SOC investigates every escalated detection, hunts for attacker behaviour across your hosts, isolates compromised machines within the SLA and uses rollback and forensic tooling to recover. It is focused on host-level detection and response; wider log monitoring and security programme work sits with our Managed Cybersecurity service.",
+    ],
+    challenges: [
+      "Legacy antivirus failing to stop fileless malware, zero-day exploits and living-off-the-land techniques.",
+      "Internal teams overwhelmed by noisy EDR alerts with no time to investigate them properly.",
+      "No one watching detections overnight or at weekends, when ransomware operators prefer to strike.",
+      "Long attacker dwell times because suspicious behaviour is never correlated or hunted for.",
+    ],
+    solutionHeading: "Behavioural Detection with Analysts Behind It",
+    solutionDescription:
+      "Sensors watch every process, script and network connection on your hosts. Machine-speed correlation blocks known-bad behaviour immediately, and anything suspicious is escalated to our analysts, who investigate, isolate the host if needed, remove the threat and roll back changes, then report what happened and how to stop it recurring.",
+    differentiatorBullets: [
+      "Every escalated detection reviewed by a human analyst with a recorded verdict",
+      "Detections and investigations mapped to the MITRE ATT&CK framework",
+      "Isolation keeps the host reachable for remote investigation and recovery",
+      "Works with the EDR licences you already own rather than forcing a platform change",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Behavioural Threat Detection",
+        description: "Deploying and tuning EDR policies that watch process behaviour, script execution, memory injection and credential access in real time, blocking malicious activity at machine speed.",
+        deliverables: ["EDR sensor deployment and policy baseline", "Detection tuning and exclusion review", "Coverage report of protected hosts"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "24/7 Analyst Investigation",
+        description: "Analysts triaging escalated detections around the clock, building process trees and timelines, and separating real attacks from benign admin activity.",
+        deliverables: ["Analyst verdict on every escalated detection", "Investigation timeline for confirmed threats", "Proactive threat hunts across host telemetry"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Automated Host Containment",
+        description: "Isolating compromised hosts from the network while keeping the EDR management channel open, killing malicious processes and quarantining files within the isolation SLA.",
+        deliverables: ["Agreed isolation rules and escalation contacts", "Host isolation within the SLA", "Threat removal and release confirmation"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Ransomware Rollback and Forensics",
+        description: "Using EDR rollback to reverse unauthorised file encryption and system changes where the platform supports it, and collecting forensic artefacts with Velociraptor to establish scope and root cause.",
+        deliverables: ["Rollback of affected files and settings", "Forensic artefact collection and analysis", "Incident report with root cause and actions"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Detect", description: "Seeing attacker behaviour early.", items: ["Behavioural EDR policy management", "Real-time process and script telemetry", "Detection tuning to your environment", "MITRE ATT&CK mapped detections"] },
+      { title: "Investigate", description: "Deciding what is real.", items: ["24/7/365 analyst triage", "Process tree and timeline analysis", "Proactive threat hunting", "Clear verdict and next steps for each case"] },
+      { title: "Respond", description: "Stopping the attack.", items: ["Host isolation within the SLA", "Malicious process and file removal", "Ransomware rollback where supported", "Post-incident report and recommendations"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Assessment and Scoping", description: "Reviewing your current EDR platform, host coverage, existing policies and escalation needs.", outcome: "Agreed scope, coverage gaps and onboarding plan." },
+      { step: "02", title: "Deployment and Tuning", description: "Deploying or taking over sensors, setting policies, agreeing isolation rules and tuning out benign activity.", outcome: "Full host coverage with low-noise detections." },
+      { step: "03", title: "Detection and Response", description: "Analysts investigate escalations 24/7, hunt for threats and isolate and remediate compromised hosts.", outcome: "Threats contained before they spread." },
+      { step: "04", title: "Reporting and Review", description: "Monthly reporting on detections, incidents and coverage, with tuning and hardening actions agreed.", outcome: "Fewer false positives and a stronger detection baseline." },
+    ],
+    techGroups: [
+      { groupName: "EDR Platforms", technologies: ["SentinelOne Complete", "CrowdStrike Falcon", "Microsoft Defender for Endpoint"] },
+      { groupName: "Forensics and Investigation", technologies: ["Velociraptor", "Wazuh"] },
+      { groupName: "Frameworks and Correlation", technologies: ["MITRE ATT&CK", "Microsoft Defender XDR", "Microsoft Sentinel"] },
+    ],
+    benefits: [
+      { metric: "< 15m", label: "Isolation SLA", description: "Contractual target for isolating a compromised host once a critical threat is confirmed.", classification: "contractual" },
+      { metric: "24/7/365", label: "Analyst Coverage", description: "Human analysts investigating detections every hour of every day.", classification: "operational" },
+      { metric: "Zero", label: "Ransom Paid", description: "Behavioural detection and rollback designed to remove the need to negotiate with attackers.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Round-the-clock detection and containment on trading, payments and back-office hosts, with investigation records that support incident reporting and resilience reviews.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Fast isolation of compromised hosts to protect clinical systems and patient data from ransomware, with forensic evidence for data protection breach assessments.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "EDR coverage across engineering workstations and production servers, catching credential theft and supply chain attacks before they reach customer environments.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Traditional antivirus software failing to stop fileless malware, zero-days, and living-off-the-land techniques.",
       "Security alert fatigue overwhelming internal teams with hundreds of noisy false alarms.",
@@ -3495,7 +4339,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "MDR Critical SLA - < 15m",
     faqs: [
       { question: "Does MDR replace traditional antivirus?", answer: "Yes. MDR replaces legacy signature-based antivirus with proactive behavioral analysis that stops unknown zero-day malware." },
+      { question: "Which EDR platforms do you support?", answer: "We deliver MDR on SentinelOne, CrowdStrike Falcon and Microsoft Defender for Endpoint. If you already hold licences for one of these, we take over and tune your existing deployment rather than asking you to switch." },
+      { question: "What happens if a threat is detected out of hours?", answer: "Our analysts work 24/7/365. They investigate the detection, isolate the host within the SLA if the threat is confirmed, and call your named out-of-hours contact. You receive a written summary of what happened and what was done." },
+      { question: "Will isolation stop us investigating or fixing the machine?", answer: "No. EDR isolation cuts the host off from the network but keeps the management connection to the EDR platform open, so our analysts can investigate, remove the threat, roll back changes and release the host remotely." },
+      { question: "How is MDR different from your Managed Cybersecurity service?", answer: "MDR focuses on host-level detection, isolation and recovery using EDR. Managed Cybersecurity is the wider programme covering SIEM monitoring of identity, email, network and cloud logs, vulnerability triage and incident response. They work together and share the same SOC." },
     ],
+    finalCta: {
+      heading: "Put Analysts Behind Your EDR",
+      description: "We will review your current EDR coverage, policies and alert handling, and show you how 24/7 detection and response would work in your environment. Start with an MDR assessment or a 30-minute call.",
+      primaryLabel: "Get an MDR Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Security Analyst",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "cyber-essentials-certification",
@@ -3512,6 +4368,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Achieve UK Cyber Essentials & Cyber Essentials Plus Certification",
     heroSubheadline:
       "Win government contracts, reduce cyber insurance premiums, and protect against 80%+ of common attacks with guaranteed accreditation guidance.",
+    heroCtas: {
+      primary: { label: "Get a Readiness Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Compliance Specialist", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "5", label: "NCSC Technical Controls Covered", classification: "operational", disclaimer: "Readiness work covers all five Cyber Essentials control themes: firewalls, secure configuration, security update management, user access control and malware protection.", approved: true },
+      { value: "Audit-ready", label: "Evidence Pack", classification: "operational", disclaimer: "Configuration evidence and scope documentation are prepared before the assessment so questionnaire answers can be supported.", approved: true },
+      { value: "Annual", label: "Recertification Support", classification: "operational", disclaimer: "Certificates are valid for 12 months; Devopstrio tracks renewal dates and re-checks controls before each recertification.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "All remediation is configured in the client's own Microsoft 365, cloud and firewall environments, and the certificate is issued in the client's name.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Cyber Essentials is the UK government-backed baseline for protecting organisations against common internet-based attacks. It is required for many central government contracts and increasingly asked for in enterprise supply chains and by cyber insurers, but the technical requirements around scope, cloud services, patching timescales and administrative access catch many organisations out.",
+      "Devopstrio's Cyber Essentials certification support takes you through the whole process. We define the scope, run a gap analysis against all five technical controls, fix what does not comply, prepare the evidence, and work with an accredited certification body through the self-assessment and, for Cyber Essentials Plus, the independent technical audit. We then keep the controls in place so renewal each year is straightforward.",
+    ],
+    challenges: [
+      "Tenders and supply chain contracts that cannot be bid for without a current Cyber Essentials certificate.",
+      "Unclear scope, particularly for cloud services, remote workers and bring-your-own-device use.",
+      "Patching, firewall and administrative access requirements that existing configurations do not meet.",
+      "Risk of failing the hands-on vulnerability scans and configuration tests required for Cyber Essentials Plus.",
+    ],
+    solutionHeading: "Certification Without the Guesswork",
+    solutionDescription:
+      "We find and fix the gaps before an assessor does. Our engineers check your real configuration against each requirement, remediate firewalls, accounts, patching and malware protection in your own environment, and prepare clear evidence for every answer, so the formal assessment confirms what is already in place.",
+    differentiatorBullets: [
+      "Gap analysis based on your actual configuration, not just a questionnaire walkthrough",
+      "Remediation carried out by our engineers rather than handed back as a to-do list",
+      "Cyber Essentials Plus technical tests rehearsed before the assessor arrives",
+      "Renewal dates tracked and controls re-checked ahead of each annual recertification",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Scoping and Gap Analysis",
+        description: "Defining the certification scope, including cloud services and remote working, and testing firewalls, secure configuration, user access, malware protection and patch levels against the current requirements.",
+        deliverables: ["Agreed certification scope statement", "Control-by-control gap report", "Prioritised remediation plan with owners"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Technical Remediation",
+        description: "Fixing non-compliant settings: enforcing MFA on cloud services, separating administrative accounts, removing default passwords and unsupported software, tightening firewall rules and bringing critical and high-risk patches within 14 days.",
+        deliverables: ["Firewall and boundary rule review", "MFA and admin account separation", "Patch compliance and unsupported software removal"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Submission and Assessor Liaison",
+        description: "Preparing the self-assessment answers and supporting evidence, liaising with an accredited certification body, and rehearsing the Cyber Essentials Plus vulnerability scans and configuration tests.",
+        deliverables: ["Completed self-assessment with supporting evidence", "Cyber Essentials Plus test rehearsal", "Assessor liaison through to certificate issue"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Annual Recertification",
+        description: "Keeping controls in place between assessments with periodic checks, tracking changes to the requirements and the certificate expiry date, and re-running readiness ahead of each renewal.",
+        deliverables: ["Renewal date tracking and reminders", "Pre-renewal control re-check", "Summary of requirement changes affecting you"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Assess", description: "Knowing where you stand.", items: ["Scope definition including cloud services", "Gap analysis across all five controls", "External vulnerability scan", "Prioritised remediation plan"] },
+      { title: "Remediate", description: "Closing the gaps.", items: ["Firewall and boundary configuration", "MFA and administrative account controls", "Patching within required timescales", "Malware protection configuration"] },
+      { title: "Certify", description: "Getting and keeping the certificate.", items: ["Self-assessment preparation and evidence", "Cyber Essentials Plus test rehearsal", "Certification body liaison", "Annual recertification support"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Scope and Gap Analysis", description: "Agreeing what is in scope and testing your configuration against each Cyber Essentials requirement.", outcome: "Clear scope and a prioritised list of gaps to close." },
+      { step: "02", title: "Remediation", description: "Our engineers fix firewall, access, patching, configuration and malware protection gaps in your environment.", outcome: "Controls that meet the requirements before assessment." },
+      { step: "03", title: "Assessment", description: "Submitting the self-assessment with evidence and, for Cyber Essentials Plus, supporting the independent technical audit.", outcome: "Certificate issued by an accredited certification body." },
+      { step: "04", title: "Maintain and Recertify", description: "Periodic control checks, tracking requirement updates and preparing for renewal each year.", outcome: "Continuous certification without a scramble at renewal." },
+    ],
+    techGroups: [
+      { groupName: "Configuration and Access", technologies: ["Microsoft Intune", "Microsoft Entra ID"] },
+      { groupName: "Vulnerability Scanning", technologies: ["Tenable Nessus", "Qualys"] },
+      { groupName: "Boundary and Malware Protection", technologies: ["Fortinet", "SentinelOne", "Microsoft Defender Antivirus"] },
+    ],
+    benefits: [
+      { metric: "Eligible", label: "UK Public Tenders", description: "Meet the Cyber Essentials requirement in government and enterprise supply chain contracts.", classification: "operational" },
+      { metric: "5", label: "Controls Covered", description: "Firewalls, secure configuration, security updates, user access and malware protection, all checked and remediated.", classification: "operational" },
+      { metric: "Annual", label: "Recertification", description: "Renewal tracked and controls re-checked so your certificate never lapses unexpectedly.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "A recognised baseline of technical controls that supports supplier due diligence, cyber insurance applications and wider ISO 27001 programmes.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Certification that many NHS and health sector contracts expect from suppliers, with controls that also support Data Security and Protection Toolkit evidence.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "A fast route to a certificate that public sector and enterprise buyers ask for in procurement, with cloud services and remote engineers properly scoped.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Inability to bid for UK public sector tenders or enterprise supply chain contracts without certification.",
       "Complex technical requirements around boundary firewalls, patch cadence, and user access control.",
@@ -3535,7 +4476,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Compliance Engagement - Guaranteed Pass",
     faqs: [
       { question: "What is the difference between Cyber Essentials and Cyber Essentials Plus?", answer: "Cyber Essentials is a verified self-assessment questionnaire. Cyber Essentials Plus involves an independent hands-on technical audit and external vulnerability scan of your systems. We support both." },
+      { question: "How long does certification take?", answer: "It depends mainly on how much remediation is needed. Organisations with well-managed systems can often complete Cyber Essentials within a few weeks; where firewall, patching or access changes are needed, the remediation phase sets the timeline. We give you a plan with dates after the gap analysis." },
+      { question: "Are cloud services in scope?", answer: "Yes. Cloud services such as Microsoft 365, Google Workspace and your IaaS or PaaS accounts are in scope where they hold or process your data. Multi-factor authentication must be enabled on cloud services, and we check and configure this as part of remediation." },
+      { question: "How long is a certificate valid?", answer: "Cyber Essentials and Cyber Essentials Plus certificates are valid for 12 months. To stay certified you need to recertify each year, and we track your renewal date and re-check controls beforehand." },
+      { question: "Do we need Cyber Essentials before Cyber Essentials Plus?", answer: "Yes. Cyber Essentials Plus builds on the self-assessment, and the Plus audit must be completed within three months of achieving Cyber Essentials. We usually plan both together so the technical audit follows straight after." },
     ],
+    finalCta: {
+      heading: "Get Ready for Cyber Essentials",
+      description: "We will scope your environment, test it against all five technical controls and show you exactly what needs fixing before assessment. Start with a readiness assessment or a 30-minute call.",
+      primaryLabel: "Get a Readiness Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Compliance Specialist",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "vulnerability-management",
@@ -3552,6 +4505,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Continuous Vulnerability Management & Threat Triage",
     heroSubheadline:
       "Find and fix security weaknesses before malicious actors exploit them. Automated continuous scanning paired with human remediation engineering.",
+    heroCtas: {
+      primary: { label: "Get a Vulnerability Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Security Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 24h", label: "Critical CVE Patching", classification: "contractual", disclaimer: "Target for testing and deploying vendor patches for critical, actively exploited vulnerabilities on in-scope systems, subject to patch availability and agreed change windows.", approved: true },
+      { value: "Continuous", label: "Perimeter Visibility", classification: "operational", disclaimer: "External attack surface scans run on a recurring schedule agreed at onboarding, with ad hoc scans after significant changes.", approved: true },
+      { value: "24/7/365", label: "Exposure Monitoring", classification: "operational", disclaimer: "Scanner and agent telemetry is monitored around the clock; remediation work follows agreed change windows.", approved: true },
+      { value: "Monthly", label: "Risk Posture Reporting", classification: "operational", disclaimer: "Executive and technical vulnerability reports issued each month as standard; frequency can be increased by agreement.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Thousands of new CVEs are published every month, and most organisations cannot patch them all at once. Without a clear view of which systems are exposed and which weaknesses are actually being exploited, internal teams end up working through long scanner reports in CVSS order, fixing low-risk issues while internet-facing services with known exploits stay open.",
+      "Devopstrio's vulnerability management service runs the full cycle for you: asset discovery, continuous external and authenticated internal scanning, risk-based prioritisation using exploit intelligence such as the CISA Known Exploited Vulnerabilities catalogue and EPSS, patch or mitigation deployment through your change process, and rescanning to confirm each fix. You get a short, ranked remediation list and evidence that the work was done.",
+    ],
+    challenges: [
+      "Scanner output measured in thousands of findings, with no agreed way to decide what to fix first.",
+      "Internet-facing services, open ports and expired TLS certificates that nobody knows are exposed.",
+      "Critical patches delayed for weeks because testing, approval and deployment are not owned by anyone.",
+      "No evidence trail showing auditors, insurers or customers that vulnerabilities are found and closed on time.",
+    ],
+    solutionHeading: "Risk-Based Remediation, Not Just Scan Reports",
+    solutionDescription:
+      "We prioritise each finding by exploitability, asset exposure and business criticality, then do the remediation work: testing and deploying patches, applying configuration mitigations where no patch exists, and rescanning to verify closure. Exceptions are recorded with an owner and a review date.",
+    differentiatorBullets: [
+      "Prioritisation driven by known exploitation and EPSS likelihood, not CVSS score alone",
+      "Authenticated internal scanning and agents for accurate results, alongside external perimeter scans",
+      "Remediation delivered through your change control, with verification rescans for every fix",
+      "Risk acceptances and exceptions tracked with named owners and expiry dates",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "External Attack Surface Scanning",
+        description: "Discovering and scanning public IP ranges, domains and cloud-hosted services for exposed ports, outdated software, weak TLS configuration and expiring certificates.",
+        deliverables: ["External asset inventory with ownership", "Exposed service and open port report", "TLS certificate and cipher configuration findings"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Internal Vulnerability Scanning",
+        description: "Credentialed network scans and lightweight agents across Windows and Linux servers and managed endpoints, covering missing patches, insecure configuration and unsupported software.",
+        deliverables: ["Authenticated scan coverage report", "Unsupported and end-of-life software list", "Configuration weakness findings mapped to CIS Benchmarks"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Risk-Based Prioritisation",
+        description: "Scoring findings using CVSS, EPSS and the CISA Known Exploited Vulnerabilities catalogue, combined with asset criticality and exposure, to produce a short, ranked remediation list.",
+        deliverables: ["Ranked remediation backlog per asset group", "Known-exploited vulnerability watch list", "Risk acceptance and exception register"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Patch Deployment and Verification",
+        description: "Testing vendor patches, scheduling out-of-hours deployment, applying compensating controls where no patch exists, and rescanning to confirm the vulnerability is closed.",
+        deliverables: ["Patch test and deployment schedule", "Compensating control records for unpatched issues", "Verification rescan evidence per fix"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Discover", description: "Knowing what you have and what is exposed.", items: ["External and internal asset discovery", "Scanner and agent deployment", "Asset criticality and ownership tagging", "Baseline vulnerability assessment"] },
+      { title: "Prioritise", description: "Deciding what to fix first.", items: ["Exploit intelligence enrichment (KEV, EPSS)", "Ranked remediation backlog", "Remediation target times by severity", "Exception and risk acceptance tracking"] },
+      { title: "Remediate", description: "Closing the gaps and proving it.", items: ["Patch testing and out-of-hours deployment", "Configuration mitigations and hardening", "Verification rescans", "Monthly executive and technical reporting"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Asset Discovery and Baseline", description: "Mapping external and internal assets, deploying scanners and agents, and running a first full assessment.", outcome: "Complete asset inventory and a measured vulnerability baseline." },
+      { step: "02", title: "Prioritisation", description: "Enriching findings with exploit intelligence and asset criticality, and agreeing remediation targets with your team.", outcome: "A ranked, agreed remediation backlog." },
+      { step: "03", title: "Remediation", description: "Testing and deploying patches, applying mitigations and hardening configuration through your change process.", outcome: "Highest-risk exposures closed first." },
+      { step: "04", title: "Verification and Reporting", description: "Rescanning to confirm fixes, tracking exceptions and reporting trends each month.", outcome: "Evidence of closure and a falling risk score over time." },
+    ],
+    techGroups: [
+      { groupName: "Vulnerability Scanning", technologies: ["Tenable Nessus", "Tenable Vulnerability Management", "Qualys VMDR", "Microsoft Defender Vulnerability Management"] },
+      { groupName: "Patch Deployment", technologies: ["NinjaOne", "Automox", "Azure Update Manager", "Ansible"] },
+      { groupName: "Prioritisation and Intelligence", technologies: ["CVSS v3.1 and v4.0", "EPSS", "CISA KEV Catalogue", "CIS Benchmarks"] },
+    ],
+    benefits: [
+      { metric: "< 24h", label: "Critical CVE Patching", description: "Critical, actively exploited vulnerabilities patched or mitigated within a day of patch availability.", classification: "contractual" },
+      { metric: "Continuous", label: "Perimeter Visibility", description: "Recurring external scans so exposed services and expiring certificates are found quickly.", classification: "operational" },
+      { metric: "Audit-ready", label: "Remediation Evidence", description: "Scan history, fix verification and exceptions recorded for auditors, insurers and customers.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Vulnerability remediation with documented target times and exception records that support operational resilience, penetration test follow-up and regulator questions.", complianceTags: ["FCA", "PCI DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Continuous scanning of clinical and research systems, with careful scheduling around services that cannot be interrupted and evidence for Data Security and Protection Toolkit submissions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Exposure management for internet-facing platforms and cloud workloads, with remediation evidence ready for customer security questionnaires and SOC 2 audits.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Thousands of new Common Vulnerabilities and Exposures (CVEs) published every month.",
       "Lack of visibility into rogue ports, expired SSL certificates, and forgotten web services.",
@@ -3573,7 +4611,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Vulnerability SLA - Critical Patch < 24h",
     faqs: [
       { question: "Will vulnerability scanning impact our system performance?", answer: "No. Scans are scheduled during off-peak hours and throttled to ensure zero latency impact on live production workloads." },
+      { question: "How do you decide which vulnerabilities to fix first?", answer: "We combine the CVSS score with evidence of real-world exploitation from the CISA Known Exploited Vulnerabilities catalogue, EPSS likelihood, whether the asset is internet-facing and how critical it is to the business. That usually reduces thousands of findings to a short list that genuinely needs urgent action." },
+      { question: "Is vulnerability management the same as penetration testing?", answer: "No. Vulnerability management is continuous, automated scanning and remediation of known weaknesses. Penetration testing is a point-in-time, manual exercise where testers try to exploit your systems. The two complement each other: we can also track and remediate findings from your penetration test reports." },
+      { question: "What happens when a vulnerability cannot be patched?", answer: "Where no patch exists or a system cannot be updated, we apply compensating controls such as configuration changes, service restrictions or network segmentation, and record a time-limited exception with a named owner so the risk is reviewed rather than forgotten." },
     ],
+    finalCta: {
+      heading: "Find Out What Is Exposed Before Attackers Do",
+      description: "Start with a vulnerability assessment of your external perimeter and core servers, and get a ranked list of what to fix first. Or book a 30-minute call with a security engineer.",
+      primaryLabel: "Get a Vulnerability Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Security Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "server-management",
@@ -3590,6 +4639,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Enterprise Linux & Windows Server Management",
     heroSubheadline:
       "Keep your server fleet running at peak efficiency, fully patched, and protected against outages with round-the-clock systems administration.",
+    heroCtas: {
+      primary: { label: "Get a Server Health Check", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Systems Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents on in-scope servers, measured from alert or ticket creation.", approved: true },
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Availability target for in-scope servers deployed with the agreed redundancy design; excludes planned maintenance and third-party outages.", approved: true },
+      { value: "24/7/365", label: "Monitoring and Alerting", classification: "operational", disclaimer: "Server telemetry is monitored continuously by the Devopstrio operations team.", approved: true },
+      { value: "100%", label: "Client Infrastructure Sovereignty", classification: "operational", disclaimer: "Servers, hypervisors, cloud subscriptions and configuration code remain owned by and accessible to the client.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Servers rarely fail without warning. Disks fill up, memory leaks build, certificates expire and security updates pile up until a reboot breaks something or an attacker finds the gap. In many organisations the warning signs are there in the logs, but nobody is watching them out of hours and patching happens when someone finds time.",
+      "Devopstrio's server management service takes day-to-day ownership of your Windows Server and Linux estate, whether it runs on VMware, Hyper-V, physical hardware or as virtual machines in Azure, AWS or Google Cloud. We monitor around the clock, patch on an agreed schedule, harden builds to CIS Benchmarks, manage configuration as code with Ansible, plan capacity ahead of demand and keep backups verified, with a sub-15-minute response to P1 incidents.",
+    ],
+    challenges: [
+      "Unplanned outages caused by full disks, exhausted memory or failed services that went unnoticed overnight.",
+      "Operating system patches months behind because nobody owns testing, scheduling and rollback.",
+      "Servers built by hand over many years, each configured slightly differently and impossible to rebuild consistently.",
+      "End-of-life operating systems such as older Windows Server and Linux releases still running production workloads.",
+    ],
+    solutionHeading: "Servers Run as a Managed, Codified Fleet",
+    solutionDescription:
+      "We bring every server under monitoring, a standard patch cycle and configuration management, so each one is built, hardened and maintained the same way. Problems are caught from telemetry before users notice, and changes are made through your change process with a tested rollback.",
+    differentiatorBullets: [
+      "Configuration managed as code with Ansible, so builds are repeatable and drift is detected",
+      "Patch rings with pre-production testing and rollback plans before production goes live",
+      "One team for on-premise, VMware, Hyper-V and cloud virtual machines",
+      "Capacity forecasting from real utilisation trends, not guesswork",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Monitoring and Incident Response",
+        description: "Continuous monitoring of CPU, memory, disk, services, event logs and hardware health, with alerts triaged by engineers and P1 incidents answered within 15 minutes.",
+        deliverables: ["Monitoring baseline and alert thresholds per server role", "Incident runbooks for common failure modes", "Monthly availability and incident report"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Patching and Hardening",
+        description: "Scheduled operating system and package updates in test-first patch rings, kernel live patching where supported, and CIS Benchmark hardening of Windows Server and Linux builds.",
+        deliverables: ["Patch ring schedule and maintenance windows", "CIS Benchmark compliance report", "Patch compliance dashboard per server group"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Configuration and Lifecycle Management",
+        description: "Standard server builds and configuration defined in Ansible, drift detection, certificate renewal tracking and planned upgrades away from end-of-life operating systems.",
+        deliverables: ["Codified server build playbooks", "Configuration drift reports", "End-of-life operating system upgrade plan"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Capacity, Storage and Backup",
+        description: "Forecasting disk, memory and compute growth, cleaning up logs and temporary files, expanding storage ahead of exhaustion, and verifying server backups with routine test restores.",
+        deliverables: ["Quarterly capacity forecast", "Storage expansion and clean-up log", "Backup verification and test restore records"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Monitor", description: "Watching the fleet around the clock.", items: ["24/7 telemetry and alerting", "Hardware and hypervisor health checks", "Engineer triage of every alert", "P1 response within 15 minutes"] },
+      { title: "Maintain", description: "Keeping servers patched and consistent.", items: ["Scheduled patching in test-first rings", "CIS Benchmark hardening", "Ansible configuration management", "Certificate and licence renewal tracking"] },
+      { title: "Plan", description: "Staying ahead of capacity and lifecycle.", items: ["Capacity forecasting and storage expansion", "Backup verification and test restores", "End-of-life upgrade planning", "Monthly service and availability reporting"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Discovery and Onboarding", description: "Inventorying servers, roles, dependencies and current patch levels, and deploying monitoring agents.", outcome: "Full server inventory and monitoring in place." },
+      { step: "02", title: "Baseline and Hardening", description: "Bringing servers up to date, applying CIS Benchmark hardening and capturing configuration in Ansible.", outcome: "A patched, hardened and documented fleet." },
+      { step: "03", title: "Steady-State Operations", description: "Running monitoring, incident response, patch cycles and backup checks under agreed SLAs.", outcome: "Stable servers with incidents caught early." },
+      { step: "04", title: "Review and Improve", description: "Reviewing incidents, capacity trends and lifecycle risks each month and planning upgrades.", outcome: "Fewer repeat incidents and no surprise end-of-life risk." },
+    ],
+    techGroups: [
+      { groupName: "Operating Systems", technologies: ["Windows Server", "Red Hat Enterprise Linux", "Ubuntu", "Debian"] },
+      { groupName: "Virtualisation and Cloud", technologies: ["VMware ESXi", "Hyper-V", "Azure Virtual Machines", "Amazon EC2", "Google Compute Engine"] },
+      { groupName: "Automation and Monitoring", technologies: ["Ansible", "Azure Update Manager", "Azure Monitor", "Prometheus", "Grafana"] },
+    ],
+    benefits: [
+      { metric: "99.99%", label: "Server Availability", description: "Target availability for in-scope servers built with the agreed redundancy design.", classification: "contractual" },
+      { metric: "< 15 min", label: "P1 Response", description: "Engineers respond to Priority 1 server incidents within 15 minutes, day or night.", classification: "contractual" },
+      { metric: "24/7/365", label: "Fleet Monitoring", description: "Disk, memory, service and hardware alerts watched and triaged continuously.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Controlled patching, hardened builds and documented change records for servers supporting trading, payments and customer platforms, ready for operational resilience reviews.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Reliable operation of servers hosting clinical applications and research workloads, with maintenance scheduled around care delivery and evidence for data security assessments.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Codified, repeatable Linux and Windows server builds across cloud and data centre, keeping production platforms patched without slowing engineering teams down.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Unplanned server outages causing disruption to business applications and databases.",
       "Accumulation of unpatched OS updates and deprecated software packages.",
@@ -3611,7 +4745,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Server Operations - P1 < 15m",
     faqs: [
       { question: "Do you manage both cloud virtual machines and on-premise hardware?", answer: "Yes. We manage servers hosted in AWS, Azure, Google Cloud, private data centers, and on-premise server rooms." },
+      { question: "How do you patch without breaking applications?", answer: "We use patch rings: updates go to test and lower-risk servers first, then to production in agreed maintenance windows once they have been validated. Every production change has a rollback plan, such as a pre-patch snapshot, and we check application health after each cycle." },
+      { question: "Can you help with servers running end-of-life operating systems?", answer: "Yes. We identify every server on an unsupported or soon-to-expire operating system, assess the applications running on it and plan an in-place upgrade, rebuild or migration. Where a server cannot be upgraded straight away, we apply compensating controls such as network isolation until it can." },
+      { question: "Will we still have administrative access to our servers?", answer: "Yes. The servers, hypervisors, cloud subscriptions and Ansible code remain yours. We work through named, audited administrative accounts, and your team keeps full access throughout and after the engagement." },
     ],
+    finalCta: {
+      heading: "Put Your Server Fleet on a Steady Footing",
+      description: "Start with a server health check covering patch levels, capacity, hardening and end-of-life risk across your estate. Or book a 30-minute call with a systems engineer.",
+      primaryLabel: "Get a Server Health Check",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Systems Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "network-management",
@@ -3628,6 +4773,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Resilient Business Network Management & SD-WAN",
     heroSubheadline:
       "Connect your offices, remote employees, and cloud environments with blazing-fast, secure, and redundant network infrastructure.",
+    heroCtas: {
+      primary: { label: "Get a Network Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Network Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 network incidents on in-scope sites and devices, measured from alert or ticket creation.", approved: true },
+      { value: "24/7/365", label: "Network Monitoring", classification: "operational", disclaimer: "Firewalls, switches, access points and WAN links are monitored continuously by the Devopstrio operations team.", approved: true },
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Availability target for in-scope sites deployed with dual WAN links and redundant core devices; excludes carrier outages beyond the agreed design.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "We manage the hardware and platforms you choose; configurations, licences and admin access remain with the client.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Every application your people use depends on the network, yet in many organisations it is the least looked-after part of IT. Firewall rules accumulate for years without review, switch and access point firmware falls behind, single internet lines take whole offices offline, and nobody notices a failing link until calls start dropping.",
+      "Devopstrio's network management service operates your wide area network, firewalls, switching and Wi-Fi as one managed service. We design and run SD-WAN with dual-carrier failover between sites and to the cloud, manage next-generation firewall policy and VPNs, segment networks with VLANs, keep firmware current and monitor every device and link around the clock, with a sub-15-minute response to P1 incidents.",
+    ],
+    challenges: [
+      "Single internet connections that take an entire office offline when a line is cut or a carrier has an outage.",
+      "Firewall rule bases full of old, overly broad rules that nobody can explain or safely remove.",
+      "Flat networks where guest devices, IoT equipment and business systems all share the same segment.",
+      "Out-of-date firmware on firewalls, switches and access points carrying known security vulnerabilities.",
+    ],
+    solutionHeading: "One Managed Network From Office to Cloud",
+    solutionDescription:
+      "We take ownership of the full network path: internet links, SD-WAN, firewalls, switching, Wi-Fi and connectivity into Azure, AWS and Google Cloud. Configuration is documented and backed up, changes go through your change process, and every device is monitored so faults are found before users report them.",
+    differentiatorBullets: [
+      "Dual-carrier SD-WAN with automatic failover designed for each site",
+      "Regular firewall rule reviews that remove unused and overly permissive rules",
+      "VLAN segmentation separating guest, IoT and business traffic",
+      "Device configurations backed up and changes tracked for rollback",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Firewall and Security Policy Management",
+        description: "Operating Fortinet, Palo Alto Networks and Cisco Meraki firewalls: policy changes, IDS/IPS tuning, web filtering, rule base reviews and planned firmware upgrades.",
+        deliverables: ["Documented firewall rule base with owners", "Quarterly rule review and clean-up report", "Firmware upgrade schedule and change records"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "SD-WAN and Site Connectivity",
+        description: "Designing and running SD-WAN across offices, with dual-carrier internet, 4G or 5G backup, application-aware routing and site-to-site IPsec tunnels to data centres and cloud networks.",
+        deliverables: ["Per-site WAN design with failover paths", "Link performance and failover reports", "Site-to-cloud VPN configuration records"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Wi-Fi, Switching and Segmentation",
+        description: "Managing access points and switches, Wi-Fi surveys and tuning, VLAN design to isolate guest and IoT devices, and 802.1X network access control where required.",
+        deliverables: ["VLAN and segmentation design", "Wi-Fi coverage survey and tuning report", "Switch and access point configuration backups"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Remote Access and Network Monitoring",
+        description: "Operating remote access VPN and zero trust network access, and monitoring device health, link latency, packet loss and bandwidth around the clock.",
+        deliverables: ["Remote access configuration and user policy", "24/7 device and link monitoring dashboards", "Monthly capacity and incident report"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Connect", description: "Keeping every site online.", items: ["SD-WAN design and operation", "Dual-carrier and 4G or 5G failover", "Site-to-site and site-to-cloud VPNs", "ISP and carrier fault management"] },
+      { title: "Protect", description: "Securing the network edge and inside.", items: ["Next-generation firewall policy management", "IDS/IPS and web filtering tuning", "VLAN segmentation for guest and IoT", "Remote access VPN and ZTNA"] },
+      { title: "Operate", description: "Running the network day to day.", items: ["24/7 device and link monitoring", "Firmware patching and lifecycle", "Configuration backup and change control", "Monthly performance reporting"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Network Assessment", description: "Surveying sites, links, firewalls, switches and Wi-Fi, and reviewing firewall rules and firmware levels.", outcome: "Documented network map and a prioritised risk list." },
+      { step: "02", title: "Design and Remediation", description: "Designing failover, segmentation and firewall policy improvements and fixing urgent issues first.", outcome: "A resilient, segmented network design agreed with your team." },
+      { step: "03", title: "Onboarding and Monitoring", description: "Bringing devices into monitoring and configuration backup and handing over runbooks.", outcome: "Every device and link monitored 24/7." },
+      { step: "04", title: "Ongoing Operations", description: "Managing changes, firmware, incidents and rule reviews, with monthly performance reporting.", outcome: "A stable network that keeps pace with the business." },
+    ],
+    techGroups: [
+      { groupName: "Firewalls and Security", technologies: ["Fortinet FortiGate", "Palo Alto Networks", "Cisco Meraki MX", "Cloudflare Zero Trust"] },
+      { groupName: "SD-WAN and Connectivity", technologies: ["Fortinet Secure SD-WAN", "Cisco Meraki SD-WAN", "Cloudflare Magic WAN", "IPsec and WireGuard VPN"] },
+      { groupName: "Switching and Wi-Fi", technologies: ["Cisco Meraki MS and MR", "Ubiquiti UniFi", "FortiSwitch and FortiAP", "802.1X with RADIUS"] },
+    ],
+    benefits: [
+      { metric: "< 15 min", label: "P1 Response", description: "Engineers respond to Priority 1 network incidents within 15 minutes, any time of day.", classification: "contractual" },
+      { metric: "24/7/365", label: "Device and Link Monitoring", description: "Firewalls, switches, access points and WAN links watched continuously.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "We manage your chosen hardware; configurations and admin access stay with you.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Segmented, documented networks with reviewed firewall policy and resilient branch connectivity, supporting operational resilience and payment card security requirements.", complianceTags: ["FCA", "PCI DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Reliable connectivity for clinics and labs, with medical and IoT devices isolated on their own network segments and secure links to shared health networks.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Fast, resilient office and remote access connectivity for engineering teams, with secure site-to-cloud links into Azure, AWS and Google Cloud environments.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Unreliable office internet causing video conference drops and stalled productivity.",
       "Insecure, slow VPN connections frustrating remote workers.",
@@ -3649,7 +4879,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Network SLA - P1 < 15m",
     faqs: [
       { question: "Can you help set up a new office network?", answer: "Yes. We handle cable planning, rack installation, Wi-Fi heatmapping, switch provisioning, and ISP coordination for new office fit-outs." },
+      { question: "Do we have to replace our existing network equipment?", answer: "No. We manage the supported Fortinet, Palo Alto Networks, Cisco Meraki and Ubiquiti equipment you already have. If devices are end-of-life or no longer receive security updates, we will recommend replacements and plan the change with you." },
+      { question: "How does SD-WAN failover work?", answer: "Each site has two or more internet links, often fibre plus a second broadband or 4G or 5G connection. The SD-WAN appliance measures latency, jitter and packet loss on each link and moves traffic automatically when a link degrades or fails, so voice calls and business applications keep working." },
+      { question: "Can you connect our offices to Azure, AWS or Google Cloud?", answer: "Yes. We configure site-to-site IPsec VPNs from your firewalls or SD-WAN to cloud virtual networks, and work with your cloud team on private connectivity options such as ExpressRoute, Direct Connect or Cloud Interconnect where higher bandwidth or predictable latency is needed." },
     ],
+    finalCta: {
+      heading: "Build a Network Your Business Can Rely On",
+      description: "Start with a network assessment covering connectivity, firewall policy, segmentation and firmware risk across your sites. Or book a 30-minute call with a network engineer.",
+      primaryLabel: "Get a Network Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Network Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "database-management",
@@ -3666,6 +4907,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "24/7 Managed Database Administration (DBA)",
     heroSubheadline:
       "Protect your most valuable asset: your business data. Devopstrio ensures your production databases remain fast, consistent, and resilient to failure.",
+    heroCtas: {
+      primary: { label: "Get a Database Health Check", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a DBA", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 incidents on in-scope production databases, measured from alert or ticket creation.", approved: true },
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Availability target for in-scope databases deployed with the agreed high availability design; excludes planned maintenance and cloud provider outages.", approved: true },
+      { value: "15 min", label: "Recovery Point (RPO)", classification: "operational", disclaimer: "Typical recovery point for databases with continuous transaction log or WAL archiving configured; confirmed per database during onboarding.", approved: true },
+      { value: "5x+", label: "Query Speedup", classification: "representative", disclaimer: "Representative improvement seen on individual slow queries after indexing and tuning; results vary by workload, schema and data volume.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Most application slowdowns and many outages trace back to the database: a missing index, a query plan that changed after a statistics update, a connection pool that runs out under load, or a disk that fills with transaction logs. Without a DBA watching performance and testing recovery, these problems surface as user complaints, and backups are often only tested when they are needed.",
+      "Devopstrio's database management service provides 24/7 DBA cover for PostgreSQL, MySQL, Microsoft SQL Server, Redis and MongoDB, on your own servers or as managed cloud databases such as Amazon RDS and Aurora, Azure SQL and Google Cloud SQL. We tune queries and indexes, design and operate high availability, run point-in-time recovery and regular restore tests, manage version upgrades and keep access and encryption under control.",
+    ],
+    challenges: [
+      "Slow queries and lock contention degrading application response times at peak load.",
+      "Backups that exist but have never been restored, so nobody knows the real recovery point or recovery time.",
+      "Databases running on versions approaching end of support, with upgrades postponed because of downtime risk.",
+      "Over-privileged accounts and unencrypted connections to databases holding personal and financial data.",
+    ],
+    solutionHeading: "Production Databases Run by Experienced DBAs",
+    solutionDescription:
+      "We take ownership of the health, performance and recoverability of your production databases. Monitoring covers query performance, replication lag, storage growth and blocking, so issues are found early. Every change is reviewed and scheduled, and recovery is proven through regular restore tests rather than assumed.",
+    differentiatorBullets: [
+      "Query and index tuning based on real workload data from pg_stat_statements and Query Store",
+      "Point-in-time recovery tested with scheduled restores, with results recorded",
+      "Major version upgrades planned with replication to keep downtime to a minimum",
+      "Least-privilege access, encryption in transit and at rest, and audit logging reviewed regularly",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Performance Tuning and Indexing",
+        description: "Finding the most expensive queries, reviewing execution plans, adding or removing indexes, tuning configuration parameters and introducing connection pooling with PgBouncer or ProxySQL.",
+        deliverables: ["Top slow-query analysis with fixes applied", "Index and configuration tuning report", "Connection pooling design and settings"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "High Availability and Replication",
+        description: "Designing and operating streaming replication, Always On availability groups, Multi-AZ deployments and read replicas, with failover tested and replication lag monitored.",
+        deliverables: ["High availability design per database", "Failover test records", "Replication lag monitoring and alerting"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Backup and Point-in-Time Recovery",
+        description: "Configuring full, differential and continuous log backups, setting retention, and running scheduled restore tests to prove recovery point and recovery time.",
+        deliverables: ["Backup and retention policy per database", "Scheduled restore test results", "Recovery runbooks with measured restore times"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Upgrades, Security and Maintenance",
+        description: "Planning minor and major version upgrades, applying security patches, managing users and roles with least privilege, enforcing TLS and encryption, and running routine maintenance such as vacuum, statistics and index rebuilds.",
+        deliverables: ["Version and end-of-support upgrade roadmap", "Access and privilege review", "Maintenance job schedule and health reports"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Monitor", description: "Watching database health around the clock.", items: ["24/7 performance and availability monitoring", "Blocking, deadlock and replication lag alerts", "Storage and log growth tracking", "P1 response within 15 minutes"] },
+      { title: "Optimise", description: "Keeping queries fast and costs sensible.", items: ["Slow-query analysis and tuning", "Index design and maintenance", "Connection pooling configuration", "Instance and storage sizing reviews"] },
+      { title: "Protect", description: "Making sure data can be recovered.", items: ["Continuous log or WAL archiving", "Scheduled restore testing", "Access, encryption and audit reviews", "Planned version upgrades and patching"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Database Health Check", description: "Reviewing configuration, performance, backups, high availability and security for each in-scope database.", outcome: "A clear picture of risks and quick wins." },
+      { step: "02", title: "Stabilise and Protect", description: "Fixing backup gaps, testing a first restore, addressing critical performance issues and tightening access.", outcome: "Recoverable, secured databases with urgent issues resolved." },
+      { step: "03", title: "Ongoing DBA Operations", description: "Running monitoring, tuning, maintenance and incident response under agreed SLAs.", outcome: "Consistent performance and fast incident resolution." },
+      { step: "04", title: "Review and Roadmap", description: "Reporting on performance, capacity and restore test results and planning upgrades and improvements.", outcome: "Databases kept current and ahead of growth." },
+    ],
+    techGroups: [
+      { groupName: "Relational Databases", technologies: ["PostgreSQL", "Microsoft SQL Server", "MySQL", "MariaDB"] },
+      { groupName: "Managed Cloud Databases", technologies: ["Amazon RDS", "Amazon Aurora", "Azure SQL Database", "Azure Database for PostgreSQL", "Google Cloud SQL"] },
+      { groupName: "NoSQL and Tooling", technologies: ["Redis", "MongoDB", "PgBouncer", "pgBackRest", "SQL Server Query Store"] },
+    ],
+    benefits: [
+      { metric: "< 15 min", label: "P1 Response", description: "DBAs respond to Priority 1 production database incidents within 15 minutes, day or night.", classification: "contractual" },
+      { metric: "15 min", label: "Recovery Point (RPO)", description: "Continuous log archiving keeps potential data loss to minutes, confirmed through restore tests.", classification: "operational" },
+      { metric: "Tested", label: "Restore Readiness", description: "Backups proven by scheduled restores with measured recovery times, not just backup success messages.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Highly available, auditable transactional databases with tested point-in-time recovery, privileged access controls and evidence for operational resilience reviews.", complianceTags: ["FCA", "PCI DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Protecting patient and research databases with encryption, least-privilege access and proven recovery, while keeping data in approved UK regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Keeping multi-tenant application databases fast as customer numbers grow, with query tuning, connection pooling and low-downtime upgrades.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Slow database queries causing sluggish application load times and angry users.",
       "Risk of catastrophic data corruption or loss without verified point-in-time recovery.",
@@ -3687,7 +5013,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "DBA Operations - P1 < 15m",
     faqs: [
       { question: "Do you handle major database version upgrades?", answer: "Yes. We perform planned minor and major database upgrades using replication to ensure virtually zero downtime." },
+      { question: "Do you manage cloud databases such as Amazon RDS and Azure SQL?", answer: "Yes. Managed cloud databases handle the underlying infrastructure, but someone still needs to tune queries and indexes, choose instance sizes, configure backups and retention, test restores, manage access and plan version upgrades. We provide that DBA layer for Amazon RDS and Aurora, Azure SQL and Azure Database for PostgreSQL and MySQL, and Google Cloud SQL." },
+      { question: "How often do you test database restores?", answer: "Restore tests are scheduled for every in-scope production database, typically monthly or quarterly depending on criticality. Each test restores to an isolated environment, checks data consistency and records how long recovery took, so you have evidence of your real recovery point and recovery time." },
+      { question: "Can you work alongside our developers?", answer: "Yes. We review schema changes and migrations, advise on indexing and query design, and share slow-query analysis with your development team so performance problems are fixed at source rather than worked around." },
     ],
+    finalCta: {
+      heading: "Keep Your Production Databases Fast and Recoverable",
+      description: "Start with a database health check covering performance, backups, high availability and security for your production databases. Or book a 30-minute call with a DBA.",
+      primaryLabel: "Get a Database Health Check",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a DBA",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "backup-disaster-recovery",
@@ -3704,6 +5041,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Managed Backup Services",
     heroSubheadline:
       "Ensure your critical business operations can survive hardware failures, cyber attacks, or natural disasters with automated immutable backups and sub-hour failover.",
+    heroCtas: {
+      primary: { label: "Get a Backup Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Backup Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "< 1 Hour", label: "Recovery Time (RTO)", classification: "contractual", disclaimer: "Restore time target for agreed core systems from local backup copies, as defined per system in the service schedule.", approved: true },
+      { value: "100%", label: "Ransomware Immunity", classification: "operational", disclaimer: "Refers to backup copies held in immutable, WORM-locked or air-gapped repositories, which cannot be altered or deleted before their retention period ends.", approved: true },
+      { value: "365 Days", label: "Automated Retention", classification: "operational", disclaimer: "Standard retention period for daily and monthly backup points; longer archival retention can be configured to meet regulatory requirements.", approved: true },
+      { value: "< 15 min", label: "P1 Response SLA", classification: "contractual", disclaimer: "Contractual response time for Priority 1 backup failures and restore requests on in-scope systems.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Backups are often the last line of defence, and they are also one of the first things attackers go after. Ransomware groups routinely look for backup consoles and repositories to delete or encrypt before they strike. Add backup jobs that fail silently, Microsoft 365 data that is assumed to be protected but is not, and restores that have never been tested, and many organisations are less recoverable than they believe.",
+      "Devopstrio's managed backup service designs, runs and proves your backups across servers, virtual machines, cloud workloads and Microsoft 365. We follow the 3-2-1-1-0 rule, with at least one immutable or air-gapped copy and zero unverified backups, monitor every job daily, fix failures, run automated boot and restore tests, and manage retention to meet your regulatory obligations.",
+    ],
+    challenges: [
+      "Backup repositories reachable from the production network and administrator accounts, leaving them exposed to ransomware.",
+      "Failed or partial backup jobs that go unnoticed for days or weeks.",
+      "Microsoft 365 mailboxes, SharePoint sites and Teams data with no independent backup beyond native retention.",
+      "No evidence that backups can actually be restored within the time the business needs.",
+    ],
+    solutionHeading: "Backups You Can Prove Will Restore",
+    solutionDescription:
+      "We build a backup design with separate, immutable copies that production credentials cannot reach, then operate it every day: checking job results, fixing failures, running automated restore verification and reporting on coverage. Restores are tested and timed, so recovery is a known quantity rather than a hope.",
+    differentiatorBullets: [
+      "3-2-1-1-0 design with immutable or air-gapped copies isolated from production credentials",
+      "Every backup job checked daily, with failures investigated and re-run",
+      "Automated boot and restore verification of backup images",
+      "Independent Microsoft 365 backup covering Exchange Online, SharePoint, OneDrive and Teams",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Immutable Backup Design",
+        description: "Designing backup storage with object lock, WORM repositories or hardened Linux repositories, separate credentials and multi-factor authentication so backups cannot be deleted or encrypted by an attacker.",
+        deliverables: ["3-2-1-1-0 backup architecture document", "Immutable repository and object lock configuration", "Backup admin access and MFA review"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Server and Cloud Workload Backup",
+        description: "Protecting physical servers, VMware and Hyper-V virtual machines, file shares, databases and cloud workloads in Azure and AWS with application-consistent backup policies.",
+        deliverables: ["Backup policy and schedule per workload", "Daily job monitoring and failure remediation", "Backup coverage report against asset inventory"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Microsoft 365 Backup",
+        description: "Independent daily backup of Exchange Online, SharePoint, OneDrive and Teams, with granular restore of individual emails, files, sites and conversations.",
+        deliverables: ["Microsoft 365 backup scope and retention settings", "Granular restore procedures", "Monthly Microsoft 365 backup coverage report"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Restore Testing and Retention",
+        description: "Automated boot verification of backup images, scheduled file and system restore tests with measured restore times, and retention policies aligned to legal and regulatory requirements.",
+        deliverables: ["Automated restore verification results", "Timed restore test reports", "Retention schedule mapped to compliance obligations"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Protect", description: "Getting the right data backed up.", items: ["Server, virtual machine and file share backup", "Cloud workload backup in Azure and AWS", "Microsoft 365 backup", "Database-aware, application-consistent backups"] },
+      { title: "Secure", description: "Keeping backups out of attackers' reach.", items: ["Immutable and air-gapped copies", "Encryption in transit and at rest", "Separate backup credentials with MFA", "Off-site copies in UK regions"] },
+      { title: "Prove", description: "Showing backups will restore.", items: ["Daily job checks and failure fixes", "Automated boot and restore verification", "Scheduled timed restore tests", "Monthly coverage and compliance reporting"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Backup Assessment", description: "Reviewing what is backed up, where copies are held, how they are secured and when restores were last tested.", outcome: "A clear view of coverage gaps and ransomware exposure." },
+      { step: "02", title: "Design and Deployment", description: "Implementing the 3-2-1-1-0 design, immutable repositories, Microsoft 365 backup and retention policies.", outcome: "Complete, secured backup coverage." },
+      { step: "03", title: "Daily Operations", description: "Monitoring every job, fixing failures, handling restore requests and running automated verification.", outcome: "Backups that are current, complete and verified." },
+      { step: "04", title: "Testing and Reporting", description: "Running scheduled restore tests, measuring restore times and reporting coverage and compliance each month.", outcome: "Evidence that systems can be restored within agreed targets." },
+    ],
+    techGroups: [
+      { groupName: "Backup Platforms", technologies: ["Veeam Backup and Replication", "Acronis Cyber Protect", "Datto", "Veeam Backup for Microsoft 365"] },
+      { groupName: "Cloud Backup Services", technologies: ["AWS Backup", "Azure Backup", "Azure Site Recovery (ASR)"] },
+      { groupName: "Immutable Storage", technologies: ["Wasabi Cloud", "Amazon S3 Object Lock", "Azure Blob immutable storage", "Veeam Hardened Repository"] },
+    ],
+    benefits: [
+      { metric: "< 1 Hour", label: "Recovery Time (RTO)", description: "Agreed core systems restored from local backup copies within the hour.", classification: "contractual" },
+      { metric: "100%", label: "Immutable Copies", description: "At least one backup copy for every protected system held in immutable or air-gapped storage.", classification: "operational" },
+      { metric: "Tested", label: "Restore Readiness", description: "Automated verification and timed restore tests prove backups will work when needed.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Immutable backups, documented retention and tested restores that support operational resilience requirements and long-term record-keeping obligations.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Protecting patient records and research data with encrypted, immutable copies held in UK regions and restore tests that evidence recoverability.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Backing up production databases, cloud workloads and Microsoft 365 with immutable copies, giving customers and auditors evidence of data protection controls.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Risk of catastrophic data loss from ransomware encrypting local backups.",
       "Untested recovery plans that fail when a real emergency strikes.",
@@ -3730,7 +5152,18 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Disaster Recovery - Sub-hour RTO SLA",
     faqs: [
       { question: "Doesn't Microsoft 365 already back up all our emails and files?", answer: "No. Microsoft operates under a shared responsibility model. They guarantee service availability, but if an employee accidentally deletes files or ransomware attacks your OneDrive, Microsoft does not provide independent point-in-time recovery. Our M365 backup protects you completely." },
+      { question: "What is the 3-2-1-1-0 backup rule?", answer: "Keep at least three copies of your data, on two different types of storage, with one copy off-site, one copy immutable or air-gapped, and zero errors after backup verification. It is designed so that no single failure, mistake or attack can remove every usable copy." },
+      { question: "How do immutable backups protect against ransomware?", answer: "Immutable backups are written to storage that uses object lock or write-once-read-many settings, so nobody, including an attacker with stolen administrator credentials, can change or delete them until the retention period expires. We also separate backup credentials from your production directory and protect the backup console with MFA." },
+      { question: "How is managed backup different from disaster recovery as a service?", answer: "Managed backup protects your data and lets you restore files, databases and systems to a known point in time. Disaster recovery as a service adds continuous replication and the ability to run whole systems in a secondary site during a major outage. Many clients use both; DRaaS is covered on its own service page." },
     ],
+    finalCta: {
+      heading: "Make Sure Your Backups Will Actually Restore",
+      description: "Start with a backup assessment covering coverage, immutability, Microsoft 365 protection and restore testing. Or book a 30-minute call with a backup engineer.",
+      primaryLabel: "Get a Backup Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Backup Engineer",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["disaster-recovery-as-a-service"],
   },
   {
@@ -3889,6 +5322,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Managed Site Reliability Engineering (SRE)",
     heroSubheadline:
       "Keep digital services fast, reliable, and available around the clock. Devopstrio embeds disciplined SRE practices and full-stack telemetry into your technology operations.",
+    heroCtas: {
+      primary: { label: "Get a Reliability Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to an SRE Lead", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Target availability for in-scope production services operated under a Devopstrio SRE agreement, measured monthly against agreed SLIs and excluding planned maintenance and upstream provider outages.", approved: true },
+      { value: "< 15 min", label: "P1 Incident Response", classification: "contractual", disclaimer: "Time from a P1 page or SLO breach alert to a senior SRE engineer acknowledging and engaging, as defined in the service agreement.", approved: true },
+      { value: "24/7/365", label: "On-Call Coverage", classification: "operational", disclaimer: "Follow-the-sun on-call rotation staffed by Devopstrio SRE engineers for in-scope services.", approved: true },
+      { value: "Blameless", label: "Postmortem After Every P1", classification: "operational", disclaimer: "A written blameless postmortem with tracked corrective actions is produced for every P1 incident.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Reliability problems rarely come from a single failure. They build up from undefined service targets, alerts that fire on symptoms nobody cares about, on-call rotas that rely on one or two people, runbooks that live in someone's head, and incidents that are fixed in the moment but never properly understood. The result is the same outage happening twice and a constant argument between shipping features and keeping the lights on.",
+      "Devopstrio's SRE service applies proven Site Reliability Engineering practice to your production services. We agree Service Level Indicators and Objectives with your product owners, run error budget policies that decide when to release and when to stabilise, staff a 24/7 follow-the-sun on-call rotation, lead incident response, and turn every major incident into a blameless postmortem with corrective engineering. Telemetry platform design and instrumentation sit with our Cloud Observability service.",
+    ],
+    challenges: [
+      "No agreed Service Level Objectives, so nobody can say whether a service is reliable enough or whether a release should go ahead.",
+      "Alert fatigue from paging on CPU and memory thresholds rather than on user-facing symptoms, wearing out a small on-call rota.",
+      "The same incidents recurring because fixes stop at service restoration and root causes are never addressed.",
+      "Engineers losing days each sprint to manual toil: restarts, certificate renewals, scaling changes and repetitive deployment steps.",
+    ],
+    solutionHeading: "Reliability Run as an Engineering Discipline",
+    solutionDescription:
+      "We treat reliability as a measurable product feature. SLOs define what good looks like, error budgets decide the pace of change, on-call engineers respond to symptoms that matter to users, and every significant incident produces engineering work that makes the next one less likely.",
+    differentiatorBullets: [
+      "SLOs agreed with product owners and tied to user journeys, not infrastructure metrics",
+      "Written error budget policies that set clear rules for release freezes and reliability work",
+      "Senior SRE engineers on call 24/7 with documented escalation into your development teams",
+      "Toil measured and reduced through automated runbooks, so reliability improves over time rather than plateauing",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "SLO, SLI and Error Budget Governance",
+        description: "Identifying critical user journeys, defining Service Level Indicators for availability, latency and correctness, setting realistic Service Level Objectives, and running error budget policies that balance release velocity with stability.",
+        deliverables: ["SLI and SLO catalogue per critical service", "Written error budget policy agreed with product owners", "Monthly SLO and error budget burn report"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "24/7 On-Call Incident Response",
+        description: "A follow-the-sun rotation of senior SRE engineers paged on SLO burn-rate alerts, leading incident command, coordinating communications and escalating into your engineering teams when code changes are needed.",
+        deliverables: ["Severity matrix and escalation policy", "Burn-rate alerting tuned to user-facing symptoms", "Incident command and stakeholder status updates"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Blameless Postmortems and Remediation",
+        description: "Structured root cause analysis after every major incident, focused on systems and processes rather than individuals, with corrective actions tracked through to completion in your backlog.",
+        deliverables: ["Written postmortem for every P1 incident", "Corrective action backlog with owners and due dates", "Quarterly incident trend and repeat-cause review"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Toil Reduction and Release Safety",
+        description: "Measuring operational toil, automating repetitive runbook tasks, and introducing safer release patterns such as progressive delivery, automated rollback and controlled resilience testing.",
+        deliverables: ["Toil inventory and automation roadmap", "Automated runbooks for common failure modes", "Progressive delivery and rollback guardrails"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Define", description: "Agreeing what reliable means.", items: ["Critical user journey mapping", "SLI and SLO definitions per service", "Error budget policy and release rules", "Severity matrix and escalation paths"] },
+      { title: "Operate", description: "Running production around the clock.", items: ["24/7 follow-the-sun on-call rotation", "SLO burn-rate alerting and triage", "Incident command and communications", "Automated runbook execution"] },
+      { title: "Improve", description: "Making each incident less likely.", items: ["Blameless postmortems for every P1", "Corrective action tracking to completion", "Toil measurement and automation", "Monthly reliability review with your teams"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Reliability Assessment", description: "Reviewing incident history, current alerting, on-call arrangements, release process and existing service targets for in-scope services.", outcome: "Reliability baseline and prioritised improvement plan." },
+      { step: "02", title: "SLO and Policy Design", description: "Mapping critical user journeys and agreeing SLIs, SLOs and an error budget policy with product and engineering owners.", outcome: "Signed-off SLO catalogue and error budget policy." },
+      { step: "03", title: "On-Call Onboarding", description: "Building runbooks, tuning burn-rate alerts, agreeing escalation into your teams and running shadow on-call before taking primary responsibility.", outcome: "Devopstrio SRE engineers live on the 24/7 rotation." },
+      { step: "04", title: "Continuous Improvement", description: "Running postmortems, tracking corrective actions, automating toil and reviewing SLO performance with stakeholders each month.", outcome: "Fewer repeat incidents and a measurable reduction in toil." },
+    ],
+    techGroups: [
+      { groupName: "SLO and Reliability Signals", technologies: ["Prometheus", "Grafana", "Datadog", "Sloth", "OpenSLO", "Nobl9"] },
+      { groupName: "Incident Response and On-Call", technologies: ["PagerDuty", "incident.io", "Jira Service Management", "Statuspage", "Slack", "Microsoft Teams"] },
+      { groupName: "Release Safety and Resilience Testing", technologies: ["Argo Rollouts", "Flagger", "LaunchDarkly", "AWS Fault Injection Service", "Azure Chaos Studio", "Chaos Mesh"] },
+    ],
+    benefits: [
+      { metric: "99.99%", label: "Target Availability", description: "Contractual availability target for in-scope production services, measured against agreed SLIs.", classification: "contractual" },
+      { metric: "< 15 min", label: "P1 Response", description: "Senior SRE engineer engaged on critical incidents within 15 minutes, day or night.", classification: "contractual" },
+      { metric: "24/7/365", label: "On-Call Coverage", description: "Follow-the-sun rotation so your own engineers are not woken for every page.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "SLOs mapped to important business services and impact tolerances, with incident records and postmortems that support operational resilience reporting.", complianceTags: ["FCA", "PRA SS1/21", "DORA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "24/7 incident response for clinical and patient-facing platforms, with defined escalation paths and documented postmortems for governance review.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Error budgets that let product teams ship quickly while protecting customer SLAs, with on-call cover that scales with the platform rather than the headcount.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Discovering service outages from angry customer complaints on Twitter before internal teams notice.",
       "Fragmented logging and metrics tools creating blind spots during complex production incidents.",
@@ -3911,7 +5429,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "SRE SLA - P1 < 15m (24/7)",
     faqs: [
       { question: "How does Devopstrio collaborate with our internal software engineering team?", answer: "We embed directly with your team via shared Slack/Teams channels, joint sprint reviews, and shared Jira/PagerDuty escalation queues." },
+      { question: "What is an error budget and how is it used?", answer: "An error budget is the amount of unreliability an SLO allows over a period. A 99.9% monthly availability SLO, for example, allows roughly 43 minutes of downtime. While budget remains, teams release as normal; when it is spent, the agreed policy shifts effort to reliability work until the service is back within target." },
+      { question: "How do you decide what our SLO targets should be?", answer: "We start from critical user journeys and historical performance, then agree targets with product owners that reflect what users actually need. Targets are set slightly tighter than any external SLA and reviewed quarterly as the service and its usage change." },
+      { question: "Do you replace our own on-call engineers?", answer: "It depends on the model you choose. We can run the primary rotation 24/7 with escalation into your developers for code changes, share the rotation with your team, or cover nights, weekends and holidays only. Escalation paths are documented during onboarding." },
+      { question: "What happens after a major incident?", answer: "Every P1 receives a blameless postmortem covering timeline, impact, contributing factors and corrective actions. Actions are added to the relevant backlog with owners and due dates, and we track them to completion and review recurring causes each quarter." },
     ],
+    finalCta: {
+      heading: "Make Reliability Measurable",
+      description: "Tell us about your production services and recent incidents, and we will assess your current reliability practice and show where SLOs, on-call and postmortems would make the biggest difference.",
+      primaryLabel: "Get a Reliability Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to an SRE Lead",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["cloud-observability"],
   },
   {
@@ -4488,6 +6018,87 @@ export const servicesData: ServiceItem[] = [
       primary: { label: "Discuss Co-Managed IT", href: "/request-consultation" },
       secondary: { label: "Request an IT Assessment", href: "/request-it-assessment" },
     },
+    claims: [
+      { value: "24/7/365", label: "Out-of-Hours Cover", classification: "operational", disclaimer: "Monitoring and incident response outside your team's working hours for in-scope systems, as agreed in the responsibility matrix.", approved: true },
+      { value: "< 15 min", label: "P1 Response", classification: "contractual", disclaimer: "Time from a P1 ticket or critical alert to engineer engagement, as defined in the co-managed service agreement.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Microsoft 365 tenants, Entra ID, licences and administrative ownership remain with the client; Devopstrio works through delegated, auditable access.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Documentation, scripts and configuration are shared with your team, and the service can be scaled back or ended without losing operational knowledge.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Many organisations have a capable internal IT team that is simply too small for everything asked of it. The same two or three people handle password resets, new starters, patching, security alerts, supplier calls and the projects the business actually wants delivered. Holidays and sickness leave gaps, nobody watches systems overnight, and specialist skills in security, cloud and Microsoft 365 are hard to keep current.",
+      "Devopstrio's co-managed IT service adds capacity, tooling and expertise without taking control away from your team. We agree a responsibility matrix with your IT lead, work in a shared ticket queue, provide our monitoring, patching and endpoint security platforms, and supply first-line, out-of-hours and senior escalation engineers. Your team keeps ownership of decisions and relationships with the business; we take on the work that stops them making progress.",
+    ],
+    challenges: [
+      "Internal IT staff spending most of the week on routine tickets, leaving strategic projects permanently behind schedule.",
+      "Single points of failure where one person holds the knowledge for a critical system and there is no cover when they are away.",
+      "Security alerts, failed backups and patch failures going unnoticed overnight and at weekends.",
+      "Difficulty justifying enterprise RMM, PSA and EDR licences and the skills to run them for a small team.",
+    ],
+    solutionHeading: "Extra Capacity Without Losing Control",
+    solutionDescription:
+      "We fit around your team rather than replacing it. Responsibilities are written down, tickets flow through one queue, escalations follow agreed paths, and your IT lead sees every action we take through shared reporting.",
+    differentiatorBullets: [
+      "A written RACI matrix agreed with your IT lead and reviewed every quarter",
+      "One shared ticket queue, in your service desk tool or ours, with clear hand-offs",
+      "Enterprise RMM, patching and endpoint security tooling included rather than licensed separately",
+      "Senior cloud, security and Microsoft 365 engineers available for escalation and projects",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Shared Service Desk and Ticket Overflow",
+        description: "First-line user support for password resets, access requests, software issues and how-to questions, plus overflow handling during busy periods, with defined hand-offs to your internal team.",
+        deliverables: ["Shared ticket queue with agreed categories and priorities", "First-line resolution and documented hand-offs", "Monthly ticket volume and resolution report"],
+        iconType: "helpdesk",
+      },
+      {
+        number: "02",
+        title: "Out-of-Hours and Holiday Cover",
+        description: "Evening, weekend and bank holiday monitoring of servers, backups and security alerts, with incident response and escalation to your on-call contact only when a decision is needed.",
+        deliverables: ["Out-of-hours alert triage and incident response", "Holiday and absence cover rota", "Morning hand-over summary of overnight events"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "Monitoring, Patching and Endpoint Security Tooling",
+        description: "Access to our RMM, patch management and Microsoft Defender for Endpoint operations, configured for your estate and shared with your team so both sides see the same data.",
+        deliverables: ["RMM agent deployment and alert thresholds", "Patch rings and monthly compliance report", "Endpoint threat alert triage and containment"],
+        iconType: "patching",
+      },
+      {
+        number: "04",
+        title: "Specialist Escalation and Project Support",
+        description: "Senior engineers for complex Microsoft 365, Entra ID, Intune, Azure and security issues, and extra hands for projects such as migrations, tenant hardening and device refreshes.",
+        deliverables: ["Named escalation engineers by specialism", "Project scoping and delivery support", "Knowledge transfer and runbooks for your team"],
+        iconType: "security",
+      },
+    ],
+    inclusions: [
+      { title: "Agree", description: "Setting clear responsibilities.", items: ["RACI responsibility matrix", "Escalation paths and contacts", "Ticket categories and priorities", "Delegated, auditable admin access"] },
+      { title: "Support", description: "Sharing the daily workload.", items: ["First-line service desk and overflow", "Out-of-hours and holiday cover", "RMM monitoring and patching", "Endpoint security alert triage"] },
+      { title: "Strengthen", description: "Building your team's capability.", items: ["Senior specialist escalation", "Project delivery support", "Shared documentation and runbooks", "Quarterly service review with your IT lead"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Discovery and Gap Analysis", description: "Reviewing your team's workload, systems, tooling, coverage gaps and skills with your IT lead.", outcome: "Clear picture of where co-managed support adds most value." },
+      { step: "02", title: "Responsibility Matrix", description: "Agreeing who owns each task, how tickets are routed and how escalations work in and out of hours.", outcome: "Signed-off RACI matrix and escalation policy." },
+      { step: "03", title: "Onboarding and Tooling", description: "Connecting to your service desk, deploying RMM and security agents, documenting key systems and running a supervised hand-over period.", outcome: "Shared queue and tooling live with both teams trained." },
+      { step: "04", title: "Review and Adjust", description: "Monthly reporting and quarterly reviews to rebalance responsibilities as your team and business change.", outcome: "A partnership that evolves with your IT priorities." },
+    ],
+    techGroups: [
+      { groupName: "Service Desk and RMM", technologies: ["ConnectWise", "NinjaOne", "Jira Service Management", "Freshservice"] },
+      { groupName: "Microsoft 365 and Identity", technologies: ["Microsoft 365", "Entra ID", "Microsoft Intune", "Exchange Online", "SharePoint Online"] },
+      { groupName: "Security and Backup", technologies: ["Microsoft Defender for Endpoint", "Microsoft Defender for Office 365", "Microsoft Sentinel", "Veeam", "Datto"] },
+    ],
+    benefits: [
+      { metric: "24/7/365", label: "Cover Without New Hires", description: "Out-of-hours, weekend and holiday cover without recruiting additional staff.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Response", description: "Critical issues picked up by an engineer within 15 minutes.", classification: "contractual" },
+      { metric: "100%", label: "Tenant Sovereignty", description: "Your tenants, licences and admin ownership stay with your organisation.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Legal & Professional Services", description: "Supporting small internal IT teams through busy periods and out of hours, with document management, practice systems and client confidentiality kept under your firm's control.", complianceTags: ["SRA", "Cyber Essentials", "UK GDPR"], iconType: "legal" },
+      { name: "Financial Services", description: "Adding out-of-hours cover and security expertise to in-house teams, with documented responsibilities and audit trails that support operational resilience and supplier oversight.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Extra service desk capacity and specialist escalation for healthcare IT teams, with access controls and data handling aligned to NHS and research requirements.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+    ],
     businessChallenges: [
       "Small internal IT teams stretched between daily tickets and strategic projects.",
       "No out-of-hours, holiday, or sickness cover for business-critical systems.",
@@ -4518,7 +6129,17 @@ export const servicesData: ServiceItem[] = [
       { question: "What is the difference between co-managed and fully outsourced IT?", answer: "With co-managed IT your internal team stays in place and keeps ownership. We support them with extra capacity, tooling, and specialist skills. Fully outsourced IT means Devopstrio runs your entire IT function." },
       { question: "Who decides which tasks you handle?", answer: "We agree a responsibility matrix with your IT lead during onboarding and review it regularly, so everyone knows who owns each task." },
       { question: "Can we use our existing ticketing system?", answer: "Yes. We can work inside your existing service desk tool or provide ours, depending on what suits your team." },
+      { question: "How do you access our systems?", answer: "Through named, delegated admin accounts with multi-factor authentication and least-privilege roles, such as Microsoft 365 granular delegated admin privileges. All actions are logged, and your IT lead can review or revoke access at any time." },
+      { question: "Can we change the scope as our team grows or shrinks?", answer: "Yes. The responsibility matrix is reviewed quarterly, and we can take on more work during recruitment gaps or hand tasks back as your team expands, with documentation provided for anything we return." },
     ],
+    finalCta: {
+      heading: "Give Your IT Team Room to Breathe",
+      description: "Tell us where your team is stretched and we will map out a co-managed arrangement that covers the gaps while you stay in control. Start with an IT assessment or a short call.",
+      primaryLabel: "Request an IT Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Discuss Co-Managed IT",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["outsourced-it-support", "it-support-services", "remote-monitoring-management"],
   },
   {
@@ -4541,6 +6162,87 @@ export const servicesData: ServiceItem[] = [
       primary: { label: "Start Proactive Monitoring", href: "/request-it-assessment" },
       secondary: { label: "Talk to an Engineer", href: "/request-consultation" },
     },
+    claims: [
+      { value: "24/7/365", label: "Device and Server Monitoring", classification: "operational", disclaimer: "Continuous automated monitoring of enrolled devices with engineer alert triage around the clock.", approved: true },
+      { value: "< 15 min", label: "P1 Alert Response", classification: "contractual", disclaimer: "Time from a P1 alert on an in-scope server or critical device to engineer engagement, as defined in the service agreement.", approved: true },
+      { value: "Monthly", label: "Health and Patch Reports", classification: "operational", disclaimer: "Device health, patch compliance and recurring issue reports issued every month.", approved: true },
+      { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Devices, Intune and Entra ID tenants and asset data remain owned by the client; inventory and reports can be exported at any time.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Most IT outages give warning signs long before users notice: a disk slowly filling, a service that keeps restarting, a backup that has failed three nights running, a server fan reporting a fault, or a laptop that has missed months of security updates. Without monitoring, these signals go unseen until something breaks and someone raises a ticket.",
+      "Devopstrio's RMM service puts a lightweight agent on every server, desktop and laptop and watches them around the clock. We tune thresholds to your environment so alerts mean something, triage them 24/7, patch operating systems and third-party applications on an agreed schedule, and run self-healing scripts for common faults. You get a live asset inventory and a monthly report showing device health, patch compliance and recurring problems.",
+    ],
+    challenges: [
+      "Faults discovered only when users call, turning small, fixable warnings into avoidable downtime.",
+      "Patching done manually and inconsistently, leaving devices months behind on operating system and browser updates.",
+      "No reliable inventory of hardware, warranties, installed software or device health across the estate.",
+      "Monitoring tools generating so many untuned alerts that real problems are lost in the noise.",
+    ],
+    solutionHeading: "Problems Found and Fixed Before Users Notice",
+    solutionDescription:
+      "We combine automated monitoring with engineers who act on it. Thresholds are tuned to your estate, common faults are fixed by script, patches follow tested rings, and anything that needs a person is triaged around the clock.",
+    differentiatorBullets: [
+      "Monitoring thresholds tuned to each device role so alerts are actionable rather than noisy",
+      "Patch approval rings that test updates on a pilot group before wider rollout",
+      "Self-healing scripts for common faults such as stopped services, full temp folders and stuck print spoolers",
+      "Engineers triaging alerts 24/7, routed to our team, yours or both",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "24/7 Device and Server Monitoring",
+        description: "Agent-based health checks for CPU, memory, disk, services, event logs and hardware sensors across Windows, macOS and Linux, plus SNMP monitoring of supported network devices.",
+        deliverables: ["Agent deployment across servers and endpoints", "Role-based monitoring policies and thresholds", "Backup job and critical service checks"],
+        iconType: "endpoint",
+      },
+      {
+        number: "02",
+        title: "Automated Patch Management",
+        description: "Scheduled operating system and third-party application patching with pilot and production rings, maintenance windows, reboot control and reporting on failures.",
+        deliverables: ["Patch policy with pilot and production rings", "Third-party application update catalogue", "Monthly patch compliance report"],
+        iconType: "patching",
+      },
+      {
+        number: "03",
+        title: "Alert Triage and Self-Healing Automation",
+        description: "Engineers triage alerts around the clock while PowerShell and shell scripts automatically resolve common faults, raising a ticket only when human action is required.",
+        deliverables: ["24/7 alert triage and ticket creation", "Self-healing script library for common faults", "Alert tuning reviews to reduce noise"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Asset Inventory and Health Reporting",
+        description: "A live inventory of hardware, warranty status, installed software and configuration, with monthly reports on device health, patch status and recurring issues.",
+        deliverables: ["Live hardware and software inventory", "Warranty and end-of-life tracking", "Monthly device health and trend report"],
+        iconType: "lifecycle",
+      },
+    ],
+    inclusions: [
+      { title: "Monitor", description: "Watching every device.", items: ["Server, desktop and laptop agents", "Disk, CPU, memory and service checks", "Hardware sensor and event log alerts", "Backup job status monitoring"] },
+      { title: "Maintain", description: "Keeping devices current.", items: ["Operating system patching", "Third-party application updates", "Pilot and production patch rings", "Maintenance windows and reboot control"] },
+      { title: "Resolve", description: "Fixing problems quickly.", items: ["24/7 engineer alert triage", "Self-healing remediation scripts", "Live asset inventory", "Monthly health and compliance report"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Discovery and Agent Rollout", description: "Identifying servers, endpoints and network devices, then deploying RMM agents through Intune, group policy or scripted install.", outcome: "Every in-scope device reporting into the RMM platform." },
+      { step: "02", title: "Policy and Threshold Tuning", description: "Applying role-based monitoring policies and adjusting thresholds over the first weeks to remove noisy alerts.", outcome: "Actionable alerts with agreed routing and priorities." },
+      { step: "03", title: "Patch Ring Setup", description: "Agreeing maintenance windows, pilot groups and approval rules for operating system and third-party patches.", outcome: "Automated, scheduled patch cycles with reporting." },
+      { step: "04", title: "Ongoing Operations and Reporting", description: "24/7 alert triage, self-healing automation and monthly reviews of device health, patch compliance and recurring issues.", outcome: "Fewer user-reported faults and a steadily healthier estate." },
+    ],
+    techGroups: [
+      { groupName: "RMM Platforms", technologies: ["NinjaOne", "ConnectWise Automate", "Datto RMM", "N-able N-central"] },
+      { groupName: "Microsoft Endpoint and Server", technologies: ["Microsoft Intune", "Windows Server", "Windows Autopatch", "Group Policy", "Microsoft Defender for Endpoint"] },
+      { groupName: "Automation and Scripting", technologies: ["PowerShell", "Bash", "Python", "SNMP", "Microsoft Graph API"] },
+    ],
+    benefits: [
+      { metric: "24/7/365", label: "Proactive Monitoring", description: "Faults detected and triaged around the clock, not when users complain.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Alert Response", description: "Critical server and device alerts picked up by an engineer within 15 minutes.", classification: "contractual" },
+      { metric: "Monthly", label: "Compliance Reporting", description: "Clear evidence of patch status and device health for audits and insurers.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Legal & Professional Services", description: "Keeping fee-earner laptops and practice management servers patched and healthy, with patch compliance reports that support Cyber Essentials and client security questionnaires.", complianceTags: ["Cyber Essentials Plus", "SRA", "UK GDPR"], iconType: "legal" },
+      { name: "Financial Services", description: "Continuous monitoring and documented patch cycles across servers and endpoints, giving evidence for operational resilience and vulnerability management controls.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Proactive monitoring of clinical workstations and servers, with patching scheduled around clinic hours and reporting aligned to NHS security standards.", complianceTags: ["NHS DSPT", "Cyber Essentials"], iconType: "healthcare" },
+    ],
     businessChallenges: [
       "IT problems only discovered when users report them, leading to avoidable downtime.",
       "Inconsistent patching leaving devices exposed to known vulnerabilities.",
@@ -4571,7 +6273,17 @@ export const servicesData: ServiceItem[] = [
       { question: "What does RMM monitor?", answer: "Servers, laptops, desktops, and supported network devices, including CPU, memory, disk space, services, hardware health, and patch status." },
       { question: "Will the RMM agent slow down our devices?", answer: "No. The agent is lightweight and runs checks in the background with minimal impact on performance." },
       { question: "Can RMM be used alongside our in-house IT team?", answer: "Yes. Many clients use our RMM as part of a co-managed IT arrangement, with alerts routed to their own team, ours, or both." },
+      { question: "How do you stop patches from breaking things?", answer: "Updates go to a pilot group first and move to the wider estate only after a soak period with no reported issues. Maintenance windows and reboot rules are agreed with you, and problematic updates can be paused or rolled back across all devices from the RMM console." },
+      { question: "Do you patch third-party applications as well as Windows?", answer: "Yes. Alongside Windows, macOS and Linux updates we patch common third-party applications such as browsers, PDF readers, Java runtimes and collaboration tools, which are frequent targets for attackers." },
     ],
+    finalCta: {
+      heading: "Stop Finding Out About Problems From Your Users",
+      description: "Let us baseline the health and patch status of your servers and devices, then show you how 24/7 monitoring and automated maintenance would catch issues before they cause downtime.",
+      primaryLabel: "Start Proactive Monitoring",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to an Engineer",
+      secondaryHref: "/request-consultation",
+    },
     relatedServices: ["co-managed-it-services", "managed-it-services", "it-support-services"],
   },
   {
@@ -4589,6 +6301,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Enterprise Managed AI Operations & Infrastructure",
     heroSubheadline:
       "Take enterprise AI from proof-of-concept into reliable 24/7 production. Devopstrio operates your GPU clusters, vector databases, LLM gateways, and model observability.",
+    heroCtas: {
+      primary: { label: "Get an AI Operations Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to an AI Platform Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "24/7/365", label: "Production AI Operations", classification: "operational", disclaimer: "Round-the-clock monitoring and incident response for in-scope inference, retrieval and gateway services.", approved: true },
+      { value: "< 15 min", label: "P1 Incident Response", classification: "contractual", disclaimer: "Time from a P1 alert on an in-scope production AI service to engineer engagement, as defined in the service agreement.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Cloud accounts, model endpoints, vector stores, prompts and data remain in the client's own subscriptions and tenancy.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Platforms are built on open-source serving and gateway components and documented Infrastructure as Code that the client owns.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Generative AI pilots are usually built to prove an idea, not to run a business process. Once they reach production, the gaps show quickly: GPU capacity paid for around the clock but used for a few hours a day, latency that varies with load and provider rate limits, retrieval quality that degrades as document stores grow, token spend that nobody can attribute, and uncertainty about what data reaches which model.",
+      "Devopstrio's Managed AI Operations service runs the infrastructure behind your AI applications. We operate GPU inference clusters and model serving, manage vector databases for retrieval-augmented generation, run LLM gateways with routing, caching and fallback, and monitor latency, cost, quality and guardrail events in real time. Whether you use hosted models through Azure OpenAI, Amazon Bedrock or Vertex AI, or self-hosted open-weight models, everything stays inside your own cloud accounts.",
+    ],
+    challenges: [
+      "GPU nodes running at full cost overnight and at weekends while inference demand sits near zero.",
+      "Unpredictable response times and failed requests when a model provider hits rate limits or has an outage.",
+      "Retrieval quality and answer accuracy drifting as vector indexes grow and source documents change.",
+      "No clear view of which prompts and data reach which models, creating data protection and leakage concerns.",
+    ],
+    solutionHeading: "AI Workloads Run Like Production Systems",
+    solutionDescription:
+      "We apply the same operational discipline to AI that mature teams apply to any critical service: capacity that scales with demand, routing that survives provider failures, telemetry for latency, cost and quality, and guardrails that keep sensitive data where it belongs.",
+    differentiatorBullets: [
+      "GPU autoscaling and scheduling tuned to real demand rather than peak estimates",
+      "LLM gateway with model routing, semantic caching and automatic fallback between providers",
+      "Per-application telemetry for latency, token cost, retrieval quality and guardrail events",
+      "Self-hosted and hosted models run entirely inside your own cloud accounts and network boundary",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "GPU Cluster and Inference Scaling",
+        description: "Operating NVIDIA GPU node pools on AWS, Azure and Google Cloud with demand-based autoscaling, spot capacity where suitable, and high-throughput serving engines such as vLLM for open-weight models.",
+        deliverables: ["GPU node pool autoscaling and scheduling policy", "Model serving deployment with vLLM or Triton", "Capacity and utilisation report per model"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Vector Database Operations",
+        description: "Running Pinecone, Qdrant, Milvus or pgvector for retrieval-augmented generation, including index design, sharding, replication, backup and re-indexing as source content changes.",
+        deliverables: ["Index and sharding design for RAG workloads", "High-availability and backup configuration", "Re-indexing and embedding refresh pipelines"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "LLM Gateway and Model Routing",
+        description: "Deploying a central gateway that handles authentication, rate limiting, prompt caching, model routing and automatic fallback between providers, so applications keep working when a single model or region fails.",
+        deliverables: ["Gateway with per-application keys and quotas", "Fallback routing between hosted and self-hosted models", "Prompt and semantic caching configuration"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Model Telemetry and Guardrail Monitoring",
+        description: "Tracing every request for latency, token usage and cost, evaluating retrieval and answer quality over time, and monitoring guardrail events such as PII detection, prompt injection attempts and content filter blocks.",
+        deliverables: ["Latency, token and cost dashboards per application", "Quality evaluation and drift alerts", "Guardrail event monitoring and response runbooks"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Infrastructure", description: "Running the compute and data layer.", items: ["GPU node pools and autoscaling", "Model serving for open-weight models", "Vector database clusters", "Infrastructure as Code in your accounts"] },
+      { title: "Platform", description: "Making models reliable to consume.", items: ["LLM gateway and per-application quotas", "Model routing and provider fallback", "Prompt and semantic caching", "Secrets and private networking"] },
+      { title: "Operations", description: "Keeping AI services healthy.", items: ["24/7 monitoring and incident response", "Latency, cost and quality telemetry", "Guardrail and data leakage monitoring", "Monthly AI operations review"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "AI Workload Assessment", description: "Reviewing current models, providers, GPU usage, retrieval pipelines, data flows and costs for in-scope AI applications.", outcome: "Baseline of reliability, cost and data exposure risks." },
+      { step: "02", title: "Platform Design", description: "Designing serving, gateway, vector storage, networking and telemetry architecture inside your cloud accounts.", outcome: "Approved target architecture and operating model." },
+      { step: "03", title: "Build and Migration", description: "Deploying the platform through Infrastructure as Code and moving applications onto the gateway and managed retrieval stack.", outcome: "Production AI services running on a managed platform." },
+      { step: "04", title: "Operate and Optimise", description: "24/7 monitoring, incident response, capacity tuning, cost reviews and quality evaluation as usage grows.", outcome: "Reliable AI services with controlled, attributable spend." },
+    ],
+    techGroups: [
+      { groupName: "Model Serving and GPU Compute", technologies: ["NVIDIA CUDA", "vLLM", "NVIDIA Triton Inference Server", "KServe", "Kubernetes", "Ollama"] },
+      { groupName: "Models and Retrieval", technologies: ["Azure OpenAI", "AWS Bedrock", "Google Vertex AI", "Pinecone", "Qdrant", "Milvus", "pgvector"] },
+      { groupName: "Gateway, Telemetry and Guardrails", technologies: ["LiteLLM", "Langfuse", "OpenTelemetry", "Azure AI Content Safety", "Amazon Bedrock Guardrails", "NVIDIA NeMo Guardrails"] },
+    ],
+    benefits: [
+      { metric: "24/7/365", label: "Production Coverage", description: "AI services monitored and supported around the clock, not just during office hours.", classification: "operational" },
+      { metric: "100%", label: "Account Sovereignty", description: "Models, prompts, vector stores and data stay in your own cloud accounts.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Open-source serving and gateway components, with Infrastructure as Code you own.", classification: "operational" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "Running AI assistants and document intelligence inside private cloud boundaries, with request logging, guardrails and model inventories that support model risk and data protection oversight.", complianceTags: ["FCA", "ISO 27001", "EU AI Act"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Operating clinical documentation and research AI workloads with patient data kept in approved UK regions and PII detection on every request.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Scaling AI features for customers with predictable latency, per-tenant cost attribution and provider fallback that protects product SLAs.", complianceTags: ["SOC 2 Type II", "ISO 42001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Exorbitant GPU hosting costs and idle capacity during low-usage windows.",
       "Latency spikes, hallucination drift, and token limit errors degrading user experience.",
@@ -4610,7 +6407,19 @@ export const servicesData: ServiceItem[] = [
     slaTier: "AI Ops - 24/7 Production SLAs",
     faqs: [
       { question: "Can you help us run open-source models privately inside our own cloud?", answer: "Yes. We deploy and manage self-hosted open models (Llama 3, Mistral, DeepSeek) inside your private Azure or AWS VPC with zero data leaving your perimeter." },
+      { question: "Do you build our AI applications as well as running them?", answer: "Our focus is the operational platform: GPU compute, model serving, vector databases, gateways, telemetry and guardrails. We work alongside your developers or application partner, who own prompts, application logic and user experience." },
+      { question: "How do you keep GPU costs under control?", answer: "We scale GPU node pools with demand, scale to zero where latency allows, use spot capacity for batch and evaluation jobs, right-size models to the task, and cache repeated prompts at the gateway. Token and GPU spend are attributed per application so owners can see what they are paying for." },
+      { question: "What happens if a model provider has an outage or rate-limits us?", answer: "The LLM gateway routes requests to an agreed fallback, such as another region, another hosted model or a self-hosted open-weight model, based on rules we set with you. Failovers are logged and alerted so the team knows when it happens." },
+      { question: "How do you stop sensitive data reaching models it should not?", answer: "Requests pass through guardrails that detect and redact personal data, block prompt injection patterns and enforce content policies before reaching a model. Hosted models are accessed through private endpoints in your own accounts, and all requests are logged for audit." },
     ],
+    finalCta: {
+      heading: "Run Your AI Workloads With Production Discipline",
+      description: "Share how your AI applications are built and hosted today and we will assess reliability, cost and data exposure, then show what a managed AI operations platform would look like in your cloud.",
+      primaryLabel: "Get an AI Operations Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to an AI Platform Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
   {
     id: "managed-hosting",
@@ -4627,6 +6436,91 @@ export const servicesData: ServiceItem[] = [
     heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",
     heroSubheadline:
       "Ultra-low latency, 99.999% guaranteed power & network uptime, and 24/7/365 hands-on UK engineering. Dedicated bare metal, private cloud, and high-availability clustered hosting.",
+    heroCtas: {
+      primary: { label: "Get a Hosting Assessment", href: "/request-it-assessment" },
+      secondary: { label: "Talk to a Hosting Engineer", href: "/request-consultation" },
+    },
+    claims: [
+      { value: "99.999%", label: "Power and Network Uptime", classification: "contractual", disclaimer: "Power and network availability commitment for hosted infrastructure, as defined in the managed hosting service agreement; excludes client-side application faults and planned maintenance.", approved: true },
+      { value: "< 15 min", label: "Critical Hardware Replacement", classification: "contractual", disclaimer: "Target for engaging on-site engineers and swapping a failed critical component from hot spares, as defined in the service agreement.", approved: true },
+      { value: "24/7/365", label: "UK Network Operations", classification: "operational", disclaimer: "UK-based network operations and on-site remote hands available around the clock.", approved: true },
+      { value: "Zero", label: "Variable Bandwidth Fees", classification: "operational", disclaimer: "Hosting is billed at a predictable flat monthly rate without per-gigabyte egress charges for committed bandwidth.", approved: true },
+    ],
+    overviewParagraphs: [
+      "Not every workload belongs in the public cloud. Large databases, steady high-throughput applications, latency-sensitive trading and e-commerce platforms, and systems bound by UK data residency rules often run more predictably and more cheaply on dedicated hardware. The difficulty is running that hardware well: redundant power and networking, spare parts, firmware, hypervisors, storage and engineers who can attend a rack at three in the morning.",
+      "Devopstrio's managed hosting service provides dedicated bare-metal servers, private cloud clusters and colocation in carrier-neutral Tier III+ data centres in London and Slough. Our engineers manage the full physical and virtual stack, from power, switching and storage arrays through to hypervisors and backup, with 24/7 monitoring, hot spare components on site and a flat monthly price without variable bandwidth charges.",
+    ],
+    challenges: [
+      "Unpredictable public cloud bills driven by egress charges and storage I/O for data-heavy workloads.",
+      "Performance variability from shared, multi-tenant infrastructure affecting databases and latency-sensitive applications.",
+      "Ageing on-premise server rooms without redundant power, cooling, fire suppression or controlled physical access.",
+      "Regulatory or contractual requirements to keep data on UK-hosted infrastructure with clear physical controls.",
+    ],
+    solutionHeading: "Dedicated Infrastructure Without the Hardware Burden",
+    solutionDescription:
+      "You get the performance, isolation and cost predictability of dedicated hardware, while we take care of the facilities, hardware lifecycle, networking, virtualisation and backup that make it reliable.",
+    differentiatorBullets: [
+      "Carrier-neutral Tier III+ facilities in London and Slough with redundant A+B power feeds",
+      "Hot spare components held on site with UK engineers available 24/7 for hardware swaps",
+      "Predictable flat-rate monthly pricing without per-gigabyte egress charges",
+      "Hybrid connectivity to Azure and AWS so dedicated and public cloud workloads can work together",
+    ],
+    capabilities: [
+      {
+        number: "01",
+        title: "Dedicated Bare Metal Server Management",
+        description: "Specifying, racking and managing Dell PowerEdge and HPE ProLiant servers with hardware RAID, dual power supplies, firmware lifecycle and proactive replacement driven by hardware telemetry.",
+        deliverables: ["Server build specification and capacity plan", "Firmware and BIOS lifecycle management", "Hardware health monitoring with hot spare replacement"],
+        iconType: "default",
+      },
+      {
+        number: "02",
+        title: "Private Cloud and Virtual Data Centre",
+        description: "Isolated VMware ESXi or Proxmox VE clusters on dedicated hosts with shared SAN storage, high availability, live migration and network micro-segmentation.",
+        deliverables: ["Dedicated hypervisor cluster with HA configuration", "Pure Storage array provisioning and snapshots", "Network segmentation and firewall policy"],
+        iconType: "default",
+      },
+      {
+        number: "03",
+        title: "High-Traffic and E-Commerce Hosting",
+        description: "Load-balanced, PCI-DSS aligned hosting for Magento and other transactional platforms, protected by Cloudflare Magic Transit DDoS mitigation and tuned for peak trading periods.",
+        deliverables: ["Load-balanced web and database architecture", "Cloudflare Magic Transit DDoS protection", "Peak trading capacity and performance testing"],
+        iconType: "default",
+      },
+      {
+        number: "04",
+        title: "Colocation and 24/7 Remote Hands",
+        description: "Rack space and secure caged areas for your own equipment, with on-site engineers available around the clock for cabling, reboots, hardware swaps and installation work.",
+        deliverables: ["Rack, power and cross-connect provisioning", "24/7 remote hands with ticketed work records", "Physical access control and visitor management"],
+        iconType: "default",
+      },
+    ],
+    inclusions: [
+      { title: "Facilities", description: "Secure, resilient UK data centres.", items: ["Tier III+ London and Slough facilities", "Redundant A+B power feeds", "Biometric access and secure cages", "Multi-homed BGP network routes"] },
+      { title: "Infrastructure", description: "Managed hardware and virtualisation.", items: ["Dedicated bare-metal servers", "VMware ESXi or Proxmox VE clusters", "Enterprise SAN storage", "Veeam backup and replication"] },
+      { title: "Operations", description: "Engineering around the clock.", items: ["24/7 UK network operations", "Hot spare hardware replacement", "Firmware and hypervisor patching", "Monthly capacity and health reports"] },
+    ],
+    lifecycleSteps: [
+      { step: "01", title: "Workload and Requirements Review", description: "Assessing performance, storage, connectivity, compliance and resilience requirements for the workloads to be hosted.", outcome: "Agreed hosting specification and service levels." },
+      { step: "02", title: "Design and Build", description: "Specifying servers, storage and networking, then racking, cabling and configuring hardware and hypervisors in the data centre.", outcome: "Production-ready dedicated or private cloud environment." },
+      { step: "03", title: "Migration", description: "Moving workloads from on-premise or public cloud using replication and planned cut-over windows with tested rollback.", outcome: "Workloads live in the managed hosting environment." },
+      { step: "04", title: "Managed Operations", description: "24/7 monitoring, hardware replacement, patching, backup verification and monthly capacity reviews.", outcome: "Stable, predictable hosting with clear reporting." },
+    ],
+    techGroups: [
+      { groupName: "Compute and Storage", technologies: ["Dell PowerEdge", "HPE ProLiant", "Pure Storage", "Hardware RAID"] },
+      { groupName: "Virtualisation and Backup", technologies: ["VMware ESXi", "Proxmox VE", "Veeam Enterprise", "Linux KVM"] },
+      { groupName: "Network and Protection", technologies: ["Cisco Nexus", "Cloudflare Magic Transit", "BGP", "LINX", "LONAP"] },
+    ],
+    benefits: [
+      { metric: "99.999%", label: "Power and Network Uptime", description: "Redundant A+B power feeds and multi-homed BGP network routes.", classification: "contractual" },
+      { metric: "< 15 min", label: "Hardware Replacement", description: "On-site hot spare components swapped quickly after a telemetry alert.", classification: "contractual" },
+      { metric: "35%+", label: "TCO Savings vs Public Cloud", description: "Representative saving for steady, data-heavy workloads from flat-rate pricing without variable bandwidth fees; results vary by workload.", classification: "representative" },
+    ],
+    industries: [
+      { name: "Financial Services", description: "UK-hosted dedicated infrastructure for trading, payments and core systems, with low-latency peering, physical access controls and PCI-DSS aligned environments.", complianceTags: ["FCA", "PCI DSS", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Dedicated, UK-resident hosting for clinical systems and research data, with isolated environments and backup that support data protection obligations.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Bare-metal and private cloud capacity for data-heavy SaaS platforms, cutting egress costs and noisy-neighbour contention while keeping hybrid links to public cloud.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+    ],
     businessChallenges: [
       "Public cloud noisy neighbor contention, volatile I/O latency, and unpredictable monthly egress bills.",
       "Legacy on-premise server rooms vulnerable to power cuts, cooling failures, and unmonitored physical security.",
@@ -4653,7 +6547,17 @@ export const servicesData: ServiceItem[] = [
       { question: "Where are your data centres located?", answer: "Our primary facilities are carrier-neutral Tier III+ data centres located in London Docklands and Slough, offering ultra-low latency connections to the City of London and Europe." },
       { question: "Is your managed hosting compliant with PCI-DSS?", answer: "Yes. Our physical data centres, network infrastructure, and virtualization platforms comply with PCI-DSS Level 1, ISO 27001, and Cyber Essentials Plus." },
       { question: "How does managed hosting compare with AWS or Azure for high-throughput applications?", answer: "For predictable, data-heavy workloads and database clusters, dedicated bare-metal hosting eliminates virtual noisy-neighbor contention and cuts bandwidth egress costs by up to 50% compared to public hyperscalers." },
+      { question: "Can managed hosting connect to our Azure or AWS environments?", answer: "Yes. We provide private connectivity to Azure and AWS through ExpressRoute and Direct Connect partners or site-to-site VPN, so dedicated databases and public cloud applications can operate as one hybrid estate." },
+      { question: "How do you migrate workloads into the data centre?", answer: "We replicate servers and data using tools such as Veeam ahead of time, test the new environment, then cut over in an agreed maintenance window with a documented rollback plan, keeping downtime to a minimum." },
     ],
+    finalCta: {
+      heading: "Host Critical Workloads on Dedicated UK Infrastructure",
+      description: "Tell us about the workloads you want to host and we will recommend a dedicated, private cloud or colocation design with predictable monthly pricing and UK engineering support.",
+      primaryLabel: "Get a Hosting Assessment",
+      primaryHref: "/request-it-assessment",
+      secondaryLabel: "Talk to a Hosting Engineer",
+      secondaryHref: "/request-consultation",
+    },
   },
 
   {

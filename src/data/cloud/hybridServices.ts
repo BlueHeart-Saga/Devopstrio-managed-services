@@ -28,6 +28,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       { value: "Single Pane", label: "Unified Governance", classification: "operational", disclaimer: "Centralized monitoring across on-premises and multi-cloud estates.", approved: true },
       { value: "< 15 min", label: "P1 Incident Triage SLA", classification: "contractual", disclaimer: "Contractual commitment across hybrid infrastructure nodes.", approved: true },
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Ensured via redundant interconnects and high-availability topologies.", approved: true },
+      { value: "24/7/365", label: "Hybrid Operations Coverage", classification: "operational", disclaimer: "Round-the-clock monitoring and incident handling across on-premises and cloud environments.", approved: true },
     ],
     overviewParagraphs: [
       "Modern enterprises rarely operate in a single environment. Balancing legacy on-premises data centre investments with the agility of public hyperscalers creates operational complexity, security fragmentation, and tool sprawl.",
@@ -37,6 +38,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Siloed operational teams managing on-prem hardware and cloud subscriptions separately.",
       "Inconsistent security baselines and patch cadences between physical servers and cloud VMs.",
       "Complex network interconnects suffering from latency spikes and unmanaged routing tables.",
+      "No single owner accountable when an incident spans the data centre and a cloud subscription, so tickets bounce between teams and suppliers.",
     ],
     solutionHeading: "Unified Hybrid Stewardship",
     solutionDescription:
@@ -45,14 +47,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Single pane of glass monitoring uniting on-premises VMware/Hyper-V with Azure, AWS, and GCP",
       "Unified patch management orchestrating maintenance across physical and virtual servers",
       "Contractual < 15 minute response time for critical infrastructure outages anywhere in your estate",
+      "Consistent inventory, tagging and policy across on-premises servers and cloud resources using Azure Arc-enabled servers",
     ],
     capabilities: [
       { number: "01", title: "Unified Hybrid Monitoring & Alerting", description: "Consolidating telemetry from on-prem SNMP/agents and cloud APIs into a single high-priority queue.", deliverables: ["Unified dashboard visualization", "Cross-environment alert deduplication", "24/7 critical incident response"] },
       { number: "02", title: "Cross-Environment Patch Management", description: "Automated patch baselines, maintenance windows, and rollback verification across physical and cloud VMs.", deliverables: ["Unified patch compliance reporting", "Staged ring deployments", "Zero-day vulnerability remediation"] },
       { number: "03", title: "Hybrid Network & Interconnect Operations", description: "Managing ExpressRoute, Direct Connect, and redundant SD-WAN/IPsec tunnels connecting data centres to clouds.", deliverables: ["BGP routing optimization", "Throughput & latency monitoring", "Automated failover testing"] },
+      { number: "04", title: "Hybrid Configuration and Compliance Governance", description: "Applying Azure Policy guest configuration, update baselines and a common tagging standard to Arc-enabled on-premises servers and cloud VMs alike.", deliverables: ["Unified asset inventory and tagging standard", "Guest configuration compliance baselines", "Monthly configuration drift and compliance report"] },
     ],
     inclusions: [
       { title: "Hybrid Operational Coverage", description: "Comprehensive management scope.", items: ["On-premises server and VM administration", "Public cloud subscription management", "Hybrid network interconnect monitoring", "Quarterly executive performance reviews"] },
+      { title: "Incident and Problem Management", description: "One accountable queue for every venue.", items: ["24/7/365 incident triage and escalation", "Root-cause analysis for P1 and P2 incidents", "Third-party vendor and carrier coordination", "Problem records with tracked remediation actions"] },
+      { title: "Service Governance", description: "Reporting and continual improvement.", items: ["Monthly service and SLA performance reports", "Change advisory board participation", "Capacity and lifecycle risk register", "Service improvement plan reviewed quarterly"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Hybrid Estate Discovery", description: "Auditing on-premises hardware, virtualization, cloud subscriptions, and network links.", outcome: "Hybrid Infrastructure Scorecard." },
@@ -62,16 +68,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Hybrid Platforms", technologies: ["Azure Arc", "AWS Outposts", "Google Distributed Cloud", "VMware vSphere", "Microsoft Hyper-V"] },
       { groupName: "Networking", technologies: ["Azure ExpressRoute", "AWS Direct Connect", "SD-WAN", "IPsec VPN Mesh"] },
+      { groupName: "Observability and Automation", technologies: ["Azure Monitor", "Datadog", "Azure Update Manager", "Ansible"] },
     ],
     benefits: [
       { metric: "100%", label: "Single-Pane Visibility", description: "Total visibility across on-prem and cloud venues.", classification: "operational" },
       { metric: "< 15 min", label: "Triage SLA", description: "Unified response regardless of infrastructure location.", classification: "contractual" },
+      { metric: "24/7/365", label: "Operational Coverage", description: "One team watching on-premises and cloud estates around the clock.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Strict compliance maintaining core transaction ledgers on-premise and digital apps in the cloud.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Clinical systems that must stay on-premises run alongside cloud-hosted patient and analytics services under one operational model and one SLA.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Latency-sensitive or data-resident platform components kept on-premises while customer-facing services scale in public cloud, all run by one team.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Can Devopstrio manage on-premises hardware as well as public cloud?", answer: "Yes. Our team manages physical servers, storage arrays (SAN/NAS), and virtualization clusters (VMware, Hyper-V) alongside Azure, AWS, and GCP." },
+      { question: "What does Azure Arc add to a hybrid managed service?", answer: "Azure Arc projects on-premises and other-cloud Windows and Linux servers, Kubernetes clusters and SQL Server instances into Azure Resource Manager. That lets us inventory, tag, govern with Azure Policy, patch with Azure Update Manager and monitor with Azure Monitor in the same way as native Azure resources." },
+      { question: "Do we have to replace our existing monitoring tools?", answer: "No. Where it makes sense we consolidate onto Azure Monitor or Datadog, but we can also integrate existing on-premises monitoring into a single alert queue so that every venue is triaged by the same team against the same SLA." },
+      { question: "Who owns the accounts and tooling if we change provider?", answer: "You do. Cloud subscriptions, hypervisor management consoles, monitoring workspaces and runbooks stay in accounts you own, and we operate them through delegated, auditable access. If you change provider there is no proprietary Devopstrio platform to migrate away from." },
     ],
     businessChallenges: ["Operational silos", "Fragmented monitoring", "Inconsistent patching"],
     devopstrioSolution: "Unified hybrid cloud managed services offering single-pane governance and 24/7 SRE support.",
@@ -108,6 +121,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "100%", label: "Vendor-Neutral Advisory", classification: "operational", disclaimer: "Objective workload placement recommendations based purely on ROI.", approved: true },
       { value: "30-50%", label: "TCO Optimization", classification: "representative", disclaimer: "Identified by balancing on-prem capital vs cloud operational expense.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Designs built on open standards and native platform tooling, with no proprietary Devopstrio platform.", approved: true },
+      { value: "Audit-ready", label: "Architecture Decision Records", classification: "operational", disclaimer: "Every major design decision documented with the options considered, rationale and risks.", approved: true },
     ],
     overviewParagraphs: [
       "Not every workload belongs in the public cloud. Latency constraints, data sovereignty mandates, and predictable steady-state compute requirements often make on-premises or private cloud hosting significantly more economical than public hyperscalers.",
@@ -117,6 +132,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Premature cloud migrations resulting in unexpected data egress costs and performance regressions.",
       "Difficulty justifying hardware refresh capital expenditures versus ongoing cloud OpEx.",
       "Lack of architectural blueprints for low-latency interconnects between on-prem and cloud.",
+      "No agreed operating model for who runs, secures and pays for each environment once the hybrid estate is live.",
     ],
     solutionHeading: "Data-Driven Workload Placement",
     solutionDescription:
@@ -125,14 +141,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Objective TCO modeling factoring hardware amortization, power, cooling, and cloud egress fees",
       "Low-latency interconnect blueprints (ExpressRoute, Direct Connect, SD-WAN)",
       "Compliance-ready data residency architectures for regulated industries",
+      "Target operating model and governance design so the hybrid estate can be run, not just built",
     ],
     capabilities: [
       { number: "01", title: "Workload Suitability & Placement Analysis", description: "Evaluating applications against latency, compliance, IOPS, and network egress to determine ideal hosting venue.", deliverables: ["Workload placement matrix", "Latency sensitivity scorecard", "Regulatory compliance review"] },
       { number: "02", title: "Financial & TCO Modeling", description: "Comparing 3-year and 5-year CapEx hardware refresh models against equivalent cloud OpEx scenarios.", deliverables: ["Comprehensive TCO comparison model", "Cloud egress fee projections", "Break-even analysis"] },
       { number: "03", title: "Hybrid Network Architecture Design", description: "Designing resilient, high-speed interconnects between on-premises data centres and cloud provider regions.", deliverables: ["High-Level Network Design (HLD)", "BGP routing and failover topology", "Equipment specification document"] },
+      { number: "04", title: "Hybrid Operating Model and Governance Design", description: "Defining roles, landing zone standards, policy guardrails and support processes so on-premises and cloud environments are run as one estate.", deliverables: ["Target operating model and RACI", "Hybrid landing zone and policy standards", "Architecture decision records"] },
     ],
     inclusions: [
       { title: "Consulting Assets", description: "Delivered documentation.", items: ["Workload Placement Decision Matrix", "Hybrid TCO Financial Model", "High-Level Architecture Diagrams", "Executive Steering Briefing"] },
+      { title: "Strategy and Architecture", description: "Direction and design.", items: ["Current-state architecture assessment", "Hybrid reference architecture", "Security and compliance architecture review", "Phased implementation roadmap"] },
+      { title: "Operating Model and Governance", description: "Making the estate runnable.", items: ["Target operating model and RACI", "Skills and tooling gap analysis", "Policy and landing zone guardrails", "Risk and dependency register"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Discovery & Application Inventory", description: "Cataloging server inventory, performance telemetry, and compliance mandates.", outcome: "Application Profile Inventory." },
@@ -142,16 +162,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Modeling Tools", technologies: ["Azure TCO Calculator", "AWS Pricing Calculator", "VMware vRealize / Aria", "Live Optics"] },
       { groupName: "Platforms", technologies: ["VMware vSphere", "Hyper-V", "Azure", "AWS", "Google Cloud"] },
+      { groupName: "Architecture Frameworks", technologies: ["Microsoft Cloud Adoption Framework", "AWS Well-Architected Framework", "Google Cloud Architecture Framework", "TOGAF"] },
     ],
     benefits: [
       { metric: "30-50%", label: "TCO Savings", description: "Optimized placement avoiding cloud egress traps.", classification: "representative" },
       { metric: "100%", label: "Compliance Assured", description: "Data residency aligned with strict legal standards.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Designs built on open standards and native tooling that any capable team can run.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Balancing on-prem core banking security with cloud fintech agility.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Hybrid architectures that keep patient data in approved UK locations while non-clinical services modernise in the cloud.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Architecture and operating model design for SaaS platforms that combine owned infrastructure with public cloud regions.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How do you decide whether a workload should stay on-premises or move to the cloud?", answer: "We analyze steady-state versus bursty compute patterns, data egress volumes, hardware lifecycle status, and regulatory compliance. Predictable, high-I/O workloads with high egress often remain on-premises, while bursty or customer-facing apps move to cloud." },
+      { question: "What do we receive at the end of a consulting engagement?", answer: "Typically a current-state assessment, a hybrid reference architecture, a phased roadmap, a target operating model with RACI, architecture decision records and an executive briefing. All deliverables are yours to keep and reuse." },
+      { question: "Is your advice tied to a particular cloud provider or hardware vendor?", answer: "No. We work across Azure, AWS, Google Cloud, VMware and Hyper-V and do not resell hardware. Recommendations are based on your technical, regulatory and commercial requirements, and every significant choice is recorded with the alternatives considered." },
+      { question: "Can you help implement the roadmap once it is agreed?", answer: "Yes. The roadmap can be delivered through our hybrid migration, infrastructure management and managed services, or handed to your internal team with the designs, standards and decision records needed to execute it." },
     ],
     businessChallenges: ["Cloud cost shock", "Egress fees", "Unclear migration ROI"],
     devopstrioSolution: "Independent workload placement analysis delivering 3-year TCO models and resilient hybrid architectures.",
@@ -302,6 +329,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-path network interconnects and redundant virtualization clusters.", approved: true },
       { value: "< 15 min", label: "Critical Incident Response", classification: "contractual", disclaimer: "Direct senior SRE hardware and network triage.", approved: true },
+      { value: "24/7/365", label: "Infrastructure Monitoring", classification: "operational", disclaimer: "Continuous monitoring of hypervisor, storage and compute health with on-call engineering escalation.", approved: true },
+      { value: "100%", label: "Client Infrastructure Sovereignty", classification: "operational", disclaimer: "Client retains ownership of hardware, licences, management consoles and credentials.", approved: true },
     ],
     overviewParagraphs: [
       "Operating a hybrid cloud estate requires managing physical hardware, virtualization layers, and network circuits in harmony with cloud providers. A failure in an on-premises core switch or a misconfigured BGP route can isolate critical applications from the cloud.",
@@ -311,6 +340,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Hardware component failures causing unplanned virtualization cluster degradation.",
       "Complex BGP routing issues on hybrid interconnects causing traffic blackholing.",
       "Storage array capacity exhaustion impacting database transaction performance.",
+      "Hypervisor and firmware versions drifting out of vendor support, leaving clusters exposed to known vulnerabilities.",
     ],
     solutionHeading: "End-to-End Hybrid Stewardship",
     solutionDescription:
@@ -319,14 +349,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Complete management of on-premises hypervisors, SAN storage, and core switching",
       "Automated BGP failover testing between Direct Connect/ExpressRoute and IPsec VPNs",
       "Proactive hardware warranty and capacity forecasting preventing unexpected outages",
+      "Lifecycle management of hypervisor, firmware and storage OS versions against vendor support and compatibility matrices",
     ],
     capabilities: [
       { number: "01", title: "Virtualization Cluster Administration", description: "Managing VMware vSphere/ESXi, vCenter, and Microsoft Hyper-V clusters with automated DRS and HA tuning.", deliverables: ["Hypervisor patch management", "Cluster capacity planning", "HA/DRS automated failover testing"] },
       { number: "02", title: "Enterprise Storage & SAN Management", description: "Configuring and monitoring SAN/NAS storage arrays (Pure Storage, NetApp, Dell EMC) and storage fabrics.", deliverables: ["LUN provisioning & zoning", "Snapshot lifecycle automation", "Storage performance and IOPS tuning"] },
       { number: "03", title: "Dedicated Cloud Interconnect Operations", description: "Configuring and operating ExpressRoute, Direct Connect, and SD-WAN networks with multi-path BGP routing.", deliverables: ["Interconnect latency monitoring", "Route table & BGP maintenance", "Automated secondary tunnel failover"] },
+      { number: "04", title: "Hardware Lifecycle and Firmware Management", description: "Tracking warranties, end-of-support dates and firmware compatibility across servers, storage and hypervisors, and planning upgrades in controlled maintenance windows.", deliverables: ["Asset and warranty register", "Firmware and hypervisor compatibility matrix", "Lifecycle and refresh forecast"] },
     ],
     inclusions: [
       { title: "Infrastructure Scope", description: "Complete physical and virtual coverage.", items: ["Hypervisor and OS patching", "Storage array monitoring", "Interconnect circuit health management", "Quarterly capacity & firmware reviews"] },
+      { title: "Compute and Virtualisation", description: "Hypervisor and host operations.", items: ["vSphere and Hyper-V cluster health monitoring", "Host and VM capacity forecasting", "Template and golden image maintenance", "HA and DRS configuration reviews"] },
+      { title: "Storage Operations", description: "Array and fabric management.", items: ["SAN and NAS capacity and performance monitoring", "LUN and volume provisioning", "Snapshot schedule management", "Storage firmware upgrade planning"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Infrastructure Audit", description: "Assessing hypervisors, storage arrays, network switches, and interconnect links.", outcome: "Hybrid Infrastructure Health Report." },
@@ -336,16 +370,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Virtualization & Storage", technologies: ["VMware vSphere", "Microsoft Hyper-V", "Pure Storage", "NetApp", "Dell EMC"] },
       { groupName: "Interconnect Networking", technologies: ["Azure ExpressRoute", "AWS Direct Connect", "Cisco SD-WAN", "Fortinet"] },
+      { groupName: "Monitoring and Automation", technologies: ["VMware Aria Operations", "Windows Admin Center", "Azure Arc", "VMware PowerCLI"] },
     ],
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "Redundant cluster and network design.", classification: "contractual" },
       { metric: "100%", label: "Multi-Path I/O", description: "Zero single points of failure.", classification: "operational" },
+      { metric: "24/7/365", label: "Proactive Monitoring", description: "Hardware and hypervisor faults detected and triaged before users notice.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Ultra-reliable data centre and cloud interconnects for financial trading systems.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Resilient on-premises virtualisation and storage for clinical systems and imaging archives that must remain on site.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Managed virtualisation and storage for platform teams running owned infrastructure alongside public cloud.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Do you provide on-site hardware dispatch if a physical component fails?", answer: "We coordinate with your hardware vendor's on-site support contracts (e.g. Dell ProSupport, HPE Pointnext) for part replacement while our team handles virtualization failovers remotely." },
+      { question: "Which hypervisors and storage platforms do you support?", answer: "We manage VMware vSphere and vCenter, Microsoft Hyper-V and Azure Local (formerly Azure Stack HCI), together with enterprise arrays from vendors including Pure Storage, NetApp and Dell." },
+      { question: "Can you help us respond to VMware licensing changes?", answer: "Yes. Following Broadcom's move to subscription bundles such as VMware Cloud Foundation and vSphere Foundation, we inventory your core counts, model the licensing impact and support either optimising your VMware estate or moving workloads to Hyper-V, Azure Local or public cloud." },
+      { question: "Do you manage firmware as well as hypervisor patching?", answer: "Yes. We plan server BIOS, controller and storage firmware updates alongside hypervisor patches using vendor compatibility lists and tools such as vSphere Lifecycle Manager images, applying them in agreed maintenance windows with a tested rollback path." },
     ],
     businessChallenges: ["Hardware failures", "Interconnect routing errors", "Storage bottlenecks"],
     devopstrioSolution: "24/7 hybrid infrastructure and network operations engineered for 99.99% availability.",
@@ -496,6 +537,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Continuous block-level replication, pre-cutover validation, and rollback protection.", approved: true },
       { value: "100%", label: "Coexistence Support", classification: "operational", disclaimer: "Applications remain fully integrated during multi-month migration waves.", approved: true },
+      { value: "< 15 min", label: "P1 Hypercare Response", classification: "contractual", disclaimer: "Contractual P1 response for migrated workloads during the post-cutover hypercare period.", approved: true },
+      { value: "Tested", label: "Rollback Plan per Wave", classification: "operational", disclaimer: "Every migration wave has a documented and rehearsed rollback procedure before cutover.", approved: true },
     ],
     overviewParagraphs: [
       "Enterprise migrations to the cloud are rarely a weekend cutover. Complex estates require months of hybrid coexistence where migrated cloud services must communicate seamlessly with legacy databases remaining on-premises.",
@@ -505,6 +548,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Latency and security issues when split application tiers communicate between on-prem and cloud.",
       "Risk of database synchronization failures during multi-week coexistence periods.",
       "Lack of rollback mechanisms if migrated services experience performance regressions in the cloud.",
+      "Incomplete inventories and undocumented dependencies that only surface during cutover weekends.",
     ],
     solutionHeading: "Coexistence-First Migration Methodology",
     solutionDescription:
@@ -513,14 +557,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Dedicated hybrid interconnects engineered prior to migration eliminating latency bottlenecks",
       "Bidirectional replication enabling immediate, risk-free rollback if required",
       "Comprehensive application dependency discovery using automated network traffic mapping",
+      "Rehearsed cutover runbooks with go/no-go criteria agreed with application owners before each wave",
     ],
     capabilities: [
       { number: "01", title: "Dependency Discovery & Wave Design", description: "Mapping complex multi-tier application dependencies and scheduling logical migration waves to minimize cross-venue chatter.", deliverables: ["Application dependency map", "Wave migration schedule", "Network bandwidth requirement model"] },
       { number: "02", title: "Hybrid Network Coexistence Setup", description: "Deploying low-latency interconnects, split-horizon DNS, and routing policies allowing on-prem and cloud components to communicate seamlessly.", deliverables: ["Hybrid DNS configuration", "Interconnect routing setup", "Firewall inspection rules"] },
       { number: "03", title: "Continuous Replication & Cutover Execution", description: "Utilizing block-level and database replication tools to synchronize data continuously prior to scheduled cutovers.", deliverables: ["Test failover validation", "Zero-data-loss production cutover", "Post-cutover hypercare support"] },
+      { number: "04", title: "Post-Migration Optimisation and Handover", description: "Validating performance against pre-migration baselines, rightsizing migrated workloads and handing over to operations with updated documentation.", deliverables: ["Performance baseline comparison report", "Rightsizing recommendations for migrated workloads", "Operational handover pack and runbooks"] },
     ],
     inclusions: [
       { title: "Migration Deliverables", description: "Complete transition scope.", items: ["Discovery and dependency analysis", "Coexistence network engineering", "Wave execution and data replication", "30-day post-migration hypercare"] },
+      { title: "Assessment and Planning", description: "Before the first wave.", items: ["Automated discovery and inventory", "Application dependency mapping", "Rehost, replatform or refactor decision per application", "Wave plan and cutover calendar"] },
+      { title: "Cutover and Hypercare", description: "Controlled execution.", items: ["Test migrations and user acceptance testing", "Go/no-go checkpoints with application owners", "Rehearsed rollback procedures", "Post-cutover performance validation"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Assess & Wave Design", description: "Auditing application dependencies and structuring migration waves.", outcome: "Hybrid Migration Execution Plan." },
@@ -530,16 +578,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Migration Tools", technologies: ["Azure Migrate", "AWS Application Migration Service", "VMware HCX", "Database Migration Service"] },
       { groupName: "Networking", technologies: ["ExpressRoute", "Direct Connect", "Route 53 Resolver", "Azure DNS Private Resolver"] },
+      { groupName: "Data Transfer and Replication", technologies: ["SQL Server Distributed Availability Groups", "Oracle Data Guard", "Azure Data Box", "AWS DataSync"] },
     ],
     benefits: [
       { metric: "Zero", label: "Data Loss", description: "Continuous replication safeguards all transaction logs.", classification: "contractual" },
       { metric: "100%", label: "Coexistence", description: "Apps communicate seamlessly across venues during migration.", classification: "operational" },
+      { metric: "Tested", label: "Rollback Readiness", description: "Every wave has a rehearsed route back to the source environment.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Phased migration of enterprise banking platforms under strict regulatory audit.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Phased migration of clinical and administrative systems with downtime windows agreed around patient care.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Moving platform components between data centres and cloud regions without disrupting customer-facing SLAs.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How do you handle application dependencies when one tier moves to the cloud while another stays on-prem?", answer: "We utilize low-latency dedicated interconnects (ExpressRoute/Direct Connect) and engineer local caching or database read replicas in the cloud to minimize cross-venue latency penalties." },
+      { question: "How long does a hybrid migration take?", answer: "It depends on the number of applications, their dependencies and how much change each one needs. After automated discovery and dependency mapping we produce a wave plan with dates, so timelines are based on your estate rather than estimates made up front." },
+      { question: "Which tools do you use to replicate servers?", answer: "We choose by target platform: Azure Migrate for Azure, AWS Application Migration Service for AWS and VMware HCX for VMware-based targets, with native database replication for systems that need transaction-consistent cutover." },
+      { question: "What happens if a migrated application performs worse after cutover?", answer: "The source environment is kept intact until the application owner signs off, so we can roll back using the rehearsed procedure for that wave. We then diagnose the cause, such as cross-venue latency or undersized resources, before rescheduling the move." },
     ],
     businessChallenges: ["Cutover downtime", "Cross-venue latency", "Unplanned rollback"],
     devopstrioSolution: "Coexistence-first hybrid migration framework ensuring zero data loss and uninterrupted business operations.",
@@ -576,6 +631,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Threat Triage SLA", classification: "contractual", disclaimer: "24/7 continuous SOC surveillance across on-prem and cloud.", approved: true },
       { value: "100%", label: "Zero-Trust Enforcement", classification: "operational", disclaimer: "Universal identity and microsegmentation policies.", approved: true },
+      { value: "24/7/365", label: "SOC Monitoring", classification: "operational", disclaimer: "Continuous monitoring of on-premises and cloud security telemetry by our Security Operations Centre.", approved: true },
+      { value: "Monthly", label: "Posture and Vulnerability Reporting", classification: "operational", disclaimer: "Monthly reporting against agreed benchmarks such as CIS, with remediation progress tracked.", approved: true },
     ],
     overviewParagraphs: [
       "Securing a hybrid cloud estate requires moving beyond trusted local networks. Attackers who breach an on-premises workstation can traverse VPN or ExpressRoute connections to compromise public cloud infrastructure if Zero-Trust controls are not enforced.",
@@ -585,6 +642,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Lateral movement risks allowing compromised on-premises systems to access cloud data stores.",
       "Fragmented identity stores with orphaned Active Directory accounts creating privilege escalation vulnerabilities.",
       "Lack of centralized security logging across physical firewalls, on-prem servers, and cloud resources.",
+      "Unpatched vulnerabilities on on-premises servers persisting for months because scanning and remediation sit with different teams.",
     ],
     solutionHeading: "Unified Hybrid Threat Defense",
     solutionDescription:
@@ -593,14 +651,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Unified identity governance synchronizing on-premises Active Directory with Microsoft Entra ID",
       "Cross-venue microsegmentation preventing lateral movement between data centre and cloud tiers",
       "Centralized SIEM/SOAR monitoring in Microsoft Sentinel ingesting on-prem and cloud telemetry",
+      "Single vulnerability and posture view across on-premises servers and cloud resources through Defender for Cloud and Azure Arc",
     ],
     capabilities: [
       { number: "01", title: "Hybrid Identity & Access Governance", description: "Deploying Entra ID Connect, Conditional Access, and multi-factor authentication across on-prem and cloud applications.", deliverables: ["Conditional Access baseline hardening", "Pass-through authentication setup", "Privileged access management (PIM)"] },
       { number: "02", title: "Hybrid Microsegmentation & Firewalls", description: "Configuring Next-Generation Firewalls (Fortinet, Palo Alto) and cloud firewalls to restrict traffic to explicit least privilege.", deliverables: ["Interconnect firewall policy rules", "Microsegmentation policy design", "Intrusion prevention (IPS) tuning"] },
       { number: "03", title: "Centralized SIEM & 24/7 SOC Surveillance", description: "Ingesting on-premises Syslog, Windows Event Logs, and cloud telemetry into a unified 24/7 SOC queue.", deliverables: ["Custom KQL analytic rules", "Automated threat containment playbooks", "24/7 incident response SLA"] },
+      { number: "04", title: "Vulnerability and Posture Management", description: "Continuous vulnerability scanning and configuration assessment across Arc-enabled on-premises servers and cloud workloads, with prioritised remediation tracked to closure.", deliverables: ["Risk-prioritised vulnerability backlog", "CIS benchmark posture reporting", "Remediation tracking against agreed timescales"] },
     ],
     inclusions: [
       { title: "Managed Security Scope", description: "Comprehensive hybrid defense.", items: ["24/7 SIEM monitoring across all venues", "Weekly vulnerability scan reports", "Identity auditing and orphan account cleanup", "Monthly executive compliance reviews"] },
+      { title: "Detection and Response", description: "Around-the-clock threat handling.", items: ["24/7/365 alert triage and investigation", "Automated containment playbooks", "Threat hunting across hybrid telemetry", "Post-incident reports with lessons learned"] },
+      { title: "Posture and Compliance", description: "Reducing exposure over time.", items: ["Defender for Cloud secure score tracking", "CIS and ISO 27001 control mapping", "Firewall rule reviews and clean-up", "Audit evidence packs on request"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Hybrid Security Audit", description: "Assessing Active Directory health, firewall rules, and cloud posture.", outcome: "Hybrid Security Assessment Report." },
@@ -610,16 +672,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Identity & SIEM", technologies: ["Microsoft Entra ID", "Microsoft Sentinel", "Active Directory", "Defender for Identity"] },
       { groupName: "Firewalls & Network", technologies: ["Azure Firewall", "AWS Network Firewall", "Palo Alto Networks", "Fortinet"] },
+      { groupName: "Posture and Vulnerability", technologies: ["Microsoft Defender for Cloud", "Microsoft Defender for Servers", "Microsoft Defender Vulnerability Management", "Azure Arc"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Threat Triage SLA", description: "Rapid response to critical hybrid security alerts.", classification: "contractual" },
       { metric: "100%", label: "Zero-Trust Alignment", description: "Universal identity verification across all venues.", classification: "operational" },
+      { metric: "24/7/365", label: "SOC Coverage", description: "Security events from every venue monitored and investigated around the clock.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant security monitoring across hybrid environments.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Security monitoring of on-premises clinical systems and cloud services aligned to the NHS Data Security and Protection Toolkit.", complianceTags: ["NHS DSPT", "Cyber Essentials Plus"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "SOC monitoring and posture evidence that helps SaaS providers answer customer security questionnaires and audits.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How do you prevent attackers from moving laterally from on-premises to our cloud environment?", answer: "We enforce strict microsegmentation at the interconnect layer, require continuous re-authentication with Conditional Access, and deploy Microsoft Defender for Identity to detect lateral movement techniques in real time." },
+      { question: "Which log sources can you bring into Microsoft Sentinel?", answer: "Windows security events via the Azure Monitor Agent, Linux Syslog, CEF logs from firewalls such as Palo Alto and Fortinet, Microsoft Defender XDR alerts, and activity logs from Azure, AWS and Google Cloud through Sentinel data connectors." },
+      { question: "How do you manage vulnerabilities on servers that stay on-premises?", answer: "We onboard them to Azure Arc and Microsoft Defender for Servers, which gives the same vulnerability assessment and secure score as cloud VMs. Findings are prioritised by exploitability and exposure, then remediated through agreed patching windows." },
+      { question: "Do you replace our existing firewalls or SIEM?", answer: "Not necessarily. We manage existing Palo Alto, Fortinet and cloud-native firewalls, and where you already run another SIEM we can forward or integrate data so the SOC works from one queue." },
     ],
     businessChallenges: ["Lateral threat movement", "Identity sprawl", "Fragmented security logs"],
     devopstrioSolution: "Unified Zero-Trust security and 24/7 Sentinel SIEM monitoring across on-prem and cloud.",
@@ -884,6 +953,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-path redundant interconnects with automated failover.", approved: true },
       { value: "< 5ms", label: "Jitter SLA", classification: "contractual", disclaimer: "Optimized BGP routing on dedicated cloud interconnects.", approved: true },
+      { value: "24/7/365", label: "Network Monitoring", classification: "operational", disclaimer: "Continuous monitoring of circuits, tunnels, routing and DNS with engineer escalation.", approved: true },
+      { value: "< 15 min", label: "P1 Network Incident Response", classification: "contractual", disclaimer: "Contractual response for critical hybrid network outages.", approved: true },
     ],
     overviewParagraphs: [
       "The performance of a hybrid cloud architecture depends entirely on the stability and latency of its network fabric. Packet loss, routing flapping, and DNS misconfigurations between on-premises data centres and cloud providers degrade application responsiveness and create intermittent outages.",
@@ -893,6 +964,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Intermittent latency spikes and packet loss over unmanaged hybrid VPN connections.",
       "Split-brain DNS issues where cloud resources cannot resolve on-premises hostnames.",
       "Complex BGP routing configurations causing asymmetric routing and dropped sessions.",
+      "Overlapping IP address ranges between data centres and cloud networks blocking new connectivity and acquisitions.",
     ],
     solutionHeading: "Enterprise Hybrid Network Stewardship",
     solutionDescription:
@@ -901,14 +973,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Automated dual-homed interconnect failover testing between Direct Connect/ExpressRoute and backup VPNs",
       "Unified hybrid DNS architecture using Azure Private Resolver and Route 53 Resolver",
       "Proactive bandwidth utilization forecasting preventing network link saturation",
+      "Central IP address management preventing overlapping ranges across on-premises and cloud networks",
     ],
     capabilities: [
       { number: "01", title: "Dedicated Cloud Interconnect Management", description: "Operating ExpressRoute and Direct Connect circuits, partner cross-connects, and BGP peering sessions.", deliverables: ["BGP route table maintenance", "Latency and throughput monitoring", "Circuit failover runbooks"] },
       { number: "02", title: "SD-WAN & IPsec Mesh Networking", description: "Deploying and maintaining enterprise SD-WAN fabrics (Cisco, Fortinet, Meraki) connecting branch offices and data centres to clouds.", deliverables: ["Dynamic traffic steering policies", "Encrypted IPsec tunnel maintenance", "QoS bandwidth prioritization"] },
       { number: "03", title: "Hybrid DNS Resolution Architecture", description: "Configuring bidirectional DNS resolution between on-premises Active Directory DNS and cloud private DNS zones.", deliverables: ["Conditional forwarding rules", "Azure/AWS private DNS resolver setup", "Automated zone synchronization"] },
+      { number: "04", title: "IP Address Management and Private Connectivity", description: "Maintaining one IP address plan across data centres and cloud networks, and designing private endpoint access to cloud PaaS services from on-premises.", deliverables: ["Hybrid IP address plan and allocation register", "Private endpoint and Private Link DNS integration", "Network change and routing documentation"] },
     ],
     inclusions: [
       { title: "Network Operations Scope", description: "Comprehensive management.", items: ["24/7 circuit and tunnel monitoring", "BGP routing adjustments", "Firmware patching for network appliances", "Monthly network performance reports"] },
+      { title: "Routing and Resolution", description: "Keeping traffic flowing correctly.", items: ["BGP peering and route filter management", "Hybrid DNS forwarding and resolver operations", "Private endpoint DNS zone management", "IP address plan maintenance"] },
+      { title: "Performance and Reporting", description: "Measured network health.", items: ["Latency, jitter and packet loss tracking", "Bandwidth utilisation and capacity forecasting", "Network topology documentation", "Quarterly network architecture review"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Network Topology Audit", description: "Evaluating bandwidth utilization, BGP routes, and DNS forwarding configurations.", outcome: "Hybrid Network Health Scorecard." },
@@ -923,12 +999,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "Redundant dual-homed circuit architecture.", classification: "contractual" },
       { metric: "100%", label: "Seamless DNS", description: "Bidirectional resolution between on-prem and cloud.", classification: "operational" },
+      { metric: "< 15 min", label: "P1 Response", description: "Critical network incidents triaged by engineers who know your topology.", classification: "contractual" },
     ],
     industries: [
       { name: "Financial Services", description: "Low-latency network links engineered for real-time market data and banking transactions.", complianceTags: ["FCA", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Reliable private connectivity between hospital sites, data centres and cloud-hosted clinical applications, including HSCN-connected services.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Low-latency private connectivity between owned infrastructure and the cloud regions serving customer platforms.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does hybrid DNS work between on-premises Active Directory and Azure/AWS?", answer: "We deploy private DNS resolvers (Azure Private Resolver or Route 53 Resolver endpoints) that listen on your virtual networks and conditionally forward queries for on-premises domains to your data centre DNS servers, and vice versa." },
+      { question: "How do you prevent IP address conflicts between on-premises and cloud networks?", answer: "We maintain a single IP address plan using tools such as Azure Virtual Network Manager IPAM, Amazon VPC IP Address Manager or your existing IPAM platform, and allocate cloud ranges from it so new networks never overlap with data centre or branch ranges." },
+      { question: "Can on-premises users reach Azure or AWS PaaS services privately?", answer: "Yes. We use Azure Private Endpoints or AWS PrivateLink over ExpressRoute, Direct Connect or VPN, and configure DNS forwarding through private resolvers so on-premises clients resolve service names to private IP addresses." },
+      { question: "How do you monitor hybrid network performance?", answer: "We combine Azure Network Watcher Connection Monitor and Amazon CloudWatch Network Monitor for cloud-side paths with SNMP and flow data from on-premises routers, giving end-to-end latency, packet loss and utilisation in one view." },
     ],
     businessChallenges: ["Interconnect downtime", "DNS resolution failures", "High network latency"],
     devopstrioSolution: "24/7 hybrid network and SD-WAN operations ensuring seamless connectivity and zero packet loss.",
@@ -1079,6 +1161,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Target RPO", classification: "contractual", disclaimer: "Continuous replication for critical on-premises databases and VMs.", approved: true },
       { value: "< 1 hour", label: "Target RTO", classification: "contractual", disclaimer: "Automated cloud spin-up failover orchestration.", approved: true },
+      { value: "24/7/365", label: "Backup Job Monitoring", classification: "operational", disclaimer: "Continuous monitoring of backup jobs with failed-job remediation by our engineers.", approved: true },
+      { value: "Tested", label: "Restore Verification", classification: "operational", disclaimer: "Scheduled test restores prove backups can be recovered, not just that jobs completed.", approved: true },
     ],
     overviewParagraphs: [
       "Storing backups exclusively on-premises leaves enterprises vulnerable to physical disasters, local hardware corruption, and ransomware attacks that target local storage. Secondary on-premises disaster recovery sites are expensive to build and maintain.",
@@ -1088,6 +1172,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "High capital costs of maintaining secondary colocation data centres for disaster recovery.",
       "Ransomware strains actively seeking out and encrypting local NAS/SAN backup repositories.",
       "Inability to test disaster recovery failovers without taking production systems offline.",
+      "Backup retention set inconsistently across systems, failing legal, regulatory or contractual record-keeping requirements.",
     ],
     solutionHeading: "Elastic Cloud Disaster Recovery",
     solutionDescription:
@@ -1096,14 +1181,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Pay for compute only during a disaster or test—drastically reducing secondary site overhead",
       "Air-gapped, immutable cloud backup repositories immune to local ransomware encryption",
       "Automated quarterly non-disruptive DR test failovers into isolated cloud VPCs/VNets",
+      "3-2-1-1-0 backup design: three copies on two media, one offsite, one immutable and zero errors on verified restores",
     ],
     capabilities: [
       { number: "01", title: "Continuous On-Prem to Cloud Replication", description: "Configuring block-level continuous replication of VMware and Hyper-V virtual machines to Azure/AWS.", deliverables: ["Replication policy configuration", "Bandwidth throttling and scheduling", "Replication health monitoring"] },
       { number: "02", title: "Immutable Ransomware Cloud Vaults", description: "Storing recovery points in WORM-compliant cloud vaults with multi-user authorization and soft delete.", deliverables: ["Immutable vault policy locks", "Ransomware detection alerts", "Daily backup success verification"] },
       { number: "03", title: "Automated Cloud Spin-Up & Failover", description: "Pre-configuring automated recovery runbooks that provision networking, compute, and DNS in the cloud during an outage.", deliverables: ["Automated cloud failover scripts", "Quarterly non-disruptive testing", "Executive recovery audit reports"] },
+      { number: "04", title: "Retention Policy and Restore Testing", description: "Aligning backup schedules and retention to business and regulatory requirements, and proving recoverability with scheduled file, VM and database restore tests.", deliverables: ["Retention policy mapped to data classes", "Scheduled restore test reports", "Backup coverage gap analysis"] },
     ],
     inclusions: [
       { title: "DRaaS Deliverables", description: "Complete continuity coverage.", items: ["Daily backup verification", "Failed backup remediation within 2 hours", "Quarterly non-disruptive test failovers", "Annual DR executive audit report"] },
+      { title: "Backup Operations", description: "Day-to-day protection.", items: ["VM, physical server and database backup jobs", "Coverage checks for newly deployed workloads", "Encryption at rest and in transit", "Capacity and storage tier management"] },
+      { title: "Recovery Assurance", description: "Proving data can come back.", items: ["Scheduled file, VM and database test restores", "Malware scanning of restore points", "Retention compliance reporting", "Restore request handling"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "BIA & RTO/RPO Definition", description: "Evaluating application dependencies and defining recovery objectives.", outcome: "Hybrid Disaster Recovery Strategy." },
@@ -1113,16 +1202,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Replication & DR", technologies: ["Azure Site Recovery (ASR)", "AWS Elastic Disaster Recovery (DRS)", "Veeam Cloud Connect", "Zerto"] },
       { groupName: "Cloud Storage", technologies: ["Azure Immutable Blob Storage", "AWS S3 Glacier Vault Lock", "Azure Backup Server"] },
+      { groupName: "Database and Application Backup", technologies: ["Azure Backup for SQL Server", "Veeam Backup & Replication", "Oracle RMAN", "Commvault"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Target RPO", description: "Minimal data loss for critical systems.", classification: "contractual" },
       { metric: "< 1 hour", label: "Target RTO", description: "Rapid service restoration in the cloud.", classification: "contractual" },
+      { metric: "Tested", label: "Recoverability", description: "Regular test restores prove backups work before you need them.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA-compliant operational resilience and continuous disaster recovery testing.", complianceTags: ["FCA", "ISO 22301", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Long-term, immutable retention of patient records and imaging data in line with NHS records management requirements.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Protection of production databases and customer data with point-in-time recovery and offsite immutable copies.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does Disaster Recovery as a Service (DRaaS) save money compared to a secondary data centre?", answer: "With DRaaS, your replicated data sits in low-cost cloud storage. You only pay for full virtual machine compute and RAM when you trigger an actual disaster failover or run a scheduled drill, saving up to 70% in ongoing costs." },
+      { question: "What is the 3-2-1-1-0 backup rule?", answer: "Keep at least three copies of your data on two different types of media, with one copy offsite, one copy immutable or air-gapped, and zero errors confirmed by verified test restores. We use it as the baseline design for hybrid backup." },
+      { question: "How long should we keep backups?", answer: "It depends on your regulatory, contractual and operational needs. We classify your data, agree retention for each class with your compliance and legal teams, and implement it with daily, weekly, monthly and yearly retention tiers in cost-effective cloud storage." },
+      { question: "How do you stop ransomware from deleting or encrypting our backups?", answer: "Cloud copies are held in immutable vaults with soft delete and multi-user authorisation, backup infrastructure uses separate credentials from the production domain, and alerts fire on unusual deletion or retention changes." },
     ],
     businessChallenges: ["Secondary data centre expense", "Ransomware backup encryption", "Untested recovery"],
     devopstrioSolution: "Managed DRaaS leveraging public cloud as an elastic, immutable disaster recovery target.",
@@ -1273,6 +1369,8 @@ export const hybridCloudServices: CloudServiceItem[] = [
     claims: [
       { value: "25-40%", label: "Average TCO Savings", classification: "representative", disclaimer: "Achieved through license mobility, rightsizing, and venue optimization.", approved: true },
       { value: "100%", label: "Total Cost Visibility", classification: "operational", disclaimer: "Unified reporting combining on-premises and multi-cloud costs.", approved: true },
+      { value: "Monthly", label: "FinOps Reporting Cadence", classification: "operational", disclaimer: "Monthly hybrid cost, forecast and allocation reporting with finance and engineering stakeholders.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Built on native cloud cost tooling and open FOCUS data; no proprietary billing platform.", approved: true },
     ],
     overviewParagraphs: [
       "Managing costs in a hybrid environment requires understanding both CapEx (data centre power, hardware amortization, virtualization licensing) and OpEx (cloud compute, egress traffic, storage subscriptions). Without holistic financial visibility, enterprises waste capital in both venues simultaneously.",
@@ -1282,6 +1380,7 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Lack of unified visibility into total technology spend across on-prem and cloud.",
       "Paying full price for cloud operating systems when existing on-premises software licenses can be repurposed.",
       "Unanticipated cloud egress and interconnect bandwidth fees inflating monthly bills.",
+      "Shared data centre and interconnect costs never allocated to consuming teams, leaving product owners blind to their full infrastructure cost.",
     ],
     solutionHeading: "Unified Hybrid Financial Stewardship",
     solutionDescription:
@@ -1290,14 +1389,18 @@ export const hybridCloudServices: CloudServiceItem[] = [
       "Maximizing license mobility (Azure Hybrid Benefit, AWS BYOL) to save up to 55% on cloud compute",
       "Unified dashboard tracking on-prem colocation/hardware costs alongside public cloud invoices",
       "Network routing optimization minimizing data egress charges between data centres and clouds",
+      "Cost data normalised to the FinOps Open Cost and Usage Specification (FOCUS) so on-premises and cloud spend share one schema",
     ],
     capabilities: [
       { number: "01", title: "License Mobility & BYOL Optimization", description: "Mapping on-premises Microsoft and Oracle licenses to cloud subscriptions to eliminate redundant OS and database licensing fees.", deliverables: ["License inventory & mobility audit", "Azure Hybrid Benefit implementation", "AWS BYOL compliance verification"] },
       { number: "02", title: "Cross-Environment Rightsizing", description: "Analyzing utilization across on-prem hypervisors and cloud VMs to eliminate over-provisioning and reclaim wasted capacity.", deliverables: ["VM rightsizing execution plan", "On-prem host consolidation modeling", "Orphaned storage cleanup"] },
       { number: "03", title: "Egress & Interconnect Cost Control", description: "Analyzing network traffic patterns to optimize routing and eliminate expensive public internet data transfers.", deliverables: ["Data egress audit report", "Direct Connect / ExpressRoute traffic optimization", "Cache and CDN recommendations"] },
+      { number: "04", title: "Hybrid Cost Allocation and Showback", description: "Allocating cloud invoices and on-premises costs such as hardware depreciation, power, colocation and licences to teams and products through one tagging and cost-centre model.", deliverables: ["Unified cost allocation model", "Showback or chargeback reports by team", "Budget and anomaly alert configuration"] },
     ],
     inclusions: [
       { title: "FinOps Deliverables", description: "Direct actions to reduce TCO.", items: ["Monthly hybrid cost reduction audits", "License mobility allocation management", "Egress fee optimization", "Quarterly executive FinOps reviews"] },
+      { title: "Inform", description: "Shared, allocated cost data.", items: ["Unified on-premises and cloud cost dataset", "Tagging and cost-centre coverage tracking", "Showback and chargeback reporting", "Role-based cost dashboards"] },
+      { title: "Operate", description: "Running the practice.", items: ["Monthly FinOps review with finance and engineering", "Budget and forecast management", "Cost anomaly triage", "Commitment coverage and utilisation tracking"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Total Estate Financial Audit", description: "Reviewing on-prem hardware depreciation, licensing, and cloud billing records.", outcome: "Hybrid TCO Optimization Scorecard." },
@@ -1307,16 +1410,23 @@ export const hybridCloudServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Cost & Licensing Tools", technologies: ["Azure Cost Management", "AWS Cost Explorer", "Microsoft Volume Licensing Center (VLSC)", "Power BI"] },
       { groupName: "Platforms", technologies: ["Azure", "AWS", "VMware", "Microsoft SQL Server", "Windows Server"] },
+      { groupName: "FinOps Data and Reporting", technologies: ["FOCUS Cost Exports", "FinOps Hubs (FinOps Toolkit)", "AWS Data Exports", "Google Cloud Billing Export"] },
     ],
     benefits: [
       { metric: "35%+", label: "Average TCO Savings", description: "Direct reduction in combined infrastructure spend.", classification: "representative" },
       { metric: "100%", label: "Spend Visibility", description: "Unified view of on-prem CapEx and cloud OpEx.", classification: "operational" },
+      { metric: "Monthly", label: "Decision Cadence", description: "A regular forum where finance and engineering act on hybrid cost data together.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Optimizing technology spend while maintaining high-availability SLAs.", complianceTags: ["FinOps Foundation", "FCA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Allocation of shared data centre and cloud costs across trusts, programmes and research grants with auditable reporting.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Unit economics that link combined on-premises and cloud spend to cost per customer or tenant.", complianceTags: ["SOC 2 Type II", "FinOps Foundation"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does software license mobility work when moving to the cloud?", answer: "If you have active Software Assurance on Windows Server or SQL Server licenses, programs like Azure Hybrid Benefit and AWS License Manager allow you to apply those licenses in the cloud, paying only for the underlying hardware compute and saving up to 55%." },
+      { question: "How do you bring on-premises costs into FinOps reporting?", answer: "We agree a cost model with finance covering hardware depreciation, maintenance, power, colocation and licences, then allocate it by host and VM usage taken from vCenter or Azure Arc inventory. The result is combined with cloud FOCUS data in Power BI." },
+      { question: "What is the difference between showback and chargeback?", answer: "Showback reports each team's infrastructure costs back to them for visibility. Chargeback bills those costs to the team's budget or cost centre. Most organisations start with showback and move to chargeback once allocation is accurate and trusted." },
+      { question: "Do we need a third-party FinOps platform?", answer: "Usually not. We build on Azure Cost Management, AWS Cost Explorer and Data Exports, FOCUS-formatted data, FinOps hubs and Power BI. If you already use a third-party platform, we can work with it." },
     ],
     businessChallenges: ["Dual-venue waste", "Redundant software licensing", "Unpredictable egress costs"],
     devopstrioSolution: "Managed Hybrid FinOps providing license mobility optimization and unified cost governance.",

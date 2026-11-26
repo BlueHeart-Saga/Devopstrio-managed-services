@@ -103,6 +103,8 @@ export const awsServices: CloudServiceItem[] = [
     faqs: [
       { question: "How does Devopstrio connect to our AWS environment?", answer: "We connect using cross-account AWS IAM roles with least-privilege permissions and external IDs, backed by MFA and conditional session policies. You maintain full CloudTrail audit visibility." },
       { question: "Can you assist with multi-region AWS architectures for disaster recovery?", answer: "Yes. We design and manage multi-region architectures utilizing Amazon Route 53 latency routing, cross-region S3 replication, and DynamoDB Global Tables." },
+      { question: "What does the 24/7 AWS managed service cover day to day?", answer: "Monitoring and alert response through Amazon CloudWatch, incident management against the P1 SLA, Systems Manager patching in agreed maintenance windows, backup verification with AWS Backup, capacity reviews and controlled changes through Terraform or CloudFormation pipelines. Monthly reports summarise incidents, changes and recommendations." },
+      { question: "Do we keep ownership of our AWS accounts and billing?", answer: "Yes. Your organisation keeps the AWS Organizations management account, root credentials and direct billing relationship with AWS, including any enterprise discounts or Savings Plans. We operate through scoped cross-account roles that you can revoke at any time." },
     ],
     businessChallenges: ["Unpredictable downtime", "AWS skill gaps", "Patch management delays"],
     devopstrioSolution: "24/7 certified AWS SysOps management offering proactive monitoring, automated patching, and contractual SLAs.",
@@ -140,6 +142,7 @@ export const awsServices: CloudServiceItem[] = [
       { value: "100%", label: "Independent Guidance", classification: "operational", disclaimer: "Zero proprietary software vendor lock-in.", approved: true },
       { value: "6 Pillars", label: "Well-Architected Alignment", classification: "operational", disclaimer: "Rigorous evaluation across all 6 AWS WAF pillars.", approved: true },
       { value: "30-50%", label: "Faster Deployment", classification: "representative", disclaimer: "Using production-tested Terraform blueprints.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client owns all AWS accounts, design documents and Infrastructure as Code produced during the engagement.", approved: true },
     ],
     overviewParagraphs: [
       "Deploying applications on AWS without strategic architecture leads to technical debt, security gaps, and runaway costs. Navigating over 200 AWS services requires deep architectural expertise to select the optimal combination of compute, networking, and managed services.",
@@ -149,6 +152,7 @@ export const awsServices: CloudServiceItem[] = [
       "Uncertainty around optimal AWS service selection, leading to over-engineered architectures.",
       "Lack of compliance documentation and security baselines required by enterprise clients.",
       "Difficulty decomposing monolithic applications into scalable, decoupled cloud services.",
+      "No agreed cloud operating model, leaving ownership of accounts, platforms and pipelines unclear between teams.",
     ],
     solutionHeading: "Strategic AWS Engineering",
     solutionDescription:
@@ -157,14 +161,23 @@ export const awsServices: CloudServiceItem[] = [
       "Principal AWS architects lead every engagement—no junior consultants",
       "Production-ready Terraform or CloudFormation blueprints delivered alongside architecture diagrams",
       "Comprehensive evaluation across all 6 AWS Well-Architected pillars",
+      "Knowledge transfer built into every engagement so internal teams can own and extend the designs",
     ],
     capabilities: [
       { number: "01", title: "AWS Well-Architected Framework Reviews", description: "In-depth assessments evaluating workloads against Security, Reliability, Performance, Cost, Operational Excellence, and Sustainability.", deliverables: ["Detailed WAF scorecard", "High-priority remediation matrix", "Executive briefing"] },
       { number: "02", title: "Control Tower & Multi-Account Architecture", description: "Designing secure enterprise landing zones using AWS Control Tower, Organizations, and automated account factories.", deliverables: ["Account topology blueprint", "Service Control Policy (SCP) catalog", "Terraform landing zone repository"] },
       { number: "03", title: "Cloud Migration Strategy & TCO Modeling", description: "Comprehensive discovery, dependency mapping, and business case justification for migrating to AWS.", deliverables: ["Application dependency map", "AWS Total Cost of Ownership (TCO) model", "Migration wave playbook"] },
+      {
+        number: "04",
+        title: "Cloud Operating Model and Team Enablement",
+        description: "Defining how platform, security and application teams will own and operate AWS, supported by hands-on workshops and paired delivery.",
+        deliverables: ["Cloud operating model and RACI", "Platform engineering standards", "Hands-on enablement workshops"],
+      },
     ],
     inclusions: [
       { title: "Consulting Deliverables", description: "Tangible architecture assets.", items: ["High-Level Design (HLD) & Low-Level Design (LLD)", "Production-ready Terraform modules", "Security & compliance documentation", "Staff enablement workshops"] },
+      { title: "Strategy and Planning", description: "Direction set before build begins.", items: ["Cloud strategy and adoption roadmap", "AWS service selection guidance", "Migration readiness and TCO analysis", "Risk and dependency register"] },
+      { title: "Landing Zone Design", description: "Foundations for a secure multi-account estate.", items: ["Account and organisational unit structure", "Identity and access design with IAM Identity Center", "Centralised logging design", "Security baseline and guardrail design"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Discovery & Requirements", description: "Evaluating business objectives, performance needs, and regulatory constraints.", outcome: "Architecture Discovery Document." },
@@ -174,16 +187,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Architecture & Frameworks", technologies: ["AWS Well-Architected Framework", "AWS Control Tower", "AWS Organizations", "AWS Service Catalog"] },
       { groupName: "Infrastructure as Code", technologies: ["Terraform", "Terragrunt", "AWS CDK", "CloudFormation"] },
+      { groupName: "Migration and Planning", technologies: ["AWS Migration Hub", "AWS Application Discovery Service", "AWS Pricing Calculator", "Migration Evaluator"] },
     ],
     benefits: [
       { metric: "100%", label: "WAF Alignment", description: "Infrastructure designed according to AWS best practices.", classification: "operational" },
       { metric: "40%", label: "Lower Risk", description: "Eliminate architectural vulnerabilities prior to launch.", classification: "representative" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Open Terraform and native AWS tooling, with every design and code asset handed to your teams.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant AWS architectures.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "AWS architectures for patient and research data that address NHS DSPT and UK GDPR obligations from the design stage.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Multi-account SaaS architectures designed for tenant isolation, rapid release and controlled growth.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How long does an AWS Well-Architected Review take?", answer: "A focused WAF assessment takes 1 to 2 weeks, resulting in an executive summary and a prioritized technical remediation plan." },
+      { question: "What does an AWS consulting engagement typically deliver?", answer: "Depending on scope: a cloud strategy and roadmap, high-level and low-level designs, a multi-account landing zone design, migration wave plans with a TCO model, and Terraform or CloudFormation code. Every engagement ends with handover sessions for your teams." },
+      { question: "Do you only advise, or can you also implement?", answer: "Both. We can hand designs to your own engineers with knowledge transfer, deliver the build ourselves, or move into ongoing AWS managed services after go-live." },
+      { question: "Are your recommendations independent of software vendors?", answer: "Yes. We do not resell third-party software or add billing markups, so recommendations are based on fit for your workloads, using native AWS services and open-source tooling such as Terraform where they meet the need." },
     ],
     businessChallenges: ["Architectural uncertainty", "Cloud sprawl", "Migration risk"],
     devopstrioSolution: "Principal-led AWS advisory delivering Well-Architected reviews and production-ready IaC.",
@@ -334,6 +354,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "25-45%", label: "Average Cost Reduction", classification: "representative", disclaimer: "Achieved across client production AWS environments.", approved: true },
       { value: "100%", label: "Zero Disruption", classification: "operational", disclaimer: "Rightsizing executed without degrading application performance.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Optimisation delivered with native AWS tools such as Cost Explorer and Compute Optimizer; no proprietary cost platform required.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client retains direct AWS billing and ownership of all commitments purchased.", approved: true },
     ],
     overviewParagraphs: [
       "AWS provides immense agility, but without proactive financial controls, costs grow uncontrollably. Over-provisioned EC2 instances, forgotten EBS snapshots, unattached Elastic IPs, and idle RDS staging databases quietly drain capital every month.",
@@ -343,6 +365,7 @@ export const awsServices: CloudServiceItem[] = [
       "Rapidly escalating monthly AWS bills without clear business attribution.",
       "Over-provisioned compute and memory running at less than 15% average utilization.",
       "Unmanaged data transfer and NAT Gateway egress costs inflating overall spend.",
+      "Savings Plans and Reserved Instance coverage left to lapse, so steady-state workloads run at On-Demand rates.",
     ],
     solutionHeading: "Proactive AWS FinOps",
     solutionDescription:
@@ -351,14 +374,23 @@ export const awsServices: CloudServiceItem[] = [
       "Performance-guaranteed rightsizing based on 30-day P95/P99 CPU and memory metrics",
       "Strategic Savings Plans and Reserved Instance portfolio modeling securing up to 72% discounts",
       "AWS Graviton processor migration advisory delivering up to 40% better price-performance",
+      "Every rightsizing change scheduled through change control with a documented rollback plan",
     ],
     capabilities: [
       { number: "01", title: "Compute Rightsizing & Idle Elimination", description: "Analyzing EC2, ECS, and Lambda telemetry to safely rightsize over-provisioned instances and terminate orphaned resources.", deliverables: ["Rightsizing execution matrix", "Orphaned EBS and IP cleanup", "Automated non-prod shutdown scripts"] },
       { number: "02", title: "Savings Plans & Reserved Instance Management", description: "Modeling historical baseline usage to orchestrate Compute Savings Plans and EC2 Instance Savings Plans.", deliverables: ["Commitment portfolio modeling", "Break-even risk analysis", "Automated coverage tracking"] },
       { number: "03", title: "Storage Optimization & S3 Lifecycle Policies", description: "Automating transitions from S3 Standard to S3 Intelligent-Tiering, Glacier Flexible, and Glacier Deep Archive.", deliverables: ["S3 lifecycle rule automation", "EBS gp2 to gp3 migration", "Snapshot retention optimization"] },
+      {
+        number: "04",
+        title: "Graviton and Data Transfer Optimisation",
+        description: "Moving compatible workloads to Graviton-based instances and reducing NAT Gateway, inter-AZ and internet egress charges through targeted architecture changes.",
+        deliverables: ["Graviton compatibility assessment", "VPC endpoint and NAT Gateway cost review", "Data transfer cost reduction plan"],
+      },
     ],
     inclusions: [
       { title: "Optimization Deliverables", description: "Direct actions to reduce monthly spend.", items: ["Monthly cost reduction audits", "Savings Plans portfolio management", "EBS gp3 migration execution", "Automated non-prod scheduling"] },
+      { title: "Compute Savings", description: "Reducing the cost of running workloads.", items: ["EC2 and RDS rightsizing", "Graviton migration planning", "Idle and orphaned resource removal", "Spot Instance adoption for fault-tolerant workloads"] },
+      { title: "Commitment Management", description: "Securing discounts on steady-state usage.", items: ["Savings Plans purchase modelling", "Reserved Instances for RDS, ElastiCache and OpenSearch", "Utilisation and expiry tracking", "Renewal recommendations"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Cost & Telemetry Audit", description: "Connecting to AWS Cost Explorer to identify immediate quick-win savings.", outcome: "AWS Cost Optimization Report." },
@@ -368,16 +400,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Cost Tools", technologies: ["AWS Cost Explorer", "AWS Compute Optimizer", "AWS Budgets", "Cost and Usage Report (CUR)"] },
       { groupName: "Compute & Storage", technologies: ["AWS Graviton", "EBS gp3", "S3 Intelligent-Tiering", "Compute Savings Plans"] },
+      { groupName: "Optimisation Insights", technologies: ["AWS Trusted Advisor", "AWS Cost Optimization Hub", "Amazon S3 Storage Lens", "Instance Scheduler on AWS"] },
     ],
     benefits: [
       { metric: "35%+", label: "Average Bill Savings", description: "Direct reduction in monthly AWS expenditure.", classification: "representative" },
       { metric: "100%", label: "Cost Transparency", description: "Accurate cost attribution by department and environment.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Savings achieved with native AWS tooling, with no proprietary platform to license.", classification: "operational" },
     ],
     industries: [
       { name: "Technology & SaaS", description: "Lowering cloud infrastructure COGS to maximize gross margins.", complianceTags: ["FinOps Foundation"], iconType: "tech" },
+      { name: "Financial Services", description: "Rightsizing and commitment strategies for trading, payments and core banking workloads, executed under controlled change.", complianceTags: ["FCA", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Storage tiering and compute savings for imaging, genomics and research data without compromising retention requirements.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "What is the difference between Compute Savings Plans and EC2 Instance Savings Plans?", answer: "Compute Savings Plans offer the highest flexibility, applying automatically across EC2, Fargate, and Lambda regardless of region or instance family. EC2 Instance Savings Plans offer deeper discounts (up to 72%) but require committing to a specific instance family in a region." },
+      { question: "How quickly will we see savings?", answer: "Waste removal and gp2 to gp3 migrations usually show in the first full billing cycle. Commitment purchases take effect from the purchase date, and Graviton migrations follow application testing, so savings build over the first few months." },
+      { question: "Will rightsizing affect application performance?", answer: "We base recommendations on at least 30 days of CPU, memory and network metrics from CloudWatch and Compute Optimizer, agree changes with application owners and apply them in maintenance windows with a rollback plan." },
+      { question: "How is this different from your AWS FinOps service?", answer: "Cost optimisation is the hands-on savings work: rightsizing, waste removal, storage tiering and commitment purchases. Our AWS FinOps service is the ongoing practice of cost allocation, showback, budgets and forecasting, and is covered on its own page." },
     ],
     businessChallenges: ["Runaway cloud spend", "Lack of cost visibility", "Underutilized commitments"],
     devopstrioSolution: "Managed AWS FinOps providing continuous rightsizing, Graviton adoption, and Savings Plans management.",
@@ -528,6 +567,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-AZ AWS network and compute architecture.", approved: true },
       { value: "< 15 min", label: "Critical Incident Response", classification: "contractual", disclaimer: "Direct senior SRE network and compute triage.", approved: true },
+      { value: "24/7/365", label: "Infrastructure Monitoring", classification: "operational", disclaimer: "Continuous CloudWatch monitoring of EC2, EBS and storage services with senior engineer escalation.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client retains ownership of all AWS accounts, resources and Infrastructure as Code.", approved: true },
     ],
     overviewParagraphs: [
       "A scalable AWS cloud environment requires a resilient, secure network and compute foundation. Suboptimal VPC peering, misconfigured route tables, and improperly tuned load balancers introduce latency and compromise reliability.",
@@ -537,6 +578,7 @@ export const awsServices: CloudServiceItem[] = [
       "Complex network topologies causing routing bottlenecks and latency across AWS accounts.",
       "Overly permissive Security Group rules exposing internal databases to the public internet.",
       "Difficulty sizing and scaling storage accounts and compute instances for dynamic workloads.",
+      "Inconsistent AMI builds and manual configuration changes causing drift between environments.",
     ],
     solutionHeading: "Enterprise AWS Infrastructure Stewardship",
     solutionDescription:
@@ -545,14 +587,23 @@ export const awsServices: CloudServiceItem[] = [
       "Transit Gateway hub-and-spoke architectures with centralized traffic inspection",
       "Automated ACM SSL/TLS certificate renewal across Application Load Balancers",
       "Proactive EBS capacity forecasting preventing disk exhaustion and I/O bottlenecks",
+      "Golden AMI pipelines built with EC2 Image Builder and kept current with patched base images",
     ],
     capabilities: [
       { number: "01", title: "Amazon VPC & Transit Gateway Administration", description: "Design, deployment, and operation of multi-VPC networks, transit gateways, and route tables.", deliverables: ["VPC network topology documentation", "Transit Gateway routing optimization", "VPC endpoint (PrivateLink) setup"] },
       { number: "02", title: "Load Balancing & Traffic Distribution", description: "Managing Application Load Balancers (ALB), Network Load Balancers (NLB), and Route 53 DNS.", deliverables: ["Health check configuration", "SSL offloading and cert renewal", "Latency and failover routing policies"] },
       { number: "03", title: "Security Group & WAF Protection", description: "Microsegmenting instance traffic with strict Security Groups and shielding web apps with AWS WAF.", deliverables: ["Security group auditing", "AWS WAF managed rule deployment", "DDoS mitigation via AWS Shield"] },
+      {
+        number: "04",
+        title: "EC2 Fleet and Storage Operations",
+        description: "Running EC2 Auto Scaling groups, golden AMI pipelines and EBS, EFS and FSx storage with proactive capacity planning.",
+        deliverables: ["EC2 Image Builder AMI pipelines", "Auto Scaling policy tuning", "EBS and EFS capacity forecasting"],
+      },
     ],
     inclusions: [
       { title: "Core Infrastructure Management", description: "Daily operations of foundational components.", items: ["VPC and subnet routing maintenance", "Direct Connect and VPN tunnel monitoring", "EBS volume and snapshot lifecycle", "EC2 capacity planning"] },
+      { title: "Compute Operations", description: "Day-to-day running of EC2 workloads.", items: ["Auto Scaling group configuration", "Golden AMI build and rotation", "Systems Manager patching and inventory", "Instance health checks and automated recovery"] },
+      { title: "Storage Operations", description: "Capacity and performance of AWS storage.", items: ["EBS gp3 IOPS and throughput tuning", "Amazon EFS and FSx administration", "S3 lifecycle and replication rules", "AWS Backup policy verification"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Network & Compute Audit", description: "Assessing routing tables, Security Group rules, and compute utilization.", outcome: "Infrastructure baseline report." },
@@ -562,16 +613,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Networking", technologies: ["Amazon VPC", "AWS Transit Gateway", "Application Load Balancer", "Amazon Route 53", "AWS Direct Connect"] },
       { groupName: "Compute & Storage", technologies: ["Amazon EC2", "Amazon EBS", "Amazon S3", "AWS Systems Manager"] },
+      { groupName: "Automation and Monitoring", technologies: ["Terraform", "AWS CloudFormation", "EC2 Image Builder", "Amazon CloudWatch"] },
     ],
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "High availability across availability zones.", classification: "contractual" },
       { metric: "100%", label: "Private Connectivity", description: "Secure access without public internet exposure.", classification: "operational" },
+      { metric: "24/7/365", label: "Proactive Monitoring", description: "Capacity and health issues caught and resolved before they affect users.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Isolated network perimeters meeting strict regulatory requirements.", complianceTags: ["PCI-DSS", "FCA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Resilient compute and storage for clinical systems and patient data, with backup and retention aligned to NHS requirements.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Auto Scaling compute and storage that grows with customer demand while keeping performance predictable.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Do you manage AWS Direct Connect and VPN connections?", answer: "Yes. We configure and manage AWS Direct Connect circuits, partner interconnects, and redundant IPsec VPN failovers." },
+      { question: "What parts of our AWS infrastructure do you manage?", answer: "The compute and storage foundations: EC2 instances and Auto Scaling groups, AMIs, EBS, EFS, FSx and S3, patching through Systems Manager, and backup policies. Network design and operation is covered by our AWS network management service." },
+      { question: "How do you handle capacity planning?", answer: "We review CloudWatch utilisation trends for compute and storage each month, forecast growth, and adjust Auto Scaling policies, instance types and EBS volumes ahead of demand, with alerts set well before limits are reached." },
+      { question: "Do you use Infrastructure as Code for changes?", answer: "Yes. Changes are made through Terraform or CloudFormation in version control with peer review, so every environment is reproducible and drift can be detected and corrected." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
     devopstrioSolution: "24/7 AWS VPC, Direct Connect, Transit Gateway, and EC2 fleet operations engineered for 99.99% availability with CloudWatch and Systems Manager.",
@@ -722,6 +780,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "Zero", label: "Data Loss Target (RPO = 0)", classification: "operational", disclaimer: "Continuous block-level replication, pre-cutover testing, and transactional rollback protection.", approved: true },
       { value: "< 2 hrs", label: "Average Cutover Window", classification: "representative", disclaimer: "Scheduled out-of-hours delta sync minimizing business interruption.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Migrated workloads land in AWS accounts owned by and billed directly to the client.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Migrations use native AWS services and Terraform; no proprietary migration tooling is left in place.", approved: true },
     ],
     overviewParagraphs: [
       "Migrating enterprise workloads to AWS delivers agility, global reach, and reduced data centre overhead. However, without rigorous discovery and migration tooling, cutovers risk business disruption and unexpected architectural rework.",
@@ -731,6 +791,7 @@ export const awsServices: CloudServiceItem[] = [
       "Hidden application dependencies risking service outages during cloud transition.",
       "Fear of lengthy cutover windows disrupting revenue-generating business operations.",
       "Complex database migrations requiring zero transactional data loss.",
+      "Unclear business case, with no reliable comparison of on-premises and AWS running costs.",
     ],
     solutionHeading: "Methodical AWS Migration Framework",
     solutionDescription:
@@ -739,14 +800,23 @@ export const awsServices: CloudServiceItem[] = [
       "Continuous block-level replication using AWS MGN with zero impact on running source systems",
       "Automated test cutovers validating network connectivity, application performance, and data integrity",
       "Database migration with continuous replication using AWS Database Migration Service (DMS)",
+      "Rehost or replatform approach chosen per workload, with each decision recorded in the wave plan",
     ],
     capabilities: [
       { number: "01", title: "Discovery & Wave Planning", description: "Agentless discovery of server inventory, utilization metrics, and application dependencies.", deliverables: ["Application dependency map", "Migration readiness assessment", "Wave planning schedule"] },
       { number: "02", title: "Landing Zone Preparation", description: "Deploying secure AWS Control Tower landing zones with VPC networking and IAM controls prior to migration.", deliverables: ["Multi-account structure", "Direct Connect / VPN connectivity", "Security guardrails setup"] },
       { number: "03", title: "Replication & Cutover Execution", description: "Continuous background data replication and scheduled out-of-hours cutovers.", deliverables: ["Test failover validation", "Zero-data-loss production cutover", "30-day post-migration hypercare"] },
+      {
+        number: "04",
+        title: "Database Migration",
+        description: "Moving SQL Server, Oracle, MySQL and PostgreSQL databases to Amazon RDS, Aurora or EC2 using AWS DMS continuous replication and the AWS Schema Conversion Tool where engines change.",
+        deliverables: ["Database compatibility assessment", "AWS DMS replication tasks with data validation", "Database cutover runbook and rollback plan"],
+      },
     ],
     inclusions: [
       { title: "Migration Phases", description: "Comprehensive transition coverage.", items: ["Inventory discovery & TCO modeling", "Pilot wave execution", "Production wave migrations", "Post-migration hypercare support"] },
+      { title: "Migration Tooling", description: "Replication and cutover execution.", items: ["AWS MGN replication agent deployment", "AWS DMS replication and validation", "Test and cutover instance launches", "DNS cutover planning with Route 53"] },
+      { title: "Post-Migration Support", description: "Stabilising workloads after cutover.", items: ["30-day hypercare", "Performance baselining in CloudWatch", "Source environment decommissioning plan", "Handover to managed operations"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Assess & Mobilize", description: "Discovery, dependency mapping, and business case justification.", outcome: "Detailed Migration Strategy & Waves." },
@@ -756,16 +826,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Migration Tools", technologies: ["AWS Application Migration Service (MGN)", "AWS Database Migration Service (DMS)", "AWS Application Discovery Service"] },
       { groupName: "Automation", technologies: ["Terraform", "CloudFormation", "Python", "AWS CLI"] },
+      { groupName: "Landing Zone and Connectivity", technologies: ["AWS Control Tower", "AWS Direct Connect", "AWS Site-to-Site VPN", "AWS Migration Hub"] },
     ],
     benefits: [
       { metric: "Zero", label: "Data Loss", description: "Continuous replication safeguards all transaction logs.", classification: "contractual" },
       { metric: "100%", label: "Rollback Ready", description: "Proven rollback procedures for every cutover wave.", classification: "operational" },
+      { metric: "100%", label: "Account Ownership", description: "Migrated workloads run in AWS accounts you own, with direct AWS billing.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Low-risk migration of core financial systems under strict regulatory audit.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Planned migration of clinical and patient systems to UK AWS Regions with tested cutovers and minimal disruption to services.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Repeatable migrations of SaaS platforms from data centres or other clouds, with rehearsed cutovers and rollback plans.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does AWS Application Migration Service (MGN) minimize downtime?", answer: "AWS MGN performs continuous block-level data replication in the background while your source servers remain live. The final cutover takes only minutes to shut down the source, sync final delta changes, and launch the AWS instances." },
+      { question: "Which workloads can you migrate to AWS?", answer: "Windows and Linux servers from VMware, Hyper-V and physical hosts, as well as workloads running in other clouds such as Azure. Databases move with AWS DMS, and file data with AWS DataSync." },
+      { question: "Do you modernise applications during migration?", answer: "This service focuses on rehosting and replatforming so workloads reach AWS quickly and with low risk. Refactoring applications is handled by our AWS application modernisation service, often once migration is complete." },
+      { question: "What happens after cutover?", answer: "Each wave includes 30 days of hypercare: monitoring performance, resolving issues and tuning instance sizes. Workloads then move into 24/7 managed operations or are handed to your team with runbooks." },
     ],
     businessChallenges: ["Downtime risks", "Legacy hardware dependency", "Cloud skill gaps"],
     devopstrioSolution: "Structured AWS MGN framework ensuring zero data loss and minimal cutover windows.",
@@ -916,6 +993,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Critical Threat Triage SLA", classification: "contractual", disclaimer: "24/7 continuous SOC surveillance and automated containment.", approved: true },
       { value: "100%", label: "Zero-Trust Alignment", classification: "operational", disclaimer: "IAM identity center, endpoint, and network access validation.", approved: true },
+      { value: "24/7/365", label: "Security Posture Monitoring", classification: "operational", disclaimer: "Continuous Security Hub posture checks with findings reviewed by security engineers.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Built on native AWS security services in client-owned accounts.", approved: true },
     ],
     overviewParagraphs: [
       "Securing Amazon Web Services requires deep visibility into API calls, identity entitlements, and network traffic. Cloud misconfigurations and exposed credentials can lead to data breaches within minutes if not continuously monitored.",
@@ -925,6 +1004,7 @@ export const awsServices: CloudServiceItem[] = [
       "Inability to detect compromised AWS IAM credentials or anomalous API calls in real time.",
       "Overly broad IAM policies granting excessive permissions to users and service roles.",
       "Compliance audit failures due to unencrypted S3 buckets and unmanaged Security Groups.",
+      "Unpatched software vulnerabilities on EC2 instances, container images and Lambda functions going unnoticed.",
     ],
     solutionHeading: "24/7 Managed AWS Threat Defense",
     solutionDescription:
@@ -933,14 +1013,23 @@ export const awsServices: CloudServiceItem[] = [
       "Turnkey Amazon GuardDuty threat monitoring covering EC2, S3, RDS, and EKS workloads",
       "Automated incident containment playbooks isolating compromised instances and revoking IAM sessions",
       "Continuous compliance mapping against CIS AWS Foundations Benchmark and ISO 27001",
+      "Continuous vulnerability scanning with Amazon Inspector across EC2, ECR images and Lambda functions",
     ],
     capabilities: [
       { number: "01", title: "Amazon GuardDuty & Security Hub Operations", description: "Continuous intelligent threat detection analyzing VPC Flow Logs, CloudTrail, and DNS logs.", deliverables: ["Automated GuardDuty threat triage", "Security Hub consolidated findings", "24/7 SOC incident escalation"] },
       { number: "02", title: "IAM Governance & Least Privilege Access", description: "Enforcing IAM Identity Center (SSO), temporary credentials, and automated permission boundary audits.", deliverables: ["IAM credential rotation automation", "Permission boundary enforcement", "Access Analyzer auditing"] },
       { number: "03", title: "AWS WAF & Perimeter Shielding", description: "Deploying and managing AWS WAF web ACLs, rate limiting, and bot control across CloudFront and ALBs.", deliverables: ["Custom WAF rate-limiting rules", "Managed threat intelligence rulesets", "Automated IP blocking"] },
+      {
+        number: "04",
+        title: "Vulnerability and Data Protection Management",
+        description: "Scanning workloads with Amazon Inspector, discovering sensitive data with Amazon Macie and enforcing encryption with AWS KMS and Secrets Manager.",
+        deliverables: ["Prioritised Inspector vulnerability reports", "Macie sensitive data discovery", "KMS key and secrets rotation policies"],
+      },
     ],
     inclusions: [
       { title: "Managed Security Services", description: "Core security operational deliverables.", items: ["Amazon GuardDuty 24/7 monitoring", "AWS Security Hub administration", "Weekly vulnerability reports", "Monthly executive compliance reviews"] },
+      { title: "Posture Management", description: "Keeping configurations secure.", items: ["Security Hub control remediation", "CIS AWS Foundations Benchmark tracking", "S3 public access and encryption checks", "Security Group exposure reviews"] },
+      { title: "Vulnerability and Data Protection", description: "Reducing exposure across workloads and data.", items: ["Amazon Inspector scanning for EC2, ECR and Lambda", "Patch prioritisation by severity and exploitability", "Amazon Macie sensitive data discovery", "KMS key and Secrets Manager rotation"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Security Baseline Audit", description: "Assessing current IAM roles, S3 bucket permissions, and Security Hub findings.", outcome: "AWS Security Posture & Gap Report." },
@@ -950,16 +1039,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "SIEM & Detection", technologies: ["Amazon GuardDuty", "AWS Security Hub", "AWS CloudTrail", "Amazon Detective"] },
       { groupName: "Identity & Perimeter", technologies: ["AWS IAM Identity Center", "AWS WAF", "AWS Shield", "AWS KMS"] },
+      { groupName: "Vulnerability and Data Protection", technologies: ["Amazon Inspector", "Amazon Macie", "AWS Secrets Manager", "AWS Certificate Manager"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Threat Triage SLA", description: "Rapid response to critical cloud alerts.", classification: "contractual" },
       { metric: "100%", label: "CIS Benchmark", description: "Compliance with CIS AWS Foundations.", classification: "operational" },
+      { metric: "24/7/365", label: "Posture Monitoring", description: "Misconfigurations and vulnerabilities identified and prioritised continuously.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant cloud security monitoring.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Encryption, least-privilege access and sensitive data discovery protecting patient records in AWS.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Secure-by-default AWS configurations and vulnerability management that support SOC 2 audits and customer security reviews.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does Devopstrio contain active threats detected by Amazon GuardDuty?", answer: "When GuardDuty detects high-severity events (such as cryptocurrency mining or credential exfiltration), our automated EventBridge playbooks isolate the affected EC2 instance or revoke the IAM session within seconds." },
+      { question: "Which security standards do you track?", answer: "We use AWS Security Hub with the CIS AWS Foundations Benchmark and AWS Foundational Security Best Practices standards, and map findings to ISO 27001 controls to support audit evidence." },
+      { question: "How do you manage vulnerabilities in our workloads?", answer: "Amazon Inspector continuously scans EC2 instances, container images in Amazon ECR and Lambda functions. We prioritise findings by severity and exploitability, patch through Systems Manager or rebuild images, and report progress weekly." },
+      { question: "How do you protect sensitive data in AWS?", answer: "We enforce encryption at rest with AWS KMS, use Amazon Macie to find personal and sensitive data in S3, store credentials in AWS Secrets Manager with rotation, and block public S3 access at account level." },
     ],
     businessChallenges: ["Cloud breaches", "IAM sprawl", "Compliance audit failures"],
     devopstrioSolution: "24/7 GuardDuty and Security Hub management providing continuous threat containment.",
@@ -1224,6 +1320,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "10x", label: "Deployment Frequency", classification: "representative", disclaimer: "Enabled via standardized automated CI/CD release pipelines.", approved: true },
       { value: "100%", label: "Infrastructure as Code", classification: "operational", disclaimer: "Zero manual console changes; all resources declared in code.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Platform tooling, developer portal and repositories remain in AWS accounts and organisations you own.", approved: true },
+      { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Built on AWS-native services and open-source tooling such as Backstage and OpenTelemetry.", approved: true },
     ],
     overviewParagraphs: [
       "Modern engineering organizations require automated, reliable deployment pipelines to deliver software at speed. Manual console edits, fragile build scripts, and unversioned infrastructure configs create bottlenecks and introduce production outages.",
@@ -1233,6 +1331,7 @@ export const awsServices: CloudServiceItem[] = [
       "Slow, manual deployment processes delaying feature delivery to customers.",
       "Configuration drift caused by developers making direct AWS console edits.",
       "Lack of automated security scanning (SAST/DAST) in deployment pipelines.",
+      "Developers waiting days on tickets for new environments because there is no self-service platform or agreed golden path.",
     ],
     solutionHeading: "Turnkey Platform Engineering",
     solutionDescription:
@@ -1241,14 +1340,18 @@ export const awsServices: CloudServiceItem[] = [
       "Standardized multi-stage pipelines with automated approval gates and canary rollouts",
       "GitOps-driven infrastructure management using Terraform and AWS CDK",
       "Integrated pipeline security scanning using Amazon Inspector and Trivy",
+      "Internal developer portal built on Backstage with self-service templates backed by AWS Service Catalog",
     ],
     capabilities: [
       { number: "01", title: "CI/CD Pipeline Engineering", description: "Designing and maintaining production pipelines in AWS CodePipeline and GitHub Actions with automated testing.", deliverables: ["Multi-stage pipeline templates", "Automated artifact publishing", "Zero-downtime release strategies"] },
       { number: "02", title: "Infrastructure as Code (IaC) Automation", description: "Modular Terraform and AWS CDK architectures with automated state management and drift detection.", deliverables: ["Modular IaC component libraries", "Automated plan/apply pipelines", "Drift detection reporting"] },
       { number: "03", title: "DevSecOps & Supply Chain Security", description: "Embedding secret scanning, dependency analysis, and container vulnerability scanning into the build lifecycle.", deliverables: ["Automated SAST/SCA gate enforcement", "Container image signing (Cosign)", "AWS Secrets Manager integration"] },
+      { number: "04", title: "Internal Developer Platform and Golden Paths", description: "Building a Backstage developer portal with a software catalogue, service templates and self-service environment requests, with observability wired in through OpenTelemetry and CloudWatch Application Signals.", deliverables: ["Backstage portal with service catalogue", "Golden path templates for common service types", "Standard observability and logging baseline per service"] },
     ],
     inclusions: [
       { title: "Platform Management", description: "Comprehensive DevOps operations.", items: ["AWS CodePipeline/GitHub Actions administration", "Build runner pool management", "Pipeline troubleshooting support", "IaC repository maintenance"] },
+      { title: "Developer Experience", description: "Self-service for engineering teams.", items: ["Developer portal and software catalogue upkeep", "Golden path template maintenance", "Self-service environment provisioning via AWS Service Catalog", "Platform documentation and onboarding guides"] },
+      { title: "Security and Observability", description: "Guardrails built into the platform.", items: ["Secrets management with AWS Secrets Manager", "Container image scanning with Amazon Inspector", "OpenTelemetry tracing with AWS Distro for OpenTelemetry", "Quarterly platform maturity review"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "DevOps Maturity Assessment", description: "Auditing release frequency, pipeline reliability, and security gates.", outcome: "DevOps Modernization Roadmap." },
@@ -1263,12 +1366,18 @@ export const awsServices: CloudServiceItem[] = [
     benefits: [
       { metric: "10x", label: "Release Velocity", description: "Accelerate software delivery to production.", classification: "representative" },
       { metric: "Zero", label: "Configuration Drift", description: "100% Infrastructure as Code enforcement.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: "Platform built on AWS-native services and open-source tooling your teams can run themselves.", classification: "operational" },
     ],
     industries: [
       { name: "Technology & SaaS", description: "Continuous delivery architectures for high-velocity software engineering.", complianceTags: ["SOC 2", "ISO 27001"], iconType: "tech" },
+      { name: "Financial Services", description: "A governed developer platform with built-in security guardrails, segregation of duties and audit trails that support FCA and DORA operational resilience expectations.", complianceTags: ["FCA", "DORA", "ISO 27001"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Standardised, secure service templates that keep encryption, logging and UK data residency consistent across clinical and research applications.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "Do you support GitHub Actions as well as native AWS CodePipeline?", answer: "Yes. We support both AWS native tools (CodePipeline, CodeBuild) and modern Git-native platforms like GitHub Actions and GitLab CI." },
+      { question: "What is platform engineering and how does it differ from DevOps?", answer: "DevOps is the culture and practice of shared ownership between development and operations. Platform engineering puts that into practice by building an internal developer platform: self-service templates, a service catalogue and built-in guardrails, so product teams can ship without becoming AWS specialists." },
+      { question: "Do we need Backstage to have an internal developer platform?", answer: "No. Backstage is a popular open-source choice for the developer portal, but a platform can start with well-documented templates and AWS Service Catalog products. We recommend the lightest option that meets your team size and maturity." },
+      { question: "Are CI/CD pipelines and infrastructure as code covered on this page?", answer: "They have dedicated services. Application build and release pipelines are covered by our AWS CI/CD pipelines service, and Terraform, AWS CDK and CloudFormation work by our AWS infrastructure as code service. This service brings them together into a managed developer platform." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
     devopstrioSolution: "Managed platform engineering delivering automated AWS CodePipeline, GitHub Actions, and production-ready Terraform and AWS CDK IaC.",
@@ -1533,6 +1642,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "Zero Downtime", label: "Cluster Upgrades", classification: "operational", disclaimer: "Rolling upgrades with automated validation and node cordon/drain.", approved: true },
       { value: "< 15 min", label: "P1 Incident Triage SLA", classification: "contractual", disclaimer: "Contractual commitment for production cluster outages.", approved: true },
+      { value: "99.99%", label: "Target Platform Availability", classification: "contractual", disclaimer: "Target for production EKS clusters deployed across multiple Availability Zones under our managed service.", approved: true },
+      { value: "24/7/365", label: "Container SRE Coverage", classification: "operational", disclaimer: "Round-the-clock monitoring and incident response for production clusters.", approved: true },
     ],
     overviewParagraphs: [
       "Running Kubernetes in production requires deep expertise in cluster networking, storage classes, security policies, and continuous lifecycle maintenance. As Kubernetes releases new versions every four months, falling behind risks end-of-support and security vulnerabilities.",
@@ -1542,6 +1653,7 @@ export const awsServices: CloudServiceItem[] = [
       "Fear of breaking production workloads during mandatory quarterly EKS version upgrades.",
       "High compute costs caused by inefficient pod resource requests and unoptimized node groups.",
       "Networking bottlenecks and IP exhaustion issues with default AWS VPC CNI configurations.",
+      "Over-privileged pods and long-lived node credentials, with no consistent policy controlling what can be deployed to the cluster.",
     ],
     solutionHeading: "24/7 Production EKS Stewardship",
     solutionDescription:
@@ -1550,14 +1662,18 @@ export const awsServices: CloudServiceItem[] = [
       "Automated blue/green and canary cluster upgrade validation eliminating downtime",
       "Karpenter intelligent node autoscaling provisioning optimal compute instances in seconds",
       "Integration of GitOps workflows using ArgoCD or Flux for automated application delivery",
+      "EKS Pod Identity, Kubernetes network policies and Kyverno admission policies enforcing least privilege per workload",
     ],
     capabilities: [
       { number: "01", title: "Cluster Lifecycle & Version Upgrades", description: "Automated testing and execution of quarterly Kubernetes minor version upgrades with zero downtime.", deliverables: ["Pre-upgrade API deprecation audits", "Node cordon and drain validation", "Automated cluster rollback capabilities"] },
       { number: "02", title: "Karpenter Autoscaling & Spot Optimization", description: "Configuring Karpenter to provision right-sized compute nodes and leverage Spot instances for up to 70% cost savings.", deliverables: ["Workload rightsizing reports", "Spot instance node configurations", "Autoscaling latency tuning"] },
       { number: "03", title: "AWS Load Balancer Controller & Ingress", description: "Managing AWS Load Balancer Controller for automated ALB/NLB provisioning, cert-manager SSL automation, and external DNS.", deliverables: ["Automated ACM / cert-manager SSL certs", "WAF ingress protection", "Traffic routing rules"] },
+      { number: "04", title: "Cluster Security and Policy Enforcement", description: "Hardening EKS clusters with EKS Pod Identity for workload IAM access, access entries for cluster authentication, Kyverno admission policies and GuardDuty EKS Runtime Monitoring.", deliverables: ["Pod Identity and access entry configuration", "Kyverno policy library aligned to Pod Security Standards", "CIS EKS Benchmark assessment and remediation"] },
     ],
     inclusions: [
       { title: "Managed EKS Deliverables", description: "End-to-end container cluster support.", items: ["24/7 cluster monitoring & alerting", "Node OS security patch management", "Backup & restore via Velero", "Monthly capacity & cost optimization"] },
+      { title: "Cluster Lifecycle", description: "Keeping clusters current and supported.", items: ["Kubernetes minor version upgrades within EKS standard support", "EKS add-on version management", "Node AMI and Bottlerocket updates", "Helm chart and controller upgrades"] },
+      { title: "Security and Governance", description: "Guardrails for every workload.", items: ["EKS Pod Identity and access entries", "Kyverno admission policies", "GuardDuty EKS Runtime Monitoring triage", "Control plane audit logging to CloudWatch"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Cluster Health Audit", description: "Assessing API deprecations, resource limits, and network architecture.", outcome: "EKS Health Scorecard." },
@@ -1572,12 +1688,18 @@ export const awsServices: CloudServiceItem[] = [
     benefits: [
       { metric: "Zero", label: "Upgrade Downtime", description: "Rolling maintenance cycles with health verification.", classification: "operational" },
       { metric: "45%", label: "Compute Savings", description: "Karpenter intelligent autoscaling and Spot instances.", classification: "representative" },
+      { metric: "24/7/365", label: "Cluster Coverage", description: "Production clusters monitored and supported around the clock by container SRE engineers.", classification: "operational" },
     ],
     industries: [
       { name: "Technology & SaaS", description: "Scalable microservices infrastructure for cloud-native software products.", complianceTags: ["SOC 2", "ISO 27001"], iconType: "tech" },
+      { name: "Financial Services", description: "Hardened, policy-controlled EKS clusters with audit logging and tested upgrade procedures that support FCA operational resilience requirements.", complianceTags: ["FCA", "DORA", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Secure Kubernetes platforms for clinical and research workloads, with network isolation, encryption and UK-region data residency.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "How does Karpenter improve on traditional Cluster Autoscaler?", answer: "Karpenter observes unscheduled pods, evaluates their specific resource requirements, and bypasses node groups to launch the exact right-sized EC2 instance directly in under 45 seconds." },
+      { question: "What happens if we fall behind on EKS version upgrades?", answer: "Each Kubernetes version receives 14 months of EKS standard support, then moves to extended support for a further 12 months at a higher hourly cluster charge. We plan upgrades so clusters stay within standard support, checking deprecated APIs and add-on compatibility before each one." },
+      { question: "Should we use EKS Auto Mode or manage nodes ourselves?", answer: "EKS Auto Mode hands node provisioning, scaling and patching to AWS, which suits teams that want less to operate. Self-managed Karpenter and managed node groups give more control over instance types, AMIs and configuration. We assess your workloads and recommend the right fit." },
+      { question: "Do you also manage Amazon ECS and AWS Fargate?", answer: "Yes, through our dedicated AWS container management service. This service focuses on Amazon EKS and the Kubernetes ecosystem around it." },
     ],
     businessChallenges: ["Kubernetes complexity", "Version deprecations", "Runaway cluster costs"],
     devopstrioSolution: "Managed EKS operations ensuring zero-downtime upgrades and optimized cluster scaling.",
@@ -1728,6 +1850,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "99.99%", label: "Target Availability", classification: "contractual", disclaimer: "Multi-AZ Aurora clusters and read replica auto-failover.", approved: true },
       { value: "< 15 min", label: "Critical DBA Triage", classification: "contractual", disclaimer: "Direct intervention by certified AWS Database Specialists.", approved: true },
+      { value: "24/7/365", label: "DBA Coverage", classification: "operational", disclaimer: "Round-the-clock monitoring and incident response for production RDS instances.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Database instances, snapshots and encryption keys remain in AWS accounts you own.", approved: true },
     ],
     overviewParagraphs: [
       "Enterprise applications require fast, reliable database performance. Slow queries, unindexed tables, and locking bottlenecks degrade user experience and inflate cloud compute costs.",
@@ -1737,6 +1861,7 @@ export const awsServices: CloudServiceItem[] = [
       "Frequent query timeouts and database deadlocks during peak business transactions.",
       "Lack of internal DBA specialists to monitor Performance Insights and optimize execution plans.",
       "Unverified snapshot restores risking data loss during outages.",
+      "Engine versions reaching end of standard support, triggering RDS Extended Support charges and rushed major version upgrades.",
     ],
     solutionHeading: "24/7 Proactive Database Stewardship",
     solutionDescription:
@@ -1745,14 +1870,18 @@ export const awsServices: CloudServiceItem[] = [
       "Continuous query execution plan analysis via Amazon RDS Performance Insights",
       "Automated point-in-time restore (PITR) testing validating recovery capabilities",
       "Aurora Serverless v2 scaling matching compute capacity dynamically to workload demand",
+      "Amazon RDS Blue/Green Deployments for low-downtime major version upgrades and parameter changes",
     ],
     capabilities: [
       { number: "01", title: "Query Performance Tuning & Optimization", description: "Analyzing Performance Insights telemetry, eliminating blocking queries, and tuning indexing strategies.", deliverables: ["Performance Insights bottleneck analysis", "Index maintenance automation", "Execution plan optimization"] },
       { number: "02", title: "High Availability & Multi-AZ Failover", description: "Configuring Multi-AZ deployments, Aurora global databases, and read replica auto-failovers.", deliverables: ["Multi-AZ cluster configuration", "Quarterly disaster recovery testing", "Cross-region replication latency monitoring"] },
       { number: "03", title: "Database Security & KMS Encryption", description: "Implementing AWS KMS encryption at rest, IAM database authentication, and PrivateLink connectivity.", deliverables: ["KMS customer-managed keys", "IAM database authentication setup", "Audit logging and compliance export"] },
+      { number: "04", title: "Engine Lifecycle and Version Management", description: "Planning and running minor and major engine upgrades for RDS for PostgreSQL, MySQL, MariaDB, SQL Server and Oracle, using RDS Blue/Green Deployments to keep cutover downtime short and avoid Extended Support charges.", deliverables: ["Engine version and end-of-support calendar", "Blue/Green upgrade runbooks with rollback plans", "Parameter group and option group baselines"] },
     ],
     inclusions: [
       { title: "Managed DBA Services", description: "Ongoing operational coverage.", items: ["24/7 database availability monitoring", "Automated point-in-time backups", "Monthly performance & index optimization", "Quarterly DR failover drills"] },
+      { title: "Engine Lifecycle", description: "Keeping engines current and supported.", items: ["Minor version and patch scheduling", "Major version upgrades via RDS Blue/Green Deployments", "Parameter and option group management", "Extended Support exposure tracking"] },
+      { title: "Security and Access", description: "Protecting data and connections.", items: ["KMS encryption at rest and TLS in transit", "Credential rotation with AWS Secrets Manager", "Connection pooling with Amazon RDS Proxy", "Database activity and audit log reviews"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Database Health Review", description: "Evaluating wait statistics, query bottlenecks, and backup integrity.", outcome: "AWS DBA Health Scorecard." },
@@ -1762,16 +1891,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Databases", technologies: ["Amazon Aurora", "Amazon RDS (Postgres/MySQL)", "Amazon DynamoDB", "Amazon DocumentDB"] },
       { groupName: "Performance & Tools", technologies: ["RDS Performance Insights", "Amazon CloudWatch Database Metrics", "pgAdmin / DBeaver"] },
+      { groupName: "Security and Connectivity", technologies: ["AWS KMS", "AWS Secrets Manager", "Amazon RDS Proxy", "IAM Database Authentication"] },
     ],
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "Ensured by active multi-AZ replication.", classification: "contractual" },
       { metric: "60%", label: "Faster Queries", description: "Systematic index and execution plan tuning.", classification: "representative" },
+      { metric: "24/7/365", label: "DBA Coverage", description: "Production databases monitored and supported around the clock by experienced DBAs.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "Ultra-low-latency transaction processing with strict audit logging.", complianceTags: ["PCI-DSS", "FCA"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Encrypted, access-controlled RDS databases for patient and research data, with audit logging and tested restores held in UK regions.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Tuned, highly available RDS databases that keep multi-tenant applications responsive as customer numbers grow.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "Can you help migrate our self-hosted database to Amazon Aurora?", answer: "Yes. We utilize AWS Database Migration Service (DMS) and Schema Conversion Tool (SCT) to migrate databases to Amazon Aurora with minimal downtime." },
+      { question: "Which Amazon RDS engines do you support?", answer: "We manage RDS for PostgreSQL, MySQL, MariaDB, SQL Server, Oracle and Db2, including licence-included and bring-your-own-licence options where the engine supports them." },
+      { question: "What is RDS Extended Support and how do we avoid it?", answer: "When a major engine version reaches the end of RDS standard support, AWS moves instances onto paid Extended Support rather than upgrading them. We track end-of-support dates and plan major version upgrades ahead of time, using Blue/Green Deployments to minimise downtime." },
+      { question: "How do RDS Blue/Green Deployments reduce upgrade risk?", answer: "A synchronised copy of the production database is created and upgraded in a separate staging environment. Once it is validated, switchover typically completes in under a minute, and the original environment is kept so you can fall back if needed." },
     ],
     businessChallenges: ["Slow queries", "Unverified backups", "High database licensing"],
     devopstrioSolution: "24/7 AWS DBA management providing performance tuning and high-availability operations.",
@@ -1922,6 +2058,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "< 15 min", label: "Target RPO", classification: "contractual", disclaimer: "Continuous replication for critical database and transactional services.", approved: true },
       { value: "< 1 hour", label: "Target RTO", classification: "contractual", disclaimer: "Automated cross-region failover orchestration.", approved: true },
+      { value: "24/7/365", label: "Backup Job Monitoring", classification: "operational", disclaimer: "Backup and copy job failures are alerted and triaged around the clock.", approved: true },
+      { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Backup vaults, recovery points and encryption keys remain in AWS accounts you own.", approved: true },
     ],
     overviewParagraphs: [
       "In an era of rising ransomware threats and hardware outages, unverified backups are an existential risk. Many enterprises only discover that their backup snapshots are corrupted or unrecoverable during an actual disaster.",
@@ -1931,6 +2069,7 @@ export const awsServices: CloudServiceItem[] = [
       "Uncertainty whether existing snapshots can be restored within acceptable business timeframes.",
       "Vulnerability to ransomware deleting or encrypting backup snapshots stored in the same account.",
       "Lack of automated failover runbooks requiring frantic manual configuration during outages.",
+      "Coverage gaps where new resources are created without being assigned to any backup plan, leaving them unprotected.",
     ],
     solutionHeading: "Guaranteed Business Continuity",
     solutionDescription:
@@ -1939,14 +2078,18 @@ export const awsServices: CloudServiceItem[] = [
       "AWS Backup Vault Lock enforcing WORM (write once, read many) compliance preventing snapshot deletion",
       "Cross-account backup replication isolating recovery copies from production compromise",
       "Contractual RTO and RPO commitments backed by financial service credits",
+      "Organisation-wide backup policies with tag-based resource assignment and AWS Backup Audit Manager coverage reports",
     ],
     capabilities: [
       { number: "01", title: "Cross-Region & Cross-Account Replication", description: "Configuring continuous replication between AWS regions and into isolated security accounts.", deliverables: ["Cross-region replication policies", "Isolated backup account topology", "Replication health monitoring"] },
       { number: "02", title: "AWS Backup Vault Lock (WORM)", description: "Deploying compliance-mode Vault Lock preventing anyone—even root users—from deleting backups before expiration.", deliverables: ["Vault Lock policy configuration", "Soft delete guardrails", "Daily backup job verification"] },
       { number: "03", title: "Quarterly Disaster Recovery Drills", description: "Conducting end-to-end simulated disaster recovery tests to validate application integrity and RTO/RPO compliance.", deliverables: ["Isolated test VPC failover", "Executive DR audit report", "Recovery playbook refinement"] },
+      { number: "04", title: "Backup Policy, Restore Testing and Audit", description: "Defining backup plans centrally with AWS Organizations backup policies, running scheduled AWS Backup restore testing jobs and reporting compliance with AWS Backup Audit Manager.", deliverables: ["Organisation backup policies with tag-based assignment", "Scheduled restore testing plans with validation", "Backup Audit Manager frameworks and coverage reports"] },
     ],
     inclusions: [
       { title: "DR Deliverables", description: "Complete continuity coverage.", items: ["Daily backup verification", "Failed backup remediation within 2 hours", "Quarterly non-disruptive test failovers", "Annual DR executive audit report"] },
+      { title: "Backup Policy and Coverage", description: "Every resource protected by design.", items: ["Backup plans per data classification and tier", "AWS Organizations backup policies", "Tag-based resource assignment", "Coverage reporting for EC2, EBS, RDS, DynamoDB, EFS, FSx and S3"] },
+      { title: "Recovery Assurance", description: "Proving backups can be restored.", items: ["Scheduled AWS Backup restore testing", "Logically air-gapped vault copies", "Legal hold management for retained recovery points", "Monthly backup compliance report"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "BIA & RTO/RPO Definition", description: "Mapping application tiers to business impact and defining recovery objectives.", outcome: "Business Continuity Strategy Document." },
@@ -1956,16 +2099,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Disaster Recovery", technologies: ["AWS Backup", "AWS Elastic Disaster Recovery (DRS)", "S3 Cross-Region Replication"] },
       { groupName: "Security & Storage", technologies: ["AWS Backup Vault Lock", "AWS KMS", "S3 Glacier Flexible Deep Archive"] },
+      { groupName: "Governance and Reporting", technologies: ["AWS Organizations Backup Policies", "AWS Backup Audit Manager", "AWS Backup Restore Testing", "Amazon EventBridge"] },
     ],
     benefits: [
       { metric: "< 15 min", label: "Target RPO", description: "Minimal data loss for critical services.", classification: "contractual" },
       { metric: "< 1 hour", label: "Target RTO", classification: "contractual", description: "Rapid service restoration during outages." },
+      { metric: "Tested", label: "Restore Assurance", description: "Scheduled restore tests prove recovery points can actually be restored, not just that jobs completed.", classification: "operational" },
     ],
     industries: [
       { name: "Financial Services", description: "FCA-compliant operational resilience and continuous disaster recovery testing.", complianceTags: ["FCA", "ISO 22301", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Immutable, encrypted backups of patient and research data held in UK regions, with retention and restore evidence for audits.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: "Policy-driven backups that protect customer data across growing multi-account estates, with compliance reports for customer due diligence.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     faqs: [
       { question: "How does AWS Backup Vault Lock protect against ransomware?", answer: "AWS Backup Vault Lock locks your backup vault in compliance mode. Once locked, no user—including the root account—can alter or delete recovery points until the retention period expires." },
+      { question: "How do you prove backups can be restored?", answer: "We configure AWS Backup restore testing to restore selected recovery points on a schedule, validate the restored resources and then clean them up automatically. Results feed into the monthly backup compliance report." },
+      { question: "What is a logically air-gapped vault?", answer: "It is an AWS Backup vault type that stores recovery points in a service-owned account, locked and encrypted by default, and can be shared with a separate recovery account. It adds isolation from a compromised production account on top of cross-account copies." },
+      { question: "Is full workload disaster recovery covered on this page?", answer: "This service focuses on AWS Backup: policies, vaults, retention and restore testing. Continuous replication and failover of whole servers with AWS Elastic Disaster Recovery is covered by our dedicated AWS disaster recovery service." },
     ],
     businessChallenges: ["Ransomware backup deletion", "Unverified recovery", "Lengthy downtime"],
     devopstrioSolution: "Managed AWS Backup with immutable Vault Lock and automated quarterly failover testing.",
@@ -2116,6 +2266,8 @@ export const awsServices: CloudServiceItem[] = [
     claims: [
       { value: "100%", label: "Consistent AWS APIs", classification: "operational", disclaimer: "Identical infrastructure management across on-prem and cloud.", approved: true },
       { value: "< 5ms", label: "Ultra-Low Latency", classification: "operational", disclaimer: "On-premises processing for manufacturing and trading systems.", approved: true },
+      { value: "< 15 min", label: "P1 Incident Response SLA", classification: "contractual", disclaimer: "Contractual response commitment for critical hybrid connectivity and platform incidents.", approved: true },
+      { value: "24/7/365", label: "Hybrid Operations Coverage", classification: "operational", disclaimer: "Round-the-clock monitoring of hybrid connectivity, on-premises servers and AWS workloads.", approved: true },
     ],
     overviewParagraphs: [
       "Enterprises with strict data residency requirements or ultra-low-latency manufacturing and trading systems require cloud services running directly inside their own data centres. AWS Outposts provides identical AWS hardware and services on-premises.",
@@ -2125,6 +2277,7 @@ export const awsServices: CloudServiceItem[] = [
       "Operational friction between on-premises legacy hardware and public cloud APIs.",
       "Latency bottlenecks when applications require local processing near on-site equipment.",
       "Regulatory requirements demanding that sensitive data never leave specific physical locations.",
+      "Separate tools and teams for patching, inventory and remote access on on-premises servers and AWS instances.",
     ],
     solutionHeading: "Unified AWS Hybrid Operations",
     solutionDescription:
@@ -2133,14 +2286,18 @@ export const awsServices: CloudServiceItem[] = [
       "Turnkey AWS Outposts rack and server lifecycle management",
       "Redundant AWS Direct Connect and transit gateway hybrid networking",
       "Single pane of glass CloudWatch observability across on-prem Outposts and cloud regions",
+      "AWS Systems Manager hybrid activations bringing on-premises servers under the same patching, inventory and Session Manager access as EC2",
     ],
     capabilities: [
       { number: "01", title: "AWS Outposts Deployment & Operations", description: "Managing on-premises Outposts hardware, local gateway routing, and instance provisioning.", deliverables: ["Local gateway network configuration", "On-prem EC2/EBS capacity tracking", "Automated maintenance orchestration"] },
       { number: "02", title: "AWS Direct Connect & Hybrid Networking", description: "Configuring high-speed Direct Connect circuits, private virtual interfaces, and redundant IPsec VPNs.", deliverables: ["Direct Connect link monitoring", "BGP routing optimization", "Automated failover testing"] },
       { number: "03", title: "Unified Hybrid Security & Compliance", description: "Enforcing consistent IAM policies, AWS Security Hub, and CloudTrail logging across Outposts and cloud.", deliverables: ["Centralized security audit logging", "Data residency policy enforcement", "Local encryption key management"] },
+      { number: "04", title: "Hybrid Server and Workload Management", description: "Registering on-premises servers as Systems Manager managed nodes, issuing short-lived AWS credentials to on-premises workloads with IAM Roles Anywhere, and joining on-premises capacity to EKS clusters with Amazon EKS Hybrid Nodes.", deliverables: ["Systems Manager hybrid activation and Patch Manager baselines", "IAM Roles Anywhere trust anchors and profiles", "EKS Hybrid Nodes onboarding and networking"] },
     ],
     inclusions: [
       { title: "Hybrid Operational Coverage", description: "End-to-end management.", items: ["Outposts instance lifecycle management", "Direct Connect throughput monitoring", "Unified CloudWatch alerting", "Monthly hybrid performance reviews"] },
+      { title: "Hybrid Connectivity", description: "Resilient links between sites and AWS.", items: ["Redundant Direct Connect connections and virtual interfaces", "Site-to-Site VPN backup paths", "Transit Gateway routing and segmentation", "Route 53 Resolver hybrid DNS"] },
+      { title: "Unified Server Operations", description: "One operating model on-premises and in AWS.", items: ["Systems Manager patching for on-premises servers", "Session Manager access without inbound ports", "Inventory and compliance reporting", "IAM Roles Anywhere credential management"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Hybrid Discovery & Sizing", description: "Assessing on-premises data centre power, cooling, network throughput, and latency needs.", outcome: "Outposts Sizing & Network Plan." },
@@ -2150,17 +2307,23 @@ export const awsServices: CloudServiceItem[] = [
     techGroups: [
       { groupName: "Hybrid Platform", technologies: ["AWS Outposts", "AWS Local Zones", "AWS Wavelength", "AWS Direct Connect"] },
       { groupName: "Networking", technologies: ["AWS Transit Gateway", "Local Gateway (LGW)", "Route 53 Resolver", "Site-to-Site VPN"] },
+      { groupName: "Hybrid Operations", technologies: ["AWS Systems Manager", "IAM Roles Anywhere", "Amazon EKS Hybrid Nodes", "AWS Storage Gateway"] },
     ],
     benefits: [
       { metric: "< 5ms", label: "Local Latency", description: "Ultra-fast response for local factory/trading systems.", classification: "operational" },
       { metric: "100%", label: "API Consistency", description: "Deploy identical Terraform code to on-prem and cloud.", classification: "operational" },
+      { metric: "24/7/365", label: "Hybrid Coverage", description: "Connectivity, on-premises servers and AWS workloads monitored around the clock by one team.", classification: "operational" },
     ],
     industries: [
       { name: "Manufacturing & Logistics", description: "Real-time edge processing and computer vision on factory floors.", complianceTags: ["ISO 9001"], iconType: "legal" },
       { name: "Financial Services", description: "High-frequency trading environments with strict low-latency requirements.", complianceTags: ["FCA", "PCI-DSS"], iconType: "finance" },
+      { name: "Healthcare & Life Sciences", description: "Hybrid estates that keep sensitive clinical systems on-premises while using AWS for analytics and research, connected over private Direct Connect links.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
     faqs: [
       { question: "What services run locally on AWS Outposts?", answer: "AWS Outposts supports Amazon EC2, Amazon EBS, Amazon S3, Amazon ECS, Amazon EKS, and Amazon RDS locally on your hardware." },
+      { question: "Can you manage our existing on-premises servers without Outposts?", answer: "Yes. We register on-premises Windows and Linux servers with AWS Systems Manager through hybrid activations, so they are patched, inventoried and accessed through Session Manager in the same way as EC2 instances." },
+      { question: "How do you make Direct Connect resilient?", answer: "We follow AWS Direct Connect resiliency recommendations, using connections at more than one Direct Connect location where the workload requires it, with Site-to-Site VPN as a backup path and BGP tuned for predictable failover. Failover is tested on a schedule." },
+      { question: "How does this service relate to your AWS Outposts operations service?", answer: "This service covers the wider hybrid estate: connectivity, hybrid DNS, on-premises server management and governance across sites and AWS Regions. Day-to-day running of Outposts racks and servers is covered in depth by our dedicated AWS Outposts operations service." },
     ],
     businessChallenges: ["Data residency constraints", "Edge latency bottlenecks", "Hybrid operational silos"],
     devopstrioSolution: "Enterprise AWS Outposts stewardship providing identical AWS APIs and operations locally.",
