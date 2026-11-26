@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "How We Work | 7-Stage Delivery Framework | Devopstrio",
@@ -66,6 +67,10 @@ export default function HowWeWorkPage() {
   ];
 
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/how-we-work" items={[{ name: "How We Work" }]} />
+      </div>
     <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
@@ -140,5 +145,6 @@ export default function HowWeWorkPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ServiceFinderClient from "./ServiceFinderClient";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Interactive IT Service Finder | Devopstrio",
@@ -17,5 +18,12 @@ export const metadata: Metadata = {
 };
 
 export default function ServiceFinderPage() {
-  return <ServiceFinderClient />;
+  return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/service-finder" items={[{ name: "Service Finder" }]} />
+      </div>
+      <ServiceFinderClient />
+    </>
+  );
 }

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { PricingHero } from "@/components/pricing/PricingHero";
 import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiveClient";
 import { PRICING_FAQS, MSP_CATEGORIES } from "@/data/pricingData";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Managed Services Pricing Guide 2026 | Devopstrio",
@@ -173,6 +174,10 @@ export default function PricingPage() {
   };
 
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/pricing" items={[{ name: "Pricing" }]} />
+      </div>
     <div className="relative min-h-screen bg-black text-white pb-24 overflow-hidden">
       {/* JSON-LD Structured Data — generated from pricingData.ts so schema always matches page */}
       <script
@@ -188,5 +193,6 @@ export default function PricingPage() {
         <PricingInteractiveClient />
       </div>
     </div>
+    </>
   );
 }

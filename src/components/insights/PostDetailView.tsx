@@ -12,8 +12,7 @@ import {
   ArrowLeft,
   BookOpen,
   User,
-  ShieldCheck,
-  ChevronRight,
+  ShieldCheck,
   ExternalLink,
   Download,
   Maximize2,
@@ -22,6 +21,7 @@ import {
 import { TransformedPost, insightsApi } from "@/lib/insightsApi";
 import { InsightsCard } from "./InsightsCard";
 import { PdfReaderModal } from "./PdfReaderModal";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 interface PostDetailViewProps {
   post: TransformedPost;
@@ -79,22 +79,15 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
     <article className="min-h-screen bg-black text-white selection:bg-rose-500 selection:text-white pb-24">
       {/* Top Breadcrumb Header */}
       <section className="pt-8 pb-4 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6 flex-wrap">
-          <Link href="/" className="hover:text-white transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <Link href="/insights" className="hover:text-white transition-colors">
-            Insights
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <Link
-            href={`/insights/${post.category.slug}`}
-            className="hover:text-white transition-colors text-rose-400"
-          >
-            {post.category.name}
-          </Link>
-        </div>
+        <Breadcrumbs
+          className="mb-6"
+          currentPath={`/insights/${post.category.slug || "blogs"}/${post.slug}`}
+          items={[
+            { name: "Insights", href: "/insights" },
+            { name: post.category.name, href: `/insights/${post.category.slug}` },
+            { name: post.title },
+          ]}
+        />
 
         {/* Category & Date Meta */}
         <div className="space-y-4">

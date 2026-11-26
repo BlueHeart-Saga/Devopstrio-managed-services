@@ -9,14 +9,14 @@ import {
   Clock, 
   Coins, 
   Sparkles,
-  Calculator,
-  ChevronRight
+  Calculator
 } from "lucide-react";
 import {
   LONDON_IT_SUPPORT_PRICING_TIERS,
   LONDON_COST_COMPARISON,
   LONDON_IT_SUPPORT_FAQS
 } from "@/data/pricingData";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "IT Support London Pricing Guide 2026 | Devopstrio",
@@ -86,11 +86,11 @@ export default function PricingPage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400 mb-6">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <span className="text-zinc-200 font-medium">IT Support London Pricing</span>
-        </nav>
+        <Breadcrumbs
+          className="mb-6"
+          currentPath="/pricing/it-support-london-pricing"
+          items={[{ name: "Pricing", href: "/pricing" }, { name: "IT Support London Pricing" }]}
+        />
 
         <div className="max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-rose-500/30 text-xs sm:text-sm font-medium text-rose-400">

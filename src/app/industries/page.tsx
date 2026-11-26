@@ -6,6 +6,7 @@ import { industriesData } from "@/data/industriesData";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Industry Managed Services & Cloud Operations | Devopstrio",
@@ -144,6 +145,10 @@ const GLASS = "glass-card glass-card-hover border border-white/[0.08] hover:bord
 
 export default function IndustriesIndexPage() {
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/industries" items={[{ name: "Industries" }]} />
+      </div>
     <div className="bg-black min-h-screen text-white font-sans">
       {/* 1. HERO */}
       <IndustriesHero />
@@ -288,5 +293,6 @@ export default function IndustriesIndexPage() {
         }}
       />
     </div>
+    </>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { companyData } from "@/data/companyData";
 import { ShieldAlert, ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Contractual SLAs & Response Guarantees | Devopstrio",
@@ -42,6 +43,10 @@ export default function SLAPage() {
   };
 
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/service-level-agreements" items={[{ name: "Service Level Agreements" }]} />
+      </div>
     <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
       <script
         type="application/ld+json"
@@ -173,5 +178,6 @@ export default function SLAPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

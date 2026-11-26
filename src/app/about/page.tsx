@@ -26,6 +26,7 @@ import {
   Zap,
   Users
 } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "About Devopstrio | UK IT Support & Cloud MSP",
@@ -38,6 +39,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/about" items={[{ name: "About Us" }]} />
+      </div>
     <div className="bg-black min-h-screen text-white font-sans space-y-24 sm:space-y-32 pb-24">
       
       {/* ─────────────────────────────────────────────────────────────
@@ -388,5 +393,6 @@ export default function AboutPage() {
       </section>
 
     </div>
+    </>
   );
 }

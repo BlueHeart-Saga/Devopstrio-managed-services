@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 
 const SITE_URL = "https://msp.devopstrio.co.uk";
 
@@ -19,7 +18,7 @@ interface BreadcrumbsProps {
 }
 
 /**
- * Site-wide breadcrumb: Home › … › Current page.
+ * Site-wide breadcrumb: Home > … > Current page.
  * Renders the visible trail plus schema.org BreadcrumbList JSON-LD.
  */
 export function Breadcrumbs({ items, currentPath, className = "" }: BreadcrumbsProps) {
@@ -46,27 +45,30 @@ export function Breadcrumbs({ items, currentPath, className = "" }: BreadcrumbsP
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav
-        aria-label="Breadcrumb"
-        className={`flex items-center gap-2 text-xs sm:text-sm text-zinc-400 font-mono flex-wrap ${className}`}
-      >
-        {trail.map((item, i) => {
-          const isLast = i === trail.length - 1;
-          return (
-            <React.Fragment key={`${item.name}-${i}`}>
-              {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-zinc-600 shrink-0" aria-hidden="true" />}
-              {isLast || !item.href ? (
-                <span className="text-rose-400 font-medium truncate" aria-current="page">
-                  {item.name}
-                </span>
-              ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
-                  {item.name}
-                </Link>
-              )}
-            </React.Fragment>
-          );
-        })}
+      <nav aria-label="Breadcrumb" className={className}>
+        <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:text-base font-light text-zinc-400">
+          {trail.map((item, i) => {
+            const isLast = i === trail.length - 1;
+            return (
+              <li key={`${item.name}-${i}`} className="flex items-center gap-2.5 min-w-0">
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-zinc-600 select-none">
+                    &gt;
+                  </span>
+                )}
+                {isLast || !item.href ? (
+                  <span className="text-white truncate" aria-current="page">
+                    {item.name}
+                  </span>
+                ) : (
+                  <Link href={item.href} className="hover:text-white transition-colors">
+                    {item.name}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </nav>
     </>
   );

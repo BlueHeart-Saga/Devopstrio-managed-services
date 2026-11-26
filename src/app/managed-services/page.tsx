@@ -15,6 +15,7 @@ import {
   supportRegionsText,
 } from "@/data/managedServicesHub";
 import { companyData } from "@/data/companyData";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Managed Technology Services Catalogue | Devopstrio",
@@ -133,6 +134,10 @@ const faqJsonLd = {
 
 export default function ManagedServicesHubPage() {
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/managed-services" items={[{ name: "Managed Services" }]} />
+      </div>
     <div className="bg-black min-h-screen text-white font-sans">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
@@ -166,5 +171,6 @@ export default function ManagedServicesHubPage() {
         />
       </div>
     </div>
+    </>
   );
 }

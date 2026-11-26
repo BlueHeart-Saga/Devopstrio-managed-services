@@ -57,7 +57,7 @@ export default async function InsightsPage() {
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-16 sm:space-y-20 pb-24">
       {/* SECTION 01: HERO */}
-      <InsightsHero />
+      <InsightsHero breadcrumbs={[{ name: "Insights" }]} currentPath="/insights" />
 
       {/* SECTION 02: TOP ARTICLES SLIDER */}
       {topPosts.length > 0 && (

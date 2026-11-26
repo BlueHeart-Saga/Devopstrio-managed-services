@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { caseStudiesData } from "@/data/caseStudiesData";
 import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Client Case Studies & Proven ROI Metrics | Devopstrio",
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage() {
   return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/case-studies" items={[{ name: "Case Studies" }]} />
+      </div>
     <div className="bg-black min-h-screen py-16 md:py-24 text-white font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
@@ -130,5 +135,6 @@ export default function CaseStudiesPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

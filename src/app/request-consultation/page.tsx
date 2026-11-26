@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ConsultationClient from "./ConsultationClient";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Request IT & Cloud Consultation | Devopstrio",
@@ -17,5 +18,12 @@ export const metadata: Metadata = {
 };
 
 export default function RequestConsultationPage() {
-  return <ConsultationClient />;
+  return (
+    <>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        <Breadcrumbs currentPath="/request-consultation" items={[{ name: "Book a Consultation" }]} />
+      </div>
+      <ConsultationClient />
+    </>
+  );
 }

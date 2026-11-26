@@ -22,10 +22,10 @@ import {
   Users, 
   LifeBuoy, 
   Coins, 
-  ShieldAlert,
-  ChevronRight
+  ShieldAlert
 } from "lucide-react";
 import { locationsData, LocationDetail } from "@/data/locationsData";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 interface LocationPageProps {
   params: Promise<{
@@ -103,13 +103,11 @@ export default async function LocationPage({ params }: LocationPageProps) {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400 mb-6">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <Link href="/locations/it-support-london" className="hover:text-white transition-colors">Locations</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <span className="text-zinc-200 font-medium">{location.name}</span>
-        </nav>
+        <Breadcrumbs
+          className="mb-6"
+          currentPath={`/locations/${location.slug}`}
+          items={[{ name: "Locations", href: "/locations/it-support-london" }, { name: location.name }]}
+        />
 
         <div className="max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-rose-500/30 text-xs sm:text-sm font-medium text-rose-400 shadow-[0_0_15px_rgba(225,29,72,0.15)]">
