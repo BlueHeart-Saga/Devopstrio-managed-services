@@ -3,19 +3,7 @@ import { servicesData } from "@/data/servicesData";
 import { industriesData } from "@/data/industriesData";
 import { locationsData } from "@/data/locationsData";
 import { getAllCloudServices, supportedCloudProviders } from "@/data/cloud";
-
-// Redirecting service slugs that 301 to dedicated cloud routes
-const REDIRECTING_SERVICE_SLUGS = new Set([
-  "azure-managed-services",
-  "aws-managed-services",
-  "google-cloud-managed-services",
-  "azure-virtual-desktop",
-  "azure-cloud-migration",
-  "azure-consulting-services",
-  "azure-security-governance",
-  "azure-kubernetes-aks",
-  "azure-finops-optimization",
-]);
+import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://msp.devopstrio.co.uk";

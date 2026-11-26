@@ -1,6 +1,9 @@
 import React from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { CloudServiceItem, getProviderServices } from "@/data/cloud";
+import { generalForCloudService } from "@/data/cloud/serviceMatrix";
+import { servicesData } from "@/data/servicesData";
 
 // Reusable Service Detail Page Components
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
@@ -54,6 +57,10 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
   // relatedServices list first (unknown slugs skipped), topped up to 3 with
   // the provider's other services.
   const providerServices = getProviderServices(service.providerSlug);
+
+  // The cloud-agnostic /managed-services page for this service, if mapped and live.
+  const generalSlug = generalForCloudService(service.providerSlug, service.slug);
+  const generalService = generalSlug ? servicesData.find((s) => s.slug === generalSlug) : undefined;
   const others = providerServices.filter((s) => s.slug !== service.slug);
   const curated = (service.relatedServices ?? [])
     .map((slug) => others.find((s) => s.slug === slug))
@@ -320,6 +327,23 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
 
       {/* SECTION 10: FAQS */}
       <ServiceFaq faqs={faqs} serviceTitle={service.title} />
+
+      {/* Back-link to the cloud-agnostic version of this service */}
+      {generalService && (
+        <section className="bg-black pb-4">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link
+              href={`/managed-services/${generalService.slug}`}
+              className="glass-card glass-card-hover block border border-white/[0.08] hover:border-white/[0.18] transition-colors px-6 py-5 sm:px-8 sm:py-6 text-center group"
+            >
+              <span className="block text-sm font-light text-zinc-400">Running more than one cloud?</span>
+              <span className="mt-1 block text-lg sm:text-xl font-normal text-white group-hover:text-rose-400 transition-colors">
+                See {generalService.title} across Azure, AWS and Google Cloud
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* SECTION 11: RELATED SERVICES */}
       <ServiceRelated

@@ -2,6 +2,9 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { servicesData } from "@/data/servicesData";
+import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
+import { CloudHubSections } from "@/components/cloud/CloudHubSections";
+import { CloudChooserStrip } from "@/components/cloud/CloudChooserStrip";
 
 // Reusable Service Detail Page Components
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
@@ -125,10 +128,20 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     ],
   };
 
-  // Related Services in Category
-  const relatedServices = servicesData
-    .filter((s) => s.slug !== service.slug)
-    .sort((a, b) => (a.category === service.category ? -1 : 1))
+  // Related services: the service's own relatedServices list first, topped up
+  // with same-category services. Legacy slugs that 301 elsewhere are skipped.
+  const candidates = servicesData.filter(
+    (s) => s.slug !== service.slug && !REDIRECTING_SERVICE_SLUGS.has(s.slug)
+  );
+  const curated = (service.relatedServices ?? [])
+    .map((slug) => candidates.find((s) => s.slug === slug))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const relatedServices = [
+    ...curated,
+    ...candidates
+      .filter((s) => !curated.includes(s))
+      .sort((a, b) => (a.category === service.category ? -1 : 1)),
+  ]
     .slice(0, 3)
     .map((s) => ({
       slug: s.slug,
@@ -371,6 +384,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* SPECIALIZED AZURE PRACTICE ECOSYSTEM SHOWCASE (For Azure Core & Sub-Services) */}
       {service.slug === "azure-managed-services" && (
         <AzureSubServicesShowcase currentSlug={service.slug} isParentPage={true} />
+      )}
+
+      {/* CLOUD HUB: choose a cloud + every cloud service, linked */}
+      {service.slug === "cloud-managed-services" ? (
+        <CloudHubSections />
+      ) : (
+        <CloudChooserStrip generalSlug={service.slug} serviceTitle={service.title} />
       )}
 
       {/* SECTION 03: OUR SERVICE CAPABILITIES (6 Technical Workstreams) */}
