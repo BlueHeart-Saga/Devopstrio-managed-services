@@ -166,6 +166,13 @@ const RULES: [RegExp, VendorLogo][] = [
   [/splunk/i, LOGOS.splunk],
 ];
 
+export type VendorKey = keyof typeof LOGOS;
+
+/** Look up vendor logos by key, in the given order. */
+export function vendorLogos(keys: VendorKey[]): VendorLogo[] {
+  return keys.map((k) => LOGOS[k]);
+}
+
 export function logoForTechnology(name: string): VendorLogo | null {
   for (const [re, logo] of RULES) if (re.test(name)) return logo;
   return null;

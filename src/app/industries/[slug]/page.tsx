@@ -5,17 +5,20 @@ import { Metadata } from "next";
 import { industriesData } from "@/data/industriesData";
 import { IndustryDetailHero } from "@/components/industries/IndustryDetailHero";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
-import {
-  ChevronRight,
-  ShieldAlert,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  Clock,
-  Layers,
-  Lock,
-  Zap,
-} from "lucide-react";
+import Image from "next/image";
+import { ServiceCta } from "@/components/services/detail/ServiceCta";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { IndustryTechLogos } from "@/components/industries/IndustryTechLogos";
+
+/** Short, reassuring lines under each "What We Deliver" card (by position). */
+const DELIVER_NOTES = [
+  "Handled end to end, so your team can focus on the work that matters.",
+  "Checked continuously and explained clearly in your monthly report.",
+  "Built in from day one, not bolted on later.",
+  "Backed by one SLA and a team that knows your sector.",
+];
+
+const GLASS ="glass-card glass-card-hover border border-white/[0.08] hover:border-white/[0.16] transition-colors";
 
 interface IndustryPageProps {
   params: Promise<{
@@ -160,7 +163,9 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
     notFound();
   }
 
-  const otherIndustries = industriesData.filter((i) => i.slug !== industry.slug).slice(0, 3);
+  // Next 4 industries after this one (wrapping), so every page links to a different set.
+  const at = industriesData.findIndex((i) => i.slug === industry.slug);
+  const otherIndustries = [1, 2, 3, 4].map((n) => industriesData[(at + n) % industriesData.length]);
   const industryFaqs = getIndustryFaqs(industry.name, industry.compliance);
 
   const jsonLd = {
@@ -197,187 +202,221 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* 1. Breadcrumbs */}
-      <div className="bg-black py-4 text-xs text-zinc-400 border-b border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
-          <Link href="/" className="hover:text-white transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <Link href="/industries" className="hover:text-white transition-colors">
-            Industries
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-          <span className="text-zinc-200 font-medium truncate">{industry.name}</span>
-        </div>
+
+      {/* 1. BREADCRUMB */}
+      <div className="bg-black pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          currentPath={`/industries/${industry.slug}`}
+          items={[{ name: "Industries", href: "/industries" }, { name: industry.name }]}
+        />
       </div>
 
-      {/* 2. Hero Section with React Bits <PixelSnow /> */}
+      {/* 2. HERO */}
       <IndustryDetailHero industry={industry} />
 
-      {/* 3. Industry Challenges vs Our Solution Grid */}
-      <section className="py-20 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          {/* Challenges */}
-          <div className="p-8 sm:p-10 rounded-2xl bg-zinc-950/70 border border-white/[0.08] space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center">
-                <ShieldAlert className="w-5 h-5 text-rose-500" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-light text-white">Sector Challenges</h2>
-                <p className="text-xs text-zinc-400">Critical operational hurdles in {industry.name}</p>
-              </div>
-            </div>
-
-            <ul className="space-y-4">
-              {industry.challenges.map((c, i) => (
-                <li key={i} className="flex items-start gap-3.5 text-sm text-zinc-300 leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0 mt-2" />
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Solutions */}
-          <div className="p-8 sm:p-10 rounded-2xl bg-zinc-950/70 border border-rose-500/20 space-y-6 shadow-[0_0_30px_rgba(244,63,94,0.06)]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-rose-500" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-light text-white">Devopstrio Solution</h2>
-                <p className="text-xs text-zinc-400">Hardened architecture & proactive managed care</p>
-              </div>
-            </div>
-
-            <ul className="space-y-4">
-              {industry.solutions.map((s, i) => (
-                <li key={i} className="flex items-start gap-3.5 text-sm text-zinc-300 leading-relaxed">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0 mt-2" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* 3. OVERVIEW + OUTCOMES: label, intro statement, 3 equal stat cards */}
+      <section className="pt-6 sm:pt-10 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10">
+          <p className="lg:col-span-3 flex items-center gap-3 text-sm text-zinc-400 font-light h-fit pt-2">
+            Overview
+            <span aria-hidden className="h-4 w-px bg-white/20" />
+          </p>
+          <p className="lg:col-span-9 text-2xl sm:text-3xl lg:text-4xl font-light leading-snug tracking-tight text-zinc-500 text-balance">
+            <span className="text-white">At Devopstrio, we run IT for {industry.name.toLowerCase()}.</span>{" "}
+            {industry.tagline}
+          </p>
         </div>
-      </section>
 
-      {/* 4. Key Capabilities & Regulatory Compliance */}
-      <section className="py-16 md:py-20 bg-zinc-950/60 border-t border-b border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h3 className="text-3xl font-light text-white">
-              Specialized Capabilities & Frameworks
-            </h3>
-            <p className="text-sm text-zinc-400">
-              Technical deliverables engineered specifically for {industry.name}.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Capabilities */}
-            <div className="p-8 rounded-xl bg-zinc-900/40 border border-white/[0.06] space-y-4">
-              <h4 className="text-lg font-medium text-white flex items-center gap-2">
-                <Layers className="w-5 h-5 text-rose-500" />
-                Key Operational Deliverables
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {industry.keyCapabilities.map((cap, i) => (
-                  <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
-                    <CheckCircle2 className="w-4 h-4 text-rose-400 shrink-0" />
-                    <span>{cap}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Compliance */}
-            <div className="p-8 rounded-xl bg-zinc-900/40 border border-white/[0.06] space-y-4">
-              <h4 className="text-lg font-medium text-white flex items-center gap-2">
-                <Lock className="w-5 h-5 text-rose-500" />
-                Supported Compliance Standards
-              </h4>
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                {industry.compliance.map((comp, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1.5 rounded-lg bg-zinc-800/80 border border-white/10 text-xs font-normal text-zinc-200 flex items-center gap-2"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-rose-500" />
-                    {comp}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          {industry.metrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="flex flex-col justify-between gap-10 sm:gap-16 rounded-xl bg-zinc-900/80 border border-white/[0.06] p-6 sm:p-7 min-h-[13rem] sm:min-h-[16rem]"
+            >
+              <p className="text-5xl sm:text-6xl font-light tracking-tight whitespace-nowrap" aria-label={metric.value}>
+                {/* Digits in white, symbols and units in the accent colour */}
+                {metric.value.split(/(\d+(?:[.,]\d+)?)/).filter(Boolean).map((part, i) => (
+                  <span key={i} className={/^\d/.test(part) ? "text-white" : "text-rose-500"}>
+                    {part}
                   </span>
                 ))}
+              </p>
+              <p className="text-lg sm:text-xl font-normal text-white">{metric.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. WHAT WE DELIVER */}
+      <section className="relative py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+        {/* Soft colour glows behind the glass cards so the blur has something to show */}
+        <div aria-hidden className="pointer-events-none absolute left-1/4 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-rose-600/20 blur-[110px]" />
+        <div aria-hidden className="pointer-events-none absolute right-1/4 top-2/3 h-64 w-64 rounded-full bg-sky-500/10 blur-[110px]" />
+
+        {/* Centred, short header */}
+        <div className="relative text-center max-w-3xl mx-auto space-y-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight md:whitespace-nowrap">
+            What We <span className="font-normal text-rose-500">Deliver</span>
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
+            Outcomes built around the rules and risks of {industry.name.toLowerCase()}.
+          </p>
+        </div>
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          {/* Feature card: image inset inside a glass frame */}
+          <div className="lg:col-span-5 rounded-3xl border border-white/15 bg-white/[0.06] p-3 sm:p-4 backdrop-blur-xl shadow-[0_8px_40px_rgba(0,0,0,0.45)]">
+            <div className="relative h-full min-h-[22rem] overflow-hidden rounded-2xl">
+              <Image
+                src={industry.image}
+                alt={industry.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+              {/* Blurred caption panel */}
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-2xl border border-white/15 bg-black/30 p-5 sm:p-6 backdrop-blur-md space-y-2">
+                <p className="text-xl sm:text-2xl font-light leading-snug text-white text-balance">
+                  Your sector&apos;s rules, built into every system we run.
+                </p>
+                <p className="text-sm sm:text-base font-light text-zinc-300">
+                  Managed IT, cloud and security for {industry.name.toLowerCase()}.
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 5. Metrics & Impact Stats */}
-      <section className="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-12 rounded-2xl bg-zinc-950/80 border border-white/[0.08] text-center">
-          <h3 className="text-2xl sm:text-3xl font-light text-white mb-8">
-            Measurable Outcomes for {industry.name}
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-            {industry.metrics.map((metric, idx) => (
-              <div key={idx} className="pt-4 md:pt-0">
-                <p className="text-4xl sm:text-5xl font-light text-rose-500 tracking-tight">
-                  {metric.value}
-                </p>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-2 font-normal">
-                  {metric.label}
-                </p>
+          {/* 2 × 2 glass deliverable cards */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            {industry.highlights.map((h, i) => (
+              <div
+                key={h}
+                className="flex flex-col justify-end gap-2 rounded-3xl border border-white/15 bg-white/[0.06] p-6 sm:p-7 min-h-[9rem] sm:min-h-[11rem] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_8px_32px_rgba(0,0,0,0.35)] hover:bg-white/[0.09] hover:border-white/25 transition-colors"
+              >
+                <p className="text-lg sm:text-xl font-normal text-white leading-snug">{h}</p>
+                <p className="text-sm sm:text-base font-light text-zinc-300 leading-relaxed">{DELIVER_NOTES[i % DELIVER_NOTES.length]}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Explore Other Industries Strip */}
-      <section className="py-16 bg-black border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xl sm:text-2xl font-light text-white">Explore Other Industries</h3>
-            <Link href="/industries" className="text-xs sm:text-sm text-rose-400 hover:text-rose-300 flex items-center gap-1">
-              View All Industries <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* 5. CHALLENGES PAIRED WITH SOLUTIONS */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <span className="text-sm font-light uppercase tracking-widest text-rose-500">Challenges and Solutions</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">Your Challenges, Solved</h2>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {[
+            { label: "The challenges", items: industry.challenges, dot: "bg-zinc-500", text: "text-zinc-300", box: "bg-zinc-950/80" },
+            { label: "How we solve them", items: industry.solutions, dot: "bg-rose-500", text: "text-white", box: "" },
+          ].map((col) => (
+            <div key={col.label} className={`${GLASS} ${col.box} p-7 sm:p-9 space-y-6`}>
+              <h3 className="text-sm font-light uppercase tracking-widest text-zinc-400">{col.label}</h3>
+              <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {col.items.map((item) => (
+                  <li key={item} className={`py-5 flex items-start gap-3 text-base sm:text-lg font-light leading-relaxed ${col.text}`}>
+                    <span aria-hidden className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${col.dot}`} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {otherIndustries.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/industries/${other.slug}`}
-                className="group p-5 rounded-xl bg-zinc-950/70 border border-white/[0.08] hover:border-rose-500/40 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[10px] uppercase text-rose-400 font-medium">{other.category}</span>
-                  <h4 className="text-lg font-light text-white group-hover:text-rose-400 transition-colors mt-1">
-                    {other.name}
-                  </h4>
-                  <p className="text-xs text-zinc-400 mt-1 line-clamp-2">{other.tagline}</p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-rose-500 font-medium">
-                  <span>Explore Sector</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
+      {/* 6. CAPABILITIES AND COMPLIANCE */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className={`${GLASS} p-7 sm:p-9 space-y-6`}>
+            <div className="space-y-2">
+              <span className="text-sm font-light uppercase tracking-widest text-rose-500">Capabilities</span>
+              <h2 className="text-2xl sm:text-3xl font-light text-white">What Our Team Runs</h2>
+            </div>
+            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {industry.keyCapabilities.map((cap) => (
+                <li key={cap} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
+                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+                  {cap}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={`${GLASS} p-7 sm:p-9 space-y-6`}>
+            <div className="space-y-2">
+              <span className="text-sm font-light uppercase tracking-widest text-rose-500">Compliance</span>
+              <h2 className="text-2xl sm:text-3xl font-light text-white">Standards We Work To</h2>
+            </div>
+            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {industry.compliance.map((comp) => (
+                <li key={comp} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
+                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400" />
+                  {comp}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 7. Industry Specific FAQs */}
-      <section className="border-t border-white/[0.08]">
-        <AccordionFaqSection
-          title="Questions we get asked every day."
-          subtitle={`Everything you need to know about our ${industry.name} managed operations before we start working together. Can't find what you're looking for? Our team responds to every question — usually within the hour.`}
-          items={industryFaqs}
-        />
+      {/* 7. TECHNOLOGY WE RUN (12 vendor logos, full rows) */}
+      <IndustryTechLogos slug={industry.slug} industryName={industry.name} />
+
+      {/* 8. OTHER INDUSTRIES (4 image cards, full row) */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">Explore Other Industries</h2>
+          <Link href="/industries" className="text-base font-light text-rose-400 hover:text-rose-300 transition-colors">
+            View all industries
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {otherIndustries.map((other) => (
+            <Link key={other.slug} href={`/industries/${other.slug}`} className={`${GLASS} group flex flex-col overflow-hidden`}>
+              <div className="relative h-40 w-full overflow-hidden">
+                <Image
+                  src={other.image}
+                  alt={other.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6 gap-2">
+                <h3 className="text-lg sm:text-xl font-normal text-white leading-snug group-hover:text-rose-400 transition-colors">
+                  {other.name}
+                </h3>
+                <p className="text-sm sm:text-base font-light text-zinc-400 leading-relaxed line-clamp-2">{other.tagline}</p>
+                <span className="mt-auto pt-3 text-sm font-light text-zinc-300 group-hover:text-white transition-colors">View industry</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
+
+      {/* 8. FAQ */}
+      <AccordionFaqSection
+        title="Questions we get asked every day."
+        subtitle={`Everything you need to know about our ${industry.name} managed operations before we start working together. Can't find what you're looking for? Our team responds to every question — usually within the hour.`}
+        items={industryFaqs}
+      />
+
+      {/* 9. FINAL CTA */}
+      <ServiceCta
+        serviceTitle={industry.name}
+        finalCta={{
+          heading: `IT Built for ${industry.name}`,
+          description: `Book a 30-minute call with an engineer who knows ${industry.name.toLowerCase()}, or request a free assessment of your IT, cloud and security.`,
+          primaryLabel: "Book a 30-Minute Call",
+          primaryHref: "/request-consultation",
+          secondaryLabel: "Get a Free IT Assessment",
+          secondaryHref: "/request-it-assessment",
+        }}
+      />
     </div>
   );
 }
