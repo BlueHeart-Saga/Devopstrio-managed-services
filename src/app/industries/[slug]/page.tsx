@@ -341,8 +341,8 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
               The capabilities our engineers deliver for {industry.name.toLowerCase()} every day, under one SLA.
             </p>
           </div>
-          <ol className={`lg:col-span-8 grid grid-cols-1 ${industry.keyCapabilities.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
-            {industry.keyCapabilities.map((cap, i) => (
+          <ol className="lg:col-span-8 grid grid-cols-1 lg:grid-cols-4">
+            {industry.keyCapabilities.slice(0, 4).map((cap, i) => (
               <li
                 key={cap}
                 className="flex flex-col justify-between gap-10 border-t lg:border-t-0 lg:border-l border-white/15 py-6 lg:py-2 lg:px-5 lg:min-h-[20rem]"
