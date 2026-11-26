@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProvider, getProviderServices } from "@/data/cloud";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
+import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 const ENGAGEMENT_STEPS = [
@@ -64,7 +65,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
         </div>
 
         {/* Centred heading, short subheading and actions */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center space-y-6">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 text-center space-y-6">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.1] text-balance">
             {provider.heroHeadline}
           </h1>
@@ -106,7 +107,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       </section>
 
       {/* ─── 2. PRACTICE OVERVIEW & PILLARS ─── */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-5">
             <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
@@ -150,7 +151,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       </section>
 
       {/* ─── 3. DEDICATED SERVICES PORTFOLIO DIRECTORY ─── */}
-      <section className="py-20 border-t border-zinc-900 bg-zinc-950/40">
+      <section className="py-16 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-sm font-light uppercase tracking-widest text-rose-500">
@@ -172,22 +173,6 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
                 className={`${GLASS_CARD} p-7 flex flex-col justify-between group`}
               >
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className="text-sm px-3 py-1 rounded-full font-light border"
-                      style={{
-                        backgroundColor: `${provider.accentColor}1A`,
-                        borderColor: `${provider.accentColor}55`,
-                        color: "#ffffff",
-                      }}
-                    >
-                      {service.badge || provider.name}
-                    </span>
-                    <span className="text-sm font-mono text-zinc-300 font-light">
-                      {service.slaTier ? service.slaTier.split(" - ")[0] : "SLA 99.99%"}
-                    </span>
-                  </div>
-
                   <h3 className="text-xl sm:text-2xl font-normal text-white group-hover:text-rose-400 transition-colors tracking-wide leading-snug">
                     {service.title}
                   </h3>
@@ -208,7 +193,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       </section>
 
       {/* ─── 3b. ENGAGEMENT MODEL ─── */}
-      <section className="py-20 border-t border-zinc-900">
+      <section className="py-16 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-sm font-light uppercase tracking-widest text-rose-500">
@@ -239,34 +224,8 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
       </section>
 
       {/* ─── 4. FREQUENTLY ASKED QUESTIONS ─── */}
-      <section className="py-20 border-t border-zinc-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center space-y-4">
-            <span className="text-sm font-light uppercase tracking-widest text-rose-500">
-              Common Inquiries
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">
-              Frequently Asked <span className="font-normal text-white">Questions</span>
-            </h2>
-            <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-              Clear answers regarding our {provider.name} onboarding, access protocols, billing sovereignty, and SLAs.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {provider.faqs.map((faq, idx) => (
-              <div key={idx} className={`${GLASS_CARD} p-6 sm:p-7 space-y-3`}>
-                <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide leading-snug">
-                  {faq.question}
-                </h3>
-                <p className="text-base font-light text-zinc-300 leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Same accordion as the service sub-pages */}
+      <ServiceFaq serviceTitle={provider.name} faqs={provider.faqs} />
 
       {/* ─── 5. FINAL CONSULTATION CTA ─── */}
       <ServiceCta
