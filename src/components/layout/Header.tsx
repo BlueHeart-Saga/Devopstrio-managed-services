@@ -554,7 +554,7 @@ export default function Header() {
                             key={item.name}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block py-1.5 px-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                            className="block py-2 px-2.5 rounded-lg text-[15px] sm:text-base font-normal text-zinc-200 hover:text-white hover:bg-white/[0.05] transition-colors"
                           >
                             {item.name}
                           </Link>

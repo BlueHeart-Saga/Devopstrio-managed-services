@@ -1332,21 +1332,18 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
           /* INDUSTRIES MEGA MENU: LINKS ONLY (TOP TITLES REMOVED) + 3 CARDS LIST VIEW INSIGHTS */
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 items-start">
             
-            {/* Columns 1 to 3: Industry Links across 3 columns (Top titles removed, clean links only) */}
+            {/* Columns 1 to 3: Industry Links across 3 columns (Clean text links without icons, improved font size) */}
             <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
               {industriesColumns.map((col, idx) => (
-                <div key={idx} className="flex flex-col gap-1 pt-1">
+                <div key={idx} className="flex flex-col gap-1.5 pt-1">
                   {col.items.map((item) => (
                     <Link
                       key={item.name}
                       href={item.href}
                       onClick={onClose}
-                      className="group flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-[15px] font-light text-zinc-300 hover:text-white hover:bg-white/[0.06] transition-all duration-150"
+                      className="group flex items-center py-2 px-3 rounded-lg text-[16px] lg:text-[17px] font-normal text-zinc-200 hover:text-white hover:bg-white/[0.08] transition-all duration-150"
                     >
-                      {item.icon && (
-                        <item.icon className="w-4 h-4 text-zinc-400 group-hover:text-red-500 transition-colors shrink-0" />
-                      )}
-                      <span className="group-hover:translate-x-0.5 transition-transform duration-150 truncate">
+                      <span className="group-hover:translate-x-1 transition-transform duration-150">
                         {item.name}
                       </span>
                     </Link>
