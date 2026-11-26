@@ -92,7 +92,30 @@ def restart(p):
             print(f"Warm-up {path} note: {e}")
 
 
+def deployment_log(p):
+    """Print the latest Kudu deployment and its log (explains ZIP/OneDeploy failures)."""
+    try:
+        _, raw = kudu(p, "/api/deployments/latest")
+        dep = json.loads(raw)
+        print(f"--- Latest deployment {dep.get('id')}: status={dep.get('status')} "
+              f"complete={dep.get('complete')} message={dep.get('message')!r} ---")
+        _, raw = kudu(p, f"/api/deployments/{dep['id']}/log")
+        for entry in json.loads(raw):
+            print(f"{entry.get('log_time', '')}  {entry.get('message', '')}")
+            if entry.get("details_url"):
+                try:
+                    req = urllib.request.Request(entry["details_url"], headers={"Authorization": f'Basic {p["auth"]}'})
+                    with urllib.request.urlopen(req, timeout=20) as r:
+                        for d in json.loads(r.read())[-30:]:
+                            print(f"    {d.get('message', '')}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"    (details unavailable: {e})")
+    except Exception as e:  # noqa: BLE001
+        print("Could not fetch deployment log:", e)
+
+
 def logs(p):
+    deployment_log(p)
     try:
         _, raw = kudu(p, "/api/vfs/LogFiles/")
         files = [f for f in json.loads(raw) if "docker" in f["name"].lower()]
