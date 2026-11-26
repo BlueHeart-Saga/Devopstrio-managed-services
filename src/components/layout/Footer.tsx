@@ -186,7 +186,7 @@ export function Footer() {
               <li><Link href="/insights" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Insights &amp; Articles</Link></li>
               <li><Link href="/pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Pricing Guide 2026</Link></li>
               <li><Link href="/pricing/it-support-london-pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Support Pricing</Link></li>
-              <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Locations</Link></li>
+              <li><Link href="/locations" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">All Locations</Link></li>
               <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Health Audit</Link></li>
               <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Finder</Link></li>
               <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLAs</Link></li>
@@ -217,70 +217,73 @@ export function Footer() {
           {/* Col 2: UK Key Delivery Hubs */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-uk" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">United Kingdom</Link></li>
               <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">London (12 Hubs)</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manchester</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Birmingham</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cambridge</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Oxford</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leeds</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bristol</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Reading</Link></li>
+              <li><Link href="/locations/managed-it-services-manchester" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manchester</Link></li>
+              <li><Link href="/locations/managed-it-services-birmingham" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Birmingham</Link></li>
+              <li><Link href="/locations/managed-it-services-cambridge" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cambridge</Link></li>
+              <li><Link href="/locations/managed-it-services-oxford" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Oxford</Link></li>
+              <li><Link href="/locations/managed-it-services-leeds" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leeds</Link></li>
+              <li><Link href="/locations/managed-it-services-bristol" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bristol</Link></li>
+              <li><Link href="/locations/managed-it-services-reading" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Reading</Link></li>
             </ul>
           </div>
 
           {/* Col 3: UK Regional Centers */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newcastle</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Sheffield</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Liverpool</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nottingham</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Southampton</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Brighton</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leicester</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">York</Link></li>
+              <li><Link href="/locations/managed-it-services-newcastle" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newcastle</Link></li>
+              <li><Link href="/locations/managed-it-services-sheffield" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Sheffield</Link></li>
+              <li><Link href="/locations/managed-it-services-liverpool" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Liverpool</Link></li>
+              <li><Link href="/locations/managed-it-services-nottingham" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nottingham</Link></li>
+              <li><Link href="/locations/managed-it-services-southampton" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Southampton</Link></li>
+              <li><Link href="/locations/managed-it-services-brighton" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Brighton</Link></li>
+              <li><Link href="/locations/managed-it-services-leicester" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leicester</Link></li>
+              <li><Link href="/locations/managed-it-services-york" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">York</Link></li>
             </ul>
           </div>
 
           {/* Col 4: UK Devolved Nations */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Edinburgh</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Glasgow</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Aberdeen</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cardiff</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Swansea</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newport</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Belfast</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Derry</Link></li>
+              <li><Link href="/locations/managed-it-services-edinburgh" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Edinburgh</Link></li>
+              <li><Link href="/locations/managed-it-services-glasgow" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Glasgow</Link></li>
+              <li><Link href="/locations/managed-it-services-aberdeen" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Aberdeen</Link></li>
+              <li><Link href="/locations/managed-it-services-cardiff" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cardiff</Link></li>
+              <li><Link href="/locations/managed-it-services-swansea" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Swansea</Link></li>
+              <li><Link href="/locations/managed-it-services-newport" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newport</Link></li>
+              <li><Link href="/locations/managed-it-services-belfast" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Belfast</Link></li>
+              <li><Link href="/locations/managed-it-services-derry" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Derry</Link></li>
             </ul>
           </div>
 
           {/* Col 5: India Delivery Centers */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bengaluru</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Chennai</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hyderabad</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mumbai</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Pune</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Coimbatore</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kochi</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Thoothukudi</Link></li>
+              <li><Link href="/locations/managed-it-services-india" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">India</Link></li>
+              <li><Link href="/locations/managed-it-services-bengaluru" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bengaluru</Link></li>
+              <li><Link href="/locations/managed-it-services-chennai" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Chennai</Link></li>
+              <li><Link href="/locations/managed-it-services-hyderabad" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hyderabad</Link></li>
+              <li><Link href="/locations/managed-it-services-mumbai" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mumbai</Link></li>
+              <li><Link href="/locations/managed-it-services-pune" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Pune</Link></li>
+              <li><Link href="/locations/managed-it-services-coimbatore" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Coimbatore</Link></li>
+              <li><Link href="/locations/managed-it-services-kochi" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kochi</Link></li>
+              <li><Link href="/locations/managed-it-services-thoothukudi" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Thoothukudi</Link></li>
             </ul>
           </div>
 
           {/* Col 6: United States Technology Hubs */}
           <div>
             <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nashville</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mt. Juliet</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Austin</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Dallas</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">New York</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">San Francisco</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Seattle</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Atlanta</Link></li>
+              <li><Link href="/locations/managed-it-services-usa" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">United States</Link></li>
+              <li><Link href="/locations/managed-it-services-nashville" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nashville</Link></li>
+              <li><Link href="/locations/managed-it-services-mt-juliet" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mt. Juliet</Link></li>
+              <li><Link href="/locations/managed-it-services-austin" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Austin</Link></li>
+              <li><Link href="/locations/managed-it-services-dallas" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Dallas</Link></li>
+              <li><Link href="/locations/managed-it-services-new-york" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">New York</Link></li>
+              <li><Link href="/locations/managed-it-services-san-francisco" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">San Francisco</Link></li>
+              <li><Link href="/locations/managed-it-services-seattle" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Seattle</Link></li>
+              <li><Link href="/locations/managed-it-services-atlanta" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Atlanta</Link></li>
             </ul>
           </div>
         </div>

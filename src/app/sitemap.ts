@@ -2,6 +2,8 @@ import { MetadataRoute } from "next";
 import { servicesData } from "@/data/servicesData";
 import { industriesData } from "@/data/industriesData";
 import { locationsData } from "@/data/locationsData";
+import { allLocalPages } from "@/data/localPages";
+import { LOCAL_COUNTRIES, countryHubSlug } from "@/data/localCountries";
 import { getAllCloudServices, supportedCloudProviders } from "@/data/cloud";
 import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
 
@@ -14,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing/it-support-london-pricing",
     "/managed-services",
     "/industries",
+    "/locations",
     "/service-finder",
     "/request-consultation",
     "/request-it-assessment",
@@ -61,6 +64,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: loc.slug === "it-support-london" ? 0.95 : 0.85,
   }));
 
+  // City hubs and office service pages (local SEO)
+  const localPages = allLocalPages().map((p) => ({
+    url: `${baseUrl}/locations/${p.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: p.kind === "office" ? 0.8 : 0.7,
+  }));
+
+  // Country hubs (UK, India, USA)
+  const countryPages = LOCAL_COUNTRIES.map((c) => ({
+    url: `${baseUrl}/locations/${countryHubSlug(c.key)}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
+
   return [
     ...staticPages,
     ...cloudProviderPages,
@@ -68,5 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages,
     ...industryPages,
     ...locationPages,
+    ...countryPages,
+    ...localPages,
   ];
 }

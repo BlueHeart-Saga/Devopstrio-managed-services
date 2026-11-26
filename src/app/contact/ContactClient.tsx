@@ -20,18 +20,18 @@ import {
 const LOCATION_BOOKS = [
   {
     title: "London, United Kingdom",
-    spineTitle: "London — Global HQ",
+    spineTitle: "London — Head Office",
     monogram: "UK",
     address: "128 City Road, London, EC1V 2NX",
     phone: "+44 1784 640216",
-    mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5272749,-0.0913978,646m/data=!3m2!1e3!4b1!4m6!3m5!1s0x48761de53ed821b3:0x76b8b1beb8ae8846!8m2!3d51.5272749!4d-0.0888229!16s%2Fg%2F11xl88t9lx",
+    mapUrl: "https://www.google.com/maps/place/Devopstrio+ltd/@51.5245288,-0.1367657,14z/data=!3m1!5s0x4875cee4157f1139:0xd249cf37df391616!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48760b08b17623d1:0x6617df320c1480ed!8m2!3d51.5272553!4d-0.0887416!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBEHNvZnR3YXJlX2NvbXBhbnngAQA!16s%2Fg%2F11s90s3cf8",
     spineColor: "#1e0b12",
     coverColor: "#14080e",
     textColor: "#FFFFFF",
   },
   {
     title: "London, United Kingdom",
-    spineTitle: "London — Field Office",
+    spineTitle: "London — Support Office",
     monogram: "UK",
     address: "167-169 Great Portland Street, 5th Floor, London, W1W 5PF",
     phone: "+44 1784 640216",
@@ -42,7 +42,7 @@ const LOCATION_BOOKS = [
   },
   {
     title: "Tennessee, United States",
-    spineTitle: "Tennessee — Americas",
+    spineTitle: "Tennessee — Sub-Regional Office",
     monogram: "US",
     address: "522 Aventura Dr, Mt Juliet, Tennessee 37122",
     phone: "+1 615 555 0198",
@@ -53,7 +53,7 @@ const LOCATION_BOOKS = [
   },
   {
     title: "Bengaluru, India",
-    spineTitle: "Bengaluru — Cloud Hub",
+    spineTitle: "Bengaluru — Corporate Office",
     monogram: "IN",
     address: "Embassy Golf Links Business Park, Bengaluru, Karnataka 560071",
     phone: "+91 80 4000 0192",
@@ -64,7 +64,7 @@ const LOCATION_BOOKS = [
   },
   {
     title: "Chennai, India",
-    spineTitle: "Chennai — 24/7 SOC",
+    spineTitle: "Chennai — Technology & Operations",
     monogram: "IN",
     address: "Ground Floor, Primus Building, Door No. SP-7A, Guindy Industrial Estate, SIDCO, Chennai 600032",
     phone: "+91 44 4000 0192",
@@ -75,7 +75,7 @@ const LOCATION_BOOKS = [
   },
   {
     title: "Thoothukudi, India",
-    spineTitle: "Thoothukudi — R&D Hub",
+    spineTitle: "Thoothukudi — Innovation Hub",
     monogram: "IN",
     address: "Harbor View Tech Park, Express Highway, Thoothukudi, Tamil Nadu 628001",
     phone: "+91 461 400 0192",

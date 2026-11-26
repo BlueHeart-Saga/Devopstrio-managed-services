@@ -719,7 +719,7 @@ export const resourcesTabsData: ResourceTabItem[] = [
     col3Title: "Leadership & Trust",
     col3Links: [
       { name: "About Us", href: "/about" },
-      { name: "London Locations", href: "/locations/it-support-london" },
+      { name: "Our Locations", href: "/locations" },
       { name: "UK Headquarters", href: "/contact" },
       { name: "Partner Ecosystem", href: "/about" },
     ],

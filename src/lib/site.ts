@@ -69,12 +69,12 @@ export const siteConfig = {
       country: "United Kingdom",
       phone: "+44 1784 640216",
       email: "info@devopstrioglobal.com",
-      mapUrl: "https://www.google.com/maps/place/Devopstrio+Ltd/@51.5272749,-0.0913978,646m/data=!3m2!1e3!4b1!4m6!3m5!1s0x48761de53ed821b3:0x76b8b1beb8ae8846!8m2!3d51.5272749!4d-0.0888229!16s%2Fg%2F11xl88t9lx",
+      mapUrl: "https://www.google.com/maps/place/Devopstrio+ltd/@51.5245288,-0.1367657,14z/data=!3m1!5s0x4875cee4157f1139:0xd249cf37df391616!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48760b08b17623d1:0x6617df320c1480ed!8m2!3d51.5272553!4d-0.0887416!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBEHNvZnR3YXJlX2NvbXBhbnngAQA!16s%2Fg%2F11s90s3cf8",
       isHeadquarters: true,
     },
     {
       city: "London",
-      role: "Support & Field Office",
+      role: "Support Office",
       address: "167-169 Great Portland Street, 5th Floor, London, W1W 5PF",
       country: "United Kingdom",
       phone: "+44 1784 640216",
@@ -82,7 +82,7 @@ export const siteConfig = {
     },
     {
       city: "Tennessee",
-      role: "Americas Operations",
+      role: "Sub-Regional Office",
       address: "522 Aventura Dr, Mt Juliet, Tennessee 37122",
       country: "United States",
       phone: "+1 615 555 0198",
@@ -90,7 +90,7 @@ export const siteConfig = {
     },
     {
       city: "Bengaluru",
-      role: "Corporate Cloud Center",
+      role: "Corporate Office",
       address: "Embassy Golf Links Business Park, Bengaluru, Karnataka 560071",
       country: "India",
       phone: "+91 80 4000 0192",
@@ -98,7 +98,7 @@ export const siteConfig = {
     },
     {
       city: "Chennai",
-      role: "Global 24/7 Operations Center",
+      role: "Technology & Operations Center",
       address: "Ground Floor, Primus Building, Door No. SP-7A, Guindy Industrial Estate, SIDCO, Chennai 600032",
       country: "India",
       phone: "+91 44 4000 0192",
@@ -106,7 +106,7 @@ export const siteConfig = {
     },
     {
       city: "Thoothukudi",
-      role: "R&D and Delivery Hub",
+      role: "Innovation Hub",
       address: "Harbor View Tech Park, Express Highway, Thoothukudi, Tamil Nadu 628001",
       country: "India",
       phone: "+91 461 2940062",
