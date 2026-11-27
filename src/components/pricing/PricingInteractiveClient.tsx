@@ -615,34 +615,6 @@ export function PricingInteractiveClient() {
           })}
         </div>
       </section>
-
-      {/* =========================================================================
-          SECTION 8: FINAL CONVERSION BANNER
-         ========================================================================= */}
-      <section className="relative rounded-3xl bg-gradient-to-r from-red-950/40 via-black to-zinc-950 border border-rose-500/30 p-10 sm:p-14 text-center overflow-hidden">
-        <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-light text-white tracking-wide leading-tight">
-            Ready for Transparent, Senior-Led Management?
-          </h2>
-          <p className="text-zinc-200 text-lg sm:text-xl font-light leading-relaxed tracking-wide">
-            Request your free initial IT &amp; Cloud Assessment today. We evaluate your security perimeter, audit cloud waste, and deliver a fixed monthly roadmap with zero obligation.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-            <Link
-              href="/request-it-assessment"
-              className="px-8 py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-light text-base uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(244,63,94,0.4)]"
-            >
-              Request Free IT Assessment
-            </Link>
-            <Link
-              href="/request-consultation"
-              className="px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-light text-base uppercase tracking-wider border border-zinc-800 transition-all"
-            >
-              Speak to a Senior Engineer
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
