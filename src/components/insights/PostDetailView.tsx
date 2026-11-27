@@ -23,6 +23,7 @@ import { InsightsCard } from "./InsightsCard";
 import { PdfReaderModal } from "./PdfReaderModal";
 import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 interface PostDetailViewProps {
   post: TransformedPost;
@@ -405,6 +406,19 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
           </div>
         </section>
       )}
+            {/* Representative CTA */}
+      <div className="mt-16">
+        <RepresentativeCTA
+          title="Turn These Engineering Insights"
+          highlightText="Into Operational Reality."
+          description="Collaborate with Devopstrio principal architects to implement resilient infrastructure patterns, automated deployments, and 24/7 managed support."
+          primaryButtonText="Book Architecture Review"
+          primaryButtonLink="/request-consultation"
+          secondaryButtonText="Request Scope Assessment"
+          secondaryButtonLink="/request-it-assessment"
+        />
+      </div>
+
       {/* Interactive Document Reader Modal */}
       {activePdfUrl && (
         <PdfReaderModal

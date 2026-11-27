@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AssessmentClient from "./AssessmentClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Free IT & Cloud Security Assessment | Devopstrio",
@@ -24,6 +25,15 @@ export default function RequestITAssessmentPage() {
         <Breadcrumbs currentPath="/request-it-assessment" items={[{ name: "Free IT Assessment" }]} />
       </div>
       <AssessmentClient />
+      <RepresentativeCTA
+        title="Speak Directly With A Senior"
+        highlightText="Solutions Architect Today."
+        description="Need urgent technical guidance or bespoke enterprise deployment advice? Speak directly with our lead solutions architects across our global operations centers."
+        primaryButtonText="Book Architect Consultation"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="View Contractual SLAs"
+        secondaryButtonLink="/service-level-agreements"
+      />
     </>
   );
 }

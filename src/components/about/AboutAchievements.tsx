@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ShieldCheck, Award, CheckCircle2 } from "lucide-react";
 import { companyData } from "@/data/companyData";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 // 10 Certification Badges (Real brand images from main corporate repository)
 const ourCerts = Array.from({ length: 10 }, (_, i) => ({
@@ -180,33 +181,16 @@ export function AboutAchievements() {
       {/* ─────────────────────────────────────────────────────────────
           5th Segment: Final Partnership Conversion CTA
       ───────────────────────────────────────────────────────────── */}
-      <div className="p-10 sm:p-14 md:p-16 rounded-3xl bg-gradient-to-b from-zinc-950 via-zinc-900 to-black border border-white/[0.1] text-center space-y-6 relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-3xl mx-auto space-y-5">
-          <h3 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-wide leading-tight">
-            Let&apos;s Build a More <span className="font-normal text-rose-500">Resilient Technology Future</span>.
-          </h3>
-          <p className="text-base sm:text-lg lg:text-xl text-zinc-200 max-w-xl mx-auto font-normal leading-relaxed">
-            Talk to our senior technology architects about how Devopstrio can transform your IT operations, multi-cloud platforms, and cybersecurity posture.
-          </p>
-
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/request-consultation"
-              className="w-full sm:w-auto px-9 py-4 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm sm:text-base font-semibold shadow-[0_0_24px_rgba(225,29,72,0.4)] flex items-center justify-center gap-2 transition-all group"
-            >
-              Schedule a Consultation
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-white text-sm sm:text-base font-medium border border-white/10 transition-all shadow-md backdrop-blur-sm"
-            >
-              Contact Global Offices
-            </Link>
-          </div>
-        </div>
+      <div className="pt-4">
+        <RepresentativeCTA
+          title="Let's Build A More Resilient"
+          highlightText="Enterprise Future."
+          description="Talk to our senior technology architects about how Devopstrio can transform your IT operations, multi-cloud platforms, and cybersecurity posture under strict enterprise SLAs."
+          primaryBtnText="SCHEDULE A CONSULTATION"
+          primaryBtnHref="/request-consultation"
+          secondaryBtnText="CONTACT GLOBAL OFFICES"
+          secondaryBtnHref="/contact"
+        />
       </div>
     </div>
   );

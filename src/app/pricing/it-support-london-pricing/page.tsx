@@ -17,6 +17,7 @@ import {
   LONDON_IT_SUPPORT_FAQS
 } from "@/data/pricingData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "IT Support London Pricing Guide 2026 | Devopstrio",
@@ -264,33 +265,15 @@ export default function PricingPage() {
       {/* ─────────────────────────────────────────────────────────────
           SECTION 05: Bottom Assessment CTA
       ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-8">
-        <div className="p-8 sm:p-12 rounded-3xl bg-zinc-950 border border-rose-500/30 text-center space-y-6">
-          <div className="max-w-2xl mx-auto space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
-              Get an Exact Custom Quote for Your Team
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-              Request a fast 15-minute scoping call. We will review your current seat count, infrastructure complexity, and provide a binding fixed-fee proposal within 24 hours.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              href="/request-it-assessment"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium text-sm transition-all shadow-[0_0_20px_rgba(225,29,72,0.4)]"
-            >
-              Get Free Instant Quote
-            </Link>
-            <Link
-              href="/service-finder"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.1] font-medium text-sm transition-colors"
-            >
-              Use Interactive Service Finder
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RepresentativeCTA
+        title="Get An Exact IT Support"
+        highlightText="London Fixed-Fee Quote."
+        description="Request a fast scoping consultation with our London engineering team. We review your seat count, cloud topology, and deliver a transparent fixed-fee proposal within 24 hours."
+        primaryButtonText="Get Free Assessment Quote"
+        primaryButtonLink="/request-it-assessment"
+        secondaryButtonText="Use Service Finder"
+        secondaryButtonLink="/service-finder"
+      />
     </div>
   );
 }

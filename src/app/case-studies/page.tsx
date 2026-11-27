@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { caseStudiesData } from "@/data/caseStudiesData";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Client Case Studies & Proven ROI Metrics | Devopstrio",
@@ -122,18 +123,18 @@ export default function CaseStudiesPage() {
             </div>
           ))}
         </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center pt-8">
-          <Link
-            href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
-          >
-            <span>Schedule Consultation with Our Architects</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
+
+      {/* Bottom CTA */}
+      <RepresentativeCTA
+        title="Achieve Proven Operational"
+        highlightText="Uptime & Cloud ROI."
+        description="Join global enterprises achieving 99.99% uptime, 20–40% cloud cost reductions, and zero-day compliance with Devopstrio managed IT services."
+        primaryButtonText="Schedule Architecture Review"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Explore Pricing Models"
+        secondaryButtonLink="/pricing"
+      />
     </div>
     </>
   );

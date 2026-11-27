@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "How We Work | 7-Stage Delivery Framework | Devopstrio",
@@ -126,24 +127,18 @@ export default function HowWeWorkPage() {
             </div>
           ))}
         </div>
-
-        {/* Final CTA */}
-        <div className="p-10 rounded-2xl bg-zinc-950/70 border border-white/[0.08] text-center space-y-6">
-          <h3 className="text-2xl sm:text-4xl font-light text-white tracking-wide">
-            Ready to Start Stage 01: <span className="font-normal text-rose-500">Discovery?</span>
-          </h3>
-          <p className="text-base text-zinc-400 max-w-xl mx-auto leading-relaxed font-normal">
-            Schedule an introductory discovery call with a senior Devopstrio architect to evaluate your technical requirements and timeline.
-          </p>
-          <Link
-            href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
-          >
-            <span>Book Discovery Session</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
+
+      {/* Representative CTA */}
+      <RepresentativeCTA
+        title="Ready To Start Stage 01"
+        highlightText="Discovery & Delivery?"
+        description="Schedule an introductory discovery session with our senior architects to evaluate your technical estate, security baseline, and operational roadmap."
+        primaryButtonText="Book Discovery Session"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Explore Managed Services"
+        secondaryButtonLink="/managed-services"
+      />
     </div>
     </>
   );

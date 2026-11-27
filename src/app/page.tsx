@@ -24,6 +24,7 @@ import { IndustryGrid } from "@/components/home/IndustryGrid";
 import { WhyDevopstrio } from "@/components/home/WhyDevopstrio";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { OurImpactSection } from "@/components/home/OurImpactSection";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export default function HomePage() {
   return (
@@ -68,9 +69,22 @@ export default function HomePage() {
         <CaseStudiesSection />
       </section>
 
-      {/* 9. Operational Impact & Credibility Banner (Footer Top Side / Last Section) */}
+      {/* 9. Operational Impact & Credibility Banner */}
       <section id="impact" className="snap-section w-full bg-black">
         <OurImpactSection />
+      </section>
+
+      {/* 10. Global Enterprise Conversion CTA */}
+      <section id="home-cta" className="w-full bg-black pb-12">
+        <RepresentativeCTA
+          title="Ready To Modernize Your Enterprise"
+          highlightText="IT & Multi-Cloud Operations?"
+          description="Partner with our 24/7 technical operations centers and principal solutions architects to co-engineer resilient, compliant, and cost-optimized managed environments."
+          primaryBtnText="REQUEST FREE IT ASSESSMENT"
+          primaryBtnHref="/request-it-assessment"
+          secondaryBtnText="BOOK ARCHITECT DISCOVERY"
+          secondaryBtnHref="/request-consultation"
+        />
       </section>
     </div>
   );

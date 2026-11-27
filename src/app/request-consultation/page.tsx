@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ConsultationClient from "./ConsultationClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Request IT & Cloud Consultation | Devopstrio",
@@ -24,6 +25,15 @@ export default function RequestConsultationPage() {
         <Breadcrumbs currentPath="/request-consultation" items={[{ name: "Book a Consultation" }]} />
       </div>
       <ConsultationClient />
+      <RepresentativeCTA
+        title="Prefer A Detailed Technical"
+        highlightText="Infrastructure Audit First?"
+        description="Complete our structured engineering audit questionnaire to receive an automated architecture and compliance baseline report prior to your call."
+        primaryButtonText="Start Free IT Assessment"
+        primaryButtonLink="/request-it-assessment"
+        secondaryButtonText="Explore Managed Services"
+        secondaryButtonLink="/managed-services"
+      />
     </>
   );
 }

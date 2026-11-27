@@ -11,6 +11,7 @@ import { CardCta, GLASS_CARD, HubSectionHeading } from "@/components/services/hu
 import { getCategoryDescription, getCategoryFaqs, isKnownCategory } from "@/data/insightsCategories";
 import { categoryExistsInCms } from "@/lib/insightsNav";
 import { NewsletterSubscription } from "@/components/NewsletterSubscription";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -212,6 +213,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             space-y would give it a margin and push the hero down. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </div>
+
+      {/* 07: Representative CTA */}
+      <RepresentativeCTA
+        title="Explore Expert Guidance In"
+        highlightText={`${name} Architecture.`}
+        description={`Connect with our solutions architects to discuss specialized ${name.toLowerCase()} design, compliance hardening, and 24/7 managed operations.`}
+        primaryButtonText="Book Architecture Review"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Request Scope Assessment"
+        secondaryButtonLink="/request-it-assessment"
+      />
     </div>
   );
 }

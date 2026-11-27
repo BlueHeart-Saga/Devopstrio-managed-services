@@ -12,8 +12,12 @@ export interface RepresentativeCTAProps {
   description?: React.ReactNode;
   primaryBtnText?: string;
   primaryBtnHref?: string;
+  primaryButtonText?: string;
+  primaryButtonLink?: string;
   secondaryBtnText?: string;
   secondaryBtnHref?: string;
+  secondaryButtonText?: string;
+  secondaryButtonLink?: string;
   imageSrc?: string;
   imageAlt?: string;
   theme?: "rose" | "emerald";
@@ -24,10 +28,14 @@ export function RepresentativeCTA({
   title = "Have Questions About Our",
   highlightText = "Terms Or Practices?",
   description = "Our dedicated trust, risk, and compliance department is here to help address any inquiries regarding data protection, security controls, or service definitions.",
-  primaryBtnText = "CONTACT TRUST TEAM",
-  primaryBtnHref = "/contact",
-  secondaryBtnText = "VIEW PRIVACY POLICY",
-  secondaryBtnHref = "/privacy-policy",
+  primaryBtnText,
+  primaryBtnHref,
+  primaryButtonText,
+  primaryButtonLink,
+  secondaryBtnText,
+  secondaryBtnHref,
+  secondaryButtonText,
+  secondaryButtonLink,
   imageSrc = "/webp/assets/components/cta-img-001.webp",
   imageAlt = "Devopstrio Representative",
   theme = "rose",
@@ -37,6 +45,11 @@ export function RepresentativeCTA({
   const highlightColor = isEmerald
     ? "text-emerald-400 font-bold"
     : "text-rose-400 font-semibold";
+
+  const resolvedPrimaryText = primaryBtnText || primaryButtonText || "CONTACT TRUST TEAM";
+  const resolvedPrimaryHref = primaryBtnHref || primaryButtonLink || "/contact";
+  const resolvedSecondaryText = secondaryBtnText || secondaryButtonText;
+  const resolvedSecondaryHref = secondaryBtnHref || secondaryButtonLink || "/privacy-policy";
 
   return (
     <section className="w-full pt-10 sm:pt-14 pb-4 bg-black relative font-sans overflow-x-clip">
@@ -63,22 +76,22 @@ export function RepresentativeCTA({
 
               {/* CTA Buttons */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                {primaryBtnText && (
+                {resolvedPrimaryText && (
                   <Link
-                    href={primaryBtnHref}
+                    href={resolvedPrimaryHref}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-white text-black hover:bg-zinc-200 transition-all duration-300 shadow-md group"
                   >
-                    <span>{primaryBtnText}</span>
+                    <span>{resolvedPrimaryText}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 )}
 
-                {secondaryBtnText && (
+                {resolvedSecondaryText && (
                   <Link
-                    href={secondaryBtnHref}
+                    href={resolvedSecondaryHref}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase border border-zinc-700 hover:border-zinc-500 bg-transparent text-zinc-300 hover:text-white transition-all duration-300 group"
                   >
-                    <span>{secondaryBtnText}</span>
+                    <span>{resolvedSecondaryText}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 )}

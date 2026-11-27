@@ -16,6 +16,7 @@ import {
 } from "@/data/managedServicesHub";
 import { companyData } from "@/data/companyData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Managed Technology Services Catalogue | Devopstrio",
@@ -170,6 +171,17 @@ export default function ManagedServicesHubPage() {
           headerAlign="center"
         />
       </div>
+
+      {/* 07: Representative CTA */}
+      <RepresentativeCTA
+        title="Ready To Modernize Your Enterprise"
+        highlightText="IT & Multi-Cloud Services?"
+        description="Schedule a discovery consultation with our certified architects to design a customized managed service agreement aligned with your SLAs and budget."
+        primaryButtonText="Book Architecture Review"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Request Scope Assessment"
+        secondaryButtonLink="/request-it-assessment"
+      />
     </div>
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceFinderClient from "./ServiceFinderClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Interactive IT Service Finder | Devopstrio",
@@ -24,6 +25,15 @@ export default function ServiceFinderPage() {
         <Breadcrumbs currentPath="/service-finder" items={[{ name: "Service Finder" }]} />
       </div>
       <ServiceFinderClient />
+      <RepresentativeCTA
+        title="Not Sure Which Service Tier"
+        highlightText="Fits Your Organization?"
+        description="Our principal consultants will assess your existing IT estate, cloud workload requirements, and growth projections to recommend the ideal managed package."
+        primaryButtonText="Book Architecture Review"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Request Scope Assessment"
+        secondaryButtonLink="/request-it-assessment"
+      />
     </>
   );
 }

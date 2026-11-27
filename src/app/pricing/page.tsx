@@ -4,6 +4,7 @@ import { PricingHero } from "@/components/pricing/PricingHero";
 import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiveClient";
 import { PRICING_FAQS, MSP_CATEGORIES } from "@/data/pricingData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Managed Services Pricing Guide 2026 | Devopstrio",
@@ -191,6 +192,19 @@ export default function PricingPage() {
       {/* INTERACTIVE PRICING CLIENT (Part Switcher, Calculator, Catalogue, Comparison & FAQs) */}
       <div id="pricing-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-2 sm:pt-4 scroll-mt-20">
         <PricingInteractiveClient />
+      </div>
+
+      {/* Representative CTA */}
+      <div className="relative z-10 pt-12">
+        <RepresentativeCTA
+          title="Transparent Pricing With Zero"
+          highlightText="Hidden Surprises."
+          description="Request a tailored scope assessment with our certified architects to calculate exact monthly billing for your users, cloud infrastructure, and enterprise SLAs."
+          primaryButtonText="Request Scope Assessment"
+          primaryButtonLink="/request-it-assessment"
+          secondaryButtonText="Book Architecture Call"
+          secondaryButtonLink="/request-consultation"
+        />
       </div>
     </div>
     </>

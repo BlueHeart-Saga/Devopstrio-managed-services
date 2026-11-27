@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { companyData } from "@/data/companyData";
 import { ShieldAlert, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = {
   title: "Contractual SLAs & Response Guarantees | Devopstrio",
@@ -165,18 +166,18 @@ export default function SLAPage() {
             </div>
           </div>
         </div>
-
-        {/* CTA */}
-        <div className="text-center pt-4">
-          <Link
-            href="/request-consultation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
-          >
-            <span>Discuss Custom Enterprise SLAs</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
+
+      {/* CTA */}
+      <RepresentativeCTA
+        title="Need A Tailored Contractual"
+        highlightText="SLA For Your Enterprise?"
+        description="Discuss mission-critical availability targets, custom incident escalation matrices, and financially-backed guarantees with our leadership team."
+        primaryButtonText="Discuss Enterprise SLAs"
+        primaryButtonLink="/request-consultation"
+        secondaryButtonText="Explore Managed Services"
+        secondaryButtonLink="/managed-services"
+      />
     </div>
     </>
   );
