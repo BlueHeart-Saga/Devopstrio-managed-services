@@ -10,6 +10,7 @@ import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { IndustryTechLogos } from "@/components/industries/IndustryTechLogos";
 import { IndustryCompliance } from "@/components/industries/IndustryCompliance";
+import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 
 /** Short, reassuring lines under each "What We Deliver" card (by position). */
 const DELIVER_NOTES = [
@@ -362,7 +363,19 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
       {/* 7. TECHNOLOGY WE RUN (12 vendor logos, full rows) */}
       <IndustryTechLogos slug={industry.slug} industryName={industry.name} />
 
-      {/* 8. OTHER INDUSTRIES (4 image cards, full row) */}
+      {/* 8. SECTOR CASE STUDIES & INSIGHTS */}
+      <CaseStudiesSection
+        titlePrefix="&ldquo;Proven results and client impact in "
+        highlightText={industry.name}
+        titleSuffix="&rdquo;"
+        badge={`${industry.name.toUpperCase()} CASE STUDIES & PUBLICATIONS`}
+        subtitle={`Explore real enterprise transformations, regulatory architecture blueprints, and technical publications tailored for ${industry.name.toLowerCase()} operations.`}
+        defaultFilter="all"
+        industrySlug={industry.slug}
+        industryName={industry.name}
+      />
+
+      {/* 9. OTHER INDUSTRIES (4 image cards, full row) */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <h2 className="text-3xl sm:text-4xl font-light text-white tracking-tight">Explore Other Industries</h2>

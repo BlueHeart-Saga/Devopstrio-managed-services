@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ArrowRight, BookOpen, Clock } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, BookOpen } from "lucide-react";
 
 export interface CaseStudyPost {
   id: string;
@@ -142,12 +142,36 @@ export const FALLBACK_INSIGHTS_POSTS: CaseStudyPost[] = [
   },
 ];
 
-type FilterType = "all" | "case-studies" | "blogs" | "white-paper";
+export type FilterType = "all" | "case-studies" | "blogs" | "white-paper";
 
-export const CaseStudiesSection: React.FC = () => {
+export interface CaseStudiesSectionProps {
+  titlePrefix?: string;
+  highlightText?: string;
+  titleSuffix?: string;
+  badge?: string;
+  subtitle?: string;
+  defaultFilter?: FilterType;
+  industrySlug?: string;
+  industryName?: string;
+  maxCards?: number;
+  className?: string;
+}
+
+export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
+  titlePrefix,
+  highlightText,
+  titleSuffix,
+  badge,
+  subtitle,
+  defaultFilter = "all",
+  industrySlug,
+  industryName,
+  maxCards = 10,
+  className = "",
+}) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [posts, setPosts] = useState<CaseStudyPost[]>(FALLBACK_INSIGHTS_POSTS);
-  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
+  const [activeFilter, setActiveFilter] = useState<FilterType>(defaultFilter);
   const [activeIndex, setActiveIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -171,25 +195,45 @@ export const CaseStudiesSection: React.FC = () => {
     };
   }, []);
 
-  // Filter posts based on active pill
+  // Filter posts based on active pill and sector relevance
   const filteredPosts = useMemo(() => {
-    if (activeFilter === "all") return posts;
+    let list = posts;
     if (activeFilter === "case-studies") {
-      return posts.filter(
+      list = posts.filter(
         (p) =>
           p.isCaseStudy ||
           p.categorySlug === "client-transformations" ||
           p.categorySlug === "impact-metrics"
       );
+    } else if (activeFilter === "blogs") {
+      list = posts.filter((p) => p.categorySlug === "blogs");
+    } else if (activeFilter === "white-paper") {
+      list = posts.filter((p) => p.categorySlug === "white-paper");
     }
-    if (activeFilter === "blogs") {
-      return posts.filter((p) => p.categorySlug === "blogs");
+
+    if (industrySlug || industryName) {
+      const kw = (industrySlug || industryName || "").toLowerCase().replace(/-/g, " ");
+      const words = kw.split(/\s+/).filter((w) => w.length > 3);
+      if (words.length > 0) {
+        list = [...list].sort((a, b) => {
+          const matchA = words.some(
+            (w) =>
+              a.title.toLowerCase().includes(w) ||
+              a.subtitle.toLowerCase().includes(w) ||
+              a.categoryName.toLowerCase().includes(w)
+          );
+          const matchB = words.some(
+            (w) =>
+              b.title.toLowerCase().includes(w) ||
+              b.subtitle.toLowerCase().includes(w) ||
+              b.categoryName.toLowerCase().includes(w)
+          );
+          return (matchB ? 1 : 0) - (matchA ? 1 : 0);
+        });
+      }
     }
-    if (activeFilter === "white-paper") {
-      return posts.filter((p) => p.categorySlug === "white-paper");
-    }
-    return posts;
-  }, [posts, activeFilter]);
+    return list.slice(0, maxCards);
+  }, [posts, activeFilter, industrySlug, industryName, maxCards]);
 
   const updateScrollState = useCallback(() => {
     if (!carouselRef.current) return;
@@ -279,7 +323,7 @@ export const CaseStudiesSection: React.FC = () => {
 
   return (
     <section
-      className="py-14 sm:py-20 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06]"
+      className={`py-14 sm:py-20 bg-black text-white relative overflow-hidden font-sans border-t border-white/[0.06] ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -290,65 +334,72 @@ export const CaseStudiesSection: React.FC = () => {
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
+            {badge && (
+              <span className="inline-block text-xs font-mono uppercase tracking-widest text-rose-400 mb-2 font-medium">
+                {badge}
+              </span>
+            )}
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-              &ldquo;Proven results and client impact in <span className="font-light text-rose-500">action&rdquo;</span>
+              {titlePrefix !== undefined ? (
+                titlePrefix
+              ) : (
+                <>&ldquo;Proven results and client impact in </>
+              )}
+              <span className="font-light text-rose-500">
+                {highlightText !== undefined ? highlightText : "action"}
+              </span>
+              {titleSuffix !== undefined ? (
+                titleSuffix
+              ) : (
+                <>&rdquo;</>
+              )}
             </h2>
             <p className="mt-2.5 text-sm sm:text-base font-light text-zinc-400 max-w-2xl">
-              Explore real enterprise client transformations, technical case studies, and engineering publications from our 24/7 cloud operations.
+              {subtitle ||
+                "Explore real enterprise client transformations, technical case studies, and engineering publications from our 24/7 cloud operations."}
             </p>
           </div>
 
-          {/* Action Links & Controls */}
-          <div className="flex items-center gap-4 self-start md:self-end">
-            <Link
-              href="/insights"
-              className="text-xs sm:text-sm font-medium text-rose-400 hover:text-rose-300 transition-colors flex items-center gap-1.5 shrink-0"
+          {/* Navigation Arrow Buttons */}
+          <div className="flex items-center gap-2 self-start md:self-end">
+            <button
+              onClick={() => scroll("left")}
+              aria-label="Previous slide"
+              disabled={!canScrollLeft}
+              className={`w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 border border-zinc-700 bg-transparent text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 ${
+                !canScrollLeft ? "opacity-50 cursor-not-allowed" : ""
+              }`}
             >
-              Explore all insights
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-
-            {/* Navigation Arrow Buttons */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => scroll("left")}
-                aria-label="Previous slide"
-                disabled={!canScrollLeft}
-                className={`w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 border border-zinc-700 bg-transparent text-zinc-300 hover:text-white hover:border-zinc-500 active:scale-95 ${
-                  !canScrollLeft ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => scroll("right")}
-                aria-label="Next slide"
-                disabled={!canScrollRight}
-                className={`w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700 active:scale-95 shadow-sm ${
-                  !canScrollRight ? "opacity-50 cursor-not-allowed" : ""
-                }`}
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              aria-label="Next slide"
+              disabled={!canScrollRight}
+              className={`w-10 h-10 rounded-md flex items-center justify-center transition-all duration-200 bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700 active:scale-95 shadow-sm ${
+                !canScrollRight ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills (borderless, larger text, short names) */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {[
-            { id: "all", label: "All Insights & Posts" },
-            { id: "case-studies", label: "Case Studies & Client Transformations" },
-            { id: "blogs", label: "Latest Blogs" },
-            { id: "white-paper", label: "White Papers & Frameworks" },
+            { id: "all", label: "All" },
+            { id: "case-studies", label: "Case Studies" },
+            { id: "blogs", label: "Blogs" },
+            { id: "white-paper", label: "White Papers" },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveFilter(tab.id as FilterType)}
-              className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 border ${
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm sm:text-[15px] font-medium whitespace-nowrap transition-all duration-200 ${
                 activeFilter === tab.id
-                  ? "bg-rose-500/15 border-rose-500/60 text-white shadow-sm"
-                  : "bg-white/[0.04] border-white/10 text-zinc-400 hover:text-white hover:border-white/20"
+                  ? "bg-rose-500/20 text-rose-300 shadow-sm"
+                  : "bg-white/[0.05] text-zinc-400 hover:text-white hover:bg-white/[0.09]"
               }`}
             >
               {tab.label}
@@ -374,7 +425,7 @@ export const CaseStudiesSection: React.FC = () => {
                 href={post.href}
                 className="w-[85vw] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] shrink-0 snap-start rounded-2xl bg-zinc-950/80 hover:bg-zinc-900/70 border border-white/10 hover:border-zinc-700 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
               >
-                {/* Card Image Banner */}
+                {/* Card Image Banner (Clean, no floating tags) */}
                 <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-zinc-900">
                   {post.image ? (
                     <Image
@@ -390,17 +441,6 @@ export const CaseStudiesSection: React.FC = () => {
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/20 to-transparent opacity-80" />
-
-                  {/* Badges on Image */}
-                  <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-black/70 backdrop-blur-md border border-white/15 text-zinc-200">
-                      {post.categoryName}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium bg-black/60 backdrop-blur-md text-zinc-300 border border-white/10">
-                      <Clock className="w-3 h-3 text-rose-400" />
-                      {post.readTime} min read
-                    </span>
-                  </div>
                 </div>
 
                 {/* Card Body */}
@@ -419,14 +459,11 @@ export const CaseStudiesSection: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Bottom Action Link */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs sm:text-sm font-medium text-zinc-300 group-hover:text-rose-400 transition-colors">
+                  {/* Bottom Action Link (Clean, no devopstrio msp branding text) */}
+                  <div className="pt-3 border-t border-white/[0.06] flex items-center text-xs sm:text-sm font-medium text-zinc-300 group-hover:text-rose-400 transition-colors">
                     <span className="flex items-center gap-1.5">
                       {actionLabel}
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                    <span className="text-[11px] text-zinc-500 group-hover:text-zinc-400 transition-colors font-mono">
-                      Devopstrio MSP
                     </span>
                   </div>
                 </div>
