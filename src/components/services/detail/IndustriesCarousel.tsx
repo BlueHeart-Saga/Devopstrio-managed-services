@@ -64,6 +64,7 @@ export function IndustriesCarousel({ cards }: { cards: IndustryCard[] }) {
                   src={card.image}
                   alt=""
                   fill
+                  unoptimized
                   sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 400px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />

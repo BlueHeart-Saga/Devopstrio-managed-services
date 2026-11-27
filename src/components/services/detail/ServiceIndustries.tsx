@@ -43,22 +43,22 @@ export interface ServiceIndustriesProps {
 }
 
 export const INDUSTRY_ASSET_IMAGES: Record<string, string> = {
-  "financial-services": "/webp/assets/Industries/Banking & Finance.webp",
-  "professional-services": "/webp/assets/Industries/Legal & Professional.webp",
-  "public-sector": "/webp/assets/Industries/Public Sector & Government.webp",
-  "non-profit-charities": "/webp/assets/Industries/Non-Profit & Third Sector.webp",
-  "education": "/webp/assets/Industries/Education & Academia.webp",
-  "healthcare": "/webp/assets/Industries/Healthcare & Life Sciences.webp",
-  "technology-software": "/webp/assets/Industries/Technology & SaaS.webp",
-  "retail-ecommerce": "/webp/assets/Industries/Retail & E-Commerce.webp",
-  "media-entertainment": "/webp/assets/Industries/Media & Entertainment.webp",
-  "manufacturing": "/webp/assets/Industries/Manufacturing & Industrial.webp",
-  "logistics-transportation": "/webp/assets/Industries/Logistics & Supply Chain.webp",
-  "energy-utilities": "/webp/assets/Industries/Energy, Utilities & Cleantech.webp",
-  "construction-engineering": "/webp/assets/Industries/Construction & Real Estate.webp",
+  "financial-services": "/webp/assets/Industries/banking-finance.webp",
+  "professional-services": "/webp/assets/Industries/legal-professional.webp",
+  "public-sector": "/webp/assets/Industries/public-sector-government.webp",
+  "non-profit-charities": "/webp/assets/Industries/non-profit-third-sector.webp",
+  "education": "/webp/assets/Industries/education-academia.webp",
+  "healthcare": "/webp/assets/Industries/healthcare-life-sciences.webp",
+  "technology-software": "/webp/assets/Industries/technology-saas.webp",
+  "retail-ecommerce": "/webp/assets/Industries/retail-e-commerce.webp",
+  "media-entertainment": "/webp/assets/Industries/media-entertainment.webp",
+  "manufacturing": "/webp/assets/Industries/manufacturing-industrial.webp",
+  "logistics-transportation": "/webp/assets/Industries/logistics-supply-chain.webp",
+  "energy-utilities": "/webp/assets/Industries/energy-utilities-cleantech.webp",
+  "construction-engineering": "/webp/assets/Industries/construction-real-estate.webp",
 };
 
-const FALLBACK_IMAGE = "/webp/assets/Industries/Public Sector & Government.webp";
+const FALLBACK_IMAGE = "/webp/assets/Industries/public-sector-government.webp";
 
 /**
  * Industries as image cards in a sliding row. Server component: images come from
