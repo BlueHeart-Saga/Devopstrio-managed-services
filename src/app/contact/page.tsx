@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import ContactClient from "./ContactClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact Devopstrio | UK IT Support & Cloud MSP",
   description:
     "Get in touch with Devopstrio. Speak with senior UK cloud architects and IT support leads for managed services, consultations, and technical inquiries.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact Devopstrio | UK IT Support & Cloud MSP",
-    description:
-      "Get in touch with Devopstrio. Speak with senior UK cloud architects and IT support leads for managed services, consultations, and technical inquiries.",
-    url: "https://msp.devopstrio.co.uk/contact",
-  },
-};
+  path: "/contact",
+  section: "Contact",
+  keywords: ["contact Devopstrio", "IT support contact London", "managed services enquiry", "talk to an IT expert", "MSP UK phone"],
+});
 
 export default function ContactPage() {
   return (

@@ -1,26 +1,20 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { PricingHero } from "@/components/pricing/PricingHero";
 import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiveClient";
 import { PRICING_FAQS, MSP_CATEGORIES } from "@/data/pricingData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Managed Services Pricing Guide 2026 | Devopstrio",
   description:
     "Explore 100% published managed IT, cloud, DevOps, and cybersecurity pricing for 2026. Transparent per-user rates with contractual SLAs and zero hidden fees.",
-  alternates: {
-    canonical: "/pricing",
-  },
-  openGraph: {
-    title: "Managed Services Pricing Guide 2026 | Devopstrio",
-    description:
-      "Explore 100% published managed IT, cloud, DevOps, and cybersecurity pricing for 2026. Transparent per-user rates with contractual SLAs and zero hidden fees.",
-    url: "https://msp.devopstrio.co.uk/pricing",
-    type: "website",
-  },
-};
+  path: "/pricing",
+  section: "Pricing",
+  keywords: ["managed IT pricing", "MSP pricing UK", "IT support cost per user", "managed cloud pricing", "cybersecurity pricing"],
+});
 
 /**
  * Extract a numeric GBP price string from a price field.

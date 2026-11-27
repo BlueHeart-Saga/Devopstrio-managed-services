@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
@@ -21,27 +22,16 @@ export async function generateMetadata({ params }: AwsServicePageProps): Promise
   const service = getCloudService("aws", slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | Devopstrio AWS Practice",
-    };
+    return { title: "Service Not Found | Devopstrio AWS Practice", robots: { index: false, follow: true } };
   }
 
-  const title = service.seoTitle || `${service.title} | Devopstrio AWS Practice`;
-  const description = service.seoDescription || service.shortDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://msp.devopstrio.co.uk/aws/${service.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://msp.devopstrio.co.uk/aws/${service.slug}`,
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: service.seoTitle || `${service.title} | Devopstrio AWS`,
+    description: service.seoDescription || service.shortDescription,
+    path: `/aws/${service.slug}`,
+    section: "AWS",
+    keywords: topicKeywords(service.title, ["aws managed services", "aws consulting"]),
+  });
 }
 
 export default async function AwsServiceDetailPage({ params }: AwsServicePageProps) {

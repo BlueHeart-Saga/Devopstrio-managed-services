@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { servicesData } from "@/data/servicesData";
 import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
 import { CloudHubSections } from "@/components/cloud/CloudHubSections";
@@ -47,27 +48,16 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = servicesData.find((s) => s.slug === slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | Devopstrio Managed Services",
-    };
+    return { title: "Service Not Found | Devopstrio Managed Services", robots: { index: false, follow: true } };
   }
 
-  const title = service.seoTitle || `${service.title} | Devopstrio Managed Services`;
-  const description = service.seoDescription || service.shortDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/managed-services/${service.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://msp.devopstrio.co.uk/managed-services/${service.slug}`,
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: service.seoTitle || `${service.title} | Devopstrio Managed Services`,
+    description: service.seoDescription || service.shortDescription,
+    path: `/managed-services/${service.slug}`,
+    section: "Managed Services",
+    keywords: topicKeywords(service.title, ["managed IT services", "managed services provider UK"]),
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {

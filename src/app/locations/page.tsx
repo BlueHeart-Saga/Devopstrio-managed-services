@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AccordionFaqSection } from "@/components/ui/AccordionFaqSection";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
@@ -14,19 +15,14 @@ const SITE = "https://msp.devopstrio.co.uk";
 const GLASS = "glass-card border border-white/[0.08]";
 const OFFICE_ORDER: OfficeKey[] = ["london", "nashville", "bengaluru", "chennai"];
 
-export const metadata: Metadata = {
-  title: "Locations | Managed IT Services in the UK, India & USA | Devopstrio",
+export const metadata: Metadata = buildMetadata({
+  title: "Managed IT Services in the UK, India & USA | Devopstrio",
   description:
-    "Find Devopstrio managed IT, cloud and cybersecurity services near you. Offices in London, Nashville, Bengaluru and Chennai, supporting cities across the UK, India and the USA 24/7/365.",
-  alternates: { canonical: "/locations" },
-  openGraph: {
-    title: "Devopstrio Locations",
-    description: "Managed IT, cloud and cybersecurity across the UK, India and the USA.",
-    url: `${SITE}/locations`,
-    siteName: "Devopstrio Managed Services",
-    type: "website",
-  },
-};
+    "Find Devopstrio managed IT, cloud and cybersecurity support near you, with offices and engineering teams across the UK, India and the USA, available 24/7.",
+  path: "/locations",
+  section: "Locations",
+  keywords: ["managed IT services UK", "IT support London", "managed IT India", "managed IT USA", "local IT support"],
+});
 
 const officeHubHref = (key: OfficeKey) =>
   key === "london" ? "/locations/it-support-london" : `/locations/${officeServiceSlug("managed-it-services", key)}`;

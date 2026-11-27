@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
@@ -21,27 +22,16 @@ export async function generateMetadata({ params }: AzureServicePageProps): Promi
   const service = getCloudService("azure", slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | Devopstrio Azure Practice",
-    };
+    return { title: "Service Not Found | Devopstrio Azure Practice", robots: { index: false, follow: true } };
   }
 
-  const title = service.seoTitle || `${service.title} | Devopstrio Azure Practice`;
-  const description = service.seoDescription || service.shortDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://msp.devopstrio.co.uk/azure/${service.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://msp.devopstrio.co.uk/azure/${service.slug}`,
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: service.seoTitle || `${service.title} | Devopstrio Azure`,
+    description: service.seoDescription || service.shortDescription,
+    path: `/azure/${service.slug}`,
+    section: "Azure",
+    keywords: topicKeywords(service.title, ["azure managed services", "azure consulting"]),
+  });
 }
 
 export default async function AzureServiceDetailPage({ params }: AzureServicePageProps) {

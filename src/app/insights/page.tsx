@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { insightsApi, TransformedPost } from "@/lib/insightsApi";
@@ -9,19 +10,14 @@ import { InsightsHero } from "@/components/insights/InsightsHero";
 import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Managed Cloud & IT Insights | Devopstrio",
-  description: "Explore engineering deep-dives, cloud benchmarks, SRE runbooks, and cybersecurity operational insights authored by Devopstrio managed service engineers.",
-  alternates: {
-    canonical: "/insights",
-  },
-  openGraph: {
-    title: "Managed Cloud & IT Insights | Devopstrio",
-    description: "Explore engineering deep-dives, cloud benchmarks, SRE runbooks, and cybersecurity operational insights authored by Devopstrio managed service engineers.",
-    url: "https://msp.devopstrio.co.uk/insights",
-    type: "website",
-  },
-};
+  description:
+    "Explore engineering deep-dives, cloud benchmarks, SRE runbooks, and cybersecurity operational insights authored by Devopstrio managed service engineers.",
+  path: "/insights",
+  section: "Insights",
+  keywords: ["managed IT blog", "cloud insights", "DevOps articles", "cybersecurity insights", "IT white papers"],
+});
 
 export const revalidate = 60; // Revalidate every minute
 

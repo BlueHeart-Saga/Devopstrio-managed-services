@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { insightsApi, TransformedPost } from "@/lib/insightsApi";
@@ -40,21 +41,20 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { categorySlug } = await params;
   const posts = await loadPosts();
   const name = posts.find((p) => p.category?.slug === categorySlug)?.category.name || titleFromSlug(categorySlug);
-  const description = getCategoryDescription(categorySlug, name);
 
-  return {
-    title: `${name} | Devopstrio Insights`,
+  const base = getCategoryDescription(categorySlug, name);
+  const description =
+    base.length >= 110
+      ? base
+      : `${base.replace(/\.?$/, ".")} Practical guidance on managed IT, cloud, DevOps and cybersecurity from Devopstrio engineers.`;
+
+  return buildMetadata({
+    title: `${name}: IT, Cloud & Security Insights | Devopstrio`,
     description,
-    alternates: {
-      canonical: `/insights/${categorySlug}`,
-    },
-    openGraph: {
-      title: `${name} | Devopstrio Insights`,
-      description,
-      url: `https://msp.devopstrio.co.uk/insights/${categorySlug}`,
-      type: "website",
-    },
-  };
+    path: `/insights/${categorySlug}`,
+    section: "Insights",
+    keywords: [name.toLowerCase(), `${name.toLowerCase()} IT`, "managed IT insights", "cloud and DevOps articles", "cybersecurity insights"],
+  });
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

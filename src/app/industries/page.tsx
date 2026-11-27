@@ -2,20 +2,21 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { industriesData } from "@/data/industriesData";
 import { IndustriesHero } from "@/components/industries/IndustriesHero";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Industry Managed Services & Cloud Operations | Devopstrio",
   description:
     "Tailored managed IT, cloud architecture, and 24/7 cybersecurity operations for UK financial services, healthcare, retail, manufacturing, and tech firms.",
-  alternates: {
-    canonical: "/industries",
-  },
-};
+  path: "/industries",
+  section: "Industries",
+  keywords: ["industry IT services", "IT for financial services", "healthcare IT support", "regulated industry MSP", "sector managed services"],
+});
 
 const INDUSTRIES_FAQS: FaqItemWithTags[] = [
   {

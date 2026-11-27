@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE_URL, SITE_NAME, ogImageUrl } from "@/lib/seo";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -6,38 +7,65 @@ import SupportWidgetWrapper from "@/components/layout/SupportWidgetWrapper";
 import CookieConsent from "@/components/layout/CookieConsent";
 import { companyData } from "@/data/companyData";
 
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
-  title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Managed IT Services & Multi-Cloud MSP UK | Devopstrio",
+    template: "%s",
+  },
   description:
-    "Proactive managed IT, multi-cloud management (AWS, Azure, GCP), DevOps automation, and 24/7 cybersecurity operations for growing businesses and global enterprises.",
-  metadataBase: new URL("https://msp.devopstrio.co.uk"),
+    "Proactive managed IT, multi-cloud management (AWS, Azure, GCP), DevOps automation and 24/7 cybersecurity operations for growing businesses and enterprises.",
+  applicationName: SITE_NAME,
+  authors: [{ name: "Devopstrio", url: "https://devopstrio.co.uk" }],
+  creator: "Devopstrio",
+  publisher: "Devopstrio Ltd",
+  category: "technology",
+  keywords: [
+    "managed IT services",
+    "managed services provider",
+    "MSP UK",
+    "cloud managed services",
+    "AWS Azure GCP",
+    "DevOps services",
+    "cybersecurity SOC",
+    "IT support",
+    "Devopstrio",
+  ],
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
-    description:
-      "From workplace IT and cloud operations to DevOps, cybersecurity and enterprise technology management, Devopstrio delivers proactive 24/7 managed services.",
-    url: "https://msp.devopstrio.co.uk",
-    siteName: "Devopstrio Managed Services",
-    images: [
-      {
-        url: "/apple-touch-icon.png",
-        width: 180,
-        height: 180,
-        alt: "Devopstrio Managed Services",
-      },
-    ],
+    siteName: SITE_NAME,
     locale: "en_GB",
     type: "website",
+    images: [{ url: ogImageUrl("Managed IT, Cloud & Cybersecurity Services"), width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Devopstrio | Global Managed IT, Cloud & DevOps Services Provider",
-    description:
-      "Enterprise managed IT, cloud operations, DevOps, and 24/7 cybersecurity operations.",
-    images: ["/apple-touch-icon.png"],
+    site: "@devopstrio",
+    images: [ogImageUrl("Managed IT, Cloud & Cybersecurity Services")],
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: "Devopstrio Insights" }] },
   },
 };
 
@@ -55,7 +83,7 @@ export default function RootLayout({
         "name": companyData.name,
         "legalName": companyData.legalName,
         "url": "https://devopstrio.co.uk",
-        "logo": "https://msp.devopstrio.co.uk/apple-touch-icon.png",
+        "logo": "https://msp.devopstrio.co.uk/icon-512.png",
         "description": "Devopstrio is a Managed Services Provider (MSP) and technology operations partner delivering 24/7 workplace IT management, multi-cloud operations, DevOps automation, and managed cybersecurity for growing businesses.",
         "telephone": companyData.phone,
         "email": companyData.email,
@@ -101,6 +129,7 @@ export default function RootLayout({
         "@id": "https://msp.devopstrio.co.uk/#website",
         "url": "https://msp.devopstrio.co.uk",
         "name": "Devopstrio Managed Services",
+        "inLanguage": "en-GB",
         "publisher": {
           "@id": "https://devopstrio.co.uk/#organization"
         }
@@ -109,7 +138,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark overflow-x-clip scroll-smooth">
+    <html lang="en-GB" className="dark overflow-x-clip scroll-smooth">
       <head>
         <script
           type="application/ld+json"

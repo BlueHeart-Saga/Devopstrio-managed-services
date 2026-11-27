@@ -1,25 +1,17 @@
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { CloudProviderLandingView } from "@/components/cloud/CloudProviderLandingView";
 import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Devopstrio | Hybrid Cloud Managed Service Provider (MSP)";
-  const description =
-    "Seamless hybrid cloud architectures bridging on-premises data centers and public clouds. Unified connectivity, security compliance, and disaster recovery.";
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: "/hybrid-cloud",
-    },
-    openGraph: {
-      title,
-      description,
-      url: "https://msp.devopstrio.co.uk/hybrid-cloud",
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: "Hybrid Cloud Managed Services UK | Devopstrio",
+    description:
+      "Seamless hybrid cloud architectures bridging on-premises data centers and public clouds. Unified connectivity, security compliance, and disaster recovery.",
+    path: "/hybrid-cloud",
+    section: "Hybrid Cloud",
+    keywords: ["hybrid cloud managed services", "hybrid cloud UK", "on-premises to cloud", "Azure Arc", "hybrid disaster recovery"],
+  });
 }
 
 export default function HybridCloudLandingPage() {

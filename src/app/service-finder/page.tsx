@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import ServiceFinderClient from "./ServiceFinderClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Interactive IT Service Finder | Devopstrio",
   description:
     "Find the exact managed IT, cloud, or cybersecurity service matching your technology stack and team size. Instant recommendations with transparent pricing.",
-  alternates: {
-    canonical: "/service-finder",
-  },
-  openGraph: {
-    title: "Interactive IT Service Finder | Devopstrio",
-    description:
-      "Find the exact managed IT, cloud, or cybersecurity service matching your technology stack and team size. Instant recommendations with transparent pricing.",
-    url: "https://msp.devopstrio.co.uk/service-finder",
-  },
-};
+  path: "/service-finder",
+  section: "Service Finder",
+  keywords: ["IT service finder", "find managed IT service", "which IT service do I need", "MSP service selector"],
+});
 
 export default function ServiceFinderPage() {
   return (

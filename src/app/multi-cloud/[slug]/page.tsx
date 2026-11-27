@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
@@ -21,27 +22,16 @@ export async function generateMetadata({ params }: MultiCloudServicePageProps): 
   const service = getCloudService("multi-cloud", slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | Devopstrio Multi-Cloud Practice",
-    };
+    return { title: "Service Not Found | Devopstrio Multi-Cloud Practice", robots: { index: false, follow: true } };
   }
 
-  const title = service.seoTitle || `${service.title} | Devopstrio Multi-Cloud Practice`;
-  const description = service.seoDescription || service.shortDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://msp.devopstrio.co.uk/multi-cloud/${service.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://msp.devopstrio.co.uk/multi-cloud/${service.slug}`,
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: service.seoTitle || `${service.title} | Devopstrio Multi-Cloud`,
+    description: service.seoDescription || service.shortDescription,
+    path: `/multi-cloud/${service.slug}`,
+    section: "Multi-Cloud",
+    keywords: topicKeywords(service.title, ["multi-cloud managed services", "multi-cloud consulting"]),
+  });
 }
 
 export default async function MultiCloudServiceDetailPage({ params }: MultiCloudServicePageProps) {

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { companyData } from "@/data/companyData";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutAchievements } from "@/components/about/AboutAchievements";
@@ -28,14 +29,14 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "About Devopstrio | UK IT Support & Cloud MSP",
   description:
     "Learn about Devopstrio, a UK-headquartered Managed Services Provider delivering 24/7 IT management, cloud operations, and SOC security under rigorous SLAs.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+  path: "/about",
+  section: "About Us",
+  keywords: ["about Devopstrio", "UK managed services provider", "IT support company London", "cloud MSP UK", "follow-the-sun IT operations"],
+});
 
 export default function AboutPage() {
   return (

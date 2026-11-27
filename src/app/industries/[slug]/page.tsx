@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { industriesData } from "@/data/industriesData";
 import { IndustryDetailHero } from "@/components/industries/IndustryDetailHero";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
@@ -39,26 +40,24 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
   const industry = industriesData.find((i) => i.slug === slug);
 
   if (!industry) {
-    return {
-      title: "Industry Managed Services | Devopstrio",
-    };
+    return { title: "Industry Managed Services | Devopstrio", robots: { index: false, follow: true } };
   }
 
-  const pageTitle = industry.seoTitle || `${industry.name} IT & Cloud | Devopstrio`;
-  const pageDescription = industry.seoDescription || industry.heroSubheadline;
-
-  return {
-    title: pageTitle,
-    description: pageDescription,
-    alternates: {
-      canonical: `/industries/${industry.slug}`,
-    },
-    openGraph: {
-      title: pageTitle,
-      description: pageDescription,
-      url: `https://msp.devopstrio.co.uk/industries/${industry.slug}`,
-    },
-  };
+  const sector = industry.name.toLowerCase();
+  return buildMetadata({
+    title: industry.seoTitle || `${industry.name} IT & Cloud | Devopstrio`,
+    description: industry.seoDescription || industry.heroSubheadline,
+    path: `/industries/${industry.slug}`,
+    section: industry.name,
+    keywords: [
+      `${sector} IT support`,
+      `${sector} managed IT services`,
+      `${sector} cloud services`,
+      `${sector} cybersecurity`,
+      `IT for ${sector}`,
+      `${sector} IT compliance`,
+    ],
+  });
 }
 
 function getIndustryFaqs(industryName: string, compliance: string[]): FaqItemWithTags[] {

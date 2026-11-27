@@ -6647,7 +6647,7 @@ export const servicesData: ServiceItem[] = [
     slaTier: "Device SLA - Next Business Day Dispatch",
 
     // SEO and Hero
-    seoTitle: "Device Lifecycle Management UK | Laptop & MDM Services | Devopstrio",
+    seoTitle: "Device Lifecycle Management UK | Laptops & MDM | Devopstrio",
     seoDescription:
       "End-to-end device lifecycle management. Hardware procurement, zero-touch Intune and Jamf provisioning, asset tracking, and certified secure disposal.",
     heroHeadline: "Complete Workplace Device Lifecycle Management",
@@ -7058,7 +7058,7 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       "Extend your in-house IT team with Devopstrio engineers, tooling, and out-of-hours cover. You keep control; we fill the gaps in skills, capacity, and coverage.",
     slaTier: "Co-Managed SLA - Shared Service Desk",
-    seoTitle: "Co-Managed IT Services UK | Support for In-House IT Teams | Devopstrio",
+    seoTitle: "Co-Managed IT Services UK | For In-House IT Teams | Devopstrio",
     seoDescription:
       "Co-managed IT support for UK businesses with an internal IT team. Shared service desk, out-of-hours cover, RMM and security tooling, and senior escalation engineers.",
     heroHeadline: "Co-Managed IT That Works Alongside Your In-House Team",
@@ -7537,7 +7537,7 @@ export const servicesData: ServiceItem[] = [
     iconName: "Server",
     shortDescription:
       "Enterprise managed hosting services, dedicated physical bare metal, private cloud clusters, and high-availability colocation in certified UK data centres with 99.999% uptime.",
-    seoTitle: "Managed Hosting Services UK | Dedicated & Private Cloud | Devopstrio",
+    seoTitle: "Managed Hosting UK | Dedicated & Private Cloud | Devopstrio",
     seoDescription:
       "Managed hosting in UK Tier III+ data centres. Dedicated bare-metal servers, private cloud clusters, colocation, and 24/7 UK-based engineering support.",
     heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",

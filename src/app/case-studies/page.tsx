@@ -1,19 +1,20 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { caseStudiesData } from "@/data/caseStudiesData";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Client Case Studies & Proven ROI Metrics | Devopstrio",
   description:
     "Discover how Devopstrio helps enterprises, fintechs, and healthcare firms achieve 99.99% uptime, reduce cloud bills by 20–40%, and pass Cyber Essentials Plus.",
-  alternates: {
-    canonical: "/case-studies",
-  },
-};
+  path: "/case-studies",
+  section: "Case Studies",
+  keywords: ["managed IT case studies", "cloud migration case study", "MSP client results", "cloud cost reduction case study", "Cyber Essentials Plus success"],
+});
 
 export default function CaseStudiesPage() {
   return (

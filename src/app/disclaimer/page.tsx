@@ -1,17 +1,18 @@
 import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 
-export const metadata: Metadata = {
-  title: "Legal Disclaimer & Terms of Use | Devopstrio Managed Services",
+export const metadata: Metadata = buildMetadata({
+  title: "Legal Disclaimer & Website Terms of Use | Devopstrio",
   description:
     "Devopstrio website and managed services disclaimer outlines general information limits, professional advice exclusions, and liability boundaries.",
-  alternates: {
-    canonical: "/disclaimer",
-  },
-};
+  path: "/disclaimer",
+  section: "Legal",
+  keywords: ["Devopstrio disclaimer", "website terms of use", "legal disclaimer"],
+});
 
 export default function DisclaimerPage() {
   const sections = [

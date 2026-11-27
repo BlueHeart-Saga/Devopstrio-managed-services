@@ -1,17 +1,18 @@
 import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Terms of Service & Managed Services Governance | Devopstrio",
   description:
     "Devopstrio Terms of Service outline the legal terms, client obligations, service level agreements, and governance details for our managed IT and cloud services.",
-  alternates: {
-    canonical: "/terms-of-service",
-  },
-};
+  path: "/terms-of-service",
+  section: "Legal",
+  keywords: ["Devopstrio terms of service", "managed services terms", "MSP contract terms"],
+});
 
 export default function TermsOfServicePage() {
   const sections = [

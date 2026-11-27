@@ -1,18 +1,19 @@
 import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
-export const metadata: Metadata = {
-  title: "Corporate Privacy Policy & Data Protection Rights | Devopstrio",
+export const metadata: Metadata = buildMetadata({
+  title: "Privacy Policy & Data Protection Rights | Devopstrio",
   description:
     "Devopstrio privacy policy outlines our data collection, processing, and protection practices for enterprise cloud, cybersecurity, and managed IT services.",
-  alternates: {
-    canonical: "/privacy-policy",
-  },
-};
+  path: "/privacy-policy",
+  section: "Legal",
+  keywords: ["Devopstrio privacy policy", "data protection rights", "UK GDPR privacy", "personal data"],
+});
 
 const privacyFaqs: FaqItemWithTags[] = [
   {

@@ -1,6 +1,7 @@
 import React from "react";
 import { AccordionFaqSection } from "@/components/ui/AccordionFaqSection";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { 
   CheckCircle2, 
@@ -19,23 +20,14 @@ import {
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "IT Support London Pricing Guide 2026 | Devopstrio",
   description:
     "Compare transparent London IT support pricing and per-user tiers. Evaluate outsourced savings, 30-day rolling terms, and sub-15 minute contractual SLAs.",
-  alternates: {
-    canonical: "/pricing/it-support-london-pricing",
-  },
-  openGraph: {
-    title: "IT Support London Pricing Guide 2026 | Devopstrio",
-    description:
-      "Compare transparent London IT support pricing and per-user tiers. Evaluate outsourced savings, 30-day rolling terms, and sub-15 minute contractual SLAs.",
-    url: "https://msp.devopstrio.co.uk/pricing/it-support-london-pricing",
-    siteName: "Devopstrio Managed Services",
-    locale: "en_GB",
-    type: "website",
-  },
-};
+  path: "/pricing/it-support-london-pricing",
+  section: "Pricing",
+  keywords: ["IT support London pricing", "IT support cost London", "managed IT London price", "London MSP per user cost"],
+});
 
 export default function PricingPage() {
   const jsonLd = {

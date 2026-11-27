@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { locationsData } from "@/data/locationsData";
 import { allLocalPages, getLocalPage } from "@/data/localPages";
 import { LocalServicePage } from "@/components/locations/LocalServicePage";
@@ -27,29 +28,41 @@ export async function generateStaticParams() {
 function localMetadata(slug: string): Metadata | null {
   const country = getLocalCountry(slug);
   if (country) {
-    const url = `https://msp.devopstrio.co.uk/locations/${slug}`;
-    return {
+    return buildMetadata({
       title: country.metaTitle,
       description: country.metaDescription,
-      alternates: { canonical: `/locations/${slug}` },
-      openGraph: { title: country.metaTitle, description: country.metaDescription, url, siteName: "Devopstrio Managed Services", type: "website" },
-    };
+      path: `/locations/${slug}`,
+      section: country.name,
+      keywords: [
+        `managed IT services ${country.name}`,
+        `IT support ${country.name}`,
+        `cloud managed services ${country.name}`,
+        `MSP ${country.name}`,
+        `cybersecurity services ${country.name}`,
+      ],
+    });
   }
   const page = getLocalPage(slug);
   if (!page) return null;
-  const title =
-    page.kind === "office"
-      ? `${page.service.name} ${page.office.city} | Devopstrio`
-      : `Managed IT Services ${page.city.name} | Devopstrio`;
-  const description =
-    page.kind === "office" ? page.copy.intro[0].slice(0, 158) : page.city.intro.slice(0, 158);
-  const url = `https://msp.devopstrio.co.uk/locations/${slug}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/locations/${slug}` },
-    openGraph: { title, description, url, siteName: "Devopstrio Managed Services", type: "website" },
-  };
+  if (page.kind === "office") {
+    const svc = page.service.name;
+    const city = page.office.city;
+    return buildMetadata({
+      title: `${svc} ${city} | Devopstrio`,
+      description: page.copy.intro[0],
+      path: `/locations/${slug}`,
+      section: city,
+      keywords: [`${svc} ${city}`, `${svc} services ${city}`, `${svc} near me`, `managed IT ${city}`, `IT support ${city}`],
+    });
+  }
+  const city = page.city.name;
+  return buildMetadata({
+    title: `Managed IT Services ${city} | Devopstrio`,
+    description: page.city.intro,
+    path: `/locations/${slug}`,
+    section: city,
+    keywords: [`managed IT services ${city}`, `IT support ${city}`, `IT company ${city}`, `cloud services ${city}`, `cybersecurity ${city}`],
+  });
 }
 
 export async function generateMetadata({ params }: LocationPageProps): Promise<Metadata> {
@@ -59,26 +72,17 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
   const location = locationsData.find((l) => l.slug === slug);
 
   if (!location) {
-    return {
-      title: "Location Not Found | Devopstrio",
-    };
+    return { title: "Location Not Found | Devopstrio", robots: { index: false, follow: true } };
   }
 
-  return {
+  const area = location.name.replace(/\s*\(.*\)$/, "");
+  return buildMetadata({
     title: location.metaTitle,
     description: location.metaDescription,
-    alternates: {
-      canonical: `/locations/${location.slug}`,
-    },
-    openGraph: {
-      title: location.metaTitle,
-      description: location.metaDescription,
-      url: `https://msp.devopstrio.co.uk/locations/${location.slug}`,
-      siteName: "Devopstrio Managed Services",
-      locale: "en_GB",
-      type: "website",
-    },
-  };
+    path: `/locations/${location.slug}`,
+    section: area,
+    keywords: [`IT support ${area}`, `managed IT services ${area}`, `IT company ${area}`, `IT support near me`, "IT support London"],
+  });
 }
 
 export default async function LocationPage({ params }: LocationPageProps) {

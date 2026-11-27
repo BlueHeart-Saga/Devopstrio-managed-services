@@ -1,20 +1,21 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { companyData } from "@/data/companyData";
 import { ShieldAlert, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contractual SLAs & Response Guarantees | Devopstrio",
   description:
     "Review Devopstrio's contractual SLAs: sub-15 minute P1 response times, 99.9% availability commitments, and financially backed service credit guarantees.",
-  alternates: {
-    canonical: "/service-level-agreements",
-  },
-};
+  path: "/service-level-agreements",
+  section: "SLAs",
+  keywords: ["IT support SLA", "managed services SLA", "P1 response time", "uptime guarantee", "service credits"],
+});
 
 // FAQs: 4 per-priority targets from companyData + 4 from the facts on this page.
 const SLA_FAQS: FaqItemWithTags[] = [

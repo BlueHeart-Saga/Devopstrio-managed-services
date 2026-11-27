@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // SEO: send <title>, meta description, canonical, Open Graph etc. inside <head>
+  // (blocking, not streamed into <body>) for search engines, social previews and AI crawlers.
+  htmlLimitedBots:
+    /Googlebot|Google-InspectionTool|Storebot-Google|AdsBot-Google|Mediapartners-Google|bingbot|BingPreview|msnbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Applebot|PetalBot|SeznamBot|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|Pinterest|redditbot|Embedly|SkypeUriPreview|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Amazonbot|CCBot|Bytespider|AhrefsBot|SemrushBot|Screaming Frog|Lighthouse|Chrome-Lighthouse/i,
   images: {
     remotePatterns: [
       {

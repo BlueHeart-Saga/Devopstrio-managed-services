@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { notFound, redirect } from "next/navigation";
 import { insightsApi, TransformedPost, isPublishedPost } from "@/lib/insightsApi";
 import { PostDetailView } from "@/components/insights/PostDetailView";
@@ -34,30 +35,26 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     const data = raw?.item ?? raw;
     if (data && data.title && isPublishedPost(data)) {
       const post = insightsApi.transformContent(data);
-      const safeTitle = post.title.length > 45 ? `${post.title.slice(0, 42)}...` : post.title;
       const canonicalCategory = post.category?.slug || categorySlug;
-      return {
-        title: `${safeTitle} | Devopstrio`,
-        description: post.excerpt || `${post.title} — Technical operational publication by Devopstrio Managed Services.`,
-        alternates: {
-          canonical: `/insights/${canonicalCategory}/${post.slug}`,
-        },
-        openGraph: {
-          title: post.title,
-          description: post.excerpt,
-          url: `https://msp.devopstrio.co.uk/insights/${canonicalCategory}/${post.slug}`,
-          type: "article",
-          ...(post.image ? { images: [{ url: post.image }] } : {}),
-        },
-      };
+      const fullTitle = `${post.title} | Devopstrio`;
+      return buildMetadata({
+        // Keep the <title> near 60 chars without cutting words mid-way
+        title: fullTitle.length <= 65 ? fullTitle : `${post.title.slice(0, 52).replace(/\s+\S*$/, "")}… | Devopstrio`,
+        description: post.excerpt || `${post.title}. Insight from Devopstrio Managed Services.`,
+        path: `/insights/${canonicalCategory}/${post.slug}`,
+        section: post.category?.name || "Insights",
+        keywords: [...(post.tags ?? []), post.category?.name, "managed IT insights"].filter((k): k is string => !!k),
+        type: "article",
+        publishedTime: post.date || undefined,
+        authors: post.author ? [post.author] : undefined,
+        ...(post.image ? { image: post.image } : {}),
+      });
     }
   } catch (err) {
     console.error("Failed to generate metadata for post:", err);
   }
 
-  return {
-    title: "Technical Insight | Devopstrio MSP",
-  };
+  return { title: "Insight Not Found | Devopstrio", robots: { index: false, follow: true } };
 }
 
 export default async function PostPage({ params }: PostPageProps) {

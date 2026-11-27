@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import ConsultationClient from "./ConsultationClient";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Request IT & Cloud Consultation | Devopstrio",
   description:
     "Book a strategic consultation with principal UK cloud architects and SRE leads. Receive tailored operational roadmaps, cost analysis, and fixed proposals.",
-  alternates: {
-    canonical: "/request-consultation",
-  },
-  openGraph: {
-    title: "Request IT & Cloud Consultation | Devopstrio",
-    description:
-      "Book a strategic consultation with principal UK cloud architects and SRE leads. Receive tailored operational roadmaps, cost analysis, and fixed proposals.",
-    url: "https://msp.devopstrio.co.uk/request-consultation",
-  },
-};
+  path: "/request-consultation",
+  section: "Free Consultation",
+  keywords: ["IT consultation", "cloud consultation", "book IT expert call", "managed services consultation", "free IT advice"],
+});
 
 export default function RequestConsultationPage() {
   return (

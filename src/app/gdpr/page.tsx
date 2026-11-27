@@ -1,17 +1,18 @@
 import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "GDPR Compliance & Data Protection Framework | Devopstrio",
   description:
     "Devopstrio GDPR compliance details our commitments, data subject rights, security safeguards, and sub-processor regulations for UK and European clients.",
-  alternates: {
-    canonical: "/gdpr",
-  },
-};
+  path: "/gdpr",
+  section: "Legal",
+  keywords: ["GDPR compliance", "UK GDPR", "data protection", "Data Protection Act 2018", "GDPR managed services"],
+});
 
 export default function GDPRPage() {
   const sections = [

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { ManagedServicesHero } from "@/components/services/ManagedServicesHero";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 import { ServiceCategoryTiles } from "@/components/services/hub/ServiceCategoryTiles";
@@ -18,14 +19,14 @@ import { companyData } from "@/data/companyData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Managed Technology Services Catalogue | Devopstrio",
   description:
     "Explore Devopstrio's managed services catalogue: workplace IT support, cloud operations (AWS, Azure, GCP), DevOps automation, 24/7 SOC, and disaster recovery.",
-  alternates: {
-    canonical: "/managed-services",
-  },
-};
+  path: "/managed-services",
+  section: "Managed Services",
+  keywords: ["managed IT services", "managed cloud services", "managed security services", "DevOps managed services", "IT services catalogue"],
+});
 
 // -------------------------------------------------------------
 // FAQs: AccordionFaqSection renders these and emits the matching FAQPage schema.

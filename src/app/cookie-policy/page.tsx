@@ -1,18 +1,19 @@
 import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/Schemas";
 import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Cookie Policy & Data Privacy Standards | Devopstrio",
   description:
-    "Devopstrio Cookie Policy explains how and why we use cookies and related tracking technologies on our site.",
-  alternates: {
-    canonical: "/cookie-policy",
-  },
-};
+    "How and why Devopstrio uses cookies on this website: strictly necessary, analytics and preference cookies, and how to manage or disable them in your browser.",
+  path: "/cookie-policy",
+  section: "Legal",
+  keywords: ["Devopstrio cookie policy", "cookies", "manage cookies", "analytics cookies", "cookie consent"],
+});
 
 const cookieFaqs: FaqItemWithTags[] = [
   {

@@ -1,18 +1,19 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "How We Work | 7-Stage Delivery Framework | Devopstrio",
   description:
     "Explore Devopstrio's 7-stage delivery framework: technical discovery, audits, seamless onboarding, 24/7 monitoring, and continuous platform optimization.",
-  alternates: {
-    canonical: "/how-we-work",
-  },
-};
+  path: "/how-we-work",
+  section: "How We Work",
+  keywords: ["MSP onboarding process", "managed services delivery framework", "IT onboarding 7 stages", "co-managed IT model", "managed IT transition"],
+});
 
 export default function HowWeWorkPage() {
   const steps = [

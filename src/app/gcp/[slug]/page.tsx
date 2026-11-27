@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
@@ -21,27 +22,16 @@ export async function generateMetadata({ params }: GcpServicePageProps): Promise
   const service = getCloudService("gcp", slug);
 
   if (!service) {
-    return {
-      title: "Service Not Found | Devopstrio Google Cloud Practice",
-    };
+    return { title: "Service Not Found | Devopstrio Google Cloud Practice", robots: { index: false, follow: true } };
   }
 
-  const title = service.seoTitle || `${service.title} | Devopstrio Google Cloud Practice`;
-  const description = service.seoDescription || service.shortDescription;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `https://msp.devopstrio.co.uk/gcp/${service.slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://msp.devopstrio.co.uk/gcp/${service.slug}`,
-      type: "website",
-    },
-  };
+  return buildMetadata({
+    title: service.seoTitle || `${service.title} | Devopstrio Google Cloud`,
+    description: service.seoDescription || service.shortDescription,
+    path: `/gcp/${service.slug}`,
+    section: "Google Cloud",
+    keywords: topicKeywords(service.title, ["google cloud managed services", "google cloud consulting"]),
+  });
 }
 
 export default async function GcpServiceDetailPage({ params }: GcpServicePageProps) {
