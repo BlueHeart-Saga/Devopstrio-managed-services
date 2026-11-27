@@ -42,7 +42,23 @@ export interface ServiceIndustriesProps {
   industries: IndustryApplication[];
 }
 
-const FALLBACK_IMAGE = "/assets/industries/Government-and-Public-Sector.webp";
+export const INDUSTRY_ASSET_IMAGES: Record<string, string> = {
+  "financial-services": "/webp/assets/Industries/Banking & Finance.webp",
+  "professional-services": "/webp/assets/Industries/Legal & Professional.webp",
+  "public-sector": "/webp/assets/Industries/Public Sector & Government.webp",
+  "non-profit-charities": "/webp/assets/Industries/Non-Profit & Third Sector.webp",
+  "education": "/webp/assets/Industries/Education & Academia.webp",
+  "healthcare": "/webp/assets/Industries/Healthcare & Life Sciences.webp",
+  "technology-software": "/webp/assets/Industries/Technology & SaaS.webp",
+  "retail-ecommerce": "/webp/assets/Industries/Retail & E-Commerce.webp",
+  "media-entertainment": "/webp/assets/Industries/Media & Entertainment.webp",
+  "manufacturing": "/webp/assets/Industries/Manufacturing & Industrial.webp",
+  "logistics-transportation": "/webp/assets/Industries/Logistics & Supply Chain.webp",
+  "energy-utilities": "/webp/assets/Industries/Energy, Utilities & Cleantech.webp",
+  "construction-engineering": "/webp/assets/Industries/Construction & Real Estate.webp",
+};
+
+const FALLBACK_IMAGE = "/webp/assets/Industries/Public Sector & Government.webp";
 
 /**
  * Industries as image cards in a sliding row. Server component: images come from
@@ -76,7 +92,7 @@ export const ServiceIndustries: React.FC<ServiceIndustriesProps> = ({
       key: slug,
       name: nav?.name || data?.name || slug,
       href: `/industries/${slug}`,
-      image: data?.image || FALLBACK_IMAGE,
+      image: INDUSTRY_ASSET_IMAGES[slug] || data?.image || FALLBACK_IMAGE,
       label: tags.length > 0 ? tags.slice(0, 2).join(" · ") : "Industry",
     };
   });
