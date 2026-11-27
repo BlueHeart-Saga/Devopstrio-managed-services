@@ -67,10 +67,6 @@ export function LocalServicePage({ office, service, copy }: Props) {
         areaServed: office.city,
         url: `${SITE}/locations/${slug}`,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
     ],
   };
 
@@ -179,9 +175,7 @@ export function LocalServicePage({ office, service, copy }: Props) {
 
       {/* FAQ */}
       <AccordionFaqSection
-        headerAlign="center"
-        title={`${service.name} in ${office.city}: FAQs`}
-        subtitle={`Common questions from ${office.city} organisations about ${service.name.toLowerCase()}.`}
+        topic={`${service.name} in ${office.city}`}
         items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

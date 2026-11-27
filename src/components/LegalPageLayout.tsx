@@ -17,6 +17,8 @@ interface LegalPageLayoutProps {
   subtitle?: string;
   lastUpdated: string;
   sections: Section[];
+  /** Optional FAQ block (AccordionFaqSection) rendered above the bottom CTA. */
+  faq?: React.ReactNode;
 }
 
 const LEGAL_NAV_ITEMS = [
@@ -31,6 +33,7 @@ export function LegalPageLayout({
   title,
   lastUpdated,
   sections,
+  faq,
 }: LegalPageLayoutProps) {
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || "");
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -256,6 +259,8 @@ export function LegalPageLayout({
             ))}
           </main>
         </div>
+
+        {faq}
 
         {/* Full-Width Representative CTA at Bottom */}
         <div className="w-full mt-16 sm:mt-24">

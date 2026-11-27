@@ -88,10 +88,6 @@ export default function LocationsPage() {
           url: `${SITE}/locations/${countryHubSlug(c.key)}`,
         })),
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
     ],
   };
 
@@ -312,9 +308,7 @@ export default function LocationsPage() {
       </section>
 
       <AccordionFaqSection
-        headerAlign="center"
-        title="Locations: FAQs"
-        subtitle="Common questions about where and how we deliver."
+        topic="managed IT services"
         items={FAQS.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

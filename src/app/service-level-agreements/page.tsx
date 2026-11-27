@@ -5,6 +5,7 @@ import { companyData } from "@/data/companyData";
 import { ShieldAlert, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
 export const metadata: Metadata = {
   title: "Contractual SLAs & Response Guarantees | Devopstrio",
@@ -14,6 +15,34 @@ export const metadata: Metadata = {
     canonical: "/service-level-agreements",
   },
 };
+
+// FAQs: 4 per-priority targets from companyData + 4 from the facts on this page.
+const SLA_FAQS: FaqItemWithTags[] = [
+  ...companyData.slas.map((sla) => ({
+    question: `What is the SLA target for ${sla.priority}?`,
+    answer: `Target response: ${sla.targetResponse}. Target resolution: ${sla.targetResolution}. Coverage: ${sla.coverage}. ${sla.description}`,
+  })),
+  {
+    question: "What availability SLA does Devopstrio commit to?",
+    answer:
+      "Cloud Pro carries a 99.99% financially backed availability SLA for multi-zone architectures across any calendar month, excluding scheduled maintenance communicated at least 5 business days in advance. Managed AI Ops carries a 99.9% availability SLA.",
+  },
+  {
+    question: "What service credits apply if availability targets are missed?",
+    answer:
+      "Below 99.9% monthly uptime you receive a 10% monthly fee credit, below 99.5% a 25% credit, and below 99.0% a 50% credit.",
+  },
+  {
+    question: "What are your engineering day rates and out-of-hours rates?",
+    answer:
+      "Standard engineering is £650 per day (£350 per half day) for scheduled project work. Out-of-hours engineering for evenings, weekends and overnight maintenance windows is £95 per hour.",
+  },
+  {
+    question: "How quickly can an engineer be on site in an emergency?",
+    answer:
+      "Emergency on-site dispatch is £195 per hour with a 2-hour minimum and a 4-hour on-site arrival commitment.",
+  },
+];
 
 export default function SLAPage() {
   const jsonLd = {
@@ -28,18 +57,6 @@ export default function SLAPage() {
           "@id": "https://devopstrio.co.uk/#organization"
         }
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://msp.devopstrio.co.uk/service-level-agreements#faqs",
-        "mainEntity": companyData.slas.map((sla) => ({
-          "@type": "Question",
-          "name": `What is the SLA target for ${sla.priority}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Target Response: ${sla.targetResponse}. Target Resolution: ${sla.targetResolution}. Coverage: ${sla.coverage}. Description: ${sla.description}`
-          }
-        }))
-      }
     ]
   };
 
@@ -167,6 +184,9 @@ export default function SLAPage() {
           </div>
         </div>
       </div>
+
+      {/* FAQ (site-wide FAQ component + FAQPage schema) */}
+      <AccordionFaqSection topic="our contractual SLAs" items={SLA_FAQS} fill={false} />
 
       {/* CTA */}
       <RepresentativeCTA

@@ -183,18 +183,6 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         },
         areaServed: ["United Kingdom", "United States", "India", "Global"],
       },
-      {
-        "@type": "FAQPage",
-        "@id": `https://msp.devopstrio.co.uk/industries/${industry.slug}#faq`,
-        mainEntity: industryFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: typeof faq.answer === "string" ? faq.answer : `${faq.question} answered by Devopstrio engineering.`,
-          },
-        })),
-      },
     ],
   };
 
@@ -411,8 +399,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
 
       {/* 8. FAQ */}
       <AccordionFaqSection
-        title="Questions we get asked every day."
-        subtitle={`Everything you need to know about our ${industry.name} managed operations before we start working together. Can't find what you're looking for? Our team responds to every question — usually within the hour.`}
+        topic={`managed IT for ${industry.name}`}
         items={industryFaqs}
       />
 

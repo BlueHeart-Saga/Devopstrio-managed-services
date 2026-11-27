@@ -44,10 +44,6 @@ export function LocalCityPage({ city }: { city: LocalCity }) {
         areaServed: { "@type": "City", name: city.name, containedInPlace: city.region },
         url: `${SITE}/locations/${slug}`,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
     ],
   };
 
@@ -148,9 +144,7 @@ export function LocalCityPage({ city }: { city: LocalCity }) {
       <GettingStarted place={city.name} />
 
       <AccordionFaqSection
-        headerAlign="center"
-        title={`Managed IT in ${city.name}: FAQs`}
-        subtitle={`Common questions from ${city.name} organisations.`}
+        topic={`managed IT in ${city.name}`}
         items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

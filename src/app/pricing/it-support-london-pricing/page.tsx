@@ -1,9 +1,9 @@
 import React from "react";
+import { AccordionFaqSection } from "@/components/ui/AccordionFaqSection";
 import { Metadata } from "next";
 import Link from "next/link";
 import { 
   CheckCircle2, 
-  HelpCircle, 
   ArrowRight, 
   ShieldCheck, 
   Clock, 
@@ -57,18 +57,6 @@ export default function PricingPage() {
           "offerCount": "3"
         }
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://msp.devopstrio.co.uk/pricing/it-support-london-pricing#faqs",
-        "mainEntity": LONDON_IT_SUPPORT_FAQS.map((faq) => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer
-          }
-        }))
-      }
     ]
   };
 
@@ -234,33 +222,12 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 04: Key Pricing FAQs
-      ───────────────────────────────────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 border-t border-white/[0.06]">
-        <div className="max-w-3xl space-y-4 mb-10">
-          <span className="text-xs uppercase font-semibold tracking-wider text-rose-500">
-            Transparent Answers
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
-            Frequently Asked Questions About IT Support Costs
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {LONDON_IT_SUPPORT_FAQS.map((faq, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-zinc-950/70 border border-white/[0.06] space-y-2">
-              <h3 className="text-base font-medium text-white flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                <span>{faq.question}</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* SECTION 04: Key Pricing FAQs (site-wide FAQ component + FAQPage schema) */}
+      <AccordionFaqSection
+        topic="IT support costs in London"
+        items={LONDON_IT_SUPPORT_FAQS}
+        className="border-t border-white/[0.06]"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 05: Bottom Assessment CTA

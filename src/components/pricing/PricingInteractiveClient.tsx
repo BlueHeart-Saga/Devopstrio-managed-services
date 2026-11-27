@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AccordionFaqSection } from "@/components/ui/AccordionFaqSection";
 import {
   ALL_PRICING_CATEGORIES,
   MSP_CATEGORIES,
@@ -21,8 +22,6 @@ import {
   CheckCircle2,
   ArrowRight,
   ChevronDown,
-  Plus,
-  Minus,
   Layers,
   Server,
   Bot,
@@ -32,7 +31,6 @@ export function PricingInteractiveClient() {
   const [activePart, setActivePart] = useState<"all" | "msp" | "ai">("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("msp-workplace");
   const [seatCount, setSeatCount] = useState<number>(35);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Seat band discount calculator
   const getDiscountPercent = (count: number) => {
@@ -549,72 +547,12 @@ export function PricingInteractiveClient() {
         </div>
       </section>
 
-      {/* =========================================================================
-          SECTION 7: FREQUENTLY ASKED QUESTIONS (Service Subpages Style)
-         ========================================================================= */}
-      <section className="relative max-w-5xl mx-auto">
-        {/* Section Header matching service detail subpages */}
-        <div className="mb-10 sm:mb-14 space-y-3 sm:space-y-4 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            Questions we get asked every day.
-          </h2>
-          <p className="text-base sm:text-lg text-zinc-400 font-light leading-relaxed">
-            Everything you need to know about our pricing, terms, and agreements before we start working together. Can&apos;t find what you&apos;re looking for? Our team responds to every question — usually within the hour.
-          </p>
-        </div>
-
-        {/* Minimal Accordion List with Hairline Dividers */}
-        <div className="border-t border-white/10 divide-y divide-white/10">
-          {PRICING_FAQS.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={faq.question} className="transition-colors group">
-                {/* Question Row */}
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left cursor-pointer focus:outline-none transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-base sm:text-lg md:text-xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
-                    {faq.question}
-                  </span>
-                  <div className="w-6 h-6 flex items-center justify-center text-zinc-400 group-hover:text-white shrink-0 transition-colors">
-                    {isOpen ? (
-                      <Minus className="w-4 h-4 stroke-[1.5]" />
-                    ) : (
-                      <Plus className="w-4 h-4 stroke-[1.5]" />
-                    )}
-                  </div>
-                </button>
-
-                {/* Collapsible Answer & Tags */}
-                {isOpen && (
-                  <div className="pb-6 sm:pb-7 space-y-4 animate-in fade-in duration-200">
-                    <div className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed max-w-4xl">
-                      {faq.answer}
-                    </div>
-
-                    {/* Tag Pills */}
-                    {faq.tags && faq.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2 sm:gap-2.5 pt-2">
-                        {faq.tags.map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="px-3 sm:px-3.5 py-1 rounded-full bg-zinc-900/90 text-zinc-300 border border-white/10 text-xs font-mono font-light tracking-wide shadow-sm"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* SECTION 7: FREQUENTLY ASKED QUESTIONS (site-wide FAQ component + FAQPage schema) */}
+      <AccordionFaqSection
+        topic="our pricing, terms and agreements"
+        items={PRICING_FAQS}
+        className="!bg-transparent !py-0"
+      />
     </div>
   );
 }

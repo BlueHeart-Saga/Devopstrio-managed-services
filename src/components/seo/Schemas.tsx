@@ -53,7 +53,7 @@ export function BreadcrumbSchema({ items }: { items: BreadcrumbItem[] }) {
 }
 
 // Helper to convert ReactNode to plain text for JSON-LD schema
-function getPlainText(node: React.ReactNode): string {
+export function getPlainText(node: React.ReactNode): string {
   if (!node) return "";
   if (typeof node === "string" || typeof node === "number") {
     return String(node);

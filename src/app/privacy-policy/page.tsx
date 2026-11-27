@@ -2,7 +2,8 @@ import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
 import Link from "next/link";
-import { BreadcrumbSchema, FAQSchema } from "@/components/seo/Schemas";
+import { BreadcrumbSchema } from "@/components/seo/Schemas";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
 export const metadata: Metadata = {
   title: "Corporate Privacy Policy & Data Protection Rights | Devopstrio",
@@ -13,14 +14,38 @@ export const metadata: Metadata = {
   },
 };
 
-const privacyFaqs = [
+const privacyFaqs: FaqItemWithTags[] = [
   {
-    q: "How does Devopstrio protect personal data under GDPR and UK Data Protection laws?",
-    a: "We act as Data Controller and Data Processor under strict ISO 27001, Cyber Essentials, and SOC-2 guidelines, utilizing TLS 1.3 encryption in transit, AES-256 at rest, and zero-trust RBAC access controls.",
+    question: "How does Devopstrio protect personal data under GDPR and UK Data Protection laws?",
+    answer: "We act as Data Controller and Data Processor under strict ISO 27001, Cyber Essentials, and SOC-2 guidelines, utilizing TLS 1.3 encryption in transit, AES-256 at rest, and zero-trust RBAC access controls.",
   },
   {
-    q: "Does Devopstrio sell or share personal data with third parties?",
-    a: "No. Devopstrio maintains a strict policy never to sell, rent, or trade personal data to third parties for marketing purposes.",
+    question: "Does Devopstrio sell or share personal data with third parties?",
+    answer: "No. Devopstrio maintains a strict policy never to sell, rent, or trade personal data to third parties for marketing purposes.",
+  },
+  {
+    question: "Is Devopstrio a Data Controller or a Data Processor?",
+    answer: "Both, depending on the relationship. We act as Data Controller for website visitors and consultation requests, and as Data Processor when monitoring, patching or managing infrastructure on behalf of our corporate clients.",
+  },
+  {
+    question: "What personal information does Devopstrio collect?",
+    answer: "Information you provide through forms, assessments, newsletter sign-ups and service requests (identity, contact and professional details), plus technical data collected automatically when you browse, such as IP address, browser type, pages visited and general location.",
+  },
+  {
+    question: "How does Devopstrio use my information?",
+    answer: "Only for legitimate business purposes: delivering managed services, improving website performance, sending insights and newsletters you can opt out of, and protecting our platforms against unauthorised access and malware.",
+  },
+  {
+    question: "How long does Devopstrio keep personal data?",
+    answer: "Only as long as needed for the purpose it was collected, including legal, regulatory, tax, accounting and reporting obligations. Data is stored in certified enterprise cloud regions with AES-256 encryption at rest and TLS 1.3 in transit.",
+  },
+  {
+    question: "What are my data protection rights?",
+    answer: "Depending on your location, you can request access to your data, correction of inaccurate data, erasure where there is no compelling reason to keep it, and you can restrict or object to processing, including direct marketing.",
+  },
+  {
+    question: "How do I contact Devopstrio's Data Protection Officer?",
+    answer: "Email info@devopstrioglobal.com, call our UK office on +44 1784 640216, or call our India delivery centre on 0461 2940062.",
   },
 ];
 
@@ -207,11 +232,11 @@ export default function PrivacyPolicyPage() {
           { name: "Privacy Policy", url: "/privacy-policy" },
         ]}
       />
-      <FAQSchema faqs={privacyFaqs} />
       <LegalPageLayout
         title="Privacy Policy"
         lastUpdated="February 2026"
         sections={sections}
+        faq={<AccordionFaqSection topic="how Devopstrio handles your personal data" items={privacyFaqs} fill={false} className="!bg-transparent" />}
       />
     </>
   );

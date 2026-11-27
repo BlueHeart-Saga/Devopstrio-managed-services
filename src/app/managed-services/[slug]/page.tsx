@@ -109,22 +109,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           })),
         },
       },
-      ...(faqs.length > 0
-        ? [
-            {
-              "@type": "FAQPage",
-              "@id": `https://msp.devopstrio.co.uk/managed-services/${service.slug}#faqs`,
-              "mainEntity": faqs.map((faq) => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": faq.answer,
-                },
-              })),
-            },
-          ]
-        : []),
     ],
   };
 

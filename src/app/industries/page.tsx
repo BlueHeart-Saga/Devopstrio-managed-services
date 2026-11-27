@@ -279,7 +279,10 @@ export default function IndustriesIndexPage() {
       </section>
 
       {/* 7. FAQ */}
-      <AccordionFaqSection items={INDUSTRIES_FAQS} />
+      <AccordionFaqSection
+        topic="industry-specific managed IT"
+        items={INDUSTRIES_FAQS}
+      />
 
       {/* 8. FINAL CTA */}
       <ServiceCta

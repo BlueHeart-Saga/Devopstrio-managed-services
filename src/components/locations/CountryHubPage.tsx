@@ -87,10 +87,6 @@ export function CountryHubPage({ country: c }: { country: LocalCountry }) {
         areaServed: { "@type": "Country", name: c.name },
         url: `${SITE}/locations/${slug}`,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
     ],
   };
 
@@ -276,9 +272,7 @@ export function CountryHubPage({ country: c }: { country: LocalCountry }) {
       <GettingStarted place={c.inText.replace(/^the /, "")} />
 
       <AccordionFaqSection
-        headerAlign="center"
-        title={`Managed IT in ${c.name}: FAQs`}
-        subtitle={`Common questions from organisations across ${c.inText}.`}
+        topic={`managed IT in ${c.name}`}
         items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

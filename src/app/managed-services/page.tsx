@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 // -------------------------------------------------------------
-// FAQs: plain-text answers feed both the accordion and FAQPage schema.
+// FAQs: AccordionFaqSection renders these and emits the matching FAQPage schema.
 // Facts here come from companyData, pricingData and the SLA page.
 // -------------------------------------------------------------
 interface HubFaq {
@@ -123,15 +123,6 @@ const FAQ_ITEMS: FaqItemWithTags[] = HUB_FAQS.map((f) => ({
   ),
 }));
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: HUB_FAQS.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: { "@type": "Answer", text: f.answer },
-  })),
-};
 
 export default function ManagedServicesHubPage() {
   return (
@@ -140,7 +131,6 @@ export default function ManagedServicesHubPage() {
         <Breadcrumbs currentPath="/managed-services" items={[{ name: "Managed Services" }]} />
       </div>
     <div className="bg-black min-h-screen text-white font-sans">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       {/* 01: Hero */}
       <ManagedServicesHero />
@@ -165,10 +155,8 @@ export default function ManagedServicesHubPage() {
       {/* 06: FAQ */}
       <div className="border-t border-white/[0.08]">
         <AccordionFaqSection
-          title="Managed IT services: common questions"
-          subtitle="Straight answers on what we do, how we price it, and how quickly we respond."
+          topic="managed IT services"
           items={FAQ_ITEMS}
-          headerAlign="center"
         />
       </div>
 

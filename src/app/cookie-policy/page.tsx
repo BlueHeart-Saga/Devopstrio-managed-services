@@ -2,7 +2,8 @@ import React from "react";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { Metadata } from "next";
 import Link from "next/link";
-import { BreadcrumbSchema, FAQSchema } from "@/components/seo/Schemas";
+import { BreadcrumbSchema } from "@/components/seo/Schemas";
+import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionFaqSection";
 
 export const metadata: Metadata = {
   title: "Cookie Policy & Data Privacy Standards | Devopstrio",
@@ -13,14 +14,38 @@ export const metadata: Metadata = {
   },
 };
 
-const cookieFaqs = [
+const cookieFaqs: FaqItemWithTags[] = [
   {
-    q: "Why does Devopstrio use cookies?",
-    a: "We use cookies to maintain secure sessions, remember user interface preferences, analyze traffic flow to optimize platform performance, and support contact forms.",
+    question: "Why does Devopstrio use cookies?",
+    answer: "We use cookies to maintain secure sessions, remember user interface preferences, analyse traffic flow to optimise platform performance, and support contact forms.",
   },
   {
-    q: "Can I manage or disable cookies?",
-    a: "Yes. You can manage or block cookies through your web browser preferences or privacy controls without affecting your access to core service information.",
+    question: "What is a cookie?",
+    answer: "A cookie is a small text file containing an identifier that a web server sends to your browser. Your browser stores it on your computer or mobile device and sends it back to the server each time it requests a page.",
+  },
+  {
+    question: "What is the difference between session and persistent cookies?",
+    answer: "Session cookies are temporary and expire when you close your browser. Persistent cookies are stored by your browser and remain valid until their set expiry date, unless you delete them sooner.",
+  },
+  {
+    question: "What are strictly necessary cookies?",
+    answer: "Strictly necessary cookies are essential for the site to work properly. They enable secure page navigation, CSRF protection and responsive viewport sizing.",
+  },
+  {
+    question: "Do you use analytics or performance cookies?",
+    answer: "Yes. Performance and analytics cookies let us count visits and traffic sources so we can measure and improve site performance, such as identifying popular guides and measuring load speeds.",
+  },
+  {
+    question: "What do functional and preference cookies do?",
+    answer: "Functional and preference cookies provide enhanced functionality and personalisation, such as remembering your selected region or calculator inputs.",
+  },
+  {
+    question: "Can I manage or disable cookies?",
+    answer: "Yes. You can manage or block cookies through your browser settings (Chrome, Firefox, Safari and Edge all offer this) without affecting your access to core service information. Blocking all cookies may affect some interactive features.",
+  },
+  {
+    question: "Who can I contact with questions about cookies?",
+    answer: "Email the Devopstrio Privacy Team at info@devopstrioglobal.com or call our UK office on +44 1784 640216.",
   },
 ];
 
@@ -143,11 +168,11 @@ export default function CookiePolicyPage() {
           { name: "Cookie Policy", url: "/cookie-policy" },
         ]}
       />
-      <FAQSchema faqs={cookieFaqs} />
       <LegalPageLayout
         title="Cookie Policy"
         lastUpdated="February 2026"
         sections={sections}
+        faq={<AccordionFaqSection topic="cookies on our website" items={cookieFaqs} fill={false} className="!bg-transparent" />}
       />
     </>
   );

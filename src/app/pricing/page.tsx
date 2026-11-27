@@ -159,18 +159,6 @@ export default function PricingPage() {
     "@context": "https://schema.org",
     "@graph": [
       ...serviceSchemas,
-      {
-        "@type": "FAQPage",
-        "@id": "https://msp.devopstrio.co.uk/pricing#faqs",
-        mainEntity: PRICING_FAQS.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
     ],
   };
 

@@ -55,10 +55,6 @@ export function LondonAreaPage({ location }: { location: LocationDetail }) {
         areaServed: { "@type": "Place", name: location.area },
         url: `${site}/locations/${location.slug}`,
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
     ],
   };
 
@@ -187,9 +183,7 @@ export function LondonAreaPage({ location }: { location: LocationDetail }) {
       <GettingStarted place={location.name.replace(/\s*\(.*\)$/, "")} />
 
       <AccordionFaqSection
-        headerAlign="center"
-        title={`IT Support in ${location.name.replace(/\s*\(.*\)$/, "")}: FAQs`}
-        subtitle={`Common questions from businesses in ${location.area}.`}
+        topic={`IT support in ${location.name.replace(/\s*\(.*\)$/, "")}`}
         items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

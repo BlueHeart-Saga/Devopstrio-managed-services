@@ -119,15 +119,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </>
     ),
   }));
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
 
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white space-y-20 sm:space-y-28 pb-8">
@@ -204,14 +195,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {/* 06: FAQ */}
       <div className="border-t border-white/[0.08]">
         <AccordionFaqSection
-          title={`${name}: common questions`}
-          subtitle="Quick answers about our articles and how we can help."
+          topic={name}
           items={faqItems}
-          headerAlign="center"
         />
-        {/* FAQ schema lives inside this block: as a direct child of the page wrapper,
-            space-y would give it a margin and push the hero down. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </div>
 
       {/* 07: Representative CTA */}
