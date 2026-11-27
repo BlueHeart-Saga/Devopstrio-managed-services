@@ -6,6 +6,7 @@ import { insightsApi, TransformedPost } from "@/lib/insightsApi";
 import { FeaturedCarousel } from "@/components/insights/FeaturedCarousel";
 import { InsightsGrid } from "@/components/insights/InsightsGrid";
 import { InsightsHero } from "@/components/insights/InsightsHero";
+import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 
 export const metadata: Metadata = {
   title: "Managed Cloud & IT Insights | Devopstrio",
@@ -82,7 +83,12 @@ export default async function InsightsPage() {
         />
       </section>
 
-      {/* SECTION 04: CONSULTATION & ARCHITECTURE DISCOVERY CTA */}
+      {/* SECTION 04: NEWSLETTER INSIGHT SUBSCRIPTION */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <NewsletterSubscription className="my-8" />
+      </section>
+
+      {/* SECTION 05: CONSULTATION & ARCHITECTURE DISCOVERY CTA */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12">
         <div className="relative rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-rose-500/30 p-8 sm:p-12 lg:p-16 overflow-hidden">
           <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />

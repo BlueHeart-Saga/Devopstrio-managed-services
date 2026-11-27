@@ -172,7 +172,7 @@ export default function AssessmentClient() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="+44 20 7000 0000"
+                    placeholder="+44 1784 640216"
                     className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/[0.08] text-white text-sm placeholder:text-zinc-500 focus:ring-2 focus:ring-rose-500 focus:outline-none"
                   />
                 </div>

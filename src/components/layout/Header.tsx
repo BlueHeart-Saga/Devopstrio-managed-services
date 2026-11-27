@@ -139,7 +139,7 @@ export default function Header() {
           <Link
             href="/"
             onClick={() => setActiveMenu(null)}
-            className="flex items-center gap-3 sm:gap-3.5 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
+            className="flex items-center gap-2 sm:gap-2.5 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-lg p-1"
             aria-label="Devopstrio Home"
           >
             <div className="relative w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] lg:w-[60px] lg:h-[60px] flex items-center justify-center shrink-0">
@@ -151,19 +151,12 @@ export default function Header() {
                 className="w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] lg:w-[60px] lg:h-[60px] object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_16px_rgba(255,255,255,0.22)]"
                 priority
               />
-              <Image
-                src="/logo/registered-trademark-white.png"
-                alt="Registered Trademark"
-                width={14}
-                height={14}
-                className="absolute -top-0.5 -right-1.5 sm:-right-2 w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_8px_rgba(255,255,255,0.35)]"
-              />
             </div>
             <div className="flex flex-col">
-              <span className="text-[22px] sm:text-[25px] lg:text-[27px] font-bold tracking-tight text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_14px_rgba(255,255,255,0.18)]">
+              <span className="text-[22px] sm:text-[25px] lg:text-[27px] font-light tracking-wide text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_14px_rgba(255,255,255,0.15)]">
                 Devopstrio
               </span>
-              <span className="text-[10.5px] sm:text-[11px] lg:text-[11.5px] font-medium text-zinc-300 tracking-[0.22em] uppercase mt-1 sm:mt-1.5">
+              <span className="text-[10.5px] sm:text-[11px] lg:text-[11.5px] font-light text-zinc-300 tracking-[0.22em] uppercase mt-1 sm:mt-1.5">
                 Managed Services
               </span>
             </div>
@@ -387,7 +380,7 @@ export default function Header() {
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3.5 group"
+              className="flex items-center gap-2.5 group"
             >
               <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
                 <Image
@@ -397,19 +390,12 @@ export default function Header() {
                   height={48}
                   className="w-12 h-12 object-contain filter drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]"
                 />
-                <Image
-                  src="/logo/registered-trademark-white.png"
-                  alt="Registered Trademark"
-                  width={14}
-                  height={14}
-                  className="absolute -top-0.5 -right-1.5 w-3.5 h-3.5 object-contain opacity-90 drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
-                />
               </div>
               <div className="flex flex-col">
-                <span className="text-[22px] font-bold tracking-tight text-white leading-none">
+                <span className="text-[22px] font-light tracking-wide text-white leading-none">
                   Devopstrio
                 </span>
-                <span className="text-[11px] font-medium text-zinc-300 tracking-[0.22em] uppercase mt-1">
+                <span className="text-[11px] font-light text-zinc-300 tracking-[0.22em] uppercase mt-1">
                   Managed Services
                 </span>
               </div>

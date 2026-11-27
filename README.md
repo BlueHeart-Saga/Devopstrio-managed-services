@@ -99,9 +99,10 @@ npm run start
 |---|---|---|---|
 | **London (Head Office)** | Corporate HQ | 128 City Road, London, EC1V 2NX, United Kingdom | +44 (0) 1784 640216 |
 | **London (Support Office)** | Field & Support | 167-169 Great Portland Street, 5th Floor, London, W1W 5PF, United Kingdom | +44 (0) 1784 640216 |
-| **Tennessee (Americas)** | Regional Operations | 522 Aventura Dr, Mt Juliet, Tennessee 37122, United States | +1 615 555 0198 |
-| **Bengaluru (Corporate Center)** | Cloud Engineering | Embassy Golf Links Business Park, Bengaluru, Karnataka 560071, India | +91 80 4000 0192 |
-| **Chennai (Operations Center)** | 24/7 Global SOC & SRE | Primus Building, Door No. SP-7A, Guindy Industrial Estate, Chennai 600032, India | +91 44 4000 0192 |
+| **Tennessee (Americas)** | Regional Operations | 522 Aventura Dr, Mt Juliet, Tennessee 37122, United States | +44 (0) 1784 640216 |
+| **Bengaluru (Corporate Center)** | Cloud Engineering | Embassy Golf Links Business Park, Bengaluru, Karnataka 560071, India | 0461 2940062 |
+| **Chennai (Operations Center)** | 24/7 Global SOC & SRE | Primus Building, Door No. SP-7A, Guindy Industrial Estate, Chennai 600032, India | 0461 2940062 |
+| **Thoothukudi (India Delivery Center)** | Delivery & Innovation Hub | Harbor View Tech Park, Express Highway, Thoothukudi, Tamil Nadu 628001 | 0461 2940062 |
 
 **Primary Email:** `info@devopstrioglobal.com`  
 **24/7 Operations WhatsApp:** `+44 7471 482903`  

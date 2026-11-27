@@ -10,6 +10,7 @@ import { AccordionFaqSection, FaqItemWithTags } from "@/components/ui/AccordionF
 import { CardCta, GLASS_CARD, HubSectionHeading } from "@/components/services/hub/HubSectionHeading";
 import { getCategoryDescription, getCategoryFaqs, isKnownCategory } from "@/data/insightsCategories";
 import { categoryExistsInCms } from "@/lib/insightsNav";
+import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -194,7 +195,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </section>
       )}
 
-      {/* 05: FAQ */}
+      {/* 05: Newsletter Subscription */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <NewsletterSubscription className="my-12" />
+      </section>
+
+      {/* 06: FAQ */}
       <div className="border-t border-white/[0.08]">
         <AccordionFaqSection
           title={`${name}: common questions`}

@@ -21,6 +21,7 @@ import {
 import { TransformedPost, insightsApi } from "@/lib/insightsApi";
 import { InsightsCard } from "./InsightsCard";
 import { PdfReaderModal } from "./PdfReaderModal";
+import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 interface PostDetailViewProps {
@@ -375,6 +376,11 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
             <span>Return to All Insights</span>
           </Link>
         </div>
+      </section>
+
+      {/* Newsletter Subscription */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mt-16">
+        <NewsletterSubscription />
       </section>
 
       {/* Related Posts */}

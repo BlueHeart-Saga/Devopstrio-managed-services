@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
+import CategoryPopup from "@/components/CategoryPopup";
 
 export function Footer() {
   const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -30,10 +31,8 @@ export function Footer() {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setTimeout(() => setSubscribed(false), 5000);
-      setEmail("");
+    if (email && email.includes("@")) {
+      setIsPopupOpen(true);
     }
   };
 
@@ -66,42 +65,43 @@ export function Footer() {
           </div>
 
           <div className="w-full md:w-[420px] shrink-0">
-            {subscribed ? (
-              <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 text-xs sm:text-sm font-semibold text-center">
-                Thank you! Your briefing subscription is confirmed.
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="flex relative w-full border border-zinc-200 rounded-xl bg-zinc-50 focus-within:border-brand-red focus-within:shadow-[0_0_15px_rgba(227,38,54,0.15)] transition-all duration-300 p-1.5 shadow-sm"
+            <form
+              onSubmit={handleSubscribe}
+              className="flex relative w-full border border-zinc-200 rounded-xl bg-zinc-50 focus-within:border-brand-red focus-within:shadow-[0_0_15px_rgba(227,38,54,0.15)] transition-all duration-300 p-1.5 shadow-sm"
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="flex-grow bg-transparent px-3.5 py-2.5 text-xs sm:text-sm font-medium text-black focus:outline-none placeholder:text-zinc-400 min-w-0"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider uppercase bg-black hover:bg-zinc-800 text-white transition-all duration-300 whitespace-nowrap cursor-pointer shadow-md"
+                aria-label="Subscribe"
               >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-grow bg-transparent px-3.5 py-2.5 text-xs sm:text-sm font-medium text-black focus:outline-none placeholder:text-zinc-400 min-w-0"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold tracking-wider uppercase bg-black hover:bg-zinc-800 text-white transition-all duration-300 whitespace-nowrap cursor-pointer shadow-md"
-                  aria-label="Subscribe"
-                >
-                  Get Started
-                </button>
-              </form>
-            )}
+                Get Started
+              </button>
+            </form>
           </div>
         </div>
       </div>
+
+      {isPopupOpen && (
+        <CategoryPopup
+          email={email}
+          closePopup={() => setIsPopupOpen(false)}
+        />
+      )}
 
       {/* Background Glows for visual depth */}
       <div className="absolute bottom-0 right-0 w-[450px] h-[450px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.015),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
       <div className="absolute top-0 left-[20%] w-[350px] h-[350px] bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.01),transparent_70%)] pointer-events-none z-0 overflow-hidden" />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 relative z-10 pt-4 sm:pt-6">
-        {/* 6-Column Mega Menu (Row 1): Services | Solutions | Industries | Resources | Company */}
+        {/* 6-Column Mega Menu (Row 1): Services | Cloud Practices | Industries | Resources | Company */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12 mb-20">
           {/* Col 1: Brand Intro */}
           <div className="flex flex-col items-center text-center gap-0">
@@ -114,17 +114,13 @@ export function Footer() {
                   height={64}
                   className="w-16 h-16 object-contain transition-all duration-500 group-hover:scale-105 filter drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
                 />
-                <Image
-                  src="/logo/registered-trademark-white.png"
-                  alt="Registered Trademark"
-                  width={16}
-                  height={16}
-                  className="absolute -top-1 -right-2.5 w-4 h-4 object-contain opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
-                />
               </div>
               <div className="flex flex-col items-center text-center">
-                <span className="text-3xl font-semibold text-white tracking-tight leading-none">
+                <span className="text-3xl font-light text-white tracking-wide leading-none">
                   Devopstrio
+                </span>
+                <span className="text-xs font-light text-zinc-400 tracking-[0.2em] uppercase mt-2">
+                  Managed Services
                 </span>
               </div>
             </Link>
@@ -133,157 +129,181 @@ export function Footer() {
           {/* Col 2: Services */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Services
+              <Link href="/managed-services" className="hover:text-white transition-colors">
+                Services
+              </Link>
             </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/managed-services/managed-it-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
-              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
-              <li><Link href="/managed-services/managed-hosting" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
-              <li><Link href="/managed-services/managed-cybersecurity" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
-              <li><Link href="/managed-services/managed-devops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps &amp; CI/CD</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/managed-services/managed-it-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
+              <li><Link href="/managed-services/it-support-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Support</Link></li>
+              <li><Link href="/multi-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
+              <li><Link href="/managed-services/managed-cybersecurity" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
+              <li><Link href="/managed-services/managed-devops" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps</Link></li>
+              <li><Link href="/managed-services/managed-finops" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
+              <li><Link href="/managed-services/network-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Networking</Link></li>
+              <li><Link href="/managed-services/managed-hosting" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
+              <li><Link href="/managed-services/microsoft-365-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft 365</Link></li>
             </ul>
           </div>
 
           {/* Col 3: Cloud Practices */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Cloud Practices
+              <Link href="/multi-cloud" className="hover:text-white transition-colors">
+                Cloud Practices
+              </Link>
             </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/azure" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft Azure</Link></li>
-              <li><Link href="/aws" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Amazon Web Services</Link></li>
-              <li><Link href="/gcp" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Google Cloud Platform</Link></li>
-              <li><Link href="/hybrid-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hybrid Cloud</Link></li>
-              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud Operations</Link></li>
-              <li><Link href="/multi-cloud" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">All Cloud Services</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/azure" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft Azure</Link></li>
+              <li><Link href="/aws" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Amazon AWS</Link></li>
+              <li><Link href="/gcp" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Google Cloud</Link></li>
+              <li><Link href="/hybrid-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hybrid Cloud</Link></li>
+              <li><Link href="/multi-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud</Link></li>
+              <li><Link href="/azure/cloud-strategy-advisory" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Strategy</Link></li>
+              <li><Link href="/azure/kubernetes-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes</Link></li>
+              <li><Link href="/azure/cost-optimization" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cost Optimization</Link></li>
             </ul>
           </div>
 
           {/* Col 4: Industries */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              <Link href="/industries" className="hover:text-rose-400 transition-colors">
+              <Link href="/industries" className="hover:text-white transition-colors">
                 Industries
               </Link>
             </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/industries/financial-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Banking &amp; Finance</Link></li>
-              <li><Link href="/industries/healthcare" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare</Link></li>
-              <li><Link href="/industries/retail-ecommerce" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail &amp; E-Commerce</Link></li>
-              <li><Link href="/industries/manufacturing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing</Link></li>
-              <li><Link href="/industries/professional-services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Professional Services</Link></li>
-              <li><Link href="/industries/technology-software" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/industries/financial-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Financial Services</Link></li>
+              <li><Link href="/industries/healthcare" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Healthcare</Link></li>
+              <li><Link href="/industries/retail-ecommerce" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Retail &amp; E-Commerce</Link></li>
+              <li><Link href="/industries/professional-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Professional Services</Link></li>
+              <li><Link href="/industries/manufacturing" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manufacturing</Link></li>
+              <li><Link href="/industries/technology-software" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Technology &amp; SaaS</Link></li>
+              <li><Link href="/industries/logistics-transportation" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Logistics &amp; Supply</Link></li>
+              <li><Link href="/industries/public-sector" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Public Sector</Link></li>
+              <li><Link href="/industries/construction-engineering" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Construction</Link></li>
             </ul>
           </div>
 
           {/* Col 5: Resources */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Resources
+              <Link href="/insights" className="hover:text-white transition-colors">
+                Resources
+              </Link>
             </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/insights" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Insights &amp; Articles</Link></li>
-              <li><Link href="/pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">Pricing Guide 2026</Link></li>
-              <li><Link href="/pricing/it-support-london-pricing" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">London Support Pricing</Link></li>
-              <li><Link href="/locations" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-medium">All Locations</Link></li>
-              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Health Audit</Link></li>
-              <li><Link href="/service-finder" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Finder</Link></li>
-              <li><Link href="/service-level-agreements" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLAs</Link></li>
-              <li><Link href="/case-studies" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Case Studies</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/insights" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Insights &amp; Knowledge</Link></li>
+              <li><Link href="/insights/blogs" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Tech Blogs</Link></li>
+              <li><Link href="/case-studies" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Case Studies</Link></li>
+              <li><Link href="/pricing" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Pricing Guide</Link></li>
+              <li><Link href="/pricing/it-support-london-pricing" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">London Support Pricing</Link></li>
+              <li><Link href="/service-level-agreements" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">SLAs &amp; Uptime</Link></li>
+              <li><Link href="/service-finder" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Service Finder</Link></li>
+              <li><Link href="/request-it-assessment" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Assessment</Link></li>
             </ul>
           </div>
 
           {/* Col 6: Company */}
           <div>
             <h4 className="text-base md:text-lg font-semibold text-white mb-5 tracking-wider uppercase font-sans">
-              Company
+              <Link href="/about" className="hover:text-white transition-colors">
+                Company
+              </Link>
             </h4>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/about" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">About Us</Link></li>
-              <li><Link href="/how-we-work" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Our Approach</Link></li>
-              <li><Link href="/request-consultation" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Consultation</Link></li>
-              <li><Link href="/request-it-assessment" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Assessment</Link></li>
-              <li><Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact Us</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/about" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">About Us</Link></li>
+              <li><Link href="/how-we-work" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Our Approach</Link></li>
+              <li><Link href="/locations" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Global Locations</Link></li>
+              <li><Link href="/locations/managed-it-services-uk" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">UK Regional Hubs</Link></li>
+              <li><Link href="/locations/it-support-london" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">London Operations</Link></li>
+              <li><Link href="/request-consultation" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Consultation</Link></li>
+              <li><Link href="/contact" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Contact Us</Link></li>
             </ul>
           </div>
         </div>
 
         {/* Row 2: City Delivery Hubs (6-Column Grid matching reference) */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12 mb-20">
-          {/* Col 1: Empty under Brand Logo */}
-          <div className="hidden lg:block" aria-hidden="true" />
+          {/* Col 1: Our Locations */}
+          <div>
+            <h4 className="text-base md:text-lg font-semibold text-white tracking-wider uppercase font-sans">
+              <Link href="/locations" className="hover:text-white transition-colors">
+                Our Locations
+              </Link>
+            </h4>
+          </div>
 
           {/* Col 2: UK Key Delivery Hubs */}
           <div>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/locations/managed-it-services-uk" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">United Kingdom</Link></li>
-              <li><Link href="/locations/it-support-london" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">London (12 Hubs)</Link></li>
-              <li><Link href="/locations/managed-it-services-manchester" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manchester</Link></li>
-              <li><Link href="/locations/managed-it-services-birmingham" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Birmingham</Link></li>
-              <li><Link href="/locations/managed-it-services-cambridge" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cambridge</Link></li>
-              <li><Link href="/locations/managed-it-services-oxford" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Oxford</Link></li>
-              <li><Link href="/locations/managed-it-services-leeds" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leeds</Link></li>
-              <li><Link href="/locations/managed-it-services-bristol" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bristol</Link></li>
-              <li><Link href="/locations/managed-it-services-reading" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Reading</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-uk" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-white font-medium">United Kingdom</Link></li>
+              <li><Link href="/locations/it-support-london" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-white font-medium">London (12 Hubs)</Link></li>
+              <li><Link href="/locations/managed-it-services-manchester" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Manchester</Link></li>
+              <li><Link href="/locations/managed-it-services-birmingham" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Birmingham</Link></li>
+              <li><Link href="/locations/managed-it-services-cambridge" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cambridge</Link></li>
+              <li><Link href="/locations/managed-it-services-oxford" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Oxford</Link></li>
+              <li><Link href="/locations/managed-it-services-leeds" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leeds</Link></li>
+              <li><Link href="/locations/managed-it-services-bristol" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bristol</Link></li>
+              <li><Link href="/locations/managed-it-services-reading" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Reading</Link></li>
             </ul>
           </div>
 
           {/* Col 3: UK Regional Centers */}
           <div>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/locations/managed-it-services-newcastle" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newcastle</Link></li>
-              <li><Link href="/locations/managed-it-services-sheffield" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Sheffield</Link></li>
-              <li><Link href="/locations/managed-it-services-liverpool" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Liverpool</Link></li>
-              <li><Link href="/locations/managed-it-services-nottingham" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nottingham</Link></li>
-              <li><Link href="/locations/managed-it-services-southampton" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Southampton</Link></li>
-              <li><Link href="/locations/managed-it-services-brighton" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Brighton</Link></li>
-              <li><Link href="/locations/managed-it-services-leicester" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leicester</Link></li>
-              <li><Link href="/locations/managed-it-services-york" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">York</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-newcastle" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newcastle</Link></li>
+              <li><Link href="/locations/managed-it-services-sheffield" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Sheffield</Link></li>
+              <li><Link href="/locations/managed-it-services-liverpool" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Liverpool</Link></li>
+              <li><Link href="/locations/managed-it-services-nottingham" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nottingham</Link></li>
+              <li><Link href="/locations/managed-it-services-southampton" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Southampton</Link></li>
+              <li><Link href="/locations/managed-it-services-brighton" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Brighton</Link></li>
+              <li><Link href="/locations/managed-it-services-leicester" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Leicester</Link></li>
+              <li><Link href="/locations/managed-it-services-york" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">York</Link></li>
             </ul>
           </div>
 
           {/* Col 4: UK Devolved Nations */}
           <div>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/locations/managed-it-services-edinburgh" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Edinburgh</Link></li>
-              <li><Link href="/locations/managed-it-services-glasgow" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Glasgow</Link></li>
-              <li><Link href="/locations/managed-it-services-aberdeen" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Aberdeen</Link></li>
-              <li><Link href="/locations/managed-it-services-cardiff" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cardiff</Link></li>
-              <li><Link href="/locations/managed-it-services-swansea" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Swansea</Link></li>
-              <li><Link href="/locations/managed-it-services-newport" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newport</Link></li>
-              <li><Link href="/locations/managed-it-services-belfast" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Belfast</Link></li>
-              <li><Link href="/locations/managed-it-services-derry" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Derry</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-edinburgh" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Edinburgh</Link></li>
+              <li><Link href="/locations/managed-it-services-glasgow" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Glasgow</Link></li>
+              <li><Link href="/locations/managed-it-services-aberdeen" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Aberdeen</Link></li>
+              <li><Link href="/locations/managed-it-services-cardiff" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cardiff</Link></li>
+              <li><Link href="/locations/managed-it-services-swansea" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Swansea</Link></li>
+              <li><Link href="/locations/managed-it-services-newport" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Newport</Link></li>
+              <li><Link href="/locations/managed-it-services-belfast" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Belfast</Link></li>
+              <li><Link href="/locations/managed-it-services-derry" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Derry</Link></li>
             </ul>
           </div>
 
           {/* Col 5: India Delivery Centers */}
           <div>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/locations/managed-it-services-india" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">India</Link></li>
-              <li><Link href="/locations/managed-it-services-bengaluru" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bengaluru</Link></li>
-              <li><Link href="/locations/managed-it-services-chennai" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Chennai</Link></li>
-              <li><Link href="/locations/managed-it-services-hyderabad" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hyderabad</Link></li>
-              <li><Link href="/locations/managed-it-services-mumbai" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mumbai</Link></li>
-              <li><Link href="/locations/managed-it-services-pune" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Pune</Link></li>
-              <li><Link href="/locations/managed-it-services-coimbatore" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Coimbatore</Link></li>
-              <li><Link href="/locations/managed-it-services-kochi" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kochi</Link></li>
-              <li><Link href="/locations/managed-it-services-thoothukudi" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Thoothukudi</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-india" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-white font-medium">India</Link></li>
+              <li><Link href="/locations/managed-it-services-bengaluru" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Bengaluru</Link></li>
+              <li><Link href="/locations/managed-it-services-chennai" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Chennai</Link></li>
+              <li><Link href="/locations/managed-it-services-hyderabad" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hyderabad</Link></li>
+              <li><Link href="/locations/managed-it-services-mumbai" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mumbai</Link></li>
+              <li><Link href="/locations/managed-it-services-pune" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Pune</Link></li>
+              <li><Link href="/locations/managed-it-services-coimbatore" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Coimbatore</Link></li>
+              <li><Link href="/locations/managed-it-services-kochi" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kochi</Link></li>
+              <li><Link href="/locations/managed-it-services-thoothukudi" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Thoothukudi</Link></li>
             </ul>
           </div>
 
           {/* Col 6: United States Technology Hubs */}
           <div>
-            <ul className="flex flex-col gap-3.5 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/locations/managed-it-services-usa" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-rose-400 font-semibold">United States</Link></li>
-              <li><Link href="/locations/managed-it-services-nashville" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nashville</Link></li>
-              <li><Link href="/locations/managed-it-services-mt-juliet" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mt. Juliet</Link></li>
-              <li><Link href="/locations/managed-it-services-austin" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Austin</Link></li>
-              <li><Link href="/locations/managed-it-services-dallas" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Dallas</Link></li>
-              <li><Link href="/locations/managed-it-services-new-york" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">New York</Link></li>
-              <li><Link href="/locations/managed-it-services-san-francisco" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">San Francisco</Link></li>
-              <li><Link href="/locations/managed-it-services-seattle" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Seattle</Link></li>
-              <li><Link href="/locations/managed-it-services-atlanta" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Atlanta</Link></li>
+            <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
+              <li><Link href="/locations/managed-it-services-usa" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300 text-white font-medium">United States</Link></li>
+              <li><Link href="/locations/managed-it-services-nashville" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Nashville</Link></li>
+              <li><Link href="/locations/managed-it-services-mt-juliet" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Mt. Juliet</Link></li>
+              <li><Link href="/locations/managed-it-services-austin" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Austin</Link></li>
+              <li><Link href="/locations/managed-it-services-dallas" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Dallas</Link></li>
+              <li><Link href="/locations/managed-it-services-new-york" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">New York</Link></li>
+              <li><Link href="/locations/managed-it-services-san-francisco" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">San Francisco</Link></li>
+              <li><Link href="/locations/managed-it-services-seattle" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Seattle</Link></li>
+              <li><Link href="/locations/managed-it-services-atlanta" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Atlanta</Link></li>
             </ul>
           </div>
         </div>
@@ -292,15 +312,15 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center mb-8 pt-8 border-t border-zinc-900 gap-6 w-full">
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-2 text-xs md:text-sm font-semibold tracking-wide text-zinc-400">
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Disclaimer</Link>
+            <Link href="/disclaimer" className="hover:text-white transition-colors duration-300">Disclaimer</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Privacy</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors duration-300">Privacy</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Terms</Link>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors duration-300">Terms</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">Cookies</Link>
+            <Link href="/cookie-policy" className="hover:text-white transition-colors duration-300">Cookies</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/about" className="hover:text-white transition-colors duration-300">GDPR</Link>
+            <Link href="/gdpr" className="hover:text-white transition-colors duration-300">GDPR</Link>
             <span className="text-zinc-800">•</span>
             <Link href="/sitemap.xml" className="hover:text-white transition-colors duration-300">Sitemap</Link>
           </div>

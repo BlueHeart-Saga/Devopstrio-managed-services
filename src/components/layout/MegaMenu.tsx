@@ -52,7 +52,7 @@ import {
 } from "lucide-react";
 import { companyData } from "@/data/companyData";
 import { FALLBACK_INSIGHTS_NAV } from "@/data/insightsCategories";
-import { useInsightsNav } from "@/components/insights/useInsightsNav";
+import { useInsightsNav, useTopInsights } from "@/components/insights/useInsightsNav";
 
 export interface MegaMenuItem {
   name: string;
@@ -868,6 +868,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   const [activeInsightTab, setActiveInsightTab] = React.useState<number | null>(0);
   // Sections → categories with published posts (from /api/insights/nav), so every link resolves.
   const navSections = useInsightsNav();
+  const topInsights = useTopInsights();
   const dynamicSections: DynamicInsightSection[] = React.useMemo(
     () =>
       navSections.map((sec) => ({
@@ -889,11 +890,11 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
   let columns: MegaMenuColumn[] = servicesColumns;
   let promo: PromoPanelData = servicesPromo;
   let allServicesLink = "/managed-services";
-  let allServicesText = "View all 33 Managed Services";
+  let allServicesText = "Explore All Services";
 
   if (type === "cloud") {
     allServicesLink = "/multi-cloud";
-    allServicesText = "Explore Enterprise Multi-Cloud & Hybrid Architecture";
+    allServicesText = "Explore All Cloud Services";
   } else if (type === "solutions") {
     columns = solutionsColumns;
     promo = solutionsPromo;
@@ -903,7 +904,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
     columns = industriesColumns;
     promo = industriesPromo;
     allServicesLink = "/industries";
-    allServicesText = "Explore All Industry Sectors & Compliance Frameworks";
+    allServicesText = "Explore All Industries";
   } else if (type === "resources") {
     columns = resourcesColumns;
     promo = resourcesPromo;
@@ -911,7 +912,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
     allServicesText = "Explore Client Case Studies & Proof";
   } else if (type === "insights") {
     allServicesLink = "/insights";
-    allServicesText = "Explore All Insights & Engineering Publications";
+    allServicesText = "Explore All Insights";
   }
 
   return (
@@ -1352,26 +1353,26 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
               ))}
             </div>
 
-            {/* Column 4: 3 Cards List View Insights (Right side promo card replaced with 3 list cards) */}
+            {/* Column 4: Top Posts from Insights Page (Recent posts with image and short title) */}
             <div className="lg:col-span-1 flex flex-col">
               <div className="flex items-center justify-between mb-2.5 pb-1.5 border-b border-white/[0.08]">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-red-500">
-                  Industry Insights
+                  Recent Insights
                 </h3>
                 <Link
-                  href="/case-studies"
+                  href="/insights"
                   onClick={onClose}
                   className="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
                 >
-                  <span>All Proof</span>
+                  <span>All Insights</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
 
               <div className="flex flex-col gap-2">
-                {industryInsights.map((insight, idx) => (
+                {topInsights.slice(0, 3).map((insight) => (
                   <Link
-                    key={idx}
+                    key={insight.id || insight.slug}
                     href={insight.href}
                     onClick={onClose}
                     className="group flex items-center gap-3 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.06] hover:border-red-500/30 transition-all duration-200"
@@ -1386,7 +1387,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
                       />
                     </div>
                     <div className="flex-1 min-w-0 pr-1">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-red-400 block mb-0.5">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-red-400 block mb-0.5 truncate">
                         {insight.badge}
                       </span>
                       <h4 className="text-[13px] font-normal text-zinc-200 group-hover:text-white transition-colors line-clamp-2 leading-snug">

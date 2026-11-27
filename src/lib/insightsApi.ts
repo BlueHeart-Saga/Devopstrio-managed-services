@@ -247,6 +247,12 @@ class InsightsApiService {
     });
   }
 
+  async getSubscriberPreferences(email: string) {
+    return this.fetchApi(
+      `/public/subscriber-preferences?email=${encodeURIComponent(email)}&company_id=${this.companyId}`,
+    );
+  }
+
   async getAllPosts(limit = 1000): Promise<TransformedPost[]> {
     try {
       let allPosts: TransformedPost[] = [];
