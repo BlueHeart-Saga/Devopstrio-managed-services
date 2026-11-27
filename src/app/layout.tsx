@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SupportWidgetWrapper from "@/components/layout/SupportWidgetWrapper";
+import CookieConsent from "@/components/layout/CookieConsent";
 import { companyData } from "@/data/companyData";
 
 export const metadata: Metadata = {
@@ -120,6 +121,7 @@ export default function RootLayout({
         <main className="flex-1 w-full">{children}</main>
         <Footer />
         <SupportWidgetWrapper />
+        <CookieConsent />
       </body>
     </html>
   );

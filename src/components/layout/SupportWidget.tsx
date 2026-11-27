@@ -1,20 +1,49 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Headphones,
-  X,
-  Mic,
-  ArrowRight,
-  ExternalLink,
-  Play,
-} from "lucide-react";
+import { Headphones, X, Mic, ArrowRight, ExternalLink, Play, RotateCcw, Quote } from "lucide-react";
+import { answerQuestion, SUPPORT_SUGGESTIONS, type KbLink } from "@/data/supportKnowledge";
 
 interface MessageItem {
+  id: number;
   role: "assistant" | "user";
   text: string;
+  quote?: { text: string; source: string };
+  link?: KbLink;
+  followUps?: string[];
+  intentId?: string;
+  /** Assistant message still being typed out. */
+  streaming?: boolean;
+}
+
+const WELCOME: MessageItem = {
+  id: 0,
+  role: "assistant",
+  text: "Hi! I'm the Devopstrio assistant. Ask me anything about our pricing, SLAs, cloud, security or onboarding, or pick a question below.",
+  followUps: SUPPORT_SUGGESTIONS,
+};
+
+const CHAT_STORAGE_KEY = "msp_assistant_chat";
+
+// Minimal typing for the browser Speech Recognition API (Chrome/Edge/Safari).
+interface SpeechRecognitionLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  start: () => void;
+  stop: () => void;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+}
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+
+function getSpeechRecognition(): SpeechRecognitionCtor | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor };
+  return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 }
 
 export function SupportWidget() {
@@ -23,52 +52,59 @@ export function SupportWidget() {
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [isListening, setIsListening] = useState(false);
-  const [messages, setMessages] = useState<MessageItem[]>([
-    {
-      role: "assistant",
-      text: "Devopstrio not only speeds up ticket resolution but also improves service reliability and offers clear ROI benefits. What IT service goals are you aiming to achieve with AI-driven automation?",
-    },
-  ]);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isTyping, setIsTyping] = useState(false);
+  const [messages, setMessages] = useState<MessageItem[]>([WELCOME]);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const timersRef = useRef<number[]>([]);
+  const nextId = useRef(1);
 
-  // Initialize and handle non-intrusive launcher / optional desktop auto-open
+  const chatStarted = messages.some((m) => m.role === "user");
+  const busy = isTyping || messages.some((m) => m.streaming);
+
+  // Mount, restore this session's chat, and the non-intrusive desktop auto-open
   useEffect(() => {
     setMounted(true);
+    setSpeechSupported(!!getSpeechRecognition());
+
+    try {
+      const saved = sessionStorage.getItem(CHAT_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as MessageItem[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setMessages(parsed.map((m) => ({ ...m, streaming: false })));
+          nextId.current = Math.max(...parsed.map((m) => m.id)) + 1;
+        }
+      }
+    } catch {
+      /* ignore */
+    }
 
     let isDismissed = false;
     try {
       isDismissed = sessionStorage.getItem("msp_assistant_dismissed") === "true";
     } catch {
-      // Ignore security restriction
+      /* ignore */
     }
-
     if (isDismissed) return;
 
     // Only auto-open on desktop screens (> 768px) after 30s or 50% scroll
-    if (typeof window !== "undefined" && window.innerWidth >= 768) {
-      let timer: NodeJS.Timeout | null = null;
-
+    if (window.innerWidth >= 768) {
+      let timer: ReturnType<typeof setTimeout> | null = null;
       const triggerOpen = () => {
-        setIsOpen((prev) => {
-          if (!prev) return true;
-          return prev;
-        });
+        setIsOpen(true);
         if (timer) clearTimeout(timer);
         window.removeEventListener("scroll", handleScroll);
       };
-
-      timer = setTimeout(triggerOpen, 30000);
-
       const handleScroll = () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (scrollHeight > 0 && scrollTop / scrollHeight >= 0.5) {
-          triggerOpen();
-        }
+        if (scrollHeight > 0 && scrollTop / scrollHeight >= 0.5) triggerOpen();
       };
-
+      timer = setTimeout(triggerOpen, 30000);
       window.addEventListener("scroll", handleScroll, { passive: true });
-
       return () => {
         if (timer) clearTimeout(timer);
         window.removeEventListener("scroll", handleScroll);
@@ -76,75 +112,144 @@ export function SupportWidget() {
     }
   }, []);
 
-  // Handle ESC key to minimize widget
+  // Persist the conversation for this browser session (survives page navigation)
   useEffect(() => {
-    if (!mounted) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        handleClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mounted, isOpen]);
+    if (!mounted || messages.some((m) => m.streaming)) return;
+    try {
+      sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      /* ignore */
+    }
+  }, [messages, mounted]);
 
-  const handleClose = () => {
+  // Clear pending timers on unmount
+  useEffect(() => () => timersRef.current.forEach((t) => window.clearTimeout(t)), []);
+
+  const handleClose = useCallback(() => {
     setIsOpen(false);
+    recognitionRef.current?.stop();
     try {
       sessionStorage.setItem("msp_assistant_dismissed", "true");
     } catch {
-      // Ignore
+      /* ignore */
     }
+  }, []);
+
+  // ESC minimises the widget
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, handleClose]);
+
+  // Keep the latest message in view
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el && chatStarted) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, isTyping, chatStarted]);
+
+  const later = (fn: () => void, ms: number) => {
+    timersRef.current.push(window.setTimeout(fn, ms));
   };
 
-  // Auto scroll messages container
-  useEffect(() => {
-    if (messages.length > 1) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages]);
+  /** Types the assistant reply out word by word. */
+  const streamReply = (reply: Omit<MessageItem, "id" | "role" | "text"> & { text: string }) => {
+    const id = nextId.current++;
+    const words = reply.text.split(" ");
+    setMessages((prev) => [...prev, { id, role: "assistant", text: "", streaming: true, intentId: reply.intentId }]);
+    const step = Math.max(18, Math.min(45, 1800 / words.length));
+    words.forEach((_, i) => {
+      later(() => {
+        setMessages((prev) =>
+          prev.map((m) => (m.id === id ? { ...m, text: words.slice(0, i + 1).join(" ") } : m))
+        );
+      }, step * (i + 1));
+    });
+    later(() => {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === id
+            ? { ...m, text: reply.text, quote: reply.quote, link: reply.link, followUps: reply.followUps, streaming: false }
+            : m
+        )
+      );
+    }, step * words.length + 80);
+  };
 
-  const handleSendMessage = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const query = inputVal.trim();
-    if (!query) return;
+  const ask = (raw: string) => {
+    const query = raw.trim();
+    if (!query || busy) return;
 
-    // Add user message
-    const updated = [...messages, { role: "user" as const, text: query }];
-    setMessages(updated);
+    const askedIds = messages.map((m) => m.intentId).filter((x): x is string => !!x);
+    setMessages((prev) => [
+      // Old suggestion chips disappear once a new question is asked
+      ...prev.map((m) => ({ ...m, followUps: undefined })),
+      { id: nextId.current++, role: "user", text: query },
+    ]);
     setInputVal("");
+    setIsTyping(true);
 
-    // Simulated intelligent MSP Assistant reply
-    setTimeout(() => {
-      const q = query.toLowerCase();
-      let reply =
-        "Thank you! Our on-duty senior engineering pod has received your request. We guarantee a response under our 15-minute P1 contractual SLA.";
+    const reply = answerQuestion(query, askedIds);
+    // "Thinking" time scales a little with answer length, like a real reply
+    const thinkMs = 650 + Math.min(900, reply.answer.length * 3);
+    later(() => {
+      setIsTyping(false);
+      streamReply({
+        text: reply.answer,
+        quote: reply.quote,
+        link: reply.link,
+        followUps: reply.followUps,
+        intentId: reply.intentId,
+      });
+    }, thinkMs);
+  };
 
-      if (q.includes("sla") || q.includes("response time") || q.includes("time")) {
-        reply =
-          "We provide contractual SLAs: < 15-min P1 critical outage triage and 24/7/365 follow-the-sun monitoring by UK & global engineers.";
-      } else if (q.includes("cloud") || q.includes("azure") || q.includes("aws") || q.includes("gcp")) {
-        reply =
-          "We manage full multi-cloud infrastructure across AWS, Azure, and GCP with automated FinOps cost optimization (typically 20–40% reduction).";
-      } else if (q.includes("price") || q.includes("cost") || q.includes("quote")) {
-        reply =
-          "Our managed services are structured as predictable fixed monthly tiers tailored to your endpoints and workload scale. Click 'Book a demo' to receive an exact quotation.";
-      } else if (q.includes("security") || q.includes("soc") || q.includes("cyber")) {
-        reply =
-          "We operate a 24/7 human-led SOC with automated MDR containment, SIEM correlation, and full UK Cyber Essentials Plus certification support.";
-      }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    ask(inputVal);
+  };
 
-      setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
-    }, 600);
+  const handleReset = () => {
+    timersRef.current.forEach((t) => window.clearTimeout(t));
+    timersRef.current = [];
+    setIsTyping(false);
+    setMessages([WELCOME]);
+    try {
+      sessionStorage.removeItem(CHAT_STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
   };
 
   const handleToggleSpeak = () => {
-    setIsListening((prev) => !prev);
-    if (!isListening) {
-      setTimeout(() => {
-        setIsListening(false);
-        setInputVal("What are your contractual SLA response times?");
-      }, 1500);
+    const Ctor = getSpeechRecognition();
+    if (!Ctor) {
+      inputRef.current?.focus();
+      return;
+    }
+    if (isListening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const rec = new Ctor();
+    rec.lang = "en-GB";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      const transcript = e.results[0]?.[0]?.transcript ?? "";
+      if (transcript) ask(transcript);
+    };
+    rec.onend = () => setIsListening(false);
+    rec.onerror = () => setIsListening(false);
+    recognitionRef.current = rec;
+    setIsListening(true);
+    try {
+      rec.start();
+    } catch {
+      setIsListening(false);
     }
   };
 
@@ -152,108 +257,168 @@ export function SupportWidget() {
 
   return (
     <aside aria-label="Devopstrio MSP Assistant" className="relative z-50">
-      {/* ========================================================= */}
-      {/* COMPACT RECTANGULAR MSP HELPER WIDGET (Freshworks Style)  */}
-      {/* ========================================================= */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="AI Operations Assistant"
-          aria-modal="true"
-          className="fixed bottom-20 right-4 sm:right-5 w-[280px] sm:w-[315px] max-h-[86vh] sm:max-h-[82vh] bg-white text-zinc-900 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-zinc-200/90 z-50 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 transition-all duration-300 font-sans"
+          aria-modal="false"
+          className="fixed bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] max-w-[340px] sm:w-[340px] h-[min(560px,80vh)] bg-white text-zinc-900 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-zinc-200/90 z-50 flex flex-col overflow-hidden cookie-pop font-sans"
         >
           {/* Header */}
-          <div className="px-3.5 py-3 flex items-start justify-between border-b border-zinc-100 bg-white">
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-zinc-900 tracking-tight leading-tight">
-                AI Assistant
-              </h3>
-              <p className="text-[11px] text-zinc-500 font-medium mt-0.5">
-                MSP Operations Desk
-              </p>
+          <div className="px-3.5 py-3 flex items-start justify-between border-b border-zinc-100 bg-white shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="relative w-8 h-8 rounded-full bg-gradient-to-br from-rose-600 to-rose-700 text-white flex items-center justify-center shrink-0">
+                <Headphones className="w-4 h-4" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-bold text-zinc-900 tracking-tight leading-tight">AI Assistant</h3>
+                <p className="text-[11px] text-zinc-500 font-medium mt-0.5">
+                  MSP Operations Desk · <span className="text-emerald-600">Online</span>
+                </p>
+              </div>
             </div>
-            <button
-              onClick={handleClose}
-              className="p-1 rounded-full text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
-              aria-label="Close Assistant"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Scrollable Body Container */}
-          <div className="p-3 sm:p-3.5 pt-2.5 overflow-y-auto flex-1 space-y-3">
-            {/* Rectangular Video / Poster Container (< 1MB compressed help-desk.mp4 on click) */}
-            <div className="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-zinc-900 shadow-sm group">
-              {isVideoLoaded ? (
-                <video
-                  src="/assets/help-desk.mp4"
-                  autoPlay
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div
-                  onClick={() => setIsVideoLoaded(true)}
-                  className="relative w-full h-full cursor-pointer group"
+            <div className="flex items-center gap-0.5">
+              {chatStarted && (
+                <button
+                  onClick={handleReset}
+                  className="p-1.5 rounded-full text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
+                  aria-label="Start a new chat"
+                  title="New chat"
                 >
-                  <Image
-                    src="/assets/help-desk-poster.jpg"
-                    alt="Devopstrio AI Operations Desk Video Preview"
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  {/* Subtle dark gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30 group-hover:from-black/70 transition-colors" />
-
-                  {/* Play Button Indicator */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-10 h-10 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-all">
-                      <Play className="w-4 h-4 fill-zinc-900 ml-0.5" />
-                    </div>
-                  </div>
-
-                  <span className="absolute top-2 left-2 text-[10px] font-semibold tracking-wider uppercase text-white/90 bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm">
-                    Watch Overview
-                  </span>
-                </div>
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
               )}
-
-              {/* Centered 'Speak now' Glassic Overlay Button */}
               <button
-                type="button"
-                onClick={handleToggleSpeak}
-                className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide text-white flex items-center gap-1.5 transition-all shadow-md backdrop-blur-md cursor-pointer z-10 ${
-                  isListening
-                    ? "bg-rose-600 ring-2 ring-rose-400 animate-pulse"
-                    : "bg-zinc-900/85 hover:bg-zinc-900 border border-white/20"
-                }`}
+                onClick={handleClose}
+                className="p-1.5 rounded-full text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
+                aria-label="Close Assistant"
               >
-                <Mic className="w-3 h-3" />
-                <span>{isListening ? "Listening..." : "Speak now"}</span>
+                <X className="w-4 h-4" />
               </button>
             </div>
+          </div>
 
-            {/* Conversational Message Content */}
-            <div className="space-y-2.5">
-              {messages.map((msg, idx) => (
-                <div
-                  key={idx}
-                  className={`text-xs leading-relaxed ${
-                    msg.role === "assistant"
-                      ? "text-zinc-700 font-normal"
-                      : "text-zinc-900 font-medium p-2.5 rounded-xl bg-zinc-100 self-end ml-3"
-                  }`}
-                >
-                  {msg.text}
+          {/* Scrollable body */}
+          <div ref={scrollRef} className="p-3 sm:p-3.5 pt-2.5 overflow-y-auto flex-1 space-y-3" aria-live="polite">
+            {/* Video intro: only before the chat starts, to give the conversation room */}
+            {!chatStarted && (
+              <div className="relative w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-zinc-900 shadow-sm group">
+                {isVideoLoaded ? (
+                  <video src="/assets/help-desk.mp4" autoPlay controls playsInline className="w-full h-full object-cover" />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsVideoLoaded(true)}
+                    className="relative w-full h-full cursor-pointer group block"
+                    aria-label="Play overview video"
+                  >
+                    <Image
+                      src="/assets/help-desk-poster.jpg"
+                      alt="Devopstrio AI Operations Desk video preview"
+                      fill
+                      sizes="340px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30 group-hover:from-black/70 transition-colors" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-white/90 text-zinc-900 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-white transition-all">
+                        <Play className="w-4 h-4 fill-zinc-900 ml-0.5" />
+                      </div>
+                    </div>
+                    <span className="absolute top-2 left-2 text-[10px] font-semibold tracking-wider uppercase text-white/90 bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm">
+                      Watch Overview
+                    </span>
+                  </button>
+                )}
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={handleToggleSpeak}
+                    className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide text-white flex items-center gap-1.5 transition-all shadow-md backdrop-blur-md cursor-pointer z-10 ${
+                      isListening ? "bg-rose-600 ring-2 ring-rose-400 animate-pulse" : "bg-zinc-900/85 hover:bg-zinc-900 border border-white/20"
+                    }`}
+                  >
+                    <Mic className="w-3 h-3" />
+                    <span>{isListening ? "Listening..." : "Speak now"}</span>
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Conversation */}
+            <div className="flex flex-col gap-2.5">
+              {messages.map((msg) =>
+                msg.role === "user" ? (
+                  <div
+                    key={msg.id}
+                    className="self-end max-w-[85%] text-xs leading-relaxed text-white font-medium px-3 py-2 rounded-2xl rounded-br-md bg-zinc-900"
+                  >
+                    {msg.text}
+                  </div>
+                ) : (
+                  <div key={msg.id} className="self-start max-w-[95%] space-y-2">
+                    <div className="text-xs leading-relaxed text-zinc-700 px-3 py-2 rounded-2xl rounded-bl-md bg-zinc-100">
+                      {msg.text}
+                      {msg.streaming && <span className="inline-block w-1.5 h-3 ml-0.5 align-middle bg-zinc-400 animate-pulse" />}
+                    </div>
+
+                    {!msg.streaming && msg.quote && (
+                      <figure className="ml-1 border-l-2 border-rose-500 pl-2.5 py-0.5">
+                        <blockquote className="text-[11px] italic text-zinc-800 leading-snug flex gap-1">
+                          <Quote className="w-3 h-3 text-rose-500 shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{msg.quote.text}</span>
+                        </blockquote>
+                        <figcaption className="text-[10px] text-zinc-400 mt-0.5">{msg.quote.source}</figcaption>
+                      </figure>
+                    )}
+
+                    {!msg.streaming && msg.link && (
+                      <Link
+                        href={msg.link.href}
+                        className="ml-1 inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:text-rose-700"
+                      >
+                        {msg.link.label}
+                        <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    )}
+
+                    {!msg.streaming && msg.followUps && msg.followUps.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {msg.followUps.map((f) => (
+                          <button
+                            key={f}
+                            type="button"
+                            onClick={() => ask(f)}
+                            disabled={busy}
+                            className="text-[11px] text-left px-2.5 py-1 rounded-full border border-zinc-200 text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 bg-white transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            {f}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              )}
+
+              {isTyping && (
+                <div className="self-start flex items-center gap-1 px-3 py-2.5 rounded-2xl rounded-bl-md bg-zinc-100" aria-label="Assistant is typing">
+                  {[0, 150, 300].map((d) => (
+                    <span
+                      key={d}
+                      className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce"
+                      style={{ animationDelay: `${d}ms` }}
+                    />
+                  ))}
                 </div>
-              ))}
-              <div ref={messagesEndRef} />
+              )}
             </div>
+          </div>
 
-            {/* Primary Action Button: 'Book a demo' */}
-            <div className="pt-0.5">
+          {/* Footer: input always; Book a demo + terms only before the chat starts */}
+          <div className="p-3 sm:p-3.5 pt-2 border-t border-zinc-100 space-y-2.5 shrink-0 bg-white">
+            {!chatStarted && (
               <Link
                 href="/request-consultation"
                 onClick={handleClose}
@@ -261,32 +426,34 @@ export function SupportWidget() {
               >
                 Book a demo
               </Link>
-            </div>
+            )}
 
-            {/* Interactive Search / Ask Input Box */}
-            <form onSubmit={handleSendMessage} className="relative pt-0.5">
+            <form onSubmit={handleSubmit}>
               <div className="flex items-center rounded-lg border border-zinc-200 bg-white px-3 py-2 focus-within:border-zinc-400 focus-within:ring-2 focus-within:ring-zinc-100 transition-all shadow-sm">
                 <input
+                  ref={inputRef}
                   type="text"
-                  placeholder="Ask a question..."
+                  placeholder={isListening ? "Listening..." : "Ask a question..."}
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
+                  maxLength={300}
+                  aria-label="Ask a question"
                   className="w-full bg-transparent text-xs text-zinc-900 placeholder-zinc-400 focus:outline-none pr-1.5"
                 />
-                <button
-                  type="button"
-                  onClick={handleToggleSpeak}
-                  aria-label="Voice input"
-                  className={`p-1 text-zinc-400 hover:text-zinc-700 transition-colors mr-1 cursor-pointer ${
-                    isListening ? "text-rose-600 animate-pulse" : ""
-                  }`}
-                >
-                  <Mic className="w-3.5 h-3.5" />
-                </button>
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={handleToggleSpeak}
+                    aria-label={isListening ? "Stop voice input" : "Voice input"}
+                    className={`p-1 transition-colors mr-1 cursor-pointer ${isListening ? "text-rose-600 animate-pulse" : "text-zinc-400 hover:text-zinc-700"}`}
+                  >
+                    <Mic className="w-3.5 h-3.5" />
+                  </button>
+                )}
                 <button
                   type="submit"
-                  disabled={!inputVal.trim()}
-                  aria-label="Submit question"
+                  disabled={!inputVal.trim() || busy}
+                  aria-label="Send question"
                   className="p-1 rounded-md bg-zinc-100 hover:bg-zinc-200 disabled:opacity-40 disabled:hover:bg-zinc-100 text-zinc-600 hover:text-zinc-900 transition-all cursor-pointer"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -294,46 +461,34 @@ export function SupportWidget() {
               </div>
             </form>
 
-            {/* Footer Disclaimer */}
-            <p className="text-[10px] text-zinc-400 text-center leading-relaxed px-1">
-              Information entered into this AI enabled chat will be processed according to our{" "}
-              <Link
-                href="/about"
-                className="underline hover:text-zinc-600 transition-colors inline-flex items-center gap-0.5"
-              >
-                Privacy Notice
-                <ExternalLink className="w-2.5 h-2.5 inline" />
-              </Link>{" "}
-              and Cookie Policy.
-            </p>
+            {!chatStarted && (
+              <p className="text-[10px] text-zinc-400 text-center leading-relaxed px-1">
+                Information entered into this AI enabled chat will be processed according to our{" "}
+                <Link href="/privacy-policy" className="underline hover:text-zinc-600 transition-colors inline-flex items-center gap-0.5">
+                  Privacy Policy
+                  <ExternalLink className="w-2.5 h-2.5 inline" />
+                </Link>{" "}
+                and{" "}
+                <Link href="/cookie-policy" className="underline hover:text-zinc-600 transition-colors">
+                  Cookie Policy
+                </Link>
+                .
+              </p>
+            )}
           </div>
         </div>
       )}
 
-      {/* ========================================================= */}
-      {/* ICON-ONLY FLOATING LAUNCHER BUTTON (Bottom-Right Corner)  */}
-      {/* ========================================================= */}
+      {/* Floating launcher (bottom-right) */}
       <button
-        onClick={() => {
-          if (isOpen) {
-            handleClose();
-          } else {
-            setIsOpen(true);
-          }
-        }}
+        onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
         aria-label={isOpen ? "Close Assistant" : "Open Assistant"}
         aria-expanded={isOpen}
         className={`fixed bottom-5 right-5 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-[0_8px_30px_rgba(225,29,72,0.45)] hover:shadow-[0_12px_35px_rgba(225,29,72,0.6)] hover:scale-105 active:scale-95 cursor-pointer ${
-          isOpen
-            ? "bg-zinc-900 text-white"
-            : "bg-gradient-to-r from-rose-600 to-rose-700 text-white"
+          isOpen ? "bg-zinc-900 text-white" : "bg-gradient-to-r from-rose-600 to-rose-700 text-white"
         }`}
       >
-        {isOpen ? (
-          <X className="w-5 h-5 text-white" />
-        ) : (
-          <Headphones className="w-5 h-5 text-white" />
-        )}
+        {isOpen ? <X className="w-5 h-5 text-white" /> : <Headphones className="w-5 h-5 text-white" />}
       </button>
     </aside>
   );

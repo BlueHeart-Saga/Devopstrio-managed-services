@@ -192,3 +192,26 @@ body {
 .animate-marquee-reverse:hover {
   animation-play-state: paused;
 }
+
+/* Cookie consent popup entrance */
+@keyframes cookie-pop {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cookie-pop { animation: cookie-pop 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .cookie-pop { animation: none; }
+}
+
+/* 404 page: unplugged cable animation */
+@keyframes nf-left { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
+@keyframes nf-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+@keyframes nf-spark { 0%, 100% { opacity: 1; } 45% { opacity: 0.15; } 55% { opacity: 0.9; } 70% { opacity: 0.3; } }
+@keyframes nf-glow { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.35; } }
+.nf-plug-left { animation: nf-left 4s ease-in-out infinite; }
+.nf-plug-right { animation: nf-right 4s ease-in-out infinite; }
+.nf-sparks { animation: nf-spark 1.6s steps(1, end) infinite; }
+.nf-glow { animation: nf-glow 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-plug-left, .nf-plug-right, .nf-sparks, .nf-glow { animation: none; }
+}
