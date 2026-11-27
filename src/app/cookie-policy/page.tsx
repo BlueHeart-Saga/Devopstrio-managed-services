@@ -98,24 +98,63 @@ export default function CookiePolicyPage() {
           <p>We classify the cookies utilized on our site into the following operational groups:</p>
           <div className="space-y-4">
             <div>
-              <h3 className="text-base font-medium text-white mb-1">1. Strictly Necessary Cookies</h3>
-              <p className="text-zinc-400 text-sm">
+              <h3 className="text-base font-medium text-white mb-1">Strictly Necessary Cookies</h3>
+              <p className="text-zinc-400">
                 These cookies are essential for the site to function properly, enabling secure page navigation, CSRF protection, and responsive viewport sizing.
               </p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-white mb-1">2. Performance &amp; Analytics Cookies</h3>
-              <p className="text-zinc-400 text-sm">
+              <h3 className="text-base font-medium text-white mb-1">Performance &amp; Analytics Cookies</h3>
+              <p className="text-zinc-400">
                 These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site, identifying popular guides and calculating load speeds.
               </p>
             </div>
             <div>
-              <h3 className="text-base font-medium text-white mb-1">3. Functional &amp; Preference Cookies</h3>
-              <p className="text-zinc-400 text-sm">
+              <h3 className="text-base font-medium text-white mb-1">Functional &amp; Preference Cookies</h3>
+              <p className="text-zinc-400">
                 These enable the website to provide enhanced functionality and personalization, such as remembering selected region preferences or calculator inputs.
               </p>
             </div>
           </div>
+        </div>
+      ),
+    },
+    {
+      id: "cookies-list",
+      title: "Cookies & Storage We Use",
+      content: (
+        <div className="space-y-4">
+          <p>These are the items this website currently stores on your device:</p>
+          <div className="overflow-x-auto">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>
+              </thead>
+              <tbody>
+                <tr><td className="font-mono text-xs text-white">cookie_consent</td><td>Cookie (necessary)</td><td>Records your cookie choice</td><td>180 days</td></tr>
+                <tr><td className="font-mono text-xs text-white">devopstrio-cookie-consent</td><td>Local storage (necessary)</td><td>Remembers your cookie choice</td><td>180 days</td></tr>
+                <tr><td className="font-mono text-xs text-white">devopstrio-cookie-consent-dismissed</td><td>Session storage (necessary)</td><td>Hides the banner after you close it</td><td>Browser session</td></tr>
+                <tr><td className="font-mono text-xs text-white">msp_assistant_chat</td><td>Session storage (functional)</td><td>Keeps your chat with the AI Assistant while you browse</td><td>Browser session</td></tr>
+                <tr><td className="font-mono text-xs text-white">msp_assistant_dismissed</td><td>Session storage (functional)</td><td>Remembers that you closed the assistant</td><td>Browser session</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If we add analytics or other non-essential cookies, they will be listed here and only set after you choose Accept.</p>
+        </div>
+      ),
+    },
+    {
+      id: "your-choices",
+      title: "Your Cookie Choices",
+      content: (
+        <div className="space-y-4">
+          <p>When you first visit our website, a cookie banner asks for your choice:</p>
+          <ul className="list-disc pl-6 space-y-2 marker:text-zinc-500">
+            <li><strong className="text-white">Accept:</strong> allows strictly necessary and non-essential (analytics and preference) cookies.</li>
+            <li><strong className="text-white">Reject:</strong> only strictly necessary cookies are used.</li>
+            <li><strong className="text-white">Close (&times;):</strong> no choice is recorded and no non-essential cookies are set. We will ask again on your next visit.</li>
+          </ul>
+          <p>Your choice is stored for 180 days. To change it sooner, clear this website&apos;s cookies and site data in your browser and the banner will appear again.</p>
         </div>
       ),
     },
@@ -133,9 +172,18 @@ export default function CookiePolicyPage() {
             <li><strong className="text-white">Safari:</strong> Preferences &gt; Privacy &gt; Manage Website Data</li>
             <li><strong className="text-white">Edge:</strong> Settings &gt; Cookies and site permissions &gt; Manage and delete cookies</li>
           </ul>
-          <p className="text-sm text-zinc-400">
+          <p className="text-zinc-400">
             Please note that blocking all cookies may impact the usability of certain interactive features on our site.
           </p>
+        </div>
+      ),
+    },
+    {
+      id: "changes",
+      title: "Changes to This Policy",
+      content: (
+        <div className="space-y-4">
+          <p>We will update this page whenever the cookies we use change. The &ldquo;last updated&rdquo; date at the top shows when it was last revised.</p>
         </div>
       ),
     },
@@ -147,13 +195,13 @@ export default function CookiePolicyPage() {
           <p>If you have any questions about our use of cookies or other tracking technologies, please email us:</p>
           <div className="space-y-2 pt-2">
             <p className="font-semibold text-white">Devopstrio Privacy Team</p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Email:{" "}
               <a href="mailto:info@devopstrioglobal.com" className="text-white hover:underline font-mono">
                 info@devopstrioglobal.com
               </a>
             </p>
-            <p className="text-zinc-300 text-sm">UK Office Phone: +44 1784 640216</p>
+            <p className="text-zinc-300">UK Office Phone: +44 1784 640216</p>
           </div>
         </div>
       ),
@@ -171,7 +219,14 @@ export default function CookiePolicyPage() {
       />
       <LegalPageLayout
         title="Cookie Policy"
-        lastUpdated="February 2026"
+        subtitle="Which cookies this website uses, why we use them, and how to control them."
+        lastUpdated="November 2026"
+        summary={[
+          "Strictly necessary cookies keep the website working and secure.",
+          "Non-essential cookies are only set if you choose Accept.",
+          "Your choice is remembered for 180 days and can be changed at any time.",
+          "We do not use cookies to sell your data or show third-party advertising.",
+        ]}
         sections={sections}
         faq={<AccordionFaqSection topic="cookies on our website" items={cookieFaqs} fill={false} className="!bg-transparent" />}
       />

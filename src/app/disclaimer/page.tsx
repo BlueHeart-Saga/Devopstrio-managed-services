@@ -129,6 +129,33 @@ export default function DisclaimerPage() {
       ),
     },
     {
+      id: "pricing-information",
+      title: "Pricing & Service Information",
+      content: (
+        <div className="space-y-4">
+          <p>Prices on this website are our published rates and starting points. Your final price depends on your users, devices, cloud estate and scope, and is confirmed in a written proposal or agreement before any work starts.</p>
+        </div>
+      ),
+    },
+    {
+      id: "statistics",
+      title: "Statistics, Results & Case Studies",
+      content: (
+        <div className="space-y-4">
+          <p>Figures such as cost savings, response times and uptime are based on our assessments and contractual targets. Case studies describe results for specific clients. Results vary by environment and are not a guarantee of the outcome for your organisation.</p>
+        </div>
+      ),
+    },
+    {
+      id: "changes",
+      title: "Changes to This Disclaimer",
+      content: (
+        <div className="space-y-4">
+          <p>We may update this disclaimer at any time. The latest version is published on this page with its &ldquo;last updated&rdquo; date.</p>
+        </div>
+      ),
+    },
+    {
       id: "contact",
       title: "Contact Us",
       content: (
@@ -138,16 +165,16 @@ export default function DisclaimerPage() {
           </p>
           <div className="space-y-2 pt-2">
             <p className="font-semibold text-white text-base">Devopstrio Legal &amp; Compliance</p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Email:{" "}
               <a href="mailto:info@devopstrioglobal.com" className="text-white hover:underline font-mono">
                 info@devopstrioglobal.com
               </a>
             </p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               UK Office: +44 1784 640216 | India Delivery Center: 0461 2940062
             </p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Address: Devopstrio Managed Services, United Kingdom &bull; United States &bull; India
             </p>
           </div>
@@ -167,7 +194,14 @@ export default function DisclaimerPage() {
       />
       <LegalPageLayout
         title="Disclaimer"
-        lastUpdated="February 2026"
+        subtitle="Important information about how to use the content published on this website."
+        lastUpdated="November 2026"
+        summary={[
+          "Website content is general information, not professional advice for your situation.",
+          "Published prices are starting points; your final price is confirmed in a written proposal.",
+          "Statistics and case study results are examples and vary by environment.",
+          "Our liability is limited as set out below and in any signed agreement.",
+        ]}
         sections={sections}
       />
     </>

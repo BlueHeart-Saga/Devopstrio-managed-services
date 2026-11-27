@@ -126,6 +126,47 @@ export default function TermsOfServicePage() {
       ),
     },
     {
+      id: "fees",
+      title: "Fees, Invoicing & Payment",
+      content: (
+        <div className="space-y-4">
+          <p>Fees are set out in your proposal or order and follow our published <Link href="/pricing">pricing</Link>. There are no ticket fees on any plan. Onboarding fees, discounts and any out-of-hours or on-site rates are as stated in your agreement and on our pricing pages. Invoices are issued and payable on the schedule agreed in your contract.</p>
+        </div>
+      ),
+    },
+    {
+      id: "term-termination",
+      title: "Term, Renewal & Termination",
+      content: (
+        <div className="space-y-4">
+          <ul className="list-disc pl-6 space-y-2 marker:text-zinc-500">
+            <li>Standard agreements run for 12 months with an annual review.</li>
+            <li>Rolling monthly terms are available on workplace and cloud plans with 30 days&apos; notice.</li>
+            <li>36-month terms are available with an additional discount.</li>
+            <li>If you leave, we hand over your documentation, configurations and access so there is no lock-in.</li>
+          </ul>
+        </div>
+      ),
+    },
+    {
+      id: "confidentiality",
+      title: "Confidentiality & Data Protection",
+      content: (
+        <div className="space-y-4">
+          <p>Each party keeps the other&apos;s confidential information private and uses it only to perform the agreement. Where we process personal data on your behalf, we act as your data processor under a data processing agreement. See our <Link href="/gdpr">GDPR Compliance</Link> and <Link href="/privacy-policy">Privacy Policy</Link> pages for details.</p>
+        </div>
+      ),
+    },
+    {
+      id: "changes",
+      title: "Changes to These Terms",
+      content: (
+        <div className="space-y-4">
+          <p>We may update these website terms from time to time; the latest version is always published here. Where you have a signed agreement with us, its terms take precedence over this page.</p>
+        </div>
+      ),
+    },
+    {
       id: "contact",
       title: "Contact Information",
       content: (
@@ -133,14 +174,14 @@ export default function TermsOfServicePage() {
           <p>If you have questions regarding these Terms, please contact our Legal &amp; Governance team:</p>
           <div className="space-y-2 pt-2">
             <p className="font-semibold text-white">Devopstrio Legal Department</p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Email:{" "}
               <a href="mailto:info@devopstrioglobal.com" className="text-white hover:underline font-mono">
                 info@devopstrioglobal.com
               </a>
             </p>
-            <p className="text-zinc-300 text-sm">UK Support: +44 1784 640216</p>
-            <p className="text-zinc-300 text-sm">India Delivery Center: 0461 2940062</p>
+            <p className="text-zinc-300">UK Support: +44 1784 640216</p>
+            <p className="text-zinc-300">India Delivery Center: 0461 2940062</p>
           </div>
         </div>
       ),
@@ -158,7 +199,14 @@ export default function TermsOfServicePage() {
       />
       <LegalPageLayout
         title="Terms of Service"
-        lastUpdated="February 2026"
+        subtitle="The terms that apply when you use our website and engage Devopstrio for managed services."
+        lastUpdated="November 2026"
+        summary={[
+          "These terms apply to our website and, together with your signed agreement, to our services.",
+          "Service levels, fees and term are set out in your agreement and our published pricing.",
+          "You keep ownership of your infrastructure, data, code and accounts.",
+          "A signed Master Services Agreement takes precedence over this page.",
+        ]}
         sections={sections}
       />
     </>

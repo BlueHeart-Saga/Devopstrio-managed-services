@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="space-y-3">
             <h3 className="text-base sm:text-lg font-medium text-white">
-              A. Personal Identifiable Information (PII) Provided Voluntarily
+              Personal Identifiable Information (PII) Provided Voluntarily
             </h3>
             <p>
               We collect contact and professional information when you fill out contact forms, book an assessment, subscribe to our newsletter briefing, or initiate a service request. This includes:
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="space-y-3">
             <h3 className="text-base sm:text-lg font-medium text-white">
-              B. Automatically Collected Technical &amp; Usage Data
+              Automatically Collected Technical &amp; Usage Data
             </h3>
             <p>When you navigate our website, we automatically log metadata about your device and network interactions, including:</p>
             <ul className="list-disc pl-6 space-y-2 text-zinc-300 marker:text-zinc-500">
@@ -150,6 +150,45 @@ export default function PrivacyPolicyPage() {
       ),
     },
     {
+      id: "legal-basis",
+      title: "Legal Basis for Processing",
+      content: (
+        <div className="space-y-4">
+          <p>Under UK GDPR we only process personal data where we have a lawful basis to do so:</p>
+          <ul className="list-disc pl-6 space-y-2 marker:text-zinc-500">
+            <li><strong className="text-white">Contract:</strong> to provide the services you have engaged us for, or to take steps at your request before entering into a contract.</li>
+            <li><strong className="text-white">Legitimate interests:</strong> to run and secure our website, respond to enquiries and improve our services, where those interests are not outweighed by your rights.</li>
+            <li><strong className="text-white">Consent:</strong> for marketing emails and non-essential cookies. You can withdraw consent at any time.</li>
+            <li><strong className="text-white">Legal obligation:</strong> where we must keep or disclose information to comply with the law.</li>
+          </ul>
+        </div>
+      ),
+    },
+    {
+      id: "sharing",
+      title: "Sharing Your Information",
+      content: (
+        <div className="space-y-4">
+          <p>We share personal data only where necessary and with appropriate protections in place:</p>
+          <ul className="list-disc pl-6 space-y-2 marker:text-zinc-500">
+            <li><strong className="text-white">Service providers</strong> that host our website, systems and communications, acting on our instructions under written contracts.</li>
+            <li><strong className="text-white">Devopstrio delivery teams</strong> in the UK, US and India who support your account or enquiry.</li>
+            <li><strong className="text-white">Authorities or advisers</strong> where the law requires it, or to protect our rights and the security of our systems.</li>
+          </ul>
+          <p>We never sell, rent or trade personal data for marketing purposes.</p>
+        </div>
+      ),
+    },
+    {
+      id: "international-transfers",
+      title: "International Data Transfers",
+      content: (
+        <div className="space-y-4">
+          <p>We operate across the UK, the United States and India. Where personal data is transferred outside the UK, we put in place the safeguards required by UK data protection law, such as approved contractual clauses, so it receives an equivalent level of protection.</p>
+        </div>
+      ),
+    },
+    {
       id: "data-retention",
       title: "Data Retention & Storage",
       content: (
@@ -180,6 +219,24 @@ export default function PrivacyPolicyPage() {
       ),
     },
     {
+      id: "cookies",
+      title: "Cookies & Similar Technologies",
+      content: (
+        <div className="space-y-4">
+          <p>We use strictly necessary cookies to run this website. Analytics or other non-essential cookies are only used if you choose <strong className="text-white">Accept</strong> in our cookie banner. See our <Link href="/cookie-policy">Cookie Policy</Link> for the full list and how to change your choice.</p>
+        </div>
+      ),
+    },
+    {
+      id: "chat-assistant",
+      title: "Website Chat Assistant",
+      content: (
+        <div className="space-y-4">
+          <p>Questions you type into the AI Assistant on our website are matched to answers inside your browser. The conversation is kept only for your current browser session and is not sent to our team. Please do not enter sensitive personal information into the chat.</p>
+        </div>
+      ),
+    },
+    {
       id: "your-rights",
       title: "Your Data Protection Rights",
       content: (
@@ -203,6 +260,33 @@ export default function PrivacyPolicyPage() {
       ),
     },
     {
+      id: "children",
+      title: "Children\u2019s Privacy",
+      content: (
+        <div className="space-y-4">
+          <p>Our website and services are intended for businesses and are not directed at children. We do not knowingly collect personal data from anyone under 16.</p>
+        </div>
+      ),
+    },
+    {
+      id: "complaints",
+      title: "Complaints",
+      content: (
+        <div className="space-y-4">
+          <p>If you have a concern about how we handle your data, please contact us first so we can put it right. You also have the right to complain to the UK Information Commissioner&apos;s Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">ico.org.uk</a> or on 0303 123 1113.</p>
+        </div>
+      ),
+    },
+    {
+      id: "changes",
+      title: "Changes to This Policy",
+      content: (
+        <div className="space-y-4">
+          <p>We may update this policy to reflect changes to our services or the law. The latest version is always published on this page with its &ldquo;last updated&rdquo; date.</p>
+        </div>
+      ),
+    },
+    {
       id: "contact",
       title: "Contact Our Trust & Privacy Team",
       content: (
@@ -210,14 +294,14 @@ export default function PrivacyPolicyPage() {
           <p>For any privacy inquiries or to exercise your statutory rights, please contact:</p>
           <div className="space-y-2 pt-2">
             <p className="font-semibold text-white">Devopstrio Data Protection Officer</p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Email:{" "}
               <a href="mailto:info@devopstrioglobal.com" className="text-white hover:underline font-mono">
                 info@devopstrioglobal.com
               </a>
             </p>
-            <p className="text-zinc-300 text-sm">UK Office Phone: +44 1784 640216</p>
-            <p className="text-zinc-300 text-sm">India Delivery Center Phone: 0461 2940062</p>
+            <p className="text-zinc-300">UK Office Phone: +44 1784 640216</p>
+            <p className="text-zinc-300">India Delivery Center Phone: 0461 2940062</p>
           </div>
         </div>
       ),
@@ -235,7 +319,14 @@ export default function PrivacyPolicyPage() {
       />
       <LegalPageLayout
         title="Privacy Policy"
-        lastUpdated="February 2026"
+        subtitle="How Devopstrio collects, uses and protects personal data, and the rights you have over it."
+        lastUpdated="November 2026"
+        summary={[
+          "We collect only the contact, professional and technical data needed to run our website and services.",
+          "We never sell, rent or trade your personal data.",
+          "You can access, correct, delete or object to the use of your data at any time.",
+          "Non-essential cookies are only used if you accept them.",
+        ]}
         sections={sections}
         faq={<AccordionFaqSection topic="how Devopstrio handles your personal data" items={privacyFaqs} fill={false} className="!bg-transparent" />}
       />

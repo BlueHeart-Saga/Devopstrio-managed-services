@@ -70,6 +70,20 @@ export default function GDPRPage() {
       ),
     },
     {
+      id: "lawful-bases",
+      title: "Lawful Bases We Rely On",
+      content: (
+        <div className="space-y-4">
+          <ul className="list-disc pl-6 space-y-2 marker:text-zinc-500">
+            <li><strong className="text-white">Contract</strong> for delivering managed services to our clients.</li>
+            <li><strong className="text-white">Legitimate interests</strong> for running, securing and improving our website and services.</li>
+            <li><strong className="text-white">Consent</strong> for marketing communications and non-essential cookies.</li>
+            <li><strong className="text-white">Legal obligation</strong> where the law requires us to keep or share information.</li>
+          </ul>
+        </div>
+      ),
+    },
+    {
       id: "data-subject-rights",
       title: "Your Data Subject Rights",
       content: (
@@ -80,25 +94,25 @@ export default function GDPRPage() {
           <div className="space-y-4 pt-1">
             <div>
               <h3 className="text-base font-medium text-white mb-1">Right of Access (DSAR)</h3>
-              <p className="text-zinc-400 text-sm">
+              <p className="text-zinc-400">
                 You can request confirmation whether your personal data is being processed, and request a copy of that data free of charge.
               </p>
             </div>
             <div>
               <h3 className="text-base font-medium text-white mb-1">Right to Rectification</h3>
-              <p className="text-zinc-400 text-sm">
+              <p className="text-zinc-400">
                 You have the right to request that we correct any inaccurate or incomplete personal data about you.
               </p>
             </div>
             <div>
               <h3 className="text-base font-medium text-white mb-1">Right to Erasure (&ldquo;Right to be Forgotten&rdquo;)</h3>
-              <p className="text-zinc-400 text-sm">
+              <p className="text-zinc-400">
                 You can request that we delete your personal data under certain statutory conditions.
               </p>
             </div>
             <div>
               <h3 className="text-base font-medium text-white mb-1">Right to Data Portability</h3>
-              <p className="text-zinc-400 text-sm">
+              <p className="text-zinc-400">
                 You have the right to receive your personal data in a structured, commonly used, machine-readable format.
               </p>
             </div>
@@ -136,6 +150,33 @@ export default function GDPRPage() {
       ),
     },
     {
+      id: "breach-response",
+      title: "Personal Data Breach Response",
+      content: (
+        <div className="space-y-4">
+          <p>If a personal data breach occurs, we act immediately to contain it and assess the risk. As a controller, we notify the ICO within 72 hours where required and tell affected individuals without undue delay if there is a high risk to them. As a processor, we notify our client without undue delay so they can meet their own obligations.</p>
+        </div>
+      ),
+    },
+    {
+      id: "international-transfers",
+      title: "International Transfers",
+      content: (
+        <div className="space-y-4">
+          <p>Our follow-the-sun teams work across the UK, US and India. When personal data is transferred outside the UK or EEA, we use the safeguards required by GDPR, such as approved contractual clauses, so it stays protected to the same standard.</p>
+        </div>
+      ),
+    },
+    {
+      id: "complaints",
+      title: "Complaints & Supervisory Authority",
+      content: (
+        <div className="space-y-4">
+          <p>Please contact our Data Protection Officer first so we can help. You also have the right to complain to the UK Information Commissioner&apos;s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">ico.org.uk</a>, or to your local supervisory authority in the EU.</p>
+        </div>
+      ),
+    },
+    {
       id: "contact",
       title: "Contact the Data Protection Officer",
       content: (
@@ -143,14 +184,14 @@ export default function GDPRPage() {
           <p>To exercise your GDPR rights or request a signed Data Processing Agreement (DPA), please contact:</p>
           <div className="space-y-2 pt-2">
             <p className="font-semibold text-white">Devopstrio Data Protection Officer</p>
-            <p className="text-zinc-300 text-sm">
+            <p className="text-zinc-300">
               Email:{" "}
               <a href="mailto:info@devopstrioglobal.com" className="text-white hover:underline font-mono">
                 info@devopstrioglobal.com
               </a>
             </p>
-            <p className="text-zinc-300 text-sm">UK Operational Office: +44 1784 640216</p>
-            <p className="text-zinc-300 text-sm">India Delivery Center: 0461 2940062</p>
+            <p className="text-zinc-300">UK Operational Office: +44 1784 640216</p>
+            <p className="text-zinc-300">India Delivery Center: 0461 2940062</p>
           </div>
         </div>
       ),
@@ -168,7 +209,14 @@ export default function GDPRPage() {
       />
       <LegalPageLayout
         title="GDPR Compliance"
-        lastUpdated="February 2026"
+        subtitle="How Devopstrio meets UK GDPR and EU GDPR obligations as a data controller and processor."
+        lastUpdated="November 2026"
+        summary={[
+          "We process personal data lawfully, fairly and only for stated purposes.",
+          "We act as a processor for client environments, under a data processing agreement.",
+          "You can exercise your data subject rights by contacting our Data Protection Officer.",
+          "Personal data breaches are reported to the ICO and affected parties as the law requires.",
+        ]}
         sections={sections}
       />
     </>
