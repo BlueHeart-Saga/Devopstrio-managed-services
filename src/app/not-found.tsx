@@ -89,7 +89,7 @@ function UnpluggedCable() {
 
 export default function NotFound() {
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white min-h-[80vh] flex items-center">
+    <section className="relative isolate overflow-hidden bg-black text-white">
       {/* Background: faint grid + vignette */}
       <div
         aria-hidden="true"
@@ -104,16 +104,12 @@ export default function NotFound() {
       />
       <div aria-hidden="true" className="absolute left-1/2 top-1/3 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-rose-600/10 blur-3xl" />
 
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 sm:pb-20 text-center">
         <div className="mx-auto max-w-3xl">
           <UnpluggedCable />
         </div>
 
-        <p className="mt-6 sm:mt-8 font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em] text-rose-500">
-          Error 404 · Connection lost
-        </p>
-
-        <h1 className="mt-3 text-[5.5rem] leading-none sm:text-[8rem] md:text-[10rem] font-extralight tracking-tighter bg-gradient-to-b from-white via-white to-zinc-600 bg-clip-text text-transparent">
+        <h1 className="mt-4 sm:mt-6 text-[5.5rem] leading-none sm:text-[8rem] md:text-[10rem] font-extralight tracking-tighter bg-gradient-to-b from-white via-white to-zinc-600 bg-clip-text text-transparent">
           404
         </h1>
         <div aria-hidden="true" className="mx-auto mt-2 h-px w-40 sm:w-56 bg-gradient-to-r from-transparent via-zinc-500 to-transparent" />
@@ -122,8 +118,7 @@ export default function NotFound() {
           Oops! Page not found.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base md:text-lg font-light leading-relaxed text-zinc-400">
-          Looks like this link came unplugged. The page you&apos;re looking for doesn&apos;t exist, has moved, or
-          the address was mistyped. Our engineers keep everything else running 24/7.
+          Every great connection starts with a reset. Let&apos;s plug you back in.
         </p>
 
         <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -150,7 +145,7 @@ export default function NotFound() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="inline-block rounded-full border border-white/10 bg-zinc-950/80 px-4 py-1.5 text-xs sm:text-sm font-light text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                  className="inline-block rounded-full bg-white/[0.06] px-4 py-1.5 text-xs sm:text-sm font-light text-zinc-200 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_16px_rgba(0,0,0,0.35)] transition-colors hover:bg-white/[0.12] hover:text-white"
                 >
                   {l.label}
                 </Link>
