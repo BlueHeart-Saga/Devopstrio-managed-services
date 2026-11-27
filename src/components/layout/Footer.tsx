@@ -307,7 +307,7 @@ export function Footer() {
             <span className="text-zinc-800">•</span>
             <Link href="/gdpr" className="hover:text-white transition-colors duration-300">GDPR</Link>
             <span className="text-zinc-800">•</span>
-            <Link href="/sitemap.xml" className="hover:text-white transition-colors duration-300">Sitemap</Link>
+            <Link href="/sitemap" className="hover:text-white transition-colors duration-300">Sitemap</Link>
           </div>
 
           {/* Social Icons */}

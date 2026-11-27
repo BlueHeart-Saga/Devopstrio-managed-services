@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/insights",
     "/about",
     "/contact",
+    "/sitemap",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: now,
