@@ -153,10 +153,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-[22px] sm:text-[25px] lg:text-[27px] font-light tracking-wide text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_14px_rgba(255,255,255,0.15)]">
+              <span className="text-[23px] sm:text-[26px] lg:text-[29px] font-normal tracking-wide text-white leading-none group-hover:text-zinc-100 transition-colors drop-shadow-[0_2px_14px_rgba(255,255,255,0.15)]">
                 Devopstrio
               </span>
-              <span className="text-[10.5px] sm:text-[11px] lg:text-[11.5px] font-light text-zinc-300 tracking-[0.22em] uppercase mt-1 sm:mt-1.5">
+              <span className="text-[11px] sm:text-[11.5px] lg:text-[12.5px] font-normal text-zinc-300 tracking-[0.22em] uppercase mt-1 sm:mt-1.5">
                 Managed Services
               </span>
             </div>
@@ -175,7 +175,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "services" ? null : "services")}
                 aria-expanded={activeMenu === "services"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "services"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -210,7 +210,7 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "industries" ? null : "industries")}
                 aria-expanded={activeMenu === "industries"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "industries"
                     ? "text-white"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -237,9 +237,9 @@ export default function Header() {
             <Link
               href="/pricing"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/pricing" || pathname.startsWith("/pricing/")
-                  ? "text-white font-normal"
+                  ? "text-white font-medium"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -263,9 +263,9 @@ export default function Header() {
                 onClick={() => setActiveMenu(activeMenu === "insights" ? null : "insights")}
                 aria-expanded={activeMenu === "insights"}
                 aria-haspopup="true"
-                className={`relative flex items-center gap-1.5 px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+                className={`relative flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                   activeMenu === "insights" || pathname === "/insights" || pathname.startsWith("/insights/")
-                    ? "text-white font-normal"
+                    ? "text-white font-medium"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
@@ -289,9 +289,9 @@ export default function Header() {
             <Link
               href="/about"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/about"
-                  ? "text-white font-normal"
+                  ? "text-white font-medium"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -309,9 +309,9 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setActiveMenu(null)}
-              className={`relative flex items-center px-3.5 py-2.5 text-[16.5px] font-light tracking-wide rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
+              className={`relative flex items-center px-2.5 xl:px-3.5 py-2.5 text-[16px] xl:text-[17.5px] font-normal tracking-wide whitespace-nowrap rounded-lg transition-all duration-200 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-500 ${
                 pathname === "/contact"
-                  ? "text-white font-normal"
+                  ? "text-white font-medium"
                   : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -392,10 +392,10 @@ export default function Header() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-[22px] font-light tracking-wide text-white leading-none">
+                <span className="text-[23px] font-normal tracking-wide text-white leading-none">
                   Devopstrio
                 </span>
-                <span className="text-[11px] font-light text-zinc-300 tracking-[0.22em] uppercase mt-1">
+                <span className="text-[11.5px] font-normal text-zinc-300 tracking-[0.22em] uppercase mt-1">
                   Managed Services
                 </span>
               </div>
