@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ChevronRight, Calendar, ArrowUp, Printer, Mail } from "lucide-react";
+import { ChevronRight, Calendar, Printer, Mail } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
@@ -36,16 +36,9 @@ export function LegalPageLayout({
   faq,
 }: LegalPageLayoutProps) {
   const [activeSection, setActiveSection] = useState<string>(sections[0]?.id || "");
-  const [showScrollTop, setShowScrollTop] = useState(false);
   const observer = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
     const sectionEls = sections
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => el !== null);
@@ -71,7 +64,6 @@ export function LegalPageLayout({
     }
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       if (observer.current) {
         observer.current.disconnect();
       }
@@ -276,16 +268,6 @@ export function LegalPageLayout({
         </div>
       </div>
 
-      {/* Floating Back to Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-8 right-8 z-50 p-3.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full shadow-[0_0_20px_rgba(0,0,0,0.5)] transition-all cursor-pointer border border-zinc-600/30 hover:scale-105 active:scale-95"
-          title="Back to top"
-        >
-          <ArrowUp size={16} />
-        </button>
-      )}
     </div>
   );
 }

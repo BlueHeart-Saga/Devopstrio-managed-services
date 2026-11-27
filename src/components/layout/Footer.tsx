@@ -3,31 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
 import CategoryPopup from "@/components/CategoryPopup";
 
 export function Footer() {
   const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [mounted]);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +25,7 @@ export function Footer() {
 
   return (
     <footer
-      className="w-full bg-[#030303] text-zinc-400 pb-12 relative font-sans mt-20 sm:mt-24"
+      className="w-full bg-[#030303] text-zinc-400 pb-6 relative font-sans mt-20 sm:mt-24"
       suppressHydrationWarning
     >
       {/* Premium Dual-Line White Top Border */}
@@ -309,7 +294,7 @@ export function Footer() {
         </div>
 
         {/* BOTTOM ROW: Socials, Legal, and Copyright matching reference */}
-        <div className="flex flex-col md:flex-row justify-between items-center mb-8 pt-8 border-t border-zinc-900 gap-6 w-full">
+        <div className="flex flex-col md:flex-row justify-between items-center mb-3 pt-5 border-t border-zinc-900 gap-3 md:gap-6 w-full">
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-2 text-xs md:text-sm font-semibold tracking-wide text-zinc-400">
             <Link href="/disclaimer" className="hover:text-white transition-colors duration-300">Disclaimer</Link>
@@ -375,25 +360,13 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="text-center pt-2">
+        <div className="text-center">
           <span className="text-xs text-zinc-500 font-medium tracking-wide">
             Copyright © {new Date().getFullYear()} Devopstrio Limited. All rights reserved.
           </span>
         </div>
       </div>
 
-      {/* Floating Scroll to Top Button (Positioned comfortably above bottom-right Support Widget) */}
-      <button
-        onClick={scrollToTop}
-        className={`fixed bottom-24 right-6 z-40 p-3 rounded-full bg-zinc-900/80 backdrop-blur-xl border border-white/10 text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-all duration-300 shadow-lg ${
-          showScrollTop
-            ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none translate-y-4"
-        }`}
-        aria-label="Scroll to top"
-      >
-        <ArrowUp size={20} strokeWidth={2} />
-      </button>
     </footer>
   );
 }
