@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Headphones, X, Mic, ArrowRight, ExternalLink, Play, RotateCcw, Quote } from "lucide-react";
+import { X, Mic, ArrowRight, ExternalLink, Play, RotateCcw, Quote } from "lucide-react";
 import { answerQuestion, SUPPORT_SUGGESTIONS, type KbLink } from "@/data/supportKnowledge";
 
 interface MessageItem {
@@ -44,6 +44,33 @@ function getSpeechRecognition(): SpeechRecognitionCtor | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor };
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+}
+
+/** Assistant mascot: a friendly robot head (rose shell, white face, blinking eyes, smile). */
+function AssistantIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      {/* antenna */}
+      <line x1="32" y1="7" x2="32" y2="15" stroke="#f43f5e" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="32" cy="6" r="3" fill="#f43f5e" />
+      {/* ear posts + ear pieces */}
+      <line x1="9.5" y1="22" x2="9.5" y2="28" stroke="#f43f5e" strokeWidth="2.4" strokeLinecap="round" />
+      <line x1="54.5" y1="22" x2="54.5" y2="28" stroke="#f43f5e" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="4" y="27" width="8" height="17" rx="3" fill="#f43f5e" />
+      <rect x="52" y="27" width="8" height="17" rx="3" fill="#f43f5e" />
+      {/* head shell */}
+      <rect x="9" y="14" width="46" height="41" rx="20" fill="#f43f5e" />
+      {/* face screen */}
+      <rect x="14" y="21.5" width="36" height="27" rx="13.5" fill="#ffffff" />
+      {/* eyes */}
+      <g className="assistant-blink" fill="#18181b">
+        <circle cx="24.5" cy="33.5" r="4.2" />
+        <circle cx="39.5" cy="33.5" r="4.2" />
+      </g>
+      {/* smile */}
+      <path d="M29 40.2 q3 2.6 6 0" fill="none" stroke="#18181b" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 export function SupportWidget() {
@@ -262,13 +289,13 @@ export function SupportWidget() {
           role="dialog"
           aria-label="AI Operations Assistant"
           aria-modal="false"
-          className="fixed bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] max-w-[340px] sm:w-[340px] h-[min(560px,80vh)] bg-white text-zinc-900 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-zinc-200/90 z-50 flex flex-col overflow-hidden cookie-pop font-sans"
+          className="fixed bottom-[84px] sm:bottom-24 right-4 sm:right-5 w-[calc(100vw-2rem)] max-w-[340px] sm:w-[340px] h-[min(560px,80vh)] bg-white text-zinc-900 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-zinc-200/90 z-50 flex flex-col overflow-hidden cookie-pop font-sans"
         >
           {/* Header */}
           <div className="px-3.5 py-3 flex items-start justify-between border-b border-zinc-100 bg-white shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="relative w-8 h-8 rounded-full bg-gradient-to-br from-rose-600 to-rose-700 text-white flex items-center justify-center shrink-0">
-                <Headphones className="w-4 h-4" />
+              <div className="relative w-9 h-9 flex items-center justify-center shrink-0">
+                <AssistantIcon className="w-9 h-9" />
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true" />
               </div>
               <div>
@@ -484,11 +511,9 @@ export function SupportWidget() {
         onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
         aria-label={isOpen ? "Close Assistant" : "Open Assistant"}
         aria-expanded={isOpen}
-        className={`fixed bottom-5 right-5 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 shadow-[0_8px_30px_rgba(225,29,72,0.45)] hover:shadow-[0_12px_35px_rgba(225,29,72,0.6)] hover:scale-105 active:scale-95 cursor-pointer ${
-          isOpen ? "bg-zinc-900 text-white" : "bg-gradient-to-r from-rose-600 to-rose-700 text-white"
-        }`}
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-transparent text-rose-500 transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-full"
       >
-        {isOpen ? <X className="w-5 h-5 text-white" /> : <Headphones className="w-5 h-5 text-white" />}
+        {isOpen ? <X className="w-8 h-8 sm:w-9 sm:h-9 text-white stroke-[2.5]" /> : <AssistantIcon className="w-14 h-14 sm:w-16 sm:h-16" />}
       </button>
     </aside>
   );
