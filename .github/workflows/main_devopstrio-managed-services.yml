@@ -3,7 +3,9 @@
 # The same workflow lives in both repositories and picks its target from the
 # repository it runs in:
 #
-#   Devopstrio/Devopstrio-managed-services-QA  (git remote "origin")  -> QA web app
+#   BlueHeart-Saga/Devopstrio-managed-services (git remote "origin")  -> QA web app
+#     (public personal repo: unlimited free GitHub Actions minutes)
+#   Devopstrio/Devopstrio-managed-services-QA  (git remote "qa-org")  -> QA web app (legacy)
 #   Devopstrio/Devopstrio-managed-services     (git remote "company") -> production web app
 #
 # Secrets (Settings -> Secrets and variables -> Actions, in each repository):
@@ -27,16 +29,16 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    if: github.repository == 'Devopstrio/Devopstrio-managed-services-QA' || github.repository == 'Devopstrio/Devopstrio-managed-services'
+    if: github.repository == 'BlueHeart-Saga/Devopstrio-managed-services' || github.repository == 'Devopstrio/Devopstrio-managed-services-QA' || github.repository == 'Devopstrio/Devopstrio-managed-services'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     environment:
-      name: ${{ github.repository == 'Devopstrio/Devopstrio-managed-services-QA' && 'qa' || 'production' }}
+      name: ${{ github.repository != 'Devopstrio/Devopstrio-managed-services' && 'qa' || 'production' }}
       url: ${{ steps.target.outputs.site_url }}
     env:
       # QA repo uses the QA profile; production repo uses the production profile.
-      PROFILE: ${{ github.repository == 'Devopstrio/Devopstrio-managed-services-QA' && secrets.AZUREAPPSERVICE_PUBLISHPROFILE_QA || secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
+      PROFILE: ${{ github.repository != 'Devopstrio/Devopstrio-managed-services' && secrets.AZUREAPPSERVICE_PUBLISHPROFILE_QA || secrets.AZUREAPPSERVICE_PUBLISHPROFILE }}
 
     steps:
       - name: Checkout repository
