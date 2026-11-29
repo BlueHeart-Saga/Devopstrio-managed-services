@@ -35,7 +35,7 @@ export const locationsData: LocationDetail[] = [
     area: "Greater London & City",
     postcode: "EC1V, EC, WC, W, SW, SE, E",
     tagline: "London's Premier 24/7 Managed IT Support & Cloud Partner",
-    heroTitle: "IT Support London & Fully Managed IT Services",
+    heroTitle: "IT Support London and Fully Managed IT Services",
     heroSubheadline:
       "Award-winning, proactive IT support, rapid 15-minute emergency SLA triage, and senior principal engineering for ambitious businesses across London.",
     metaTitle: "IT Support London | Managed IT Services | Devopstrio",
@@ -99,7 +99,7 @@ export const locationsData: LocationDetail[] = [
     area: "The City & Square Mile",
     postcode: "EC1, EC2, EC3, EC4",
     tagline: "Mission-Critical IT Support for Financial & Professional Institutions",
-    heroTitle: "IT Support City of London & The Square Mile",
+    heroTitle: "IT Support City of London and The Square Mile",
     heroSubheadline:
       "Ultra-low latency infrastructure, strict FCA compliance, and 24/7 follow-the-sun support engineered for the City of London's financial and professional elite.",
     metaTitle: "IT Support City of London | EC1-EC4 MSP | Devopstrio",
@@ -148,7 +148,7 @@ export const locationsData: LocationDetail[] = [
     area: "West End Luxury & Finance",
     postcode: "W1J, W1K, SW1A",
     tagline: "Discreet, White-Glove IT Support for Private Equity & Family Offices",
-    heroTitle: "IT Support Mayfair & Boutique Private Equity",
+    heroTitle: "IT Support Mayfair and Boutique Private Equity",
     heroSubheadline:
       "Discreet, white-glove IT stewardship and military-grade encryption tailored for Mayfair hedge funds, family offices, and executive leadership teams.",
     metaTitle: "IT Support Mayfair | White-Glove IT Services | Devopstrio",
@@ -197,7 +197,7 @@ export const locationsData: LocationDetail[] = [
     area: "East London Tech City",
     postcode: "EC2A, N1, E1",
     tagline: "Agile, Cloud-Native IT Support for High-Growth Tech & Scale-ups",
-    heroTitle: "IT Support Shoreditch & Silicon Roundabout",
+    heroTitle: "IT Support Shoreditch and Silicon Roundabout",
     heroSubheadline:
       "Modern, Slack-first IT support, Mac fleet automation, and developer-friendly cloud engineering built for Shoreditch startups and Series A-D scale-ups.",
     metaTitle: "IT Support Shoreditch | Tech Startup IT | Devopstrio",
@@ -246,7 +246,7 @@ export const locationsData: LocationDetail[] = [
     area: "West End Media & Creative",
     postcode: "W1D, W1F, WC2",
     tagline: "High-Bandwidth IT Support for Film, Advertising & Media Studios",
-    heroTitle: "IT Support Soho & Media District",
+    heroTitle: "IT Support Soho and Media District",
     heroSubheadline:
       "High-speed NAS storage, 10GbE creative networking, and rapid workstation support designed for Soho's media, post-production, and advertising houses.",
     metaTitle: "IT Support Soho | Creative Agency IT MSP | Devopstrio",
@@ -295,7 +295,7 @@ export const locationsData: LocationDetail[] = [
     area: "Design & Architectural Hub",
     postcode: "EC1M, EC1A",
     tagline: "Precision IT & BIM Infrastructure for Architects, Designers & Legal Firms",
-    heroTitle: "IT Support Farringdon & Smithfield",
+    heroTitle: "IT Support Farringdon and Smithfield",
     heroSubheadline:
       "Robust CAD/BIM workstations, secure file synchronization, and responsive 24/7 IT management for Farringdon's design, legal, and tech practices.",
     metaTitle: "IT Support Farringdon | Architectural IT | Devopstrio",
@@ -344,7 +344,7 @@ export const locationsData: LocationDetail[] = [
     area: "Design District & Creative Tech",
     postcode: "EC1R, EC1V",
     tagline: "Modern IT Management for Design Showrooms & Creative Studios",
-    heroTitle: "IT Support Clerkenwell & EC1",
+    heroTitle: "IT Support Clerkenwell and EC1",
     heroSubheadline:
       "Reliable showroom Wi-Fi, creative studio workstation care, and cloud data protection right in our home neighborhood of EC1.",
     metaTitle: "IT Support Clerkenwell | Design & Tech MSP | Devopstrio",
@@ -386,7 +386,7 @@ export const locationsData: LocationDetail[] = [
     area: "Medical & Private Healthcare",
     postcode: "W1U, W1G",
     tagline: "CQC-Compliant Healthcare IT & Private Clinic Stewardship",
-    heroTitle: "IT Support Marylebone & Harley Street Medical",
+    heroTitle: "IT Support Marylebone and Harley Street Medical",
     heroSubheadline:
       "CQC-aligned data protection, secure electronic patient record management, and discreet on-site IT for Marylebone's premier medical clinics.",
     metaTitle: "IT Support Marylebone | Medical Clinic IT | Devopstrio",
@@ -429,7 +429,7 @@ export const locationsData: LocationDetail[] = [
     area: "Digital Agencies & Brand Studios",
     postcode: "W1W, W1T",
     tagline: "Agile, Creative-First IT Support for Fitzrovia Agencies",
-    heroTitle: "IT Support Fitzrovia & Charlotte Street",
+    heroTitle: "IT Support Fitzrovia and Charlotte Street",
     heroSubheadline:
       "Creative studio Mac workflows, zero-friction remote onboarding, and fast cloud connectivity for Fitzrovia's marketing and digital pioneers.",
     metaTitle: "IT Support Fitzrovia | Creative Agency MSP | Devopstrio",
@@ -471,7 +471,7 @@ export const locationsData: LocationDetail[] = [
     area: "South Bank Commercial Corridor",
     postcode: "SE1, SE1P",
     tagline: "Enterprise-Grade IT Support for South Bank Corporates",
-    heroTitle: "IT Support London Bridge & The Shard Corridor",
+    heroTitle: "IT Support London Bridge and The Shard Corridor",
     heroSubheadline:
       "Ultra-reliable cloud services, cybersecurity, and 24/7 technical monitoring for London Bridge's corporate, healthcare, and logistics enterprises.",
     metaTitle: "IT Support London Bridge | SE1 Managed IT | Devopstrio",
@@ -513,7 +513,7 @@ export const locationsData: LocationDetail[] = [
     area: "Government & Corporate Corridors",
     postcode: "SW1E, SW1V, SW1P",
     tagline: "High-Security IT Support for Policy, NGOs & Corporate HQs",
-    heroTitle: "IT Support Victoria & Westminster",
+    heroTitle: "IT Support Victoria and Westminster",
     heroSubheadline:
       "Secure government-grade data protection, executive boardroom resilience, and reliable IT management across Victoria and Westminster.",
     metaTitle: "IT Support Victoria | Westminster IT MSP | Devopstrio",
@@ -555,7 +555,7 @@ export const locationsData: LocationDetail[] = [
     area: "West London Enterprise Corridor",
     postcode: "W6, W4",
     tagline: "Scalable IT Support for Global HQs & Multinational Offices",
-    heroTitle: "IT Support Hammersmith & West London",
+    heroTitle: "IT Support Hammersmith and West London",
     heroSubheadline:
       "Enterprise network management, multinational cloud scaling, and 24/7 technical support for Hammersmith's global headquarters.",
     metaTitle: "IT Support Hammersmith | West London MSP | Devopstrio",
@@ -597,7 +597,7 @@ export const locationsData: LocationDetail[] = [
     area: "South London Tech & Commercial Hub",
     postcode: "CR0, CR9",
     tagline: "Cost-Effective, Enterprise-Grade IT Support for South London",
-    heroTitle: "IT Support Croydon & South London Commercial Hub",
+    heroTitle: "IT Support Croydon and South London Commercial Hub",
     heroSubheadline:
       "Affordable, fully managed IT support, server modernization, and rapid technical triage for Croydon's growing commercial and tech enterprises.",
     metaTitle: "IT Support Croydon | South London IT MSP | Devopstrio",
