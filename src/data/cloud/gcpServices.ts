@@ -27,7 +27,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear operational support for your Google Cloud environment.",
     },
-    heroHeadline: "Enterprise Google Cloud Platform (GCP) Managed Operations",
+    heroHeadline: "Google Cloud Managed Services UK",
     heroSubheadline:
       "Certified 24/7 Google Cloud infrastructure operations, cloud-native architecture, and continuous platform stewardship delivered by principal Google Cloud engineers.",
     heroCtas: {
@@ -152,7 +152,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Google Cloud decisions.",
     },
-    heroHeadline: "Google Cloud Consulting Services",
+    heroHeadline: "Google Cloud Consulting & Managed Services UK",
     heroSubheadline:
       "Principal-led Google Cloud architecture design, Architecture Framework assessments, and cloud transformation roadmaps aligned to your business objectives.",
     heroCtas: {
@@ -277,7 +277,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear architectural guidance to support Google Cloud decisions.",
     },
-    heroHeadline: "Google Cloud Architecture Advisory: Review Before You Build",
+    heroHeadline: "Managed Google Cloud Architecture Advisory UK",
     heroSubheadline:
       "Senior Google Cloud architects review your designs and running workloads against the Well-Architected Framework, record the decisions that matter and give you a remediation roadmap you can act on.",
     heroCtas: {
@@ -402,7 +402,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Google Cloud spending decisions.",
     },
-    heroHeadline: "Google Cloud Cost Optimization",
+    heroHeadline: "Managed Google Cloud Cost Optimization Services UK",
     heroSubheadline:
       "Eliminate Google Cloud waste, optimize Committed Use Discounts, and establish continuous financial governance across your GCP projects.",
     heroCtas: {
@@ -527,7 +527,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support shared financial decisions.",
     },
-    heroHeadline: "Google Cloud FinOps Services: Shared Ownership of Cloud Cost",
+    heroHeadline: "Managed Google Cloud FinOps Services UK",
     heroSubheadline:
       "We build and run a FinOps practice across your Google Cloud organisation, giving finance, engineering and product owners trusted cost data in BigQuery and a regular rhythm for acting on it.",
     heroCtas: {
@@ -652,7 +652,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support infrastructure decisions.",
     },
-    heroHeadline: "Google Cloud Infrastructure Management",
+    heroHeadline: "Managed Google Cloud Infrastructure Services UK",
     heroSubheadline:
       "Resilient multi-region VPC architectures, high-performance global load balancing, and continuous capacity management engineered for mission-critical GCP workloads.",
     heroCtas: {
@@ -777,7 +777,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support network decisions.",
     },
-    heroHeadline: "Google Cloud Network Management, Run 24/7",
+    heroHeadline: "Managed Google Cloud Network Services, 24/7",
     heroSubheadline:
       "We design, operate and monitor your Google Cloud network, from Shared VPC and hybrid connectivity to global load balancing and edge protection, under controlled change and contractual response times.",
     heroCtas: {
@@ -902,7 +902,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information for each stage of your cloud move.",
     },
-    heroHeadline: "Enterprise Google Cloud Migration Services",
+    heroHeadline: "Managed Google Cloud Migration Services UK",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated data replication, and zero-downtime cutover execution.",
     heroCtas: {
@@ -1017,7 +1017,7 @@ export const gcpServices: CloudServiceItem[] = [
     seoTitle: "Google Cloud Application Modernisation UK | Devopstrio",
     seoDescription:
       "Google Cloud application modernisation UK. Refactor to Cloud Run and GKE, event-driven Pub/Sub and Eventarc, Apigee APIs and managed databases.",
-    heroHeadline: "Google Cloud Application Modernisation: Refactor Without the Big Bang",
+    heroHeadline: "Managed Google Cloud Application Modernisation",
     heroSubheadline:
       "We move your applications from monoliths and lifted-and-shifted VMs to containers, serverless services and managed data on Google Cloud, one bounded piece at a time.",
     heroCtas: {
@@ -1161,7 +1161,7 @@ faqs: [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Google Cloud security decisions.",
     },
-    heroHeadline: "Google Cloud Security Management",
+    heroHeadline: "Managed Google Cloud Security Services UK",
     heroSubheadline:
       "Continuous threat intelligence, Security Command Center surveillance, and Zero-Trust identity governance engineered by certified cloud security architects.",
     heroCtas: {
@@ -1276,7 +1276,7 @@ faqs: [
     seoTitle: "Google Cloud Governance UK | Policy and IAM | Devopstrio",
     seoDescription:
       "Managed Google Cloud governance UK. Resource hierarchy, Organisation Policy, IAM Conditions, Assured Workloads, tagging and audit evidence for ISO 27001.",
-    heroHeadline: "Google Cloud Governance: Guardrails That Scale With Your Estate",
+    heroHeadline: "Managed Google Cloud Governance Services UK",
     heroSubheadline:
       "We design and run the organisation structure, policies, access model and evidence trail that keep every Google Cloud project compliant from the day it is created.",
     heroCtas: {
@@ -1420,7 +1420,7 @@ faqs: [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support software delivery and cloud operations.",
     },
-    heroHeadline: "Google Cloud DevOps Services",
+    heroHeadline: "Managed Google Cloud DevOps Services UK",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize infrastructure with modern GitOps and Terraform automation.",
     heroCtas: {
@@ -1535,7 +1535,7 @@ faqs: [
     seoTitle: "Google Cloud CI/CD Pipelines UK | Cloud Build | Devopstrio",
     seoDescription:
       "Managed Google Cloud CI/CD UK. Cloud Build, Cloud Deploy canary releases, Artifact Registry, Binary Authorization and keyless GitHub Actions pipelines.",
-    heroHeadline: "Google Cloud CI/CD Pipelines: Ship Often, Roll Out Safely",
+    heroHeadline: "Managed Google Cloud CI/CD Pipeline Services",
     heroSubheadline:
       "We build and run the pipelines that take code from commit to production on Google Cloud, with security checks, signed artefacts and progressive delivery built in.",
     heroCtas: {
@@ -1669,7 +1669,7 @@ faqs: [
     seoTitle: "Google Cloud Automation UK | Terraform and IaC | Devopstrio",
     seoDescription:
       "Google Cloud automation UK. Terraform, Config Connector, Infrastructure Manager, Workflows, Cloud Scheduler, policy-as-code and drift detection.",
-    heroHeadline: "Google Cloud Automation: Less Toil, Fewer Manual Changes",
+    heroHeadline: "Managed Google Cloud Automation Services",
     heroSubheadline:
       "We codify your Google Cloud infrastructure and automate routine operations, so environments are consistent, changes are reviewed and engineers spend less time on repetitive tasks.",
     heroCtas: {
@@ -1803,7 +1803,7 @@ faqs: [
     seoTitle: "Google Kubernetes Engine (GKE) Management UK | Devopstrio",
     seoDescription:
       "Certified Google Kubernetes Engine (GKE) managed operations UK. GKE Autopilot, zero-downtime cluster upgrades, Anthos service mesh, and 24/7 SRE support.",
-    heroHeadline: "Google Kubernetes Engine (GKE) Managed Operations",
+    heroHeadline: "Managed Google Kubernetes Engine (GKE) Services UK",
     heroSubheadline:
       "Production GKE cluster management, zero-downtime version upgrades, Autopilot resource optimization, and 24/7 container SRE reliability.",
     heroCtas: {
@@ -1917,7 +1917,7 @@ faqs: [
     seoTitle: "Google Cloud SQL Database Management | Devopstrio",
     seoDescription:
       "Managed Google Cloud database administration UK. 24/7 DBA support for Cloud SQL, Cloud Spanner, Firestore, Bigtable, automated backups, and HA failover.",
-    heroHeadline: "Cloud SQL Management",
+    heroHeadline: "Managed Cloud SQL Database Services UK",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and high availability for Cloud SQL, AlloyDB, and BigQuery data platforms.",
     heroCtas: {
@@ -2031,7 +2031,7 @@ faqs: [
     seoTitle: "AlloyDB Management UK | Managed AlloyDB | Devopstrio",
     seoDescription:
       "Managed AlloyDB for PostgreSQL UK. Read pools, columnar engine, high availability, cross-region replicas and migration via Database Migration Service.",
-    heroHeadline: "AlloyDB for PostgreSQL, Run and Tuned for Demanding Workloads",
+    heroHeadline: "Managed AlloyDB for PostgreSQL Services",
     heroSubheadline:
       "We design, migrate and operate AlloyDB clusters so your transactional and analytical PostgreSQL workloads stay fast, highly available and recoverable across regions.",
     heroCtas: {
@@ -2165,7 +2165,7 @@ faqs: [
     seoTitle: "BigQuery Management UK | Managed BigQuery | Devopstrio",
     seoDescription:
       "Managed BigQuery UK. Editions and slot reservations, partitioning, query cost control, BI Engine, Dataform pipelines and Dataplex data governance.",
-    heroHeadline: "BigQuery Under Control: Predictable Cost, Fast Queries, Governed Data",
+    heroHeadline: "Managed BigQuery Services: Predictable Cost, Governed Data",
     heroSubheadline:
       "We run your BigQuery platform end to end, from slot reservations and table design to pipelines and governance, so analysts get fast answers and finance gets predictable bills.",
     heroCtas: {
@@ -2299,7 +2299,7 @@ faqs: [
     seoTitle: "Google Cloud Backup Services UK | Devopstrio",
     seoDescription:
       "Enterprise Google Cloud Backup and DR managed services UK. Dual-region Cloud Storage buckets, automated snapshots, RPO under 15 min, and annual DR testing.",
-    heroHeadline: "Google Cloud Backup Services",
+    heroHeadline: "Managed Google Cloud Backup Services UK",
     heroSubheadline:
       "Immutable ransomware protection, Google Cloud Backup and DR cross-region automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
     heroCtas: {
@@ -2423,7 +2423,7 @@ faqs: [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information for preparing and managing recovery.",
     },
-    heroHeadline: "Google Cloud Disaster Recovery You Have Actually Tested",
+    heroHeadline: "Managed Google Cloud Disaster Recovery Services UK",
     heroSubheadline:
       "We define recovery objectives with your business, design cross-region recovery on Google Cloud and prove it works through scheduled tests and documented runbooks.",
     heroCtas: {
@@ -2548,7 +2548,7 @@ faqs: [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support hybrid cloud decisions.",
     },
-    heroHeadline: "Google Distributed Cloud Operations",
+    heroHeadline: "Managed Google Distributed Cloud & Hybrid Services",
     heroSubheadline:
       "Extend Google Cloud services, Anthos Kubernetes, and operating models to your on-premises data centres and edge locations with enterprise Google Distributed Cloud stewardship.",
     heroCtas: {
@@ -2663,7 +2663,7 @@ faqs: [
     seoTitle: "GKE Enterprise Hybrid Operations UK | Devopstrio",
     seoDescription:
       "Managed GKE Enterprise UK. Fleet management, attached clusters on AWS and Azure, on-premises GKE, Config Sync, Policy Controller and Cloud Service Mesh.",
-    heroHeadline: "One Fleet, Every Cluster: GKE Enterprise Across Clouds and Data Centres",
+    heroHeadline: "Managed GKE Enterprise Across Clouds & Data Centres",
     heroSubheadline:
       "We bring your Kubernetes clusters on Google Cloud, AWS, Azure and on-premises into a single GKE Enterprise fleet with consistent configuration, policy and service mesh.",
     heroCtas: {

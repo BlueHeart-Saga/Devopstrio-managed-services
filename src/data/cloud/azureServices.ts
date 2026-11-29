@@ -27,7 +27,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Azure management decisions.",
     },
-    heroHeadline: "Enterprise Microsoft Azure Managed Services",
+    heroHeadline: "Microsoft Azure Managed Services UK",
     heroSubheadline:
       "Proactive 24/7 infrastructure administration, VM fleet management, and continuous optimization delivered by certified Microsoft Azure principal engineers.",
     heroCtas: {
@@ -152,7 +152,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Azure decisions.",
     },
-    heroHeadline: "Microsoft Azure Consulting Services",
+    heroHeadline: "Azure Consulting & Managed Cloud Services UK",
     heroSubheadline:
       "Principal-led cloud architecture design, Well-Architected assessments, and Cloud Adoption Framework roadmaps tailored to your enterprise strategic objectives.",
     heroCtas: {
@@ -277,7 +277,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear direction to support Azure decisions.",
     },
-    heroHeadline: "Azure Cloud Strategy Advisory for Leadership Teams",
+    heroHeadline: "Managed Azure Cloud Strategy Advisory UK",
     heroSubheadline:
       "Turn cloud ambition into a funded, governed plan. We help boards and executive teams define why, what and when for Microsoft Azure before a single workload moves.",
     heroCtas: {
@@ -402,7 +402,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clearer information to support Azure spending decisions.",
     },
-    heroHeadline: "Microsoft Azure Cost Optimization",
+    heroHeadline: "Managed Azure Cost Optimization Services UK",
     heroSubheadline:
       "Eliminate cloud waste, optimize reservation commitments, and establish continuous financial governance across your Azure subscriptions.",
     heroCtas: {
@@ -527,7 +527,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clearer financial information to support Azure decisions.",
     },
-    heroHeadline: "Azure FinOps Services: Make Cloud Cost Everyone's Job",
+    heroHeadline: "Managed Azure FinOps Services UK",
     heroSubheadline:
       "We build and run a FinOps practice across your Azure estate, giving finance, engineering and product owners shared, trusted cost data and a regular rhythm for acting on it.",
     heroCtas: {
@@ -652,7 +652,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear, well-documented infrastructure to support your Azure plans.",
     },
-    heroHeadline: "Azure Infrastructure Management",
+    heroHeadline: "Managed Azure Infrastructure Services UK",
     heroSubheadline:
       "Resilient network architecture, high-availability virtual machines, and continuous capacity management engineered for mission-critical enterprise workloads.",
     heroCtas: {
@@ -767,7 +767,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Network Operations UK | 24/7 NOC | Devopstrio",
     seoDescription:
       "24/7 Azure network operations UK. Monitoring and incident response for Azure Firewall, Front Door, Application Gateway WAF, ExpressRoute, VPN and DNS.",
-    heroHeadline: "24/7 Azure Network Operations",
+    heroHeadline: "Managed Azure Network Operations, 24/7",
     heroSubheadline:
       "A dedicated network operations centre watching every path into and across your Azure estate, with contractual P1 response and controlled change for firewall, routing and WAF rules.",
     heroCtas: {
@@ -911,7 +911,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Structured information to support each stage of your move to Azure.",
     },
-    heroHeadline: "Enterprise Microsoft Azure Cloud Migration",
+    heroHeadline: "Managed Azure Cloud Migration Services UK",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated data replication, and zero-downtime cutover execution.",
     heroCtas: {
@@ -1026,7 +1026,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Application Modernisation UK | Devopstrio",
     seoDescription:
       "Azure application modernisation UK. Re-platform and refactor apps to App Service, Container Apps, Functions, API Management and managed PaaS databases.",
-    heroHeadline: "Azure Application Modernisation",
+    heroHeadline: "Managed Azure Application Modernisation Services",
     heroSubheadline:
       "Move beyond lift-and-shift. We refactor, containerise and re-platform your applications onto managed Azure services so they are cheaper to run, easier to change and simpler to operate.",
     heroCtas: {
@@ -1177,7 +1177,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear security information to support Azure decisions.",
     },
-    heroHeadline: "Azure Security Management Services UK",
+    heroHeadline: "Managed Azure Security Services UK",
     heroSubheadline:
       "Continuous threat detection, Microsoft Sentinel SIEM surveillance, and Zero-Trust identity enforcement engineered by certified cloud security architects.",
     heroCtas: {
@@ -1292,7 +1292,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Microsoft Sentinel Managed SIEM UK | Devopstrio",
     seoDescription:
       "Managed Microsoft Sentinel SIEM and SOAR UK. KQL detections, threat hunting, Logic Apps playbooks, ingestion cost control and 24/7 SOC monitoring.",
-    heroHeadline: "Microsoft Sentinel Managed SIEM",
+    heroHeadline: "Microsoft Sentinel Managed SIEM Services UK",
     heroSubheadline:
       "A Sentinel deployment is only as good as the data it ingests, the detections it runs and the analysts who respond. We design, tune and operate Microsoft Sentinel with a 24/7 SOC behind it.",
     heroCtas: {
@@ -1433,7 +1433,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Governance Services UK | Devopstrio",
     seoDescription:
       "Azure governance services UK. Management groups, Azure Policy, RBAC and PIM, tagging, landing-zone guardrails and ISO 27001, CIS and NCSC compliance.",
-    heroHeadline: "Azure Governance Management",
+    heroHeadline: "Managed Azure Governance Services UK",
     heroSubheadline:
       "Clear guardrails, consistent access control and audit-ready evidence across every Azure subscription, so teams can move quickly without creating compliance debt.",
     heroCtas: {
@@ -1584,7 +1584,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear, organised delivery practices for your Azure teams.",
     },
-    heroHeadline: "Azure DevOps Services",
+    heroHeadline: "Managed Azure DevOps Services UK",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize cloud infrastructure with modern GitOps and Azure Pipelines.",
     heroCtas: {
@@ -1699,7 +1699,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Platform Engineering UK | Devopstrio",
     seoDescription:
       "Azure platform engineering UK. Internal developer platforms, golden paths, Backstage portals, self-service environments and reusable IaC modules.",
-    heroHeadline: "Azure Platform Engineering",
+    heroHeadline: "Managed Azure Platform Engineering Services",
     heroSubheadline:
       "Give developers self-service access to secure, compliant Azure environments through golden paths and a developer portal, without every team reinventing infrastructure.",
     heroCtas: {
@@ -1850,7 +1850,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clearer management of your Kubernetes platform on Azure.",
     },
-    heroHeadline: "Azure Kubernetes Management Services UK",
+    heroHeadline: "Managed Azure Kubernetes (AKS) Services UK",
     heroSubheadline:
       "Production AKS cluster management, zero-downtime version upgrades, Karpenter/node autoscaling, and 24/7 container SRE reliability.",
     heroCtas: {
@@ -2079,7 +2079,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Database Management | Azure SQL DBA | Devopstrio",
     seoDescription:
       "Enterprise Azure database management and DBA services UK. 24/7 administration for Azure SQL Database, Managed Instances, Cosmos DB, and query tuning.",
-    heroHeadline: "Azure Database Management",
+    heroHeadline: "Managed Azure Database Services UK",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and high availability for Azure SQL Database, Managed Instance, and Cosmos DB.",
     heroCtas: {
@@ -2193,7 +2193,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Data Platform Management UK | Devopstrio",
     seoDescription:
       "Managed Azure data platform services UK. Fabric, Synapse, Data Factory and Databricks operations, pipeline monitoring, Purview governance and cost control.",
-    heroHeadline: "Azure Data Platform Management",
+    heroHeadline: "Managed Azure Data Platform Services UK",
     heroSubheadline:
       "Reliable pipelines, governed data and controlled analytics spend across Microsoft Fabric, Azure Synapse, Azure Data Factory and Azure Databricks, run by certified data platform engineers.",
     heroCtas: {
@@ -2334,7 +2334,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Backup Services UK | Devopstrio",
     seoDescription:
       "Enterprise Azure Backup and Site Recovery (ASR) managed services UK. Immutable ransomware backups, RPO under 15 min, RTO under 1 hr, and DR failover tests.",
-    heroHeadline: "Azure Backup Services",
+    heroHeadline: "Managed Azure Backup Services UK",
     heroSubheadline:
       "Immutable ransomware protection, Azure Site Recovery (ASR) automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
     heroCtas: {
@@ -2448,7 +2448,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Disaster Recovery (ASR) Services UK | Devopstrio",
     seoDescription:
       "Managed Azure Site Recovery services UK. Cross-region DR design, recovery plans, scheduled test failovers and VMware or Hyper-V to Azure disaster recovery.",
-    heroHeadline: "Azure Disaster Recovery with Azure Site Recovery",
+    heroHeadline: "Managed Azure Disaster Recovery with Azure Site Recovery",
     heroSubheadline:
       "Replication, orchestrated failover and regular DR drills for Azure, VMware and Hyper-V workloads, designed around recovery objectives your business has agreed.",
     heroCtas: {
@@ -2589,7 +2589,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Hybrid Cloud Management UK | Devopstrio",
     seoDescription:
       "Enterprise Azure Hybrid Cloud and Azure Arc managed services UK. Extend Azure governance, security, and operations to on-premises VMware and multicloud.",
-    heroHeadline: "Azure Hybrid Cloud Management",
+    heroHeadline: "Managed Azure Hybrid Cloud Services UK",
     heroSubheadline:
       "Extend Azure security, governance, and management to your on-premises data centres and edge locations with enterprise Azure Arc stewardship.",
     heroCtas: {
@@ -2703,7 +2703,7 @@ export const azureServices: CloudServiceItem[] = [
     seoTitle: "Azure Arc Management Services UK | Devopstrio",
     seoDescription:
       "Managed Azure Arc services UK. Arc onboarding at scale, Azure Policy, Defender for Cloud and Update Manager for on-premises and multicloud servers.",
-    heroHeadline: "Azure Arc Management",
+    heroHeadline: "Managed Azure Arc Services UK",
     heroSubheadline:
       "Manage on-premises, edge and other-cloud servers, Kubernetes clusters and SQL Server instances through Azure Resource Manager, with the same policy, security and patching you use in Azure.",
     heroCtas: {

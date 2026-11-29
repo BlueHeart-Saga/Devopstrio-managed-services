@@ -45,7 +45,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Managed IT Services UK before we begin working together. Missing something? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "Managed IT Services for Modern Businesses",
+    heroHeadline: "Managed IT Services UK for Modern Businesses",
     heroSubheadline:
       "Proactive IT management, secure workplace operations, and reliable 24/7 technical support backed by London-based principal engineers.",
     heroCtas: {
@@ -523,7 +523,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Managed IT Strategy Consulting Services UK before we begin working together. Missing something? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "IT Strategy Consulting for Growing UK Businesses",
+    heroHeadline: "Managed IT Strategy & vCIO Consulting Services UK",
     heroSubheadline:
       "A clear plan for your technology: what to invest in, what to retire, what it will cost and how it supports the business, with senior advice on hand when decisions come up.",
     heroCtas: {
@@ -715,7 +715,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Managed IT Support Services UK before we begin working together. Missing something? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "Responsive IT Support Services Backed by Strict SLAs",
+    heroHeadline: "Managed IT Support Services UK, Backed by Strict SLAs",
     heroSubheadline:
       "Fast, dependable technical assistance for your workforce. Solve computer glitches, software errors, and network issues with dedicated certified technicians.",
     heroCtas: {
@@ -1160,7 +1160,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Outsourced IT Support Services UK before we begin working together. Missing something? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "Complete Outsourced IT Department for Ambitious Companies",
+    heroHeadline: "Outsourced IT Support: Your Fully Managed IT Department",
     heroSubheadline:
       "Gain the capabilities of an enterprise IT director, security officer, and technical team for a fraction of the cost of in-house hiring.",
     heroCtas: {
@@ -1572,7 +1572,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Cloud Managed Services UK | Azure, AWS, GCP | Devopstrio",
     seoDescription:
       "Cloud managed services for UK businesses. 24/7 monitoring, patching, backups, security, and cost management for Microsoft Azure, AWS, and Google Cloud.",
-    heroHeadline: "Cloud Managed Services for Azure, AWS and Google Cloud",
+    heroHeadline: "Cloud Managed Services UK for Azure, AWS & Google Cloud",
     heroSubheadline:
       "Hand over the daily running of your cloud to certified engineers. We monitor, patch, secure, back up, and optimise your environment so your team can focus on the business.",
     heroCtas: {
@@ -1738,7 +1738,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Cloud Consulting Services UK | Azure, AWS, GCP | Devopstrio",
     seoDescription:
       "Cloud consulting services for UK organisations. Assessments, landing zones, design and build support and fractional cloud architects for Azure, AWS and GCP.",
-    heroHeadline: "Cloud Consulting Services for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Consulting Services for Azure, AWS & Google Cloud",
     heroSubheadline:
       "Senior cloud engineers who assess, design and build alongside your team. Fixed-scope projects with clear deliverables, or a fractional cloud architect when you need ongoing expertise without a full-time hire.",
     heroCtas: {
@@ -1911,7 +1911,7 @@ export const servicesData: ServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support cloud decisions.",
     },
-    heroHeadline: "Cloud Strategy Consulting for Boards and Executive Teams",
+    heroHeadline: "Managed Cloud Strategy Services UK",
     heroSubheadline:
       "A clear, defensible plan for how your organisation uses cloud: why, which provider, in what order, with what people and how risk and regulation are managed.",
     heroCtas: {
@@ -2075,7 +2075,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Well-Architected Review | Cloud Architecture | Devopstrio",
     seoDescription:
       "Independent well-architected and cloud architecture reviews for Azure, AWS and Google Cloud. High-risk findings, remediation roadmap and pre-launch checks.",
-    heroHeadline: "Independent Well-Architected Cloud Architecture Reviews",
+    heroHeadline: "Managed Cloud Architecture Review Services UK",
     heroSubheadline:
       "An objective assessment of your workloads against the Azure, AWS and Google Cloud Well-Architected Frameworks, with clear findings ranked by risk and a plan to fix them.",
     heroCtas: {
@@ -2238,7 +2238,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Cloud TCO Assessment UK | Cloud vs On-Prem | Devopstrio",
     seoDescription:
       "Cloud TCO assessment comparing on-premises, cloud and hybrid costs: hardware, power, licensing, staffing and migration, in a multi-year business case.",
-    heroHeadline: "Cloud TCO Assessment: Cloud vs On-Premises Cost, Compared Properly",
+    heroHeadline: "Managed Cloud TCO Assessment: Cloud vs On-Premises",
     heroSubheadline:
       "A complete, evidence-based comparison of what your workloads cost to run on-premises, in the cloud or in a hybrid model, over several years and under realistic assumptions.",
     heroCtas: {
@@ -2401,7 +2401,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Cloud Migration Services UK | Azure, AWS, GCP | Devopstrio",
     seoDescription:
       "Cloud migration services for UK organisations. Discovery, 7 Rs assessment, wave planning, cutover, rollback and hypercare for Azure, AWS and Google Cloud.",
-    heroHeadline: "Cloud Migration Services for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Migration Services for Azure, AWS & Google Cloud",
     heroSubheadline:
       "Move workloads and data centres to the cloud in planned, tested waves. We discover what you run, choose the right route for each application, migrate with native tooling and support you through cutover and beyond.",
     heroCtas: {
@@ -2559,7 +2559,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Application Modernisation Services UK | Devopstrio",
     seoDescription:
       "Application modernisation for UK organisations. Containers, serverless, managed databases, APIs and strangler-fig refactoring on Azure, AWS and Google Cloud.",
-    heroHeadline: "Application Modernisation for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Application Modernisation Services UK",
     heroSubheadline:
       "Turn legacy applications into maintainable, scalable cloud services. We refactor incrementally with containers, serverless and managed platforms, so you modernise without a risky big-bang rewrite.",
     heroCtas: {
@@ -2754,7 +2754,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Cloud Security Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question — usually within the hour.",
     },
-    heroHeadline: "Cloud Security for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Security Services UK",
     heroSubheadline:
       "Find and fix the misconfigurations, excessive permissions and unprotected workloads that cause most cloud breaches. We harden your cloud estate and keep it secure as it changes.",
     heroCtas: {
@@ -2923,7 +2923,7 @@ export const servicesData: ServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support cloud oversight.",
     },
-    heroHeadline: "Cloud Governance That Keeps Every Cloud Within the Rules",
+    heroHeadline: "Managed Cloud Governance Services UK",
     heroSubheadline:
       "We design and run the guardrails behind your cloud estate: account structure, policy-as-code, tagging, access reviews and compliance evidence, applied consistently across Azure, AWS and Google Cloud.",
     heroCtas: {
@@ -3125,7 +3125,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Cloud Infrastructure Management Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "Cloud Infrastructure Management for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Infrastructure Services UK",
     heroSubheadline:
       "Our engineers run the compute, storage and networking resources underneath your applications: patched, right-sized, monitored and changed under control, around the clock.",
     heroCtas: {
@@ -3326,7 +3326,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Cloud Data Platform Management Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "Cloud Data Platform Management for Analytics and Data Engineering",
+    heroHeadline: "Managed Cloud Data Platform Services UK",
     heroSubheadline:
       "We run the platforms behind your reporting, analytics and AI: warehouses, lakehouses and pipelines kept reliable, governed and cost-controlled, so your data team can focus on the data.",
     heroCtas: {
@@ -3546,7 +3546,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "AWS Managed Services UK | AWS MSP Cloud Partner | Devopstrio",
     seoDescription:
       "Enterprise AWS managed services and AWS MSP partner UK. 24/7 telemetry, Well-Architected reviews, cloud cost optimization, and automated infrastructure.",
-    heroHeadline: "High-Availability AWS Managed Services & Cloud Operations",
+    heroHeadline: "AWS Managed Services & 24/7 Cloud Operations",
     heroSubheadline:
       "Run your AWS workloads on resilient, auto-scaling, and secure architecture designed and monitored around the clock by AWS certified cloud engineers.",
     businessChallenges: [
@@ -3589,7 +3589,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Google Cloud Managed Services UK | GCP MSP | Devopstrio",
     seoDescription:
       "Premier Google Cloud managed services UK. Enterprise GCP infrastructure, Google Kubernetes Engine (GKE), BigQuery analytics, and 24/7 engineering SLA.",
-    heroHeadline: "Scalable Google Cloud Platform Managed Services",
+    heroHeadline: "Google Cloud Managed Services & 24/7 Operations",
     heroSubheadline:
       "Harness the power of Google Cloud's data analytics, GKE container platform, and AI capabilities backed by certified GCP operations engineers.",
     businessChallenges: [
@@ -3658,7 +3658,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Microsoft 365 Management & Security before we begin working together. Can't spot your question? Our team answers every enquiry — usually within the hour.",
     },
-    heroHeadline: "Complete Microsoft 365 Administration & Enterprise Security",
+    heroHeadline: "Microsoft 365 Managed Services UK",
     heroSubheadline:
       "Unlock the full power of Microsoft 365. Protect business emails against phishing, manage mobile devices with Intune, and maintain seamless collaboration.",
     heroCtas: {
@@ -3824,7 +3824,7 @@ export const servicesData: ServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support cloud spending decisions.",
     },
-    heroHeadline: "Slash Cloud Invoices by 30% to 45% with Managed FinOps",
+    heroHeadline: "Managed FinOps Services UK",
     heroSubheadline:
       "Stop leaking budget on idle cloud infrastructure. Devopstrio combines FinOps certified practitioners with automated tooling to maximize cloud efficiency.",
     heroCtas: {
@@ -3992,7 +3992,7 @@ export const servicesData: ServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support cloud resource decisions.",
     },
-    heroHeadline: "Cloud Cost Optimization for Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Cost Optimization Services UK",
     heroSubheadline:
       "Our engineers find and remove the waste in your cloud bill: oversized compute, idle and orphaned resources, uncommitted spend, hot storage nobody reads and licences you are paying for twice.",
     heroCtas: {
@@ -4354,7 +4354,7 @@ export const servicesData: ServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information and shared processes for development teams.",
     },
-    heroHeadline: "Platform Engineering and Internal Developer Platforms",
+    heroHeadline: "Managed Platform Engineering Services UK",
     heroSubheadline:
       "Give developers paved, self-service routes from idea to production. We build and run your internal developer platform as a product, so teams ship faster without each one reinventing infrastructure.",
     heroCtas: {
@@ -4734,7 +4734,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about CI/CD Pipeline Management Services before we start working together. Can't find what you're looking for? Our team responds to each question — within the hour.",
     },
-    heroHeadline: "Automated CI/CD Pipeline Management & Continuous Delivery",
+    heroHeadline: "Managed CI/CD Pipeline Services & Continuous Delivery",
     heroSubheadline:
       "Ship software faster, safer, and with complete confidence. Devopstrio designs and maintains automated CI/CD workflows that turn code commits into production value.",
     heroCtas: {
@@ -4921,7 +4921,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Infrastructure as Code Management Services before we start working together. Can't find what you're looking for? Our team responds to each question — often within the hour.",
     },
-    heroHeadline: "Infrastructure as Code (IaC) Architecture & Automation",
+    heroHeadline: "Managed Infrastructure as Code (IaC) Services",
     heroSubheadline:
       "Treat your servers, networks, and cloud policies like software code. Version-controlled, peer-reviewed, and automated infrastructure provisioning.",
     heroCtas: {
@@ -5261,7 +5261,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Managed Security Services UK | Devopstrio",
     seoDescription:
       "Managed security services for UK SMEs and mid-market firms. Firewalls, EDR, email security, MFA, patching and SIEM alert triage run for you every month.",
-    heroHeadline: "Managed Security Services That Run Your Security Tools for You",
+    heroHeadline: "Managed Security Services UK: We Run Your Security Tools",
     heroSubheadline:
       "Firewalls, endpoint protection, email filtering, identity controls, patching and security logging, configured, maintained and watched by our engineers so your team does not have to.",
     heroCtas: {
@@ -5650,7 +5650,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Cyber Essentials Certification Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question — usually within the hour.",
     },
-    heroHeadline: "Achieve UK Cyber Essentials & Cyber Essentials Plus Certification",
+    heroHeadline: "Managed Cyber Essentials & Cyber Essentials Plus Certification",
     heroSubheadline:
       "Win government contracts, reduce cyber insurance premiums, and protect against 80%+ of common attacks with guaranteed accreditation guidance.",
     heroCtas: {
@@ -5844,7 +5844,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Vulnerability Management Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "Continuous Vulnerability Management & Threat Triage",
+    heroHeadline: "Managed Vulnerability Management Services UK",
     heroSubheadline:
       "Find and fix security weaknesses before malicious actors exploit them. Automated continuous scanning paired with human remediation engineering.",
     heroCtas: {
@@ -5998,7 +5998,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Server Management Services UK | Linux & Windows | Devopstrio",
     seoDescription:
       "Proactive Linux and Windows server management. OS hardening, automated patching, capacity monitoring, backups, and 24/7 alerting for cloud and on-premise servers.",
-    heroHeadline: "Enterprise Linux & Windows Server Management",
+    heroHeadline: "Managed Linux & Windows Server Services UK",
     heroSubheadline:
       "Keep your server fleet running at peak efficiency, fully patched, and protected against outages with round-the-clock systems administration.",
     heroCtas: {
@@ -6372,7 +6372,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Network Management Services UK before we start working together. Can't find what you need? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "Resilient Business Network Management & SD-WAN",
+    heroHeadline: "Managed Network Services UK & SD-WAN",
     heroSubheadline:
       "Connect your offices, remote employees, and cloud environments with blazing-fast, secure, and redundant network infrastructure.",
     heroCtas: {
@@ -6563,7 +6563,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Managed Database Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "24/7 Managed Database Administration (DBA)",
+    heroHeadline: "Managed Database Services UK with 24/7 DBA Support",
     heroSubheadline:
       "Protect your most valuable asset: your business data. Devopstrio ensures your production databases remain fast, consistent, and resilient to failure.",
     heroCtas: {
@@ -6754,7 +6754,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Managed Backup Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "Managed Backup Services",
+    heroHeadline: "Managed Backup Services UK",
     heroSubheadline:
       "Ensure your critical business operations can survive hardware failures, cyber attacks, or natural disasters with automated immutable backups and sub-hour failover.",
     heroCtas: {
@@ -7300,7 +7300,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Cloud Observability Services UK | Devopstrio",
     seoDescription:
       "Cloud observability for Azure, AWS and Google Cloud. OpenTelemetry, correlated metrics, logs and traces, dashboards, alert design and telemetry cost control.",
-    heroHeadline: "Cloud Observability Across Azure, AWS and Google Cloud",
+    heroHeadline: "Managed Cloud Observability for Azure, AWS & Google Cloud",
     heroSubheadline:
       "See what your systems are doing and why. We instrument your applications with OpenTelemetry, connect metrics, logs and traces, and design dashboards and alerts your engineers can act on.",
     heroCtas: {
@@ -7490,7 +7490,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Device Lifecycle Management before we begin. Can't find your answer? Our team replies to every question, usually within the hour.",
     },
-    heroHeadline: "Complete Workplace Device Lifecycle Management",
+    heroHeadline: "Managed Device Lifecycle Services UK",
     heroSubheadline:
       "Streamline laptop provisioning for remote and hybrid teams. Deliver pre-configured, encrypted, and compliant laptops straight to employee doorsteps worldwide.",
     heroCtas: {
@@ -8065,7 +8065,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Remote Monitoring & Management (RMM) Services UK | Devopstrio",
     seoDescription:
       "Managed RMM for UK businesses. 24/7 device and server monitoring, automated patch management, alert triage, and self-healing remediation scripts.",
-    heroHeadline: "Remote Monitoring & Management That Prevents Downtime",
+    heroHeadline: "Managed Remote Monitoring & Management (RMM) Services",
     heroSubheadline:
       "We watch every server, laptop, and network device around the clock, patch them automatically, and resolve common faults before they become outages.",
     heroCtas: {
@@ -8418,7 +8418,7 @@ export const servicesData: ServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "Everything you need to know about Managed Hosting Services UK before we start collaborating. Can't find what you're looking for? Our team replies to every question usually within the hour.",
     },
-    heroHeadline: "Enterprise Managed Hosting Services in Certified UK Data Centres",
+    heroHeadline: "Managed Hosting Services UK in Certified Data Centres",
     heroSubheadline:
       "Ultra-low latency, 99.999% guaranteed power & network uptime, and 24/7/365 hands-on UK engineering. Dedicated bare metal, private cloud, and high-availability clustered hosting.",
     heroCtas: {
@@ -8622,7 +8622,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Azure Cloud Migration Services UK | Migration | Devopstrio",
     seoDescription:
       "Certified Azure cloud migration partner UK. Migrate VMware, physical servers, and databases to Azure with zero data loss and Cloud Adoption Framework.",
-    heroHeadline: "Seamless, Zero-Downtime Microsoft Azure Cloud Migration",
+    heroHeadline: "Managed Azure Cloud Migration Services UK",
     heroSubheadline:
       "De-risk your digital transformation. Migrate VMware clusters, physical servers, and enterprise databases to Microsoft Azure with proven migration factory runbooks, zero business disruption, and instant modernisation.",
     businessChallenges: [
@@ -8667,7 +8667,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Azure Consulting Services UK | Cloud Strategy | Devopstrio",
     seoDescription:
       "Expert Microsoft Azure consulting and cloud advisory in the UK. Well-Architected reviews, Enterprise Landing Zones, CAF roadmaps, and vCTO cloud strategy.",
-    heroHeadline: "Strategic Microsoft Azure Consulting & Enterprise Architecture",
+    heroHeadline: "Azure Consulting & Managed Cloud Architecture Services",
     heroSubheadline:
       "Turn Microsoft Azure into an agile commercial growth engine. Certified Azure Solutions Architects delivering Well-Architected reviews, governance roadmaps, security hardening, and high-performance cloud strategy.",
     businessChallenges: [
@@ -8712,7 +8712,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Azure FinOps & Cloud Cost Optimization UK | Devopstrio",
     seoDescription:
       "Certified Azure FinOps consultancy UK. Eliminate cloud waste, automate idle compute shutdown, negotiate discounts, and slash Azure costs by 25-45%.",
-    heroHeadline: "Eliminate Cloud Waste: Azure FinOps & Cost Optimisation",
+    heroHeadline: "Managed Azure FinOps & Cost Optimisation Services",
     heroSubheadline:
       "Stop overpaying for Microsoft Azure. Our certified FinOps practitioners analyze your cloud telemetry to rightsize compute, eliminate zombie resources, and implement intelligent reservation strategies with guaranteed ROI.",
     businessChallenges: [
@@ -8757,7 +8757,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Azure Kubernetes Service (AKS) Operations | Devopstrio",
     seoDescription:
       "Enterprise Azure Kubernetes Service (AKS) managed operations in the UK. Hardened AKS clusters, automated zero-downtime upgrades, GitOps, and 24/7 SRE pods.",
-    heroHeadline: "Production-Grade Azure Kubernetes Service (AKS) Management",
+    heroHeadline: "Managed Azure Kubernetes Service (AKS) Operations",
     heroSubheadline:
       "Accelerate application velocity without Kubernetes operational overhead. Enterprise AKS cluster provisioning, automated zero-downtime upgrades, hardened security, and 24/7 SRE operations.",
     businessChallenges: [
@@ -8802,7 +8802,7 @@ export const servicesData: ServiceItem[] = [
     seoTitle: "Azure Security & Sentinel Governance UK | Devopstrio",
     seoDescription:
       "Certified Azure security managed provider UK. Microsoft Sentinel SIEM, Defender for Cloud, Zero-Trust identity, and ISO 27001 compliance governance.",
-    heroHeadline: "Enterprise Azure Security, Microsoft Sentinel & Cloud Governance",
+    heroHeadline: "Managed Azure Security, Microsoft Sentinel & Governance",
     heroSubheadline:
       "Protect your Azure cloud footprint against sophisticated cyber threats. Certified Microsoft Security Operations Analysts delivering 24/7 Sentinel SIEM monitoring, Defender for Cloud posture management, and Zero-Trust identity protection.",
     businessChallenges: [

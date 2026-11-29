@@ -17,7 +17,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Managed Services Provider UK | 24/7 AWS MSP | Devopstrio",
     seoDescription:
       "Certified AWS managed service provider UK. 24/7 AWS cloud infrastructure monitoring, EC2 fleet management, automated patching, cost control, and SLA.",
-    heroHeadline: "Enterprise Amazon Web Services (AWS) Managed Operations",
+    heroHeadline: "AWS Managed Services UK",
     heroSubheadline:
       "Certified 24/7 AWS infrastructure management, high-availability architecture, and continuous platform stewardship delivered by principal AWS engineers.",
     heroCtas: {
@@ -162,7 +162,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsSubheading:
         "Our AWS consulting services UK help businesses improve cloud performance, strengthen security, manage costs and make informed infrastructure decisions.",
     },
-    heroHeadline: "AWS Consulting Services UK",
+    heroHeadline: "AWS Consulting & Managed Cloud Services UK",
     heroSubheadline:
       "Principal-led AWS architecture design, Well-Architected assessments, and cloud transformation roadmaps aligned to your business objectives.",
     heroCtas: {
@@ -292,7 +292,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support AWS design decisions.",
     },
-    heroHeadline: "AWS Architecture Advisory Built on the Well-Architected Framework",
+    heroHeadline: "Managed AWS Architecture Advisory Services UK",
     heroSubheadline:
       "We review your AWS workloads against all six Well-Architected pillars, turn high-risk issues into a funded remediation plan, and keep design decisions documented as your estate changes.",
     heroCtas: {
@@ -437,7 +437,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support everyday cloud spending decisions.",
     },
-    heroHeadline: "AWS Cost Optimization",
+    heroHeadline: "Managed AWS Cost Optimization Services UK",
     heroSubheadline:
       "Eliminate AWS cloud waste, optimize Savings Plans commitments, and establish continuous financial governance across your AWS accounts.",
     heroCtas: {
@@ -567,7 +567,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support cloud spending decisions.",
     },
-    heroHeadline: "AWS FinOps Services: Shared Accountability for Cloud Spend",
+    heroHeadline: "Managed AWS FinOps Services UK",
     heroSubheadline:
       "We build and run a FinOps practice across your AWS Organization, giving finance, engineering and product owners trusted, allocated cost data and a regular rhythm for acting on it.",
     heroCtas: {
@@ -702,7 +702,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Infrastructure Management UK | Devopstrio",
     seoDescription:
       "Comprehensive Amazon Web Services (AWS) infrastructure and network operations. Amazon VPC routing, Transit Gateway, Route 53, and 24/7 EC2 management.",
-    heroHeadline: "AWS Infrastructure Management",
+    heroHeadline: "Managed AWS Infrastructure Services UK",
     heroSubheadline:
       "Resilient multi-AZ VPC architectures, high-performance load balancing, and continuous capacity management engineered for mission-critical AWS workloads.",
     heroCtas: {
@@ -821,7 +821,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Network Management UK | Managed VPC | Devopstrio",
     seoDescription:
       "Managed AWS networking UK. VPC design, Transit Gateway, Direct Connect, VPN, Route 53, CloudFront and Network Firewall with 24/7 monitoring and change control.",
-    heroHeadline: "AWS Network Management for Connected, Controlled Estates",
+    heroHeadline: "Managed AWS Network Services UK",
     heroSubheadline:
       "We design, operate and monitor your AWS network around the clock, from VPC addressing and Transit Gateway routing to hybrid connectivity, DNS and edge delivery.",
     heroCtas: {
@@ -965,7 +965,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information for each stage of your cloud move.",
     },
-    heroHeadline: "Enterprise AWS Cloud Migration Services",
+    heroHeadline: "Managed AWS Cloud Migration Services UK",
     heroSubheadline:
       "De-risk your digital transformation with structured wave migrations, automated block-level replication, and zero-downtime cutover execution.",
     heroCtas: {
@@ -1085,7 +1085,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Application Modernisation UK | Devopstrio",
     seoDescription:
       "AWS application modernisation UK. Refactor to containers, Lambda and event-driven services with ECS, EKS, Step Functions, EventBridge and managed databases.",
-    heroHeadline: "AWS Application Modernisation, One Service at a Time",
+    heroHeadline: "Managed AWS Application Modernisation Services",
     heroSubheadline:
       "We refactor applications into containers, serverless functions and event-driven services on AWS, using the strangler fig pattern so the business keeps running while the architecture changes.",
     heroCtas: {
@@ -1229,7 +1229,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support AWS security decisions.",
     },
-    heroHeadline: "AWS Security Management",
+    heroHeadline: "Managed AWS Security Services UK",
     heroSubheadline:
       "Continuous threat intelligence, Amazon GuardDuty surveillance, and Zero-Trust identity governance engineered by certified cloud security architects.",
     heroCtas: {
@@ -1359,7 +1359,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support security investigations and decisions.",
     },
-    heroHeadline: "AWS Threat Detection: 24/7 Managed Detection and Response",
+    heroHeadline: "Managed AWS Threat Detection & 24/7 Response",
     heroSubheadline:
       "Our SOC analysts monitor GuardDuty, Inspector and Security Hub findings around the clock, investigate them with Amazon Detective and contain confirmed threats through tested, automated playbooks.",
     heroCtas: {
@@ -1494,7 +1494,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Governance and Control Tower Services UK | Devopstrio",
     seoDescription:
       "Managed AWS governance UK. Control Tower landing zones, Service Control Policies, IAM Identity Center, AWS Config conformance packs and audit evidence.",
-    heroHeadline: "AWS Governance: Guardrails for Every Account",
+    heroHeadline: "Managed AWS Governance Services UK",
     heroSubheadline:
       "We design and operate the AWS Organizations structure, landing zone, preventive policies and continuous compliance checks that keep a growing estate controlled and audit-ready.",
     heroCtas: {
@@ -1638,7 +1638,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support software delivery and AWS operations.",
     },
-    heroHeadline: "AWS DevOps Services",
+    heroHeadline: "Managed AWS DevOps Services UK",
     heroSubheadline:
       "Accelerate release velocity, automate deployment governance, and standardize infrastructure with modern GitOps and Terraform automation.",
     heroCtas: {
@@ -1753,7 +1753,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS CI/CD Pipeline Services UK | Devopstrio",
     seoDescription:
       "Managed AWS CI/CD UK. CodePipeline, CodeBuild and GitHub Actions with OIDC, blue/green and canary releases, ECR, CodeArtifact and DORA metrics.",
-    heroHeadline: "AWS CI/CD Pipelines: Safer, More Frequent Releases",
+    heroHeadline: "Managed AWS CI/CD Pipeline Services",
     heroSubheadline:
       "We build and run the pipelines that take code from commit to production on AWS, with security scanning, progressive delivery and automatic rollback built in.",
     heroCtas: {
@@ -1887,7 +1887,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Infrastructure as Code Services UK | Devopstrio",
     seoDescription:
       "Managed AWS infrastructure as code UK. Terraform, OpenTofu, AWS CDK and CloudFormation modules, state management, drift detection and policy as code.",
-    heroHeadline: "AWS Infrastructure as Code: Every Resource Defined, Reviewed and Versioned",
+    heroHeadline: "Managed AWS Infrastructure as Code Services",
     heroSubheadline:
       "We build the modules, state management, policy checks and review workflows that make AWS infrastructure change predictable, repeatable and auditable.",
     heroCtas: {
@@ -2021,7 +2021,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "Amazon EKS Kubernetes Management UK | Devopstrio",
     seoDescription:
       "Production Amazon Elastic Kubernetes Service (EKS) managed operations UK. Zero-downtime cluster upgrades, Karpenter autoscaling, and 24/7 container SRE.",
-    heroHeadline: "Amazon EKS Managed Operations",
+    heroHeadline: "Managed Amazon EKS Services UK",
     heroSubheadline:
       "Production Amazon EKS cluster management, zero-downtime version upgrades, Karpenter autoscaling, and 24/7 container SRE reliability.",
     heroCtas: {
@@ -2135,7 +2135,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Container Management UK | Amazon ECS | Devopstrio",
     seoDescription:
       "Managed AWS container operations UK. Amazon ECS on EC2 and Fargate, App Runner, ECR image scanning, service auto scaling and Container Insights.",
-    heroHeadline: "Managed Amazon ECS, Fargate and Container Operations",
+    heroHeadline: "Managed Amazon ECS, Fargate & Container Services",
     heroSubheadline:
       "Run containers on AWS without operating Kubernetes. We manage your ECS clusters, Fargate services, container registries and scaling policies, with 24/7 monitoring and contractual P1 response.",
     heroCtas: {
@@ -2279,7 +2279,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support database decisions.",
     },
-    heroHeadline: "Amazon RDS Management",
+    heroHeadline: "Managed Amazon RDS Database Services UK",
     heroSubheadline:
       "24/7 DBA operations, automated performance tuning, query optimization, and multi-AZ high availability for Amazon RDS, Aurora, and DynamoDB.",
     heroCtas: {
@@ -2394,7 +2394,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "Amazon Aurora Management UK | Aurora DBA | Devopstrio",
     seoDescription:
       "Managed Amazon Aurora UK. Aurora MySQL and PostgreSQL clusters, Serverless v2, Global Database, failover design, tuning and blue/green upgrades.",
-    heroHeadline: "Amazon Aurora Management for MySQL and PostgreSQL",
+    heroHeadline: "Managed Amazon Aurora for MySQL & PostgreSQL",
     heroSubheadline:
       "Specialist operation of Aurora clusters, from replica topology and Global Database to Serverless v2 scaling, storage cost choices and low-risk major version upgrades.",
     heroCtas: {
@@ -2528,7 +2528,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Backup Services UK | Devopstrio",
     seoDescription:
       "Enterprise AWS Backup and disaster recovery managed services UK. Cross-region replication, immutable S3 vaults, RPO under 15 min, and automated DR drills.",
-    heroHeadline: "AWS Backup Services",
+    heroHeadline: "Managed AWS Backup Services UK",
     heroSubheadline:
       "Immutable ransomware protection, AWS Backup cross-region automation, and guaranteed RTO/RPO SLAs to protect your critical business operations.",
     heroCtas: {
@@ -2652,7 +2652,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information for preparing and managing recovery.",
     },
-    heroHeadline: "AWS Disaster Recovery You Have Actually Tested",
+    heroHeadline: "Managed AWS Disaster Recovery Services UK",
     heroSubheadline:
       "We define recovery objectives with your business, build the right AWS recovery strategy for each workload and prove it works through scheduled drills and documented runbooks.",
     heroCtas: {
@@ -2797,7 +2797,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information for managing on-premises and cloud systems.",
     },
-    heroHeadline: "AWS Hybrid Cloud Management",
+    heroHeadline: "Managed AWS Hybrid Cloud Services UK",
     heroSubheadline:
       "Extend AWS services, APIs, and operating models to your on-premises data centres and edge locations with enterprise AWS Outposts stewardship.",
     heroCtas: {
@@ -2912,7 +2912,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Outposts Operations UK | Local Zones | Devopstrio",
     seoDescription:
       "Managed AWS Outposts UK. Outposts racks and servers, Local Zones, capacity planning, local gateway networking and monitoring for low-latency workloads.",
-    heroHeadline: "AWS Outposts and Local Zones Operations",
+    heroHeadline: "Managed AWS Outposts & Local Zones Operations",
     heroSubheadline:
       "We plan, run and monitor AWS Outposts racks, Outposts servers and Local Zone deployments, so workloads that must stay on site or close to users get the same AWS operating model as your regions.",
     heroCtas: {
