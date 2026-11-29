@@ -5,12 +5,12 @@ import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Multi-Cloud Managed Services UK | Devopstrio",
+    title: "Multi-Cloud Managed Service Provider UK | Devopstrio MSP",
     description:
-      "Unified multi-cloud operations across AWS, Azure, and GCP. Eliminate vendor lock-in, consolidate security posture, and optimize cross-cloud expenditure.",
+      "Multi-Cloud Managed Service Provider UK: Devopstrio operates AWS, Azure and Google Cloud together with 24/7 monitoring, governance, security and FinOps.",
     path: "/multi-cloud",
     section: "Multi-Cloud",
-    keywords: ["multi-cloud managed services", "multi-cloud MSP", "AWS Azure GCP management", "cross-cloud FinOps", "multi-cloud security"],
+    keywords: ["Multi-Cloud Managed Service Provider UK", "multi-cloud managed services UK", "multi-cloud MSP UK", "multi-cloud management services UK", "managed AWS and Azure services UK", "multi-cloud governance and FinOps UK", "multi-cloud management London"],
   });
 }
 

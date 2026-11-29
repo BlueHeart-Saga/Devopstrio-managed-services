@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: HybridCloudServicePageProps):
     description: service.seoDescription || service.shortDescription,
     path: `/hybrid-cloud/${service.slug}`,
     section: "Hybrid Cloud",
-    keywords: topicKeywords(service.title, ["hybrid cloud managed services", "hybrid cloud consulting"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["hybrid cloud managed services", "hybrid cloud consulting"])],
   });
 }
 

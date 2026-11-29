@@ -6,6 +6,7 @@ import Link from "next/link";
 
 export interface CaseStudyData {
   type?: "verified" | "representative";
+  title?: string;
   industry: string;
   clientProfile: string;
   challenge: string;
@@ -39,7 +40,7 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="space-y-3">
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide leading-tight">
-                  Eliminating IT Friction &amp; Standardizing Global Workplace Operations
+                  {caseStudy.title || "Eliminating IT Friction & Standardizing Global Workplace Operations"}
                 </h3>
                 {/* "Representative … (X)" → "X": the * footnote below already marks representative scenarios */}
                 <p className="text-[15px] sm:text-base text-zinc-400">

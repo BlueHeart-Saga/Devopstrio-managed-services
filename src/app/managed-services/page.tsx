@@ -20,12 +20,12 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Managed Technology Services Catalogue | Devopstrio",
+  title: "Managed Services UK | Devopstrio MSP",
   description:
-    "Explore Devopstrio's managed services catalogue: workplace IT support, cloud operations (AWS, Azure, GCP), DevOps automation, 24/7 SOC, and disaster recovery.",
+    "Managed Services UK from Devopstrio: 24/7 hosting, backup, cloud infrastructure, database, security and FinOps support with 15-minute P1 response.",
   path: "/managed-services",
   section: "Managed Services",
-  keywords: ["managed IT services", "managed cloud services", "managed security services", "DevOps managed services", "IT services catalogue"],
+  keywords: ["Managed Services UK", "managed services provider UK", "UK managed service provider (MSP)", "managed IT services UK", "managed cloud services UK", "managed security services UK", "24/7 managed IT support UK", "enterprise managed services UK", "managed infrastructure services UK", "managed hosting and backup services UK", "managed database services UK", "managed detection and response UK", "managed FinOps services UK", "managed services London", "outsourced IT services UK", "Devopstrio managed services"],
 });
 
 // -------------------------------------------------------------

@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     description: service.seoDescription || service.shortDescription,
     path: `/managed-services/${service.slug}`,
     section: "Managed Services",
-    keywords: topicKeywords(service.title, ["managed IT services", "managed services provider UK"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["managed IT services", "managed services provider UK"])],
   });
 }
 
@@ -71,6 +71,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const categoryName = CATEGORY_NAMES[service.category] || "Managed Services";
 
   const faqs = service.faqs || [];
+  const sc = service.sectionCopy || {};
 
   // Structured Schema.org JSON-LD
   const jsonLd = {
@@ -370,43 +371,43 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* SECTION 03: OUR SERVICE CAPABILITIES (6 Technical Workstreams) */}
       <ServiceCapabilities
         eyebrow="Specialized Capabilities"
-        heading={`Core Technical Workstreams in ${service.title}`}
-        subheading="Comprehensive, proactive operational responsibilities handled continuously under your service level agreement."
+        heading={sc.capabilitiesHeading || `Core Technical Workstreams in ${service.title}`}
+        subheading={sc.capabilitiesSubheading || "Comprehensive, proactive operational responsibilities handled continuously under your service level agreement."}
         capabilities={capabilities}
       />
 
       {/* SECTION 04: WHAT'S INCLUDED IN OUR SERVICE (Contractual Scope) */}
       <ServiceInclusions
-        heading={`What's Included in Our ${service.title}`}
-        subheading="Transparent contractual scope, operational coverage, and deliverables provided under our enterprise SLA."
+        heading={sc.inclusionsHeading || `What's Included in Our ${service.title}`}
+        subheading={sc.inclusionsSubheading || "Transparent contractual scope, operational coverage, and deliverables provided under our enterprise SLA."}
         categories={inclusions}
       />
 
       {/* SECTION 05: HOW OUR SERVICE WORKS (6-Stage Delivery Lifecycle) */}
       <ServiceLifecycle
-        heading="How Our Managed Service Works"
-        subheading="A structured, phased onboarding and operational methodology engineered for seamless enterprise continuity."
+        heading={sc.lifecycleHeading || "How Our Managed Service Works"}
+        subheading={sc.lifecycleSubheading || "A structured, phased onboarding and operational methodology engineered for seamless enterprise continuity."}
         steps={lifecycleSteps}
       />
 
       {/* SECTION 06: TECHNOLOGY & PLATFORM ECOSYSTEM */}
       <ServiceTechStack
-        heading="Integrated Technology & Software Ecosystem"
-        subheading="We leverage industry-standard platforms with zero proprietary lock-in, ensuring you retain 100% root sovereignty over all accounts."
+        heading={sc.techHeading || "Integrated Technology & Software Ecosystem"}
+        subheading={sc.techSubheading || "We leverage industry-standard platforms with zero proprietary lock-in, ensuring you retain 100% root sovereignty over all accounts."}
         techGroups={techGroups}
       />
 
       {/* SECTION 07: BUSINESS BENEFITS & VERIFIED OUTCOMES */}
       <ServiceBenefits
-        heading="Measurable Business Outcomes & Operational Value"
-        subheading="Proven results delivered to our enterprise clients through proactive stewardship, strict SLAs, and senior-led technical operations."
+        heading={sc.benefitsHeading || "Measurable Business Outcomes & Operational Value"}
+        subheading={sc.benefitsSubheading || "Proven results delivered to our enterprise clients through proactive stewardship, strict SLAs, and senior-led technical operations."}
         benefits={benefits}
       />
 
       {/* SECTION 08: INDUSTRY APPLICATIONS */}
       <ServiceIndustries
-        heading="Tailored for Regulated & High-Growth Industries"
-        subheading="Every sector requires distinct security baselines, regulatory compliance, and workplace operational workflows."
+        heading={sc.industriesHeading || "Tailored for Regulated & High-Growth Industries"}
+        subheading={sc.industriesSubheading || "Every sector requires distinct security baselines, regulatory compliance, and workplace operational workflows."}
         industries={industries}
       />
 
@@ -414,7 +415,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <ServiceCaseStudy caseStudy={caseStudyData} />
 
       {/* SECTION 10: HIGH-INTENT OPERATIONAL FAQS */}
-      <ServiceFaq serviceTitle={service.title} faqs={faqs} />
+      <ServiceFaq serviceTitle={service.title} faqs={faqs} heading={sc.faqHeading} subheading={sc.faqSubheading} />
 
       {/* SISTER AZURE PRACTICES SHOWCASE */}
       {service.slug.startsWith("azure-") && service.slug !== "azure-managed-services" && (

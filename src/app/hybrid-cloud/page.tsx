@@ -5,12 +5,12 @@ import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Hybrid Cloud Managed Services UK | Devopstrio",
+    title: "Hybrid Cloud Managed Service Provider UK | Devopstrio MSP",
     description:
-      "Seamless hybrid cloud architectures bridging on-premises data centers and public clouds. Unified connectivity, security compliance, and disaster recovery.",
+      "Hybrid Cloud Managed Service Provider UK: Devopstrio unites on-premises, colocation and public cloud under one SLA with 24/7 monitoring and connectivity.",
     path: "/hybrid-cloud",
     section: "Hybrid Cloud",
-    keywords: ["hybrid cloud managed services", "hybrid cloud UK", "on-premises to cloud", "Azure Arc", "hybrid disaster recovery"],
+    keywords: ["Hybrid Cloud Managed Service Provider UK", "hybrid cloud managed services UK", "hybrid cloud MSP UK", "hybrid IT managed services UK", "managed hybrid cloud hosting UK", "hybrid cloud management London", "on-premises to cloud managed service UK"],
   });
 }
 

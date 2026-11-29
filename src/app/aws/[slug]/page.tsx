@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: AwsServicePageProps): Promise
     description: service.seoDescription || service.shortDescription,
     path: `/aws/${service.slug}`,
     section: "AWS",
-    keywords: topicKeywords(service.title, ["aws managed services", "aws consulting"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["aws managed services", "aws consulting"])],
   });
 }
 

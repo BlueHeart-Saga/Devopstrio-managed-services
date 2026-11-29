@@ -5,12 +5,12 @@ import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "AWS Managed Services Provider (MSP) UK | Devopstrio",
+    title: "AWS Managed Service Provider UK | Devopstrio MSP",
     description:
-      "Enterprise AWS cloud solutions, architecture design, and landing zone deployments. Accelerate migration and modernization with certified UK cloud engineers.",
+      "AWS Managed Service Provider UK: Devopstrio runs, secures and optimises AWS estates with 24/7 monitoring, FinOps, migration support and contracted SLAs.",
     path: "/aws",
     section: "AWS",
-    keywords: ["AWS managed services", "AWS MSP UK", "AWS consulting", "AWS migration", "AWS cost optimisation", "AWS landing zone"],
+    keywords: ["AWS Managed Service Provider UK", "AWS managed services UK", "AWS MSP UK", "AWS managed service provider London", "managed AWS support UK", "AWS cloud management UK", "AWS cost optimisation services UK"],
   });
 }
 

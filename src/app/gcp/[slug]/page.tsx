@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: GcpServicePageProps): Promise
     description: service.seoDescription || service.shortDescription,
     path: `/gcp/${service.slug}`,
     section: "Google Cloud",
-    keywords: topicKeywords(service.title, ["google cloud managed services", "google cloud consulting"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["google cloud managed services", "google cloud consulting"])],
   });
 }
 

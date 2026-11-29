@@ -5,12 +5,12 @@ import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Azure Managed Services Provider (MSP) UK | Devopstrio",
+    title: "Azure Managed Service Provider UK | Devopstrio MSP",
     description:
-      "Enterprise Microsoft Azure solutions, cloud migration, and architecture consulting. Scalable cloud infrastructure designed and run by certified architects.",
+      "Azure Managed Service Provider UK: Devopstrio manages Azure with 24/7 monitoring, patching, Entra ID governance, security and cost control for UK firms.",
     path: "/azure",
     section: "Microsoft Azure",
-    keywords: ["Azure managed services", "Azure MSP UK", "Azure consulting", "Azure migration", "Azure cost optimisation", "Microsoft Azure partner"],
+    keywords: ["Azure Managed Service Provider UK", "Azure managed services UK", "Azure MSP UK", "Microsoft Azure managed service provider London", "managed Azure support UK", "Azure cloud management UK", "Azure cost optimisation UK"],
   });
 }
 

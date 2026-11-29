@@ -261,6 +261,12 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
 
   const caseStudyData = service.caseStudy || defaultCaseStudy;
   const faqs = service.faqs || [];
+  const sc = service.sectionCopy || {};
+  // Only pass heading props that are set, so each section keeps its own defaults.
+  const opt = (heading?: string, subheading?: string) => ({
+    ...(heading ? { heading } : {}),
+    ...(subheading ? { subheading } : {}),
+  });
 
   return (
     <div className="bg-black min-h-screen text-white font-sans selection:bg-rose-500 selection:text-white">
@@ -294,39 +300,39 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
 
       {/* SECTION 03: CAPABILITIES */}
       <ServiceCapabilities
-        heading={`Core ${service.title} Deliverables`}
-        subheading="Engineered operational management, continuous reliability, and technical excellence."
+        heading={sc.capabilitiesHeading || `Core ${service.title} Deliverables`}
+        subheading={sc.capabilitiesSubheading || "Engineered operational management, continuous reliability, and technical excellence."}
         capabilities={capabilities}
       />
 
       {/* SECTION 04: INCLUSIONS */}
       <ServiceInclusions
-        heading="Contractual Scope & Governance"
-        subheading="Everything included in your dedicated managed service agreement."
+        heading={sc.inclusionsHeading || "Contractual Scope & Governance"}
+        subheading={sc.inclusionsSubheading || "Everything included in your dedicated managed service agreement."}
         categories={inclusions}
       />
 
       {/* SECTION 05: LIFECYCLE */}
       <ServiceLifecycle
-        heading="Operational Lifecycle & Delivery"
-        subheading="Structured methodology from assessment to 24/7 continuous engineering."
+        heading={sc.lifecycleHeading || "Operational Lifecycle & Delivery"}
+        subheading={sc.lifecycleSubheading || "Structured methodology from assessment to 24/7 continuous engineering."}
         steps={lifecycleSteps}
       />
 
       {/* SECTION 06: TECH STACK */}
-      <ServiceTechStack techGroups={techGroups} />
+      <ServiceTechStack techGroups={techGroups} {...opt(sc.techHeading, sc.techSubheading)} />
 
       {/* SECTION 07: BENEFITS */}
-      <ServiceBenefits benefits={benefits} />
+      <ServiceBenefits benefits={benefits} {...opt(sc.benefitsHeading, sc.benefitsSubheading)} />
 
       {/* SECTION 08: INDUSTRIES */}
-      <ServiceIndustries industries={industries} />
+      <ServiceIndustries industries={industries} {...opt(sc.industriesHeading, sc.industriesSubheading)} />
 
       {/* SECTION 09: CASE STUDY */}
       <ServiceCaseStudy caseStudy={caseStudyData} />
 
       {/* SECTION 10: FAQS */}
-      <ServiceFaq faqs={faqs} serviceTitle={service.title} />
+      <ServiceFaq faqs={faqs} serviceTitle={service.title} heading={sc.faqHeading} subheading={sc.faqSubheading} />
 
       {/* Back-link to the cloud-agnostic version of this service */}
       {generalService && (

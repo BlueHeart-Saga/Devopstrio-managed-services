@@ -5,12 +5,12 @@ import { getProvider } from "@/data/cloud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Google Cloud Managed Services (MSP) UK | Devopstrio",
+    title: "Google Cloud Managed Service Provider UK | Devopstrio MSP",
     description:
-      "Enterprise Google Cloud Platform solutions, architecture, and infrastructure automation. Build secure, scalable GCP foundations with certified Google architects.",
+      "Google Cloud Managed Service Provider UK: Devopstrio delivers 24/7 GCP operations, Kubernetes and GKE support, security hardening and cost optimisation.",
     path: "/gcp",
     section: "Google Cloud",
-    keywords: ["Google Cloud managed services", "GCP MSP UK", "GCP consulting", "Google Cloud migration", "GKE Kubernetes"],
+    keywords: ["Google Cloud Managed Service Provider UK", "Google Cloud managed services UK", "GCP managed service provider UK", "GCP MSP UK", "managed Google Cloud support UK", "managed GKE services UK", "Google Cloud management London"],
   });
 }
 

@@ -34,6 +34,28 @@ export interface ServiceItem {
   // SEO and Hero
   seoTitle?: string;
   seoDescription?: string;
+  /** Primary keyword and variations from the SEO brief; merged into the page's meta keywords. */
+  seoKeywords?: string[];
+  /**
+   * Per-page section headings and intros from the SEO brief. Each field is optional
+   * and falls back to the view's default copy, so layout and design never change.
+   */
+  sectionCopy?: {
+    capabilitiesHeading?: string;
+    capabilitiesSubheading?: string;
+    inclusionsHeading?: string;
+    inclusionsSubheading?: string;
+    lifecycleHeading?: string;
+    lifecycleSubheading?: string;
+    techHeading?: string;
+    techSubheading?: string;
+    benefitsHeading?: string;
+    benefitsSubheading?: string;
+    industriesHeading?: string;
+    industriesSubheading?: string;
+    faqHeading?: string;
+    faqSubheading?: string;
+  };
   heroHeadline: string;
   heroSubheadline: string;
   heroImage?: string;
@@ -101,6 +123,8 @@ export interface ServiceItem {
   // Case study
   caseStudy?: {
     type: "verified" | "representative";
+    /** Case study heading; falls back to the component's default title. */
+    title?: string;
     industry: string;
     clientProfile: string;
     challenge: string;

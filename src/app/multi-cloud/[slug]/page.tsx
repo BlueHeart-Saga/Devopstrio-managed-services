@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: MultiCloudServicePageProps): 
     description: service.seoDescription || service.shortDescription,
     path: `/multi-cloud/${service.slug}`,
     section: "Multi-Cloud",
-    keywords: topicKeywords(service.title, ["multi-cloud managed services", "multi-cloud consulting"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["multi-cloud managed services", "multi-cloud consulting"])],
   });
 }
 

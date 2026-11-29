@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: AzureServicePageProps): Promi
     description: service.seoDescription || service.shortDescription,
     path: `/azure/${service.slug}`,
     section: "Azure",
-    keywords: topicKeywords(service.title, ["azure managed services", "azure consulting"]),
+    keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["azure managed services", "azure consulting"])],
   });
 }
 
