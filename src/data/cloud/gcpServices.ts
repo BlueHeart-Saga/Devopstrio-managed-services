@@ -152,7 +152,7 @@ export const gcpServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Google Cloud decisions.",
     },
-    heroHeadline: "Google Cloud Consulting & Managed Services UK",
+    heroHeadline: "Google Cloud Consulting and Managed Services UK",
     heroSubheadline:
       "Principal-led Google Cloud architecture design, Architecture Framework assessments, and cloud transformation roadmaps aligned to your business objectives.",
     heroCtas: {
@@ -2548,7 +2548,7 @@ faqs: [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support hybrid cloud decisions.",
     },
-    heroHeadline: "Managed Google Distributed Cloud & Hybrid Services",
+    heroHeadline: "Managed Google Distributed Cloud and Hybrid Services",
     heroSubheadline:
       "Extend Google Cloud services, Anthos Kubernetes, and operating models to your on-premises data centres and edge locations with enterprise Google Distributed Cloud stewardship.",
     heroCtas: {
@@ -2663,7 +2663,7 @@ faqs: [
     seoTitle: "GKE Enterprise Hybrid Operations UK | Devopstrio",
     seoDescription:
       "Managed GKE Enterprise UK. Fleet management, attached clusters on AWS and Azure, on-premises GKE, Config Sync, Policy Controller and Cloud Service Mesh.",
-    heroHeadline: "Managed GKE Enterprise Across Clouds & Data Centres",
+    heroHeadline: "Managed GKE Enterprise Across Clouds and Data Centres",
     heroSubheadline:
       "We bring your Kubernetes clusters on Google Cloud, AWS, Azure and on-premises into a single GKE Enterprise fleet with consistent configuration, policy and service mesh.",
     heroCtas: {

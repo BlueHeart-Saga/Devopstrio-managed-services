@@ -162,7 +162,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsSubheading:
         "Our AWS consulting services UK help businesses improve cloud performance, strengthen security, manage costs and make informed infrastructure decisions.",
     },
-    heroHeadline: "AWS Consulting & Managed Cloud Services UK",
+    heroHeadline: "AWS Consulting and Managed Cloud Services UK",
     heroSubheadline:
       "Principal-led AWS architecture design, Well-Architected assessments, and cloud transformation roadmaps aligned to your business objectives.",
     heroCtas: {
@@ -1359,7 +1359,7 @@ export const awsServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support security investigations and decisions.",
     },
-    heroHeadline: "Managed AWS Threat Detection & 24/7 Response",
+    heroHeadline: "Managed AWS Threat Detection and 24/7 Response",
     heroSubheadline:
       "Our SOC analysts monitor GuardDuty, Inspector and Security Hub findings around the clock, investigate them with Amazon Detective and contain confirmed threats through tested, automated playbooks.",
     heroCtas: {
@@ -2135,7 +2135,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Container Management UK | Amazon ECS | Devopstrio",
     seoDescription:
       "Managed AWS container operations UK. Amazon ECS on EC2 and Fargate, App Runner, ECR image scanning, service auto scaling and Container Insights.",
-    heroHeadline: "Managed Amazon ECS, Fargate & Container Services",
+    heroHeadline: "Managed Amazon ECS, Fargate and Container Services",
     heroSubheadline:
       "Run containers on AWS without operating Kubernetes. We manage your ECS clusters, Fargate services, container registries and scaling policies, with 24/7 monitoring and contractual P1 response.",
     heroCtas: {
@@ -2394,7 +2394,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "Amazon Aurora Management UK | Aurora DBA | Devopstrio",
     seoDescription:
       "Managed Amazon Aurora UK. Aurora MySQL and PostgreSQL clusters, Serverless v2, Global Database, failover design, tuning and blue/green upgrades.",
-    heroHeadline: "Managed Amazon Aurora for MySQL & PostgreSQL",
+    heroHeadline: "Managed Amazon Aurora for MySQL and PostgreSQL",
     heroSubheadline:
       "Specialist operation of Aurora clusters, from replica topology and Global Database to Serverless v2 scaling, storage cost choices and low-risk major version upgrades.",
     heroCtas: {
@@ -2912,7 +2912,7 @@ export const awsServices: CloudServiceItem[] = [
     seoTitle: "AWS Outposts Operations UK | Local Zones | Devopstrio",
     seoDescription:
       "Managed AWS Outposts UK. Outposts racks and servers, Local Zones, capacity planning, local gateway networking and monitoring for low-latency workloads.",
-    heroHeadline: "Managed AWS Outposts & Local Zones Operations",
+    heroHeadline: "Managed AWS Outposts and Local Zones Operations",
     heroSubheadline:
       "We plan, run and monitor AWS Outposts racks, Outposts servers and Local Zone deployments, so workloads that must stay on site or close to users get the same AWS operating model as your regions.",
     heroCtas: {

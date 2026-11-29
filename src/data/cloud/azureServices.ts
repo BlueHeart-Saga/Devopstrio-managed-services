@@ -152,7 +152,7 @@ export const azureServices: CloudServiceItem[] = [
       benefitsHeading: "Business & Operational Value",
       benefitsSubheading: "Clear information to support Azure decisions.",
     },
-    heroHeadline: "Azure Consulting & Managed Cloud Services UK",
+    heroHeadline: "Azure Consulting and Managed Cloud Services UK",
     heroSubheadline:
       "Principal-led cloud architecture design, Well-Architected assessments, and Cloud Adoption Framework roadmaps tailored to your enterprise strategic objectives.",
     heroCtas: {

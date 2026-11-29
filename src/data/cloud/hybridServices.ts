@@ -131,7 +131,7 @@ faqs: [
     seoTitle: "Hybrid Cloud Consulting Services UK | Devopstrio",
     seoDescription:
       "Independent Hybrid Cloud consulting services UK. Workload placement modeling, TCO analysis between on-premise and cloud, and enterprise architecture.",
-    heroHeadline: "Hybrid Cloud Consulting & Managed Services UK",
+    heroHeadline: "Hybrid Cloud Consulting and Managed Services UK",
     heroSubheadline:
       "Principal-led workload placement analysis, hybrid interconnect architecture, and TCO optimization to maximize existing data centre investments while leveraging cloud scale.",
     heroCtas: {
@@ -493,7 +493,7 @@ faqs: [
     seoTitle: "Hybrid Interconnect Management UK | Devopstrio",
     seoDescription:
       "Managed hybrid interconnects UK. ExpressRoute, AWS Direct Connect, Google Cloud Interconnect, Equinix Fabric and Megaport, BGP routing and circuit monitoring.",
-    heroHeadline: "Managed Hybrid Interconnect & Private Connectivity",
+    heroHeadline: "Managed Hybrid Interconnect and Private Connectivity",
     heroSubheadline:
       "We design, operate and monitor the private circuits, colocation cross-connects and BGP routing that link your data centres to Azure, AWS and Google Cloud.",
     heroCtas: {

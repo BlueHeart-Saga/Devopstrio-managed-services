@@ -346,7 +346,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       faqHeading: "Questions we get asked every day.",
       faqSubheading: "All you need to know about Multi-Cloud Consulting Services UK before we begin working together. Missing something? Our team answers every question, usually within the hour.",
     },
-    heroHeadline: "Multi-Cloud Consulting & Managed Services UK",
+    heroHeadline: "Multi-Cloud Consulting and Managed Services UK",
     heroSubheadline:
       "Principal-led multi-cloud architecture design, workload portability assessments, and vendor-neutral advisory to prevent lock-in and maximize enterprise agility.",
     heroCtas: {

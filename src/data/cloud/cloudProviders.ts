@@ -13,7 +13,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#0078D4",
     accentGradient: "from-blue-600/20 via-sky-500/10 to-transparent",
     accentBorder: "border-blue-500/30",
-    heroHeadline: "Microsoft Azure Cloud Solutions & Practice",
+    heroHeadline: "Microsoft Azure Cloud Solutions and Practice",
     heroSubheadline:
       "Full-lifecycle Azure cloud architecture, migration roadmaps, landing zones, and enterprise consulting delivered by certified Microsoft engineers.",
     overviewDescription:
@@ -79,7 +79,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#FF9900",
     accentGradient: "from-amber-500/20 via-orange-500/10 to-transparent",
     accentBorder: "border-amber-500/30",
-    heroHeadline: "Amazon Web Services (AWS) Cloud Solutions & Practice",
+    heroHeadline: "Amazon Web Services (AWS) Cloud Solutions and Practice",
     heroSubheadline:
       "Well-Architected AWS cloud solutions, multi-AZ VPC infrastructure, cloud migrations, and platform engineering for modern enterprises.",
     overviewDescription:
@@ -145,7 +145,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#4285F4",
     accentGradient: "from-blue-600/20 via-emerald-500/10 to-transparent",
     accentBorder: "border-blue-500/30",
-    heroHeadline: "Google Cloud Platform (GCP) Solutions & Practice",
+    heroHeadline: "Google Cloud Platform (GCP) Solutions and Practice",
     heroSubheadline:
       "Enterprise Google Cloud Platform architecture, Anthos hybrid configurations, BigQuery data platforms, and Well-Architected consulting.",
     overviewDescription:
@@ -277,7 +277,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     accentColor: "#06B6D4",
     accentGradient: "from-cyan-600/20 via-indigo-500/10 to-transparent",
     accentBorder: "border-cyan-500/30",
-    heroHeadline: "Enterprise Multi-Cloud Infrastructure & Architecture",
+    heroHeadline: "Enterprise Multi-Cloud Infrastructure and Architecture",
     heroSubheadline:
       "Unified multi-cloud architecture, cross-cloud governance, and automated FinOps across Microsoft Azure, AWS, and Google Cloud estates.",
     overviewDescription:
