@@ -39,7 +39,7 @@ def load_profile():
     }
 
 
-def kudu(p, path, method="GET", body=None, timeout=20):
+def kudu(p, path, method="GET", body=None, timeout=60):
     req = urllib.request.Request(
         f'{p["scm"]}{path}',
         data=json.dumps(body).encode() if body is not None else None,
@@ -50,24 +50,34 @@ def kudu(p, path, method="GET", body=None, timeout=20):
         return r.status, r.read()
 
 
-def run_command(p, cmd):
+def run_command(p, cmd, timeout=180):
     try:
-        status, raw = kudu(p, "/api/command", "POST", {"command": cmd, "dir": "/home/site/wwwroot"})
+        status, raw = kudu(
+            p,
+            "/api/command",
+            "POST",
+            {"command": cmd, "dir": "/home/site/wwwroot"},
+            timeout=timeout,
+        )
         try:
             data = json.loads(raw)
             out = data.get("Output", "").strip()
             err = data.get("Error", "").strip()
             code = data.get("ExitCode", 0)
             if out:
-                print(f"[{cmd}] (exit {code}):\n{out[:1000]}")
+                print(f"[{cmd}] (exit {code}):\n{out[:2000]}")
             if err:
-                print(f"[{cmd}] stderr:\n{err[:500]}")
+                print(f"[{cmd}] stderr:\n{err[:1000]}")
             if not out and not err:
                 print(f"[{cmd}] -> status {status} (exit {code})")
+            return code, out, err
         except Exception:
-            print(f"[{cmd}] -> {status} {raw.decode(errors='ignore')[:300]}")
+            text = raw.decode(errors="ignore")[:500]
+            print(f"[{cmd}] -> {status} {text}")
+            return 0, text, ""
     except Exception as e:  # noqa: BLE001 - best effort, never fail the deploy here
         print(f"[{cmd}] note: {e}")
+        return -1, "", str(e)
 
 
 def target(p):
@@ -79,21 +89,74 @@ def target(p):
     print("Deploy target:", p["app_name"], p["site"])
 
 
+DEPLOY_FLAG_KEYS = (
+    "WEBSITE_RUN_FROM_PACKAGE",
+    "SCM_DO_BUILD_DURING_DEPLOYMENT",
+    "ENABLE_ORYX_BUILD",
+    "WEBSITE_WEBDEPLOY_USE_SCM",
+    "WEBSITE_ENABLE_SYNC_UPDATE_SITE",
+    "WEBSITE_NODE_DEFAULT_VERSION",
+)
+
+
+def clear_pending_deployments(p):
+    """Cancel/delete any incomplete Kudu deployment records and log deploy flags."""
+    try:
+        _, raw = kudu(p, "/api/settings")
+        settings = json.loads(raw)
+        flags = {k: settings[k] for k in DEPLOY_FLAG_KEYS if k in settings}
+        print("App deploy settings:", json.dumps(flags))
+    except Exception as e:  # noqa: BLE001
+        print("Could not inspect app settings:", e)
+
+    try:
+        _, raw = kudu(p, "/api/deployments")
+        deps = json.loads(raw)
+        for dep in deps:
+            if not dep.get("complete", True):
+                dep_id = dep.get("id")
+                print(f"Found incomplete deployment {dep_id} (status={dep.get('status')}); deleting...")
+                try:
+                    kudu(p, f"/api/deployments/{dep_id}", "DELETE")
+                except Exception as de:  # noqa: BLE001
+                    print(f"Delete deployment {dep_id} note:", de)
+    except Exception as e:  # noqa: BLE001
+        print("Could not inspect deployments:", e)
+
+
 def purge(p):
     print("--- Storage status and cleanup on web app before deploy ---")
+    clear_pending_deployments(p)
+
     commands = [
+        "pkill -9 -f node 2>/dev/null || killall -9 node 2>/dev/null || true",
         "df -h /home",
-        "rm -rf /home/site/wwwroot/.next",
-        "rm -rf /home/site/wwwroot/.next_cache",
-        "rm -rf /home/site/wwwroot/node_modules",
-        "rm -rf /home/data/SitePackages/*",
+        "du -sh /home/* /home/site/* /home/data/* 2>/dev/null | sort -h",
+        "rm -rf /home/site/locks/* /home/site/deployments/pending",
+        "find /home/site/wwwroot -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || rm -rf /home/site/wwwroot/* /home/site/wwwroot/.[!.]*",
+        "rm -rf /home/data/SitePackages/* /home/data/DaaS/* /home/site/diagnostics/* /home/site/repository",
         "rm -rf /home/site/deployments/*",
         "rm -rf /home/LogFiles/*",
-        "rm -rf /home/.npm /home/.cache /tmp/*",
-        "df -h /home",
+        "rm -rf /home/.npm /home/.cache /home/.oryx* /home/tmp/* /tmp/*",
     ]
     for cmd in commands:
         run_command(p, cmd)
+
+    run_command(p, "df -h /home")
+    _, df_out, _ = run_command(p, "df -P /home")
+    for line in df_out.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 5 and parts[4].endswith("%"):
+            try:
+                used_pct = int(parts[4].rstrip("%"))
+                if used_pct >= 98:
+                    run_command(p, "du -h -d 3 /home 2>/dev/null | sort -hr | head -n 30")
+                    sys.exit(
+                        f"ERROR: /home is still {used_pct}% full after cleanup. "
+                        "Free storage on the App Service Plan (or scale storage) before deploying."
+                    )
+            except ValueError:
+                pass
 
 
 def restart(p):
@@ -107,7 +170,7 @@ def restart(p):
 
     print("Waiting 25 seconds for the app to restart...")
     time.sleep(25)
-    for path in ["/", "/managed-services/cloud-managed-services"]:
+    for path in ["/", "/cloud-managed-services"]:
         url = f'{p["site"]}{path}?warmup={int(time.time())}'
         try:
             with urllib.request.urlopen(url, timeout=60) as r:

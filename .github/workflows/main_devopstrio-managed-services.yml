@@ -69,36 +69,37 @@ jobs:
           test -d .next/server || { echo "ERROR: .next/server missing"; exit 1; }
           echo "Verified Next.js build output exists."
 
-      - name: Prepare deployment package
+      - name: Prepare clean runtime directory for direct deploy
         run: |
+          cp .github/scripts/azure_kudu.py /tmp/azure_kudu.py
           # Remove compiler cache (saves ~230MB)
           rm -rf .next/cache
-          # Prune devDependencies to keep package lean and fast to deploy
+          # Prune devDependencies to keep runtime lean and fast to deploy
           npm prune --omit=dev
           # Remove SWC compiler native binaries (saves ~140MB, only needed during build, not at runtime)
           rm -rf node_modules/@next/swc-*
           # Clean docs, test files, and source maps from node_modules
           find node_modules -type f \( -name "*.md" -o -name "*.ts" ! -name "*.d.ts" -o -name "*.map" \) -delete 2>/dev/null || true
-          # Package application
-          zip -qq -r deploy.zip . -x "*.git*" "deploy.zip" ".github/*" "scratch/*" "tests/*" ".claude/*" ".originkit/*" "pricing-pack/*"
-          echo "=== Deployment package size ==="
-          ls -lh deploy.zip
-          echo "=== Key files in deployment package ==="
-          (unzip -l deploy.zip | grep -E "server.js|.next/BUILD_ID|.next/server/app" | head -n 10) || true
+          # Remove source, git, and non-runtime files so direct deploy only ships runtime files
+          rm -rf .git .github src scratch tests .claude .originkit pricing-pack workshop scripts \
+                 tsconfig.tsbuildinfo tsconfig.json README.md .eslintrc.json .env .env.local deploy.zip
+          echo "=== Runtime directory size ==="
+          du -sh .
+          ls -la
 
-      - name: Purge stale build output and check storage on web app
-        run: python3 .github/scripts/azure_kudu.py purge
+      - name: Purge stale files, clear locks, and verify storage on web app
+        run: python3 /tmp/azure_kudu.py purge
 
-      - name: Deploy to Azure Web App
+      - name: Deploy directly to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ steps.target.outputs.app_name }}
-          package: deploy.zip
+          package: .
           publish-profile: ${{ env.PROFILE }}
 
       - name: Restart and warm up
-        run: python3 .github/scripts/azure_kudu.py restart
+        run: python3 /tmp/azure_kudu.py restart
 
       - name: Show latest container logs
         if: always()
-        run: python3 .github/scripts/azure_kudu.py logs
+        run: python3 /tmp/azure_kudu.py logs
