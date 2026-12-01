@@ -6,6 +6,7 @@ import { allLocalPages } from "@/data/localPages";
 import { LOCAL_COUNTRIES, countryHubSlug } from "@/data/localCountries";
 import { getAllCloudServices, supportedCloudProviders } from "@/data/cloud";
 import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
+import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 import { insightsApi } from "@/lib/insightsApi";
 import { buildInsightsNav } from "@/lib/insightsNav";
 import { SITE_URL } from "@/lib/seo";
@@ -91,7 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const cloudServicePages = getAllCloudServices().map((service) => ({
-    url: `${baseUrl}/${service.providerSlug}/${service.slug}`,
+    url: `${baseUrl}${cloudServiceHref(service.providerSlug, service.slug)}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.9,
@@ -100,8 +101,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const servicePages = servicesData
     .filter((service) => !REDIRECTING_SERVICE_SLUGS.has(service.slug))
     .map((service) => ({
-      url: `${baseUrl}/managed-services/${service.slug}`,
-    lastModified: now,
+      url: `${baseUrl}${serviceHref(service.slug)}`,
+      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.9,
     }));

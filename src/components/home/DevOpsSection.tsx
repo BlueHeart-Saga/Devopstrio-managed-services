@@ -81,7 +81,7 @@ export const DevOpsSection: React.FC = () => {
 
         <div className="text-center">
           <Link
-            href="/managed-services/managed-devops"
+            href="/devops-managed-services"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold shadow-red-glow transition-all"
           >
             Explore Managed DevOps Services

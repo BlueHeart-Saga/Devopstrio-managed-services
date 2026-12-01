@@ -21,8 +21,8 @@ const capabilities: CapabilityItem[] = [
     title: "Enterprise Managed IT & Modern Workplace",
     description:
       "Eliminate support ticket backlogs and keep hybrid workforces productive with 24/7 proactive fleet monitoring, automated zero-touch MDM, rapid onboarding, and instant tier-3 engineer escalation guaranteed by sub-15 min SLAs.",
-    href: "/managed-services/managed-it-services",
-    bannerImage: "/assets/capability/banner/Managed_Services.webp",
+    href: "/it-managed-services",
+    bannerImage: "/assets/capability/banner/Managed IT.webp",
   },
   {
     id: "cloud",
@@ -31,7 +31,7 @@ const capabilities: CapabilityItem[] = [
     description:
       "Govern and scale mission-critical AWS, Microsoft Azure, and hybrid cloud infrastructures. Automated 24/7 telemetry, Well-Architected governance frameworks, and continuous FinOps rightsizing deliver typically 20–40% cloud cost reductions.",
     href: "/multi-cloud",
-    bannerImage: "/assets/capability/banner/cloudservices.webp",
+    bannerImage: "/assets/capability/banner/Managed Cloud.webp",
   },
   {
     id: "cybersecurity",
@@ -39,8 +39,8 @@ const capabilities: CapabilityItem[] = [
     title: "Cybersecurity & 24/7 Managed SOC",
     description:
       "Safeguard critical corporate assets and meet stringent ISO 27001 and Cyber Essentials accreditation. Continuous SIEM threat hunting, automated MDR containment, vulnerability scanning, and rapid incident response.",
-    href: "/managed-services/managed-cybersecurity",
-    bannerImage: "/assets/capability/banner/Cybersecurity.webp",
+    href: "/cybersecurity-managed-services",
+    bannerImage: "/assets/capability/banner/Cyber Security.webp",
   },
   {
     id: "devops",
@@ -48,8 +48,8 @@ const capabilities: CapabilityItem[] = [
     title: "DevOps Automation & Platform Engineering",
     description:
       "Accelerate release velocity without risking production reliability. We engineer self-healing Kubernetes clusters, automate GitOps CI/CD delivery pipelines, and establish immutable Terraform infrastructure-as-code.",
-    href: "/managed-services/managed-devops",
-    bannerImage: "/assets/capability/banner/devopsautomation.webp",
+    href: "/devops-managed-services",
+    bannerImage: "/assets/capability/banner/DevOps.webp",
   },
   {
     id: "infrastructure",
@@ -57,8 +57,8 @@ const capabilities: CapabilityItem[] = [
     title: "Enterprise Infrastructure & BCDR Operations",
     description:
       "Ensure zero data loss and continuous availability across physical server clusters and multi-region hybrid networks. Robust SD-WAN management, SAN/NAS storage arrays, and immutable backup disaster recovery plans.",
-    href: "/managed-services/server-management",
-    bannerImage: "/assets/capability/banner/IT_Consulting.webp",
+    href: "/server-managed-services",
+    bannerImage: "/assets/capability/banner/Infrastructure.webp",
   },
   {
     id: "automation",
@@ -66,8 +66,8 @@ const capabilities: CapabilityItem[] = [
     title: "Intelligent Automation & SRE Observability",
     description:
       "Transform reactive firefighting into self-healing platforms. Full-stack OpenTelemetry tracing, synthetic end-user monitoring, AI incident triage, and automated remediation workflows eliminate outages before clients notice.",
-    href: "/managed-services/sre-observability",
-    bannerImage: "/assets/capability/banner/aidatainnovation.webp",
+    href: "/sre-observability-managed-services",
+    bannerImage: "/assets/capability/banner/Automation.webp",
   },
 ];
 

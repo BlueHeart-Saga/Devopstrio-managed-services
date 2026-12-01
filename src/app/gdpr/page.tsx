@@ -30,7 +30,7 @@ export default function GDPRPage() {
               managed cloud platforms
             </Link>
             ,{" "}
-            <Link href="/managed-services/managed-cybersecurity" className="text-white hover:underline font-medium transition-colors">
+            <Link href="/cybersecurity-managed-services" className="text-white hover:underline font-medium transition-colors">
               cybersecurity monitoring tools
             </Link>
             , and 24/7 IT operations centers is handled with the highest standards of confidentiality, integrity, and safety.

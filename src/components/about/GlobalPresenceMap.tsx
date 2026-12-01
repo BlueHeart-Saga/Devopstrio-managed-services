@@ -23,7 +23,7 @@ const PRIMARY_HUBS: Record<string, HubDetail> = {
     country: "United Kingdom",
     city: "London",
     role: "Head Office & Support Office",
-    address: "128 City Road, London, EC1V 2NX",
+    address: "128 City Road, London, United Kingdom, EC1V 2NX",
     phone: "+44 1784 640216",
     mapUrl: "https://www.google.com/maps/place/Devopstrio+ltd/@51.5245288,-0.1367657,14z/data=!3m1!5s0x4875cee4157f1139:0xd249cf37df391616!4m10!1m2!2m1!1sdevopstrio+ltd+uk!3m6!1s0x48760b08b17623d1:0x6617df320c1480ed!8m2!3d51.5272553!4d-0.0887416!15sChFkZXZvcHN0cmlvIGx0ZCB1a5IBEHNvZnR3YXJlX2NvbXBhbnngAQA!16s%2Fg%2F11s90s3cf8",
     isHeadquarters: true,
@@ -33,18 +33,18 @@ const PRIMARY_HUBS: Record<string, HubDetail> = {
     country: "United States",
     city: "Tennessee",
     role: "Sub-Regional Office",
-    address: "522 Aventura Dr, Mt Juliet, Tennessee 37122",
+    address: "522 Aventura Dr, Mt Juliet, Tennessee, 37122 United States",
     phone: "+44 1784 640216",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=522+Aventura+Dr,+Mt+Juliet,+Tennessee+37122+United+States",
+    mapUrl: "https://maps.google.com/?q=522+Aventura+Dr,+Mt+Juliet,+TN+37122",
   },
   india: {
     id: "india",
     country: "India",
     city: "India Delivery Center & Operations",
-    role: "India Delivery Center & Technology Operations",
-    address: "Door No. SP-7A, Guindy Industrial Estate, Chennai 600032",
+    role: "Technology & Operations Center",
+    address: "Ground Floor, Primus Building, Door No. SP – 7A, Guindy Industrial Estate, SIDCO Industrial Estate, Chennai 600032",
     phone: "0461 2940062",
-    mapUrl: "https://maps.app.goo.gl/vdAe8XAb242GweER9",
+    mapUrl: "https://maps.app.goo.gl/8pytBuRQstcSHqtR7",
   },
 };
 
@@ -52,7 +52,7 @@ export const GlobalPresenceMap: React.FC = () => {
   const [activeHub, setActiveHub] = useState<HubDetail | null>(null);
 
   return (
-    <div className="relative w-full overflow-hidden py-0 bg-black">
+    <div className="relative w-full overflow-hidden py-0 bg-transparent">
       {/* World Map Container (735:433 aspect ratio, pure transparent map, no wrapper borders or card) */}
       <div className="relative w-full max-w-[1240px] mx-auto aspect-[735/433]">
         {/* Dotted World Map Image with transparent background */}

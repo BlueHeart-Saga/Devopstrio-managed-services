@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProvider, getProviderServices } from "@/data/cloud";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -168,10 +169,24 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
               Complete Portfolio
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
-              {provider.name} <span className="font-normal text-rose-500">Services Directory</span>
+              {provider.servicesDirectoryTitle ? (
+                provider.servicesDirectoryTitle.endsWith("Services Directory") ? (
+                  <>
+                    {provider.servicesDirectoryTitle.replace(/Services Directory$/, "").trim()}{" "}
+                    <span className="font-normal text-rose-500">Services Directory</span>
+                  </>
+                ) : (
+                  provider.servicesDirectoryTitle
+                )
+              ) : (
+                <>
+                  {provider.name} <span className="font-normal text-rose-500">Services Directory</span>
+                </>
+              )}
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-              Explore our comprehensive range of specialized managed services, consulting, security, and platform engineering for {provider.name}.
+              {provider.servicesDirectoryDescription ||
+                `Explore our comprehensive range of specialized managed services, consulting, security, and platform engineering for ${provider.name}.`}
             </p>
           </div>
 
@@ -179,7 +194,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
             {services.map((service) => (
               <Link
                 key={service.id}
-                href={`/${service.providerSlug}/${service.slug}`}
+                href={cloudServiceHref(service.providerSlug, service.slug)}
                 className={`${GLASS_CARD} p-7 flex flex-col justify-between group`}
               >
                 <div className="space-y-4">
@@ -213,7 +228,8 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
               From First Call to <span className="font-normal text-white">Fully Managed</span>
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-              How we onboard your {provider.name} environment without disrupting your teams.
+              {provider.engagementSubtitle ||
+                `How we onboard your ${provider.name} environment without disrupting your teams.`}
             </p>
           </div>
 
@@ -235,7 +251,12 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
 
       {/* ─── 4. FREQUENTLY ASKED QUESTIONS ─── */}
       {/* Same accordion as the service sub-pages */}
-      <ServiceFaq serviceTitle={provider.name} faqs={provider.faqs} />
+      <ServiceFaq
+        serviceTitle={provider.name}
+        faqs={provider.faqs}
+        heading={provider.faqTitle}
+        subheading={provider.faqSubtitle}
+      />
 
       {/* ─── 5. FINAL CONSULTATION CTA ─── */}
       <ServiceCta

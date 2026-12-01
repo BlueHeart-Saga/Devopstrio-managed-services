@@ -126,7 +126,7 @@ export const LOCAL_COUNTRIES: LocalCountry[] = [
     faqs: [
       {
         q: "Where are your offices in India?",
-        a: "We have three offices in India: our Corporate Office at Embassy Golf Links Business Park in Bengaluru, our Technology & Operations Center in Guindy, Chennai, and our Innovation Hub at Harbor View Tech Park in Thoothukudi. Client services are run from Bengaluru and Chennai, and clients in other cities are supported remotely by the same teams.",
+        a: "We have three offices in India: our Corporate Office at Embassy Golf Links Business Park in Bengaluru, our Technology & Operations Center in Guindy, Chennai, and our Innovation Hub at 4/ 367, Rajeev Colony, Pasuvanthanai in Thoothukudi. Client services are run from Bengaluru and Chennai, and clients in other cities are supported remotely by the same teams.",
       },
       {
         q: "Do you work with organisations outside Bengaluru and Chennai?",

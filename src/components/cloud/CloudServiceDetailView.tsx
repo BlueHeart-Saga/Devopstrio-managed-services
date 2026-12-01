@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CloudServiceItem, getProviderServices } from "@/data/cloud";
 import { generalForCloudService } from "@/data/cloud/serviceMatrix";
 import { servicesData } from "@/data/servicesData";
+import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 
 // Reusable Service Detail Page Components
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
@@ -68,7 +69,7 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
   const relatedServices = [...curated, ...others.filter((s) => !curated.includes(s))]
     .slice(0, 3)
     .map((s) => ({
-      slug: `${s.providerSlug}/${s.slug}`,
+      slug: cloudServiceHref(s.providerSlug, s.slug),
       title: s.title,
       description: s.shortDescription,
       badge: s.badge || s.providerName,
@@ -278,7 +279,7 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
       {/* SECTION 01: SERVICE HERO (With Breadcrumbs) */}
       <ServiceHero
         slug={service.slug}
-        currentPath={`/${service.providerSlug}/${service.slug}`}
+        currentPath={cloudServiceHref(service.providerSlug, service.slug)}
         parent={{ name: service.providerName, href: categoryHref }}
         title={service.title}
         headline={service.heroHeadline}
@@ -339,7 +340,7 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
         <section className="bg-black pb-4">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
-              href={`/managed-services/${generalService.slug}`}
+              href={serviceHref(generalService.slug)}
               className="glass-card glass-card-hover block border border-white/[0.08] hover:border-white/[0.18] transition-colors px-6 py-5 sm:px-8 sm:py-6 text-center group"
             >
               <span className="block text-sm font-light text-zinc-400">Running more than one cloud?</span>

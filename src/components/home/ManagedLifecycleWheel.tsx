@@ -50,7 +50,7 @@ export function ManagedLifecycleWheel() {
       icon: ShieldCheck,
       color: "text-sky-400",
       glowColor: "rgba(14, 165, 233, 0.4)",
-      href: "/managed-services/managed-cybersecurity",
+      href: "/cybersecurity-managed-services",
       coords: { x: 200, y: -140 },
     },
     {
@@ -61,7 +61,7 @@ export function ManagedLifecycleWheel() {
       icon: TrendingUp,
       color: "text-indigo-400",
       glowColor: "rgba(99, 102, 241, 0.4)",
-      href: "/managed-services/sre-observability",
+      href: "/sre-observability-managed-services",
       coords: { x: 235, y: 70 },
     },
     {
@@ -72,7 +72,7 @@ export function ManagedLifecycleWheel() {
       icon: Workflow,
       color: "text-purple-400",
       glowColor: "rgba(168, 85, 247, 0.4)",
-      href: "/managed-services/managed-devops",
+      href: "/devops-managed-services",
       coords: { x: 105, y: 230 },
     },
     {
@@ -94,7 +94,7 @@ export function ManagedLifecycleWheel() {
       icon: Headphones,
       color: "text-amber-400",
       glowColor: "rgba(245, 158, 11, 0.4)",
-      href: "/managed-services/it-support-services",
+      href: "/it-support-managed-services",
       coords: { x: -235, y: 70 },
     },
     {
@@ -105,7 +105,7 @@ export function ManagedLifecycleWheel() {
       icon: MonitorCheck,
       color: "text-emerald-400",
       glowColor: "rgba(16, 185, 129, 0.4)",
-      href: "/managed-services/server-management",
+      href: "/server-managed-services",
       coords: { x: -200, y: -140 },
     },
   ];

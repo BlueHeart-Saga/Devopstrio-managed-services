@@ -119,15 +119,15 @@ export function Footer() {
               </Link>
             </h4>
             <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
-              <li><Link href="/managed-services/managed-it-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
-              <li><Link href="/managed-services/it-support-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Support</Link></li>
+              <li><Link href="/it-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
+              <li><Link href="/it-support-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Support</Link></li>
               <li><Link href="/multi-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
-              <li><Link href="/managed-services/managed-cybersecurity" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
-              <li><Link href="/managed-services/managed-devops" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps</Link></li>
-              <li><Link href="/managed-services/managed-finops" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
-              <li><Link href="/managed-services/network-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Networking</Link></li>
-              <li><Link href="/managed-services/managed-hosting" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
-              <li><Link href="/managed-services/microsoft-365-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft 365</Link></li>
+              <li><Link href="/cybersecurity-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
+              <li><Link href="/devops-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps</Link></li>
+              <li><Link href="/finops-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
+              <li><Link href="/network-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Networking</Link></li>
+              <li><Link href="/hosting-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Hosting</Link></li>
+              <li><Link href="/microsoft-365-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Microsoft 365</Link></li>
             </ul>
           </div>
 
@@ -144,9 +144,9 @@ export function Footer() {
               <li><Link href="/gcp" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Google Cloud</Link></li>
               <li><Link href="/hybrid-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Hybrid Cloud</Link></li>
               <li><Link href="/multi-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Multi-Cloud</Link></li>
-              <li><Link href="/azure/cloud-strategy-advisory" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Strategy</Link></li>
-              <li><Link href="/azure/kubernetes-management" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes</Link></li>
-              <li><Link href="/azure/cost-optimization" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cost Optimization</Link></li>
+              <li><Link href="/azure-cloud-strategy-advisory-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cloud Strategy</Link></li>
+              <li><Link href="/azure-kubernetes-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Kubernetes</Link></li>
+              <li><Link href="/azure-cost-optimization-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cost Optimization</Link></li>
             </ul>
           </div>
 

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { serviceHref } from "@/lib/serviceUrls";
 import {
   Compass,
   Monitor,
@@ -151,7 +152,7 @@ export function AzureSubServicesShowcase({
                     </div>
                     <h3 className="text-2xl font-light text-white tracking-wide group-hover:text-rose-100 transition-colors">
                       <Link
-                        href={`/managed-services/${practice.slug}`}
+                        href={serviceHref(practice.slug)}
                         className="hover:underline focus:outline-none"
                       >
                         {practice.title}
@@ -187,7 +188,7 @@ export function AzureSubServicesShowcase({
                     </div>
                   ) : (
                     <Link
-                      href={`/managed-services/${practice.slug}`}
+                      href={serviceHref(practice.slug)}
                       className="inline-flex items-center justify-between w-full text-sm font-normal text-zinc-300 hover:text-white group/btn tracking-wide"
                     >
                       <span>Explore Azure Practice</span>
@@ -206,7 +207,7 @@ export function AzureSubServicesShowcase({
         {!isParentPage && (
           <div className="mt-12 text-center">
             <Link
-              href="/managed-services/azure-managed-services"
+              href={serviceHref("azure-managed-services")}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 hover:border-zinc-700 text-sm font-medium text-zinc-300 hover:text-white transition-all shadow-sm"
             >
               <Cloud className="w-4 h-4 text-rose-400" />

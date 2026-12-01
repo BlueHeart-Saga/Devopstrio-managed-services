@@ -41,14 +41,14 @@ export default function DisclaimerPage() {
               cloud infrastructure architecture
             </Link>
             ,{" "}
-            <Link href="/managed-services/managed-cybersecurity" className="text-white hover:underline font-medium transition-colors">
+            <Link href="/cybersecurity-managed-services" className="text-white hover:underline font-medium transition-colors">
               cybersecurity audit
             </Link>
             , or corporate legal advice. The technical content, code snippets, configuration scripts, and architectural templates provided on our blog, resource page, or insights hub are for educational purposes only.
           </p>
           <p>
             They do not constitute bespoke{" "}
-            <Link href="/managed-services/it-strategy-consulting" className="text-white hover:underline font-medium transition-colors">
+            <Link href="/it-strategy-consulting-managed-services" className="text-white hover:underline font-medium transition-colors">
               professional consulting advice
             </Link>{" "}
             and should not be used as a substitute for custom professional evaluations. Before taking any actions based upon such information, we encourage you to consult with the appropriate technical specialists.

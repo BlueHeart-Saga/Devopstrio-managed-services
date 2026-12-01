@@ -4,6 +4,7 @@
  */
 import { servicesData } from "@/data/servicesData";
 import { REDIRECTING_SERVICE_SLUGS } from "@/data/redirectingServiceSlugs";
+import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 import { industriesData } from "@/data/industriesData";
 import { locationsData } from "@/data/locationsData";
 import { allLocalPages } from "@/data/localPages";
@@ -52,7 +53,7 @@ export async function buildSiteTree(): Promise<TreeNode[]> {
         label,
         services
           .filter((s) => s.category === cat)
-          .map((s) => page(s.title, `/managed-services/${s.slug}`))
+          .map((s) => page(s.title, serviceHref(s.slug)))
           .sort(byLabel)
       )
     )
@@ -65,7 +66,7 @@ export async function buildSiteTree(): Promise<TreeNode[]> {
       `cloud-${slug}`,
       provider?.name ?? slug,
       getProviderServices(slug)
-        .map((s) => page(s.title, `/${slug}/${s.slug}`))
+        .map((s) => page(s.title, cloudServiceHref(slug, s.slug)))
         .sort(byLabel),
       `/${slug}`
     );

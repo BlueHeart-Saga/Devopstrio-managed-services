@@ -72,52 +72,52 @@ export default function ServiceFinderClient() {
     if (challenge === "cloud-cost") {
       list.push({
         title: "Managed FinOps & Cloud Cost Optimization",
-        href: "/managed-services/managed-finops",
+        href: "/finops-managed-services",
         badge: "Highest Savings Impact",
         desc: "Slash your cloud invoice by 30% to 45% with continuous architectural rightsizing and reservation governance.",
       });
       list.push({
         title: tech === "aws" ? "AWS Managed Services" : "Azure Managed Services",
-        href: tech === "aws" ? "/managed-services/aws-managed-services" : "/managed-services/azure-managed-services",
+        href: tech === "aws" ? "/aws-managed-services" : "/azure-managed-services",
         badge: "Primary Platform",
         desc: "24/7 proactive cloud administration, security policy enforcement, and infrastructure as code automation.",
       });
     } else if (challenge === "it-outages") {
       list.push({
         title: "Managed IT Services",
-        href: "/managed-services/managed-it-services",
+        href: "/it-managed-services",
         badge: "Core Solution",
         desc: "All-inclusive endpoint management, zero-touch Intune provisioning, silent out-of-hours patching, and 10-minute helpdesk SLAs.",
       });
       list.push({
         title: "Backup & Disaster Recovery (DRaaS)",
-        href: "/managed-services/backup-disaster-recovery",
+        href: "/backup-disaster-recovery-managed-services",
         badge: "Business Continuity",
         desc: "Immutable air-gapped backups protecting your emails, workstations, and servers with sub-1 hour RTO.",
       });
     } else if (challenge === "security") {
       list.push({
         title: "Cyber Essentials & Plus Certification Support",
-        href: "/managed-services/cyber-essentials-certification",
+        href: "/cyber-essentials-certification-managed-services",
         badge: "UK Compliance",
         desc: "Full technical gap analysis, firewall configuration, multi-factor enforcement, and certified submission guidance.",
       });
       list.push({
         title: "Managed Cybersecurity (24/7 SOC & MDR)",
-        href: "/managed-services/managed-cybersecurity",
+        href: "/cybersecurity-managed-services",
         badge: "Always-On Defense",
         desc: "Round-the-clock behavioral surveillance across endpoints and cloud identities with sub-15 minute threat isolation.",
       });
     } else {
       list.push({
         title: "Managed DevOps & Platform Engineering",
-        href: "/managed-services/managed-devops",
+        href: "/devops-managed-services",
         badge: "Velocity & Scale",
         desc: "Automated GitOps pipelines, blue/green deployment workflows, and container infrastructure management.",
       });
       list.push({
         title: "SRE & Observability Services",
-        href: "/managed-services/sre-observability",
+        href: "/sre-observability-managed-services",
         badge: "99.99% Uptime",
         desc: "Distributed tracing, error budget alerting, synthetic user monitoring, and follow-the-sun on-call response.",
       });

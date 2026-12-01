@@ -16,33 +16,33 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Managed IT Services",
-        href: "/managed-services/managed-it-services",
+        href: "/it-managed-services",
         description: "Full-scale proactive IT operations, maintenance & user management.",
         badge: "Core",
       },
       {
         name: "IT Support Services",
-        href: "/managed-services/it-support-services",
+        href: "/it-support-managed-services",
         description: "Responsive 24/7 technical assistance and ticketing with rapid SLAs.",
       },
       {
         name: "Outsourced IT Support",
-        href: "/managed-services/outsourced-it-support",
+        href: "/outsourced-it-support-managed-services",
         description: "Complete replacement or augmentation of internal IT departments.",
       },
       {
         name: "Co-Managed IT Services",
-        href: "/managed-services/co-managed-it-services",
+        href: "/co-managed-it-managed-services",
         description: "Extra capacity, tooling & out-of-hours cover for your in-house IT team.",
       },
       {
         name: "Remote Monitoring & Management",
-        href: "/managed-services/remote-monitoring-management",
+        href: "/remote-monitoring-managed-services",
         description: "24/7 device monitoring, automated patching & self-healing fixes.",
       },
       {
         name: "Device Lifecycle Management",
-        href: "/managed-services/device-lifecycle-management",
+        href: "/device-lifecycle-managed-services",
         description: "Procurement, MDM configuration, patching & secure disposal.",
       },
     ],
@@ -59,27 +59,27 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
       },
       {
         name: "Azure Managed Services",
-        href: "/managed-services/azure-managed-services",
+        href: "/azure-managed-services",
         description: "Certified Microsoft Azure administration, governance & optimization.",
       },
       {
         name: "AWS Managed Services",
-        href: "/managed-services/aws-managed-services",
+        href: "/aws-managed-services",
         description: "Enterprise Amazon Web Services scaling, backups & resilience.",
       },
       {
         name: "Google Cloud Managed Services",
-        href: "/managed-services/google-cloud-managed-services",
+        href: "/gcp-managed-services",
         description: "GCP architecture, BigQuery infrastructure & container operations.",
       },
       {
         name: "Microsoft 365 Management",
-        href: "/managed-services/microsoft-365-management",
+        href: "/microsoft-365-managed-services",
         description: "Intune, Entra ID, Exchange, SharePoint & Defender security.",
       },
       {
         name: "Managed FinOps",
-        href: "/managed-services/managed-finops",
+        href: "/finops-managed-services",
         description: "Cloud cost optimization, waste elimination & budget forecasting.",
         badge: "Save 20–40%",
       },
@@ -91,24 +91,24 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Managed Cybersecurity",
-        href: "/managed-services/managed-cybersecurity",
+        href: "/cybersecurity-managed-services",
         description: "Comprehensive enterprise security posture & Zero-Trust controls.",
         badge: "Essential",
       },
       {
         name: "Managed Detection & Response",
-        href: "/managed-services/managed-detection-response",
+        href: "/detection-response-managed-services",
         description: "24/7 SOC surveillance, telemetry correlation & instant containment.",
       },
       {
         name: "Cyber Essentials Certification",
-        href: "/managed-services/cyber-essentials-certification",
+        href: "/cyber-essentials-certification-managed-services",
         description: "UK government accredited Cyber Essentials & Plus readiness audit.",
         badge: "UK Accredited",
       },
       {
         name: "Vulnerability Management",
-        href: "/managed-services/vulnerability-management",
+        href: "/vulnerability-managed-services",
         description: "Continuous vulnerability scanning, triage & automated remediation.",
       },
       {
@@ -124,28 +124,28 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Managed DevOps Services",
-        href: "/managed-services/managed-devops",
+        href: "/devops-managed-services",
         description: "Modern GitOps workflows, deployment automation & platform ops.",
         badge: "Flagship",
       },
       {
         name: "Kubernetes Management",
-        href: "/managed-services/kubernetes-management",
+        href: "/kubernetes-managed-services",
         description: "Production EKS, AKS, GKE provisioning, autoscaling & zero downtime.",
       },
       {
         name: "CI/CD Pipeline Management",
-        href: "/managed-services/cicd-pipeline-management",
+        href: "/ci-cd-pipeline-managed-services",
         description: "Automated test & release pipelines for rapid, safe engineering.",
       },
       {
         name: "Infrastructure as Code (IaC)",
-        href: "/managed-services/infrastructure-as-code",
+        href: "/infrastructure-as-code-managed-services",
         description: "Terraform, OpenTofu, Ansible & CloudFormation automation.",
       },
       {
         name: "SRE & Observability",
-        href: "/managed-services/sre-observability",
+        href: "/sre-observability-managed-services",
         description: "Telemetry, SLOs/SLIs, error budgeting & 24/7 incident response.",
       },
     ],
@@ -156,22 +156,22 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Server Management",
-        href: "/managed-services/server-management",
+        href: "/server-managed-services",
         description: "Linux & Windows fleet provisioning, hardening, patching & metrics.",
       },
       {
         name: "Network Management",
-        href: "/managed-services/network-management",
+        href: "/network-managed-services",
         description: "SD-WAN, enterprise firewalls, secure VPNs & wireless networks.",
       },
       {
         name: "Database Management",
-        href: "/managed-services/database-management",
+        href: "/database-managed-services",
         description: "PostgreSQL, MySQL, SQL Server & NoSQL HA tuning and DBA support.",
       },
       {
         name: "Backup & Disaster Recovery",
-        href: "/managed-services/backup-disaster-recovery",
+        href: "/backup-disaster-recovery-managed-services",
         description: "Immutable cloud backups, failover replication & strict RTO/RPO SLAs.",
         badge: "RTO < 1h",
       },
@@ -183,18 +183,18 @@ export const managedServicesMegaMenu: MegaMenuGroup[] = [
     items: [
       {
         name: "Managed AI Operations",
-        href: "/managed-services/managed-ai-operations",
+        href: "/ai-operations-managed-services",
         description: "Operational management for enterprise generative AI & LLM stacks.",
         badge: "New",
       },
       {
         name: "AI Infrastructure Management",
-        href: "/managed-services/managed-ai-operations",
+        href: "/ai-operations-managed-services",
         description: "GPU cluster provisioning, vector database scaling & high-throughput IO.",
       },
       {
         name: "AI Model Monitoring",
-        href: "/managed-services/managed-ai-operations",
+        href: "/ai-operations-managed-services",
         description: "Drift detection, latency observability & guardrail telemetry.",
       },
     ],
@@ -214,7 +214,7 @@ export const consultingLinks = [
   },
   {
     name: "DevOps Transformation",
-    href: "/managed-services/managed-devops",
+    href: "/devops-managed-services",
     description: "Accelerate software delivery with modern engineering culture & tooling.",
   },
   {
@@ -224,7 +224,7 @@ export const consultingLinks = [
   },
   {
     name: "Cloud Cost Optimization (FinOps)",
-    href: "/managed-services/managed-finops",
+    href: "/finops-managed-services",
     description: "Pinpoint architectural waste and renegotiate cloud commitments.",
   },
   {
@@ -237,27 +237,27 @@ export const consultingLinks = [
 export const supportLinks = [
   {
     name: "Technical Support Overview",
-    href: "/managed-services/it-support-services",
+    href: "/it-support-managed-services",
     description: "Overview of tier 1 through tier 4 managed technical support services.",
   },
   {
     name: "24/7 Remote Technical Support",
-    href: "/managed-services/it-support-services",
+    href: "/it-support-managed-services",
     description: "Immediate global remote support via encrypted agent connections.",
   },
   {
     name: "Onsite Technical Support",
-    href: "/managed-services/outsourced-it-support",
+    href: "/outsourced-it-support-managed-services",
     description: "Scheduled and emergency field engineers across London and regional UK.",
   },
   {
     name: "Incident & Outage Management",
-    href: "/managed-services/sre-observability",
+    href: "/sre-observability-managed-services",
     description: "Structured P1-P4 triage, root-cause analysis & blameless postmortems.",
   },
   {
     name: "Patching & Fleet Maintenance",
-    href: "/managed-services/server-management",
+    href: "/server-managed-services",
     description: "Automated out-of-hours operating system & third-party vulnerability patching.",
   },
 ];

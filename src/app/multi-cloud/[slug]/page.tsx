@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
 
 interface MultiCloudServicePageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: MultiCloudServicePageProps): 
   return buildMetadata({
     title: service.seoTitle || `${service.title} | Devopstrio Multi-Cloud`,
     description: service.seoDescription || service.shortDescription,
-    path: `/multi-cloud/${service.slug}`,
+    path: cloudServiceHref("multi-cloud", service.slug),
     section: "Multi-Cloud",
     keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["multi-cloud managed services", "multi-cloud consulting"])],
   });

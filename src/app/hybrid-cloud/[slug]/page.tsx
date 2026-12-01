@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
 
 interface HybridCloudServicePageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: HybridCloudServicePageProps):
   return buildMetadata({
     title: service.seoTitle || `${service.title} | Devopstrio Hybrid Cloud`,
     description: service.seoDescription || service.shortDescription,
-    path: `/hybrid-cloud/${service.slug}`,
+    path: cloudServiceHref("hybrid-cloud", service.slug),
     section: "Hybrid Cloud",
     keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["hybrid cloud managed services", "hybrid cloud consulting"])],
   });

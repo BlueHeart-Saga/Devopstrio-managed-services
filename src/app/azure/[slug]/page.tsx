@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
 
 interface AzureServicePageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: AzureServicePageProps): Promi
   return buildMetadata({
     title: service.seoTitle || `${service.title} | Devopstrio Azure`,
     description: service.seoDescription || service.shortDescription,
-    path: `/azure/${service.slug}`,
+    path: cloudServiceHref("azure", service.slug),
     section: "Azure",
     keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["azure managed services", "azure consulting"])],
   });

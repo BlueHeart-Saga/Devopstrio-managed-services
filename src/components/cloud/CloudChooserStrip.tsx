@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getCloudService, getProvider } from "@/data/cloud";
 import { cloudPagesForGeneral, type CloudSlug } from "@/data/cloud/serviceMatrix";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { CLOUD_LOGOS } from "@/components/cloud/CloudHubSections";
 
 interface CloudChooserStripProps {
@@ -47,7 +48,7 @@ export const CloudChooserStrip: React.FC<CloudChooserStripProps> = ({ generalSlu
           {items.map(({ cloud, slug, provider, service }) => (
             <Link
               key={cloud}
-              href={`/${cloud}/${slug}`}
+              href={cloudServiceHref(cloud, slug)}
               className="glass-card glass-card-hover border border-white/[0.08] hover:border-white/[0.18] transition-colors p-6 flex flex-col gap-4 group"
             >
               <div className="h-9 flex items-center gap-3">

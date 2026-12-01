@@ -47,13 +47,13 @@ export const ServiceFinderPreview: React.FC = () => {
       return [
         {
           title: "Managed FinOps & Cost Optimization",
-          href: "/managed-services/managed-finops",
+          href: "/finops-managed-services",
           desc: "Targeted 20–40% reduction in monthly cloud invoices through rightsizing & reservation governance.",
           tag: "Top Match",
         },
         {
           title: tech === "aws" ? "AWS Managed Services" : "Azure Managed Services",
-          href: tech === "aws" ? "/managed-services/aws-managed-services" : "/managed-services/azure-managed-services",
+          href: tech === "aws" ? "/aws-managed-services" : "/azure-managed-services",
           desc: "24/7 proactive cloud architecture, monitoring, and automated workload governance.",
           tag: "Recommended",
         },
@@ -62,13 +62,13 @@ export const ServiceFinderPreview: React.FC = () => {
       return [
         {
           title: "Managed IT Services",
-          href: "/managed-services/managed-it-services",
+          href: "/it-managed-services",
           desc: "End-to-end device management, out-of-hours patching, and 10-minute helpdesk SLAs.",
           tag: "Top Match",
         },
         {
           title: "Backup & Disaster Recovery",
-          href: "/managed-services/backup-disaster-recovery",
+          href: "/backup-disaster-recovery-managed-services",
           desc: "Immutable air-gapped backups with guaranteed sub-hour recovery time objectives.",
           tag: "Essential",
         },
@@ -77,13 +77,13 @@ export const ServiceFinderPreview: React.FC = () => {
       return [
         {
           title: "Cyber Essentials Certification Support",
-          href: "/managed-services/cyber-essentials-certification",
+          href: "/cyber-essentials-certification-managed-services",
           desc: "UK accredited gap audit, remediation and verified certification submission.",
           tag: "Top Match",
         },
         {
           title: "Managed Cybersecurity (24/7 SOC & MDR)",
-          href: "/managed-services/managed-cybersecurity",
+          href: "/cybersecurity-managed-services",
           desc: "Round-the-clock telemetry surveillance and sub-15 minute threat containment.",
           tag: "Continuous Defense",
         },
@@ -92,13 +92,13 @@ export const ServiceFinderPreview: React.FC = () => {
       return [
         {
           title: "Managed DevOps & Platform Engineering",
-          href: "/managed-services/managed-devops",
+          href: "/devops-managed-services",
           desc: "GitOps automation, automated CI/CD pipelines, and Kubernetes orchestration.",
           tag: "Top Match",
         },
         {
           title: "SRE & Observability Services",
-          href: "/managed-services/sre-observability",
+          href: "/sre-observability-managed-services",
           desc: "99.99% uptime guarantee with distributed telemetry and error budget alerting.",
           tag: "Reliability",
         },

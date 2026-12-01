@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getProvider, getProviderServices, supportedCloudProviders } from "@/data/cloud";
 import { SERVICE_MATRIX } from "@/data/cloud/serviceMatrix";
 import { servicesData } from "@/data/servicesData";
+import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 
 /**
  * Hub sections for /managed-services/cloud-managed-services:
@@ -156,7 +157,7 @@ export const CloudHubSections: React.FC = () => {
                         </th>
                         <td className="py-3 px-4 align-top">
                           {general ? (
-                            <Link href={`/managed-services/${row.general}`} className={linkClass}>
+                            <Link href={serviceHref(row.general!)} className={linkClass}>
                               {general}
                             </Link>
                           ) : (
@@ -168,8 +169,8 @@ export const CloudHubSections: React.FC = () => {
                           const title = titleOf(slug, target);
                           return (
                             <td key={slug} className="py-3 px-4 align-top">
-                              {title ? (
-                                <Link href={`/${slug}/${target}`} className={linkClass}>
+                              {title && target ? (
+                                <Link href={cloudServiceHref(slug, target)} className={linkClass}>
                                   {title}
                                 </Link>
                               ) : (

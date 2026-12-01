@@ -347,21 +347,23 @@ function slotStyles(g: Geom, L: Slot, liftPx: number, tiltDeg: number, shadowOp:
     // settled, the slots also sit on whole px; while it moves they keep fractional px, so neighbours
     // sliding aside glide instead of stepping.
     const still = Math.abs(tiltDeg) < 0.01
-    const closed = still && L.e < FLAT_EPS
-    const open = still && L.e > 1 - FLAT_EPS
-    const flat = closed || open
+    const closed = L.e < FLAT_EPS
+    const open = L.e > 1 - FLAT_EPS
+    // An open book has rotateY(-90) cancelled by the cover's rotateY(90); flattening the
+    // open pose eliminates the perpendicular 3D box that breaks Chromium hit-testing on links.
+    const flat = (still && closed) || open
     const px = (v: number) => (settled ? Math.round(v) : v)
     return {
         slot: {
-            transform: flat ? `translate(${px(L.x)}px, ${px(g.floorY - g.boxH)}px)` : `translate3d(${L.x}px, ${g.floorY - g.boxH}px, 0px)`,
+            transform: flat && still ? `translate(${px(L.x)}px, ${px(g.floorY - g.boxH)}px)` : `translate3d(${L.x}px, ${g.floorY - g.boxH}px, 0px)`,
             width: `${Math.max(1, L.w)}px`,
             height: `${g.boxH}px`,
-            perspective: flat ? "none" : `${g.P}px`,
+            perspective: flat && still ? "none" : `${g.P}px`,
             perspectiveOrigin: `${L.w / 2}px ${g.boxH * 0.55}px`,
         },
         book: {
             transform: flat
-                ? `translateY(${-liftPx}px)${open ? ` scale(${L.m})` : ""}`
+                ? `translateY(${-liftPx}px)${open ? ` scale(${L.m})` : ""}${!still ? ` rotateX(${tiltDeg}deg)` : ""}`
                 : `translateY(${-liftPx}px) translateZ(${-g.sw * Math.sin(L.th)}px) scale(${L.m}) rotateX(${tiltDeg}deg) rotateY(${(-L.th * 180) / Math.PI}deg)`,
             transformStyle: (flat ? "flat" : "preserve-3d") as "flat" | "preserve-3d",
         },
@@ -973,7 +975,7 @@ export default function BookshelfCoverFlip(props: any) {
                                                     </div>
 
                                                     {/* Minimal Direct Line & Map Link */}
-                                                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                                    <div style={{ display: "flex", flexDirection: "column", gap: 8, pointerEvents: "auto" }}>
                                                         {b.phone && (
                                                             <a
                                                                 href={`tel:${b.phone.replace(/[^+\d]/g, '')}`}
@@ -984,6 +986,8 @@ export default function BookshelfCoverFlip(props: any) {
                                                                     color: "rgba(255, 255, 255, 0.6)",
                                                                     textDecoration: "none",
                                                                     display: "inline-block",
+                                                                    pointerEvents: "auto",
+                                                                    cursor: "pointer",
                                                                 }}
                                                             >
                                                                 {b.phone}
@@ -1006,6 +1010,8 @@ export default function BookshelfCoverFlip(props: any) {
                                                                     textDecoration: "none",
                                                                     fontFamily: SANS,
                                                                     transition: "color 0.2s ease",
+                                                                    pointerEvents: "auto",
+                                                                    cursor: "pointer",
                                                                 }}
                                                                 onMouseEnter={(e) => { e.currentTarget.style.color = "#fda4af"; }}
                                                                 onMouseLeave={(e) => { e.currentTarget.style.color = "#f43f5e"; }}

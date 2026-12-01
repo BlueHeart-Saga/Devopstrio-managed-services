@@ -81,7 +81,7 @@ export const CybersecuritySection: React.FC = () => {
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
-                href="/managed-services/managed-cybersecurity"
+                href="/cybersecurity-managed-services"
                 className="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white text-sm sm:text-base font-semibold transition-all flex items-center gap-2 shadow-red-glow"
               >
                 Explore Managed Security
@@ -89,7 +89,7 @@ export const CybersecuritySection: React.FC = () => {
               </Link>
 
               <Link
-                href="/managed-services/cyber-essentials-certification"
+                href="/cyber-essentials-certification-managed-services"
                 className="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm sm:text-base font-semibold transition-all"
               >
                 Cyber Essentials Support

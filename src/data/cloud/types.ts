@@ -33,6 +33,11 @@ export interface CloudProviderInfo {
     question: string;
     answer: string;
   }[];
+  servicesDirectoryTitle?: string;
+  servicesDirectoryDescription?: string;
+  engagementSubtitle?: string;
+  faqTitle?: string;
+  faqSubtitle?: string;
 }
 
 export type CloudServiceItem = ServiceItem & {

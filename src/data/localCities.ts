@@ -1108,7 +1108,7 @@ export const LOCAL_CITIES: LocalCity[] = [
     "region": "Tamil Nadu",
     "nearestOffice": "chennai",
     "timezone": "India Standard Time",
-    "intro": "Thoothukudi, also known as Tuticorin, is home to V.O. Chidambaranar Port, salt production, thermal power generation and a range of industrial and seafood-processing businesses. Port-linked and industrial firms here need resilient networks and well-protected systems, often across sites with limited local IT staff. Devopstrio's Innovation Hub at Harbor View Tech Park on the Express Highway is an engineering centre for our services, while client operations are run from our Chennai office.",
+    "intro": "Thoothukudi, also known as Tuticorin, is home to V.O. Chidambaranar Port, salt production, thermal power generation and a range of industrial and seafood-processing businesses. Port-linked and industrial firms here need resilient networks and well-protected systems, often across sites with limited local IT staff. Devopstrio's Innovation Hub at 4/ 367, Rajeev Colony, Pasuvanthanai, Thoothukudi is an engineering centre for our services, while client operations are run from our Chennai office.",
     "industries": [
       "logistics-transportation",
       "energy-utilities",
@@ -1121,13 +1121,13 @@ export const LOCAL_CITIES: LocalCity[] = [
     ],
     "localPoints": [
       "Client services for Thoothukudi are delivered remotely from our Guindy office in Chennai.",
-      "Our Innovation Hub at Harbor View Tech Park, Express Highway, Thoothukudi, is an engineering centre that builds and improves our tooling and automation.",
+      "Our Innovation Hub at 4/ 367, Rajeev Colony, Pasuvanthanai, 628718 Thoothukudi, Tamilnadu, is an engineering centre that builds and improves our tooling and automation.",
       "24/7/365 coverage for port, energy and industrial operations, with a < 15 min P1 response."
     ],
     "faqs": [
       {
         "q": "Is the Thoothukudi Innovation Hub a client support office?",
-        "a": "No. The Innovation Hub at Harbor View Tech Park is an engineering centre. Client services for Thoothukudi are managed from our Chennai office."
+        "a": "No. The Innovation Hub at 4/ 367, Rajeev Colony, Pasuvanthanai is an engineering centre. Client services for Thoothukudi are managed from our Chennai office."
       },
       {
         "q": "Can you support businesses operating around the port?",

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { buildMetadata, topicKeywords } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getCloudService, getProviderServices } from "@/data/cloud";
+import { cloudServiceHref } from "@/lib/serviceUrls";
 import { CloudServiceDetailView } from "@/components/cloud/CloudServiceDetailView";
 
 interface GcpServicePageProps {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: GcpServicePageProps): Promise
   return buildMetadata({
     title: service.seoTitle || `${service.title} | Devopstrio Google Cloud`,
     description: service.seoDescription || service.shortDescription,
-    path: `/gcp/${service.slug}`,
+    path: cloudServiceHref("gcp", service.slug),
     section: "Google Cloud",
     keywords: [...(service.seoKeywords || []), ...topicKeywords(service.title, ["google cloud managed services", "google cloud consulting"])],
   });

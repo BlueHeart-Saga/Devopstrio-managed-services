@@ -3,6 +3,7 @@
 // descriptions and service counts stay in sync with the real service pages.
 
 import { servicesData } from "@/data/servicesData";
+import { serviceHref } from "@/lib/serviceUrls";
 import { getProvider, getProviderServices } from "@/data/cloud";
 import { companyData } from "@/data/companyData";
 
@@ -158,7 +159,7 @@ function resolveCard(ref: CardRef, categoryId: HubCategoryId): HubCard | null {
     return {
       key: s.slug,
       title: s.title,
-      href: `/managed-services/${s.slug}`,
+      href: serviceHref(s.slug),
       description: s.shortDescription,
       chip: (s.slaTier || "Managed Service").split(" - ")[0],
       badge: s.badge,

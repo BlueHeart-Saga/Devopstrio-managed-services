@@ -7,31 +7,31 @@ export const ManagedITSection: React.FC = () => {
   const items: FlowingMenuItem[] = [
     {
       text: "24/7 IT Helpdesk & Support",
-      link: "/managed-services/it-support-services",
+      link: "/it-support-managed-services",
       marquee: "Instant Response • 24/7 Engineers • Phone & Ticket • Tier 3 Escalation",
       image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
       text: "Device Lifecycle & Intune MDM",
-      link: "/managed-services/managed-it-services",
+      link: "/it-managed-services",
       marquee: "Zero-Touch Provisioning • Intune & Jamf • Remote Wipe • BitLocker",
       image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
       text: "Automated User Onboarding",
-      link: "/managed-services/managed-it-services",
+      link: "/it-managed-services",
       marquee: "M365 & Google Workspace • Slack & SaaS • 1-Click Access • Fast Offboarding",
       image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
       text: "Silent Patch Management",
-      link: "/managed-services/managed-it-services",
+      link: "/it-managed-services",
       marquee: "Overnight Updates • Zero-Day Defense • Zero Downtime • Fleet Compliance",
       image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },
     {
       text: "Office Network & Wi-Fi Ops",
-      link: "/managed-services/managed-it-services",
+      link: "/it-managed-services",
       marquee: "Cisco Meraki • Ubiquiti UniFi • Fortinet Firewalls • Failover Tuning",
       image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&h=400&fit=crop&sat=-100&auto=format",
     },

@@ -7,7 +7,15 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     name: "Microsoft Azure",
     fullName: "Microsoft Azure Managed Cloud Practice",
     tagline: "Enterprise Microsoft Azure Architecture, 24/7 Operations & FinOps",
-    heroTitle: "Azure Managed Services",
+    heroTitle: "Azure Managed Services UK: Built for High Availability",
+    servicesDirectoryTitle: "Azure Services Directory",
+    servicesDirectoryDescription:
+      "Explore our Azure managed services UK range: consulting, security and platform engineering.",
+    engagementSubtitle:
+      "How our Azure managed services UK team onboards you without disruption.",
+    faqTitle: "Azure Managed Services FAQs",
+    faqSubtitle:
+      "Learn about our Azure cloud services before we work together. Can't find your answer? Our team replies to every question, usually within the hour",
     heroSummary: "Architecture, migration and 24/7 operations by certified engineers.",
     badge: "Microsoft Cloud Partner Ecosystem",
     accentColor: "#0078D4",

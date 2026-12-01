@@ -75,7 +75,7 @@ const HUB_FAQS: HubFaq[] = [
     question: "Can you work alongside our in-house IT team?",
     answer:
       "Yes. With co-managed IT your team keeps ownership and we add capacity, out-of-hours cover, monitoring and security tooling, and senior escalation engineers. We agree a clear split of responsibilities before we start.",
-    link: { label: "Co-Managed IT Services", href: "/managed-services/co-managed-it-services" },
+    link: { label: "Co-Managed IT Services", href: "/co-managed-it-managed-services" },
   },
   {
     question: "How long does onboarding take?",
@@ -87,13 +87,13 @@ const HUB_FAQS: HubFaq[] = [
     question: "Which cloud platforms do you manage?",
     answer: `We manage Microsoft Azure, AWS and Google Cloud, as well as hybrid environments that combine on-premises servers with the cloud, and multi-cloud setups. Each platform has a dedicated practice with ${hubCloudProviders
       .reduce((n, p) => n + p.count, 0)} specialist cloud services in total.`,
-    link: { label: "Cloud Managed Services", href: "/managed-services/cloud-managed-services" },
+    link: { label: "Cloud Managed Services", href: "/cloud-managed-services" },
   },
   {
     question: "Can you help reduce our cloud costs?",
     answer:
       "Yes. FinOps is part of our managed cloud services. We review your spend, rightsize under-used resources and recommend reservations and savings plans. Our cloud cost reviews typically find 20–40% in savings, depending on your starting point.",
-    link: { label: "Managed FinOps", href: "/managed-services/managed-finops" },
+    link: { label: "Managed FinOps", href: "/finops-managed-services" },
   },
   {
     question: "Do we keep ownership of our accounts, data and code?",

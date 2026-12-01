@@ -6,41 +6,41 @@ import { companyData } from "@/data/companyData";
 import { GlobalPresenceMap } from "./GlobalPresenceMap";
 
 export const GlobalOperationsSection: React.FC = () => {
-  // Dropdown filter state: 'none' (hidden), 'all', or specific city slug
+  // Dropdown filter state: 'none' (hidden), 'all', or specific office key (`city-role`)
   const [selectedOffice, setSelectedOffice] = useState<string>("none");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const offices = companyData.offices;
+  const getOfficeId = (o: (typeof offices)[number]) => `${o.city}-${o.role}`.toLowerCase();
 
   const filteredOffices =
     selectedOffice === "none"
       ? []
       : selectedOffice === "all"
       ? offices
-      : offices.filter(
-          (o) => o.city.toLowerCase().includes(selectedOffice.toLowerCase())
-        );
+      : offices.filter((o) => getOfficeId(o) === selectedOffice);
 
+  const selectedMatch = offices.find((o) => getOfficeId(o) === selectedOffice);
   const currentLabel =
     selectedOffice === "none"
       ? "Explore Our Office Addresses"
       : selectedOffice === "all"
-      ? "All Office Addresses (UK, US, India)"
-      : offices.find((o) =>
-          o.city.toLowerCase().includes(selectedOffice.toLowerCase())
-        )?.city + " Office Address";
+      ? `All Office Addresses (${offices.length} Hubs)`
+      : selectedMatch
+      ? `${selectedMatch.city} (${selectedMatch.role})`
+      : "Explore Our Office Addresses";
 
   return (
     <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto !mt-4 sm:!mt-6 md:!mt-8 space-y-0 bg-black text-white relative">
       {/* Heading only - Tightened spacing */}
-      <div className="text-center max-w-4xl mx-auto pb-0 mb-0">
-        <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+      <div className="relative z-10 text-center max-w-4xl mx-auto pb-2 mb-0">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-snug">
           &ldquo;Follow-the-sun operations centers across the <span className="font-light text-rose-500">globe&rdquo;</span>
         </h2>
       </div>
 
       {/* World Map with Pins (Pulled up to eliminate transparent PNG top padding) */}
-      <div className="w-full -mt-8 sm:-mt-14 md:-mt-20 lg:-mt-24">
+      <div className="relative z-0 w-full -mt-4 sm:-mt-10 md:-mt-14 lg:-mt-16">
         <GlobalPresenceMap />
       </div>
 
@@ -105,26 +105,31 @@ export const GlobalOperationsSection: React.FC = () => {
 
               <div className="my-1 border-t border-zinc-900" />
 
-              {offices.map((office) => (
-                <button
-                  key={office.city}
-                  type="button"
-                  onClick={() => {
-                    setSelectedOffice(office.city.toLowerCase());
-                    setIsDropdownOpen(false);
-                  }}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-light flex items-center justify-between transition-colors ${
-                    selectedOffice.includes(office.city.toLowerCase())
-                      ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                      : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
-                  }`}
-                >
-                  <span className="truncate">
-                    {office.city}, {office.country}
-                  </span>
-                  <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-                </button>
-              ))}
+              {offices.map((office) => {
+                const officeId = getOfficeId(office);
+                const isSelected = selectedOffice === officeId;
+                const duplicateCity = offices.filter((o) => o.city === office.city).length > 1;
+                return (
+                  <button
+                    key={officeId}
+                    type="button"
+                    onClick={() => {
+                      setSelectedOffice(officeId);
+                      setIsDropdownOpen(false);
+                    }}
+                    className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-light flex items-center justify-between transition-colors ${
+                      isSelected
+                        ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                        : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+                    }`}
+                  >
+                    <span className="truncate">
+                      {duplicateCity ? `${office.city} (${office.role}), ${office.country}` : `${office.city}, ${office.country}`}
+                    </span>
+                    <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

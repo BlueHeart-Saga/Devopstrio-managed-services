@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
               managed cloud runtimes
             </Link>
             ,{" "}
-            <Link href="/managed-services/managed-cybersecurity" className="text-white hover:underline font-medium transition-colors">
+            <Link href="/cybersecurity-managed-services" className="text-white hover:underline font-medium transition-colors">
               cybersecurity operations (SOC)
             </Link>
             , and proactive workplace IT support across the United Kingdom, United States, and India. We are deeply committed to protecting your privacy and securing any personal data you share with us.

@@ -18,6 +18,7 @@ export interface CaseStudyData {
   testimonialQuote?: string;
   testimonialAuthor?: string;
   authorizationVerified?: boolean;
+  solutionHeading?: string;
 }
 
 export interface ServiceCaseStudyProps {
@@ -56,7 +57,7 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
                 </div>
 
                 <div>
-                  <h4 className="text-base font-medium text-rose-400 mb-1.5">The Devopstrio Solution</h4>
+                  <h4 className="text-base font-medium text-rose-400 mb-1.5">{caseStudy.solutionHeading || "The Devopstrio Approach"}</h4>
                   <p className="text-[15px] sm:text-base text-zinc-300 leading-relaxed line-clamp-4">{caseStudy.solution}</p>
                 </div>
               </div>
