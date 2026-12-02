@@ -50,7 +50,7 @@ def kudu(p, path, method="GET", body=None, timeout=60):
         return r.status, r.read()
 
 
-def run_command(p, cmd, timeout=180):
+def run_command(p, cmd, timeout=180, quiet=False, max_out=2000):
     try:
         status, raw = kudu(
             p,
@@ -64,19 +64,22 @@ def run_command(p, cmd, timeout=180):
             out = data.get("Output", "").strip()
             err = data.get("Error", "").strip()
             code = data.get("ExitCode", 0)
-            if out:
-                print(f"[{cmd}] (exit {code}):\n{out[:2000]}")
-            if err:
-                print(f"[{cmd}] stderr:\n{err[:1000]}")
-            if not out and not err:
-                print(f"[{cmd}] -> status {status} (exit {code})")
+            if not quiet:
+                if out:
+                    print(f"[{cmd}] (exit {code}):\n{out[:max_out] if max_out else out}")
+                if err:
+                    print(f"[{cmd}] stderr:\n{err[:1000]}")
+                if not out and not err:
+                    print(f"[{cmd}] -> status {status} (exit {code})")
             return code, out, err
         except Exception:
             text = raw.decode(errors="ignore")[:500]
-            print(f"[{cmd}] -> {status} {text}")
+            if not quiet:
+                print(f"[{cmd}] -> {status} {text}")
             return 0, text, ""
     except Exception as e:  # noqa: BLE001 - best effort, never fail the deploy here
-        print(f"[{cmd}] note: {e}")
+        if not quiet:
+            print(f"[{cmd}] note: {e}")
         return -1, "", str(e)
 
 
@@ -124,23 +127,66 @@ def clear_pending_deployments(p):
         print("Could not inspect deployments:", e)
 
 
+def stop_node_processes(p):
+    """Stop running node processes cleanly without shell operators."""
+    try:
+        _, raw = kudu(p, "/api/processes")
+        for proc in json.loads(raw):
+            name = (proc.get("name") or "").lower()
+            pid = proc.get("id")
+            if "node" in name and pid:
+                try:
+                    kudu(p, f"/api/processes/{pid}", "DELETE")
+                    print(f"Stopped Kudu process {name} ({pid})")
+                except Exception as pe:  # noqa: BLE001
+                    print(f"Stop process {pid} note:", pe)
+    except Exception as e:  # noqa: BLE001
+        print("Could not inspect /api/processes:", e)
+    run_command(p, "pkill -KILL -f node")
+    run_command(p, "killall -KILL node")
+
+
+def print_top_disk_usage(p, depth=2, top_n=25):
+    """Run du without shell pipes and print the largest directories sorted in Python."""
+    _, du_out, _ = run_command(p, f"du -k --max-depth={depth} /home", quiet=True, max_out=None)
+    entries = []
+    for line in du_out.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) == 2 and parts[0].isdigit():
+            entries.append((int(parts[0]), parts[1]))
+    entries.sort(reverse=True)
+    if entries:
+        print(f"--- Top {top_n} paths under /home (depth={depth}) ---")
+        for kb, path in entries[:top_n]:
+            print(f"  {kb / 1024:8.1f} MB  {path}")
+
+
 def purge(p):
     print("--- Storage status and cleanup on web app before deploy ---")
     clear_pending_deployments(p)
+    stop_node_processes(p)
 
-    commands = [
-        "pkill -9 -f node 2>/dev/null || killall -9 node 2>/dev/null || true",
-        "df -h /home",
-        "du -sh /home/* /home/site/* /home/data/* 2>/dev/null | sort -h",
-        "rm -rf /home/site/locks/* /home/site/deployments/pending",
-        "find /home/site/wwwroot -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || rm -rf /home/site/wwwroot/* /home/site/wwwroot/.[!.]*",
-        "rm -rf /home/data/SitePackages/* /home/data/DaaS/* /home/site/diagnostics/* /home/site/repository",
-        "rm -rf /home/site/deployments/*",
-        "rm -rf /home/LogFiles/*",
-        "rm -rf /home/.npm /home/.cache /home/.oryx* /home/tmp/* /tmp/*",
+    run_command(p, "df -h /home")
+    print_top_disk_usage(p, depth=2, top_n=25)
+
+    clean_dirs = [
+        "/home/site/locks",
+        "/home/site/wwwroot",
+        "/home/data/SitePackages",
+        "/home/data/DaaS",
+        "/home/site/diagnostics",
+        "/home/site/repository",
+        "/home/site/deployments",
+        "/home/LogFiles",
+        "/home/.npm",
+        "/home/.cache",
+        "/home/.oryx",
+        "/home/.oryx_cache",
+        "/home/tmp",
+        "/tmp",
     ]
-    for cmd in commands:
-        run_command(p, cmd)
+    for d in clean_dirs:
+        run_command(p, f"find {d} -mindepth 1 -delete")
 
     run_command(p, "df -h /home")
     _, df_out, _ = run_command(p, "df -P /home")
@@ -150,7 +196,7 @@ def purge(p):
             try:
                 used_pct = int(parts[4].rstrip("%"))
                 if used_pct >= 98:
-                    run_command(p, "du -h -d 3 /home 2>/dev/null | sort -hr | head -n 30")
+                    print_top_disk_usage(p, depth=3, top_n=30)
                     sys.exit(
                         f"ERROR: /home is still {used_pct}% full after cleanup. "
                         "Free storage on the App Service Plan (or scale storage) before deploying."
@@ -203,12 +249,11 @@ def deployment_log(p):
         print("Could not fetch deployment log via API:", e)
         if dep_id:
             print(f"--- Direct inspection of deployment {dep_id} on disk ---")
-            run_command(p, f"ls -la /home/site/deployments/{dep_id} 2>/dev/null")
-            run_command(p, f"cat /home/site/deployments/{dep_id}/status.json 2>/dev/null")
-            run_command(p, f"for f in /home/site/deployments/{dep_id}/*.log; do [ -f \"$f\" ] && tail -n 60 \"$f\"; done 2>/dev/null")
+            run_command(p, f"ls -la /home/site/deployments/{dep_id}")
+            run_command(p, f"cat /home/site/deployments/{dep_id}/status.json")
         print("--- OneDeploy / Kudu recent logs ---")
-        run_command(p, "ls -la /home/LogFiles/kudu/trace 2>/dev/null")
-        run_command(p, "for f in /home/LogFiles/kudu/deployment/*; do [ -f \"$f\" ] && tail -n 40 \"$f\"; done 2>/dev/null")
+        run_command(p, "ls -la /home/LogFiles/kudu/trace")
+        run_command(p, "ls -la /home/LogFiles/kudu/deployment")
 
 
 def logs(p):
