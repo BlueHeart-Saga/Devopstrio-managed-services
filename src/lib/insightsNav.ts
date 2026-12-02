@@ -26,7 +26,7 @@ export function buildInsightsNav(posts: TransformedPost[]): InsightsNavSection[]
 /** Navigation from live posts; falls back to the known categories if the API is unavailable. */
 export async function getInsightsNav(): Promise<InsightsNavSection[]> {
   try {
-    const posts = await insightsApi.getAllPosts(500);
+    const posts = await insightsApi.getAllPosts();
     const nav = buildInsightsNav(posts);
     return nav.length > 0 ? nav : FALLBACK_INSIGHTS_NAV;
   } catch {

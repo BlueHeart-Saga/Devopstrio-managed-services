@@ -24,7 +24,7 @@ export const revalidate = 60; // Revalidate every minute
 export default async function InsightsPage() {
   let allPosts: TransformedPost[] = [];
   try {
-    allPosts = await insightsApi.getAllPosts(500);
+    allPosts = await insightsApi.getAllPosts();
   } catch (err) {
     console.error("Failed to load MSP insights posts:", err);
   }

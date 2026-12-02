@@ -156,7 +156,7 @@ class InsightsApiService {
 
     const requestPromise = fetch(url, {
       ...options,
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Content-Type": "application/json",
         ...options.headers,
@@ -253,43 +253,90 @@ class InsightsApiService {
     );
   }
 
-  async getAllPosts(limit = 1000): Promise<TransformedPost[]> {
-    try {
-      let allPosts: TransformedPost[] = [];
-      let skip = 0;
-      const pageSize = 50;
-      let hasMore = true;
-
-      while (hasMore && allPosts.length < limit) {
-        const queryLimit = Math.min(pageSize, limit - allPosts.length);
-        const contentRes = await this.getContent({
-          skip,
-          limit: queryLimit
-        });
-
-        if (!contentRes || !contentRes.items || contentRes.items.length === 0) {
-          hasMore = false;
-          break;
-        }
-
-        const validItems = contentRes.items.filter(isPublishedPost);
-        const posts = validItems.map((item: any) => this.transformContent(item));
-        allPosts = allPosts.concat(posts);
-
-        if (contentRes.items.length < queryLimit) {
-          hasMore = false;
-        } else {
-          skip += pageSize;
-        }
-      }
-
-      return allPosts
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
-    } catch (err) {
-      console.error("Error fetching all posts:", err);
+  private async fetchAllPostsUncached(): Promise<TransformedPost[]> {
+    const pageSize = 50;
+    const firstPage = await this.getContent({ skip: 0, limit: pageSize });
+    if (!firstPage || !Array.isArray(firstPage.items) || firstPage.items.length === 0) {
       return [];
     }
+
+    const rawItems: any[] = [...firstPage.items];
+    const total = typeof firstPage.total === "number" ? firstPage.total : null;
+    let nextSkip = pageSize;
+
+    if (total !== null && total > pageSize) {
+      const offsets: number[] = [];
+      for (let s = pageSize; s < total; s += pageSize) {
+        offsets.push(s);
+      }
+      // Fetch remaining pages in bounded batches so large archives load quickly without overloading the API.
+      const batchSize = 6;
+      for (let i = 0; i < offsets.length; i += batchSize) {
+        const batch = offsets.slice(i, i + batchSize);
+        const pages = await Promise.all(
+          batch.map((skipOffset) => this.getContent({ skip: skipOffset, limit: pageSize }))
+        );
+        for (const page of pages) {
+          if (page?.items?.length) {
+            rawItems.push(...page.items);
+          }
+        }
+      }
+      nextSkip = offsets[offsets.length - 1] + pageSize;
+    }
+
+    // Also advance past any overflow items if total wasn't returned or grew during pagination.
+    if (total === null ? firstPage.items.length === pageSize : rawItems.length >= total && total % pageSize === 0) {
+      while (true) {
+        const page = await this.getContent({ skip: nextSkip, limit: pageSize });
+        if (!page?.items?.length) break;
+        rawItems.push(...page.items);
+        if (page.items.length < pageSize) break;
+        nextSkip += pageSize;
+      }
+    }
+
+    const seenIds = new Set<string>();
+    const posts: TransformedPost[] = [];
+    for (const item of rawItems) {
+      if (!isPublishedPost(item)) continue;
+      const id = String(item.id || item._id || "");
+      if (id && seenIds.has(id)) continue;
+      if (id) seenIds.add(id);
+      posts.push(this.transformContent(item));
+    }
+
+    return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  async getAllPosts(limit?: number): Promise<TransformedPost[]> {
+    const cacheKey = `${this.baseUrl}:__all_posts__:${this.companyId}`;
+    const cached = globalServerCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < SERVER_CACHE_TTL) {
+      const list = cached.data as TransformedPost[];
+      return typeof limit === "number" && limit > 0 ? list.slice(0, limit) : list;
+    }
+
+    let pending = globalPendingRequests.get(cacheKey);
+    if (!pending) {
+      pending = this.fetchAllPostsUncached()
+        .then((posts) => {
+          if (posts.length > 0) {
+            globalServerCache.set(cacheKey, { data: posts, timestamp: Date.now() });
+          }
+          globalPendingRequests.delete(cacheKey);
+          return posts;
+        })
+        .catch((err) => {
+          console.error("Error fetching all posts:", err);
+          globalPendingRequests.delete(cacheKey);
+          return [] as TransformedPost[];
+        });
+      globalPendingRequests.set(cacheKey, pending);
+    }
+
+    const allPosts = (await pending) as TransformedPost[];
+    return typeof limit === "number" && limit > 0 ? allPosts.slice(0, limit) : allPosts;
   }
 
   transformContent(backendContent: any, section: any = null, category: any = null): TransformedPost {

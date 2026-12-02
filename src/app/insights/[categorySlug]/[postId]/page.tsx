@@ -73,7 +73,7 @@ export default async function PostPage({ params }: PostPageProps) {
       }
       post = insightsApi.transformContent(data);
 
-      const allPosts = await insightsApi.getAllPosts(100);
+      const allPosts = await insightsApi.getAllPosts();
       relatedPosts = allPosts
         .filter((p) => p.id !== data.id && (p.category?.slug === categorySlug || p.category?.slug === post?.category?.slug))
         .slice(0, 3);

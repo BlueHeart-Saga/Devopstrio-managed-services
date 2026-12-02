@@ -20,7 +20,7 @@ export interface LatestInsightPost {
 
 export async function GET() {
   try {
-    const posts = await insightsApi.getAllPosts(30);
+    const posts = await insightsApi.getAllPosts();
 
     const transformed: LatestInsightPost[] = posts.map((p) => {
       const catSlug = p.category?.slug || "blogs";

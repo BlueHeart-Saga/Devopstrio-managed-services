@@ -30,7 +30,7 @@ const titleFromSlug = (slug: string) =>
 
 async function loadPosts(): Promise<TransformedPost[]> {
   try {
-    return await insightsApi.getAllPosts(500);
+    return await insightsApi.getAllPosts();
   } catch (err) {
     console.error("Failed to fetch posts for category page:", err);
     return [];

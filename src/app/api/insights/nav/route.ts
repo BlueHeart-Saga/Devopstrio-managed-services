@@ -8,7 +8,7 @@ export const revalidate = 300;
 export async function GET() {
   const [sections, allPosts] = await Promise.all([
     getInsightsNav(),
-    insightsApi.getAllPosts(10).catch(() => []),
+    insightsApi.getAllPosts().catch(() => []),
   ]);
 
   const topPosts = allPosts

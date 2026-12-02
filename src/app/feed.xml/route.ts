@@ -21,7 +21,7 @@ function toRfc822(date: string): string {
 export async function GET() {
   let posts: Awaited<ReturnType<typeof insightsApi.getAllPosts>> = [];
   try {
-    posts = await insightsApi.getAllPosts(50);
+    posts = await insightsApi.getAllPosts();
   } catch {
     posts = [];
   }

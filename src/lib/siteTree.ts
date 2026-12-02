@@ -115,7 +115,7 @@ export async function buildSiteTree(): Promise<TreeNode[]> {
   // Insights: categories with their published posts (skipped if the CMS is unreachable)
   let insightsChildren: TreeNode[] = [];
   try {
-    const posts = await insightsApi.getAllPosts(1000);
+    const posts = await insightsApi.getAllPosts();
     insightsChildren = buildInsightsNav(posts)
       .flatMap((s) => s.categories)
       .map((cat) =>

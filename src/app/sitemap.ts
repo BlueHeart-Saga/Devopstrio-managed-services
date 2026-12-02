@@ -58,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Insights: category pages + every published post (skipped if the CMS is unreachable)
   let insightPages: MetadataRoute.Sitemap = [];
   try {
-    const posts = await insightsApi.getAllPosts(1000);
+    const posts = await insightsApi.getAllPosts();
     const categories = buildInsightsNav(posts).flatMap((s) => s.categories);
     insightPages = [
       ...categories.map((c) => ({
