@@ -121,7 +121,7 @@ export function Footer() {
             <ul className="flex flex-col gap-3 text-base text-zinc-300 font-normal tracking-wide">
               <li><Link href="/it-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed IT</Link></li>
               <li><Link href="/it-support-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">IT Support</Link></li>
-              <li><Link href="/multi-cloud" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
+              <li><Link href="/cloud-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Managed Cloud</Link></li>
               <li><Link href="/cybersecurity-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Cybersecurity</Link></li>
               <li><Link href="/devops-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">DevOps</Link></li>
               <li><Link href="/finops-managed-services" className="whitespace-nowrap hover:text-white hover:translate-x-1 inline-block transition-all duration-300">FinOps</Link></li>
