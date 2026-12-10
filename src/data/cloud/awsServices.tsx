@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CloudServiceItem } from "./types";
 
 export const awsServices: CloudServiceItem[] = [
@@ -31,8 +32,8 @@ export const awsServices: CloudServiceItem[] = [
       { value: "100%", label: "Direct Client Ownership", classification: "operational", disclaimer: "Client retains direct AWS account ownership and enterprise discounts.", approved: true },
     ],
     overviewParagraphs: [
-      "Amazon Web Services powers modern digital businesses with unparalleled scalability and service breadth. However, operating an enterprise AWS estate requires round-the-clock SysOps vigilance—from managing EC2 auto-scaling groups and VPC route tables to monitoring CloudWatch alarms and executing security patch baselines.",
-      "Devopstrio acts as your dedicated AWS operations team. We build and maintain Well-Architected VPC environments, automate infrastructure with Terraform and CloudFormation, safeguard accounts with AWS Security Hub and GuardDuty, and resolve incidents with guaranteed sub-15-minute response times.",
+      <>{"Amazon Web Services powers modern digital businesses with unparalleled scalability and service breadth. However, operating an enterprise AWS estate requires round-the-clock SysOps vigilance—from managing EC2 auto-scaling groups and VPC route tables to monitoring CloudWatch alarms and executing "}<Link href="/aws-security-managed-services" className="contextual-internal-link">security patch baselines</Link>{"."}</>,
+      <>{"Devopstrio acts as your dedicated AWS operations team. We build and maintain "}<Link href="/aws-architecture-advisory-managed-services" className="contextual-internal-link">Well-Architected VPC environments</Link>{", automate infrastructure with "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Terraform and CloudFormation</Link>{", safeguard accounts with AWS Security Hub and GuardDuty, and resolve incidents with guaranteed sub-15-minute response times."}</>,
     ],
     challenges: [
       "Unplanned EC2 outages, EBS capacity bottlenecks, and delayed incident escalation.",
@@ -177,7 +178,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Building on AWS without a clear plan can cause technical debt, security gaps and rising costs. With over 200 services, expert advice helps you choose wisely.",
-      "Devopstrio provides AWS consulting services in the UK with independent, senior-led guidance. Our AWS consultancy services include Well-Architected Framework reviews, multi-account Control Tower landing zones, legacy migration to AWS and turning large monolithic applications into containerised microservices.",
+      <>{"Devopstrio provides AWS consulting services in the UK with independent, senior-led guidance. Our AWS consultancy services include "}<Link href="/aws-architecture-advisory-managed-services" className="contextual-internal-link">Well-Architected Framework</Link>{" reviews, multi-account "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">Control Tower</Link>{" landing zones, legacy migration to AWS and turning large monolithic applications into containerised microservices."}</>,
     ],
     challenges: [
       "Uncertainty around optimal AWS service selection, leading to over-engineered architectures.",
@@ -187,7 +188,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Strategic AWS Engineering",
     solutionDescription:
-      "We partner with your engineering leadership to create scalable, secure, and cost-efficient AWS architectures backed by Infrastructure as Code deliverables.",
+      <>{"We partner with your engineering leadership to create scalable, secure, and cost-efficient AWS architectures backed by "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Infrastructure as Code</Link>{" deliverables."}</>,
     differentiatorBullets: [
       "Principal AWS architects lead every engagement—no junior consultants",
       "Production-ready Terraform or CloudFormation blueprints delivered alongside architecture diagrams",
@@ -397,7 +398,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is architecture advisory different from your AWS consulting service?", answer: "Our AWS consulting service covers broader engagements such as landing zone design, migration business cases and project delivery. Architecture advisory focuses on assuring the quality of your workloads: Well-Architected reviews, high-risk issue remediation planning, reference architectures and decision records, repeated on a regular cycle." },
+      { question: "How is architecture advisory different from your AWS consulting service?", answer: <>{"Our "}<Link href="/aws-consulting-managed-services" className="contextual-internal-link">AWS consulting</Link>{" service covers broader engagements such as landing zone design, migration business cases and project delivery. Architecture advisory focuses on assuring the quality of your workloads: Well-Architected reviews, high-risk issue remediation planning, reference architectures and decision records, repeated on a regular cycle."}</> },
       { question: "Which Well-Architected lenses do you use?", answer: "We always review against the six-pillar framework, then add lenses that fit the workload, such as the Serverless, SaaS, Container Build or Financial Services Industry lenses. We can also build a custom lens so your internal standards are checked in the same tool." },
       { question: "What is an architecture decision record?", answer: "An ADR is a short document that records a significant design decision, the options considered and the reasons for the choice. Kept in the workload's repository, ADRs help new engineers understand why the system is built the way it is." },
       { question: "Do the reviews happen in our AWS accounts?", answer: "Yes. We run reviews in the AWS Well-Architected Tool in your own accounts, so the risk register, milestones and improvement plans remain yours." },
@@ -530,7 +531,7 @@ export const awsServices: CloudServiceItem[] = [
       { question: "What is the difference between Compute Savings Plans and EC2 Instance Savings Plans?", answer: "Compute Savings Plans offer the highest flexibility, applying automatically across EC2, Fargate, and Lambda regardless of region or instance family. EC2 Instance Savings Plans offer deeper discounts (up to 72%) but require committing to a specific instance family in a region." },
       { question: "How quickly will we see savings?", answer: "Waste removal and gp2 to gp3 migrations usually show in the first full billing cycle. Commitment purchases take effect from the purchase date, and Graviton migrations follow application testing, so savings build over the first few months." },
       { question: "Will rightsizing affect application performance?", answer: "We base recommendations on at least 30 days of CPU, memory and network metrics from CloudWatch and Compute Optimizer, agree changes with application owners and apply them in maintenance windows with a rollback plan." },
-      { question: "How is this different from your AWS FinOps service?", answer: "Cost optimisation is the hands-on savings work: rightsizing, waste removal, storage tiering and commitment purchases. Our AWS FinOps service is the ongoing practice of cost allocation, showback, budgets and forecasting, and is covered on its own page." },
+      { question: "How is this different from your AWS FinOps service?", answer: <>{"Cost optimisation is the hands-on savings work: rightsizing, waste removal, storage tiering and commitment purchases. Our AWS "}<Link href="/aws-finops-managed-services" className="contextual-internal-link">FinOps</Link>{" service is the ongoing practice of cost allocation, showback, budgets and forecasting, and is covered on its own page."}</> },
     ],
     businessChallenges: ["Runaway cloud spend", "Lack of cost visibility", "Underutilized commitments"],
     devopstrioSolution: "Managed AWS FinOps providing continuous rightsizing, Graviton adoption, and Savings Plans management.",
@@ -672,8 +673,8 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is FinOps different from your AWS cost optimisation service?", answer: "Cost optimisation focuses on direct savings actions such as rightsizing, waste removal and Savings Plans purchasing. FinOps is the ongoing practice around it: allocation, showback and chargeback, budgets, anomaly detection, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend." },
-      { question: "How do you allocate shared costs such as networking or support?", answer: "We use AWS Cost Categories with split charge rules to distribute shared costs, such as Transit Gateway, central security tooling or AWS Support, across consuming teams using agreed proportions. For shared ECS and EKS clusters we enable split cost allocation data so container costs are attributed to individual workloads." },
+      { question: "How is FinOps different from your AWS cost optimisation service?", answer: <><Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">Cost optimisation</Link>{" focuses on direct savings actions such as rightsizing, waste removal and Savings Plans purchasing. FinOps is the ongoing practice around it: allocation, showback and chargeback, budgets, anomaly detection, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend."}</> },
+      { question: "How do you allocate shared costs such as networking or support?", answer: <>{"We use AWS Cost Categories with split charge rules to distribute shared costs, such as Transit Gateway, central security tooling or AWS Support, across consuming teams using agreed proportions. For shared "}<Link href="/aws-container-managed-services" className="contextual-internal-link">ECS</Link>{" and "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">EKS clusters</Link>{" we enable split cost allocation data so container costs are attributed to individual workloads."}</> },
       { question: "What is the difference between showback and chargeback?", answer: "Showback reports each team's AWS costs back to them for visibility. Chargeback bills those costs to the team's budget or cost centre. Many organisations start with showback and move to chargeback once allocation is accurate and trusted." },
       { question: "Do we need a third-party FinOps platform?", answer: "Not usually. We build on AWS Billing and Cost Management, Data Exports, Athena and the Cloud Intelligence Dashboards. If you already use a third-party platform, we can work with it." },
     ],
@@ -792,9 +793,9 @@ export const awsServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "Do you manage AWS Direct Connect and VPN connections?", answer: "Yes. We configure and manage AWS Direct Connect circuits, partner interconnects, and redundant IPsec VPN failovers." },
-      { question: "What parts of our AWS infrastructure do you manage?", answer: "The compute and storage foundations: EC2 instances and Auto Scaling groups, AMIs, EBS, EFS, FSx and S3, patching through Systems Manager, and backup policies. Network design and operation is covered by our AWS network management service." },
+      { question: "What parts of our AWS infrastructure do you manage?", answer: <>{"The compute and storage foundations: EC2 instances and Auto Scaling groups, AMIs, EBS, EFS, FSx and S3, patching through Systems Manager, and backup policies. Network design and operation is covered by our "}<Link href="/aws-network-managed-services" className="contextual-internal-link">AWS network management</Link>{" service."}</> },
       { question: "How do you handle capacity planning?", answer: "We review CloudWatch utilisation trends for compute and storage each month, forecast growth, and adjust Auto Scaling policies, instance types and EBS volumes ahead of demand, with alerts set well before limits are reached." },
-      { question: "Do you use Infrastructure as Code for changes?", answer: "Yes. Changes are made through Terraform or CloudFormation in version control with peer review, so every environment is reproducible and drift can be detected and corrected." },
+      { question: "Do you use Infrastructure as Code for changes?", answer: <>{"Yes. Changes are made through "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Terraform</Link>{" or CloudFormation in version control with peer review, so every environment is reproducible and drift can be detected and corrected."}</> },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
     devopstrioSolution: "24/7 AWS VPC, Direct Connect, Transit Gateway, and EC2 fleet operations engineered for 99.99% availability with CloudWatch and Systems Manager.",
@@ -836,7 +837,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "As AWS estates grow across accounts and Regions, the network becomes the part everything depends on and few people fully understand. Overlapping CIDR ranges, sprawling peering, single-path Direct Connect circuits and undocumented firewall rules turn routine changes into outage risks.",
-      "Devopstrio designs and runs your AWS network as a managed service. We plan addressing with VPC IP Address Manager, build hub-and-spoke routing on Transit Gateway or AWS Cloud WAN, operate Direct Connect and Site-to-Site VPN, manage Route 53 DNS and CloudFront distributions, and inspect traffic with AWS Network Firewall. Every change goes through change control, and the network is monitored 24/7. Compute, storage and load-balancer operations sit with our AWS infrastructure management service.",
+      <>{"Devopstrio designs and runs your AWS network as a managed service. We plan addressing with VPC IP Address Manager, build hub-and-spoke routing on Transit Gateway or AWS Cloud WAN, operate Direct Connect and Site-to-Site VPN, manage Route 53 DNS and CloudFront distributions, and inspect traffic with AWS Network Firewall. Every change goes through change control, and the network is monitored 24/7. Compute, storage and load-balancer operations sit with our "}<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">AWS infrastructure management</Link>{" service."}</>,
     ],
     challenges: [
       "VPC peering meshes and overlapping CIDR ranges block new accounts and acquisitions from connecting cleanly.",
@@ -928,7 +929,7 @@ export const awsServices: CloudServiceItem[] = [
       { question: "How is network management different from your AWS infrastructure management service?", answer: "Infrastructure management covers compute, storage, load balancers and day-to-day platform operations. Network management focuses on the network itself: VPC design and addressing, Transit Gateway routing, Direct Connect and VPN, Route 53 DNS, CloudFront and AWS Network Firewall." },
       { question: "Should we use Transit Gateway or AWS Cloud WAN?", answer: "Transit Gateway suits most single-Region and modest multi-Region estates. Cloud WAN adds a central policy-based way to build and segment a global network across many Regions and sites. We recommend one based on your Region footprint, segmentation needs and operating model." },
       { question: "How do you make Direct Connect resilient?", answer: "We design to AWS Direct Connect resiliency recommendations, typically using connections at more than one Direct Connect location, with Site-to-Site VPN as a backup path where appropriate, and test failover on a schedule." },
-      { question: "How are network changes controlled?", answer: "Network configuration is held as infrastructure as code. Changes are raised as pull requests, peer reviewed, checked with tools such as Reachability Analyzer, and applied in agreed change windows with a rollback plan." },
+      { question: "How are network changes controlled?", answer: <>{"Network configuration is held as "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">infrastructure as code</Link>{". Changes are raised as pull requests, peer reviewed, checked with tools such as Reachability Analyzer, and applied in agreed change windows with a rollback plan."}</> },
     ],
     businessChallenges: ["Overlapping and unplanned IP addressing", "Single-path hybrid connectivity", "Uncontrolled network changes"],
     devopstrioSolution: "Managed AWS network design and 24/7 operations covering VPC, Transit Gateway, Direct Connect, VPN, Route 53, CloudFront and AWS Network Firewall under change control.",
@@ -1057,7 +1058,7 @@ export const awsServices: CloudServiceItem[] = [
     faqs: [
       { question: "How does AWS Application Migration Service (MGN) minimize downtime?", answer: "AWS MGN performs continuous block-level data replication in the background while your source servers remain live. The final cutover takes only minutes to shut down the source, sync final delta changes, and launch the AWS instances." },
       { question: "Which workloads can you migrate to AWS?", answer: "Windows and Linux servers from VMware, Hyper-V and physical hosts, as well as workloads running in other clouds such as Azure. Databases move with AWS DMS, and file data with AWS DataSync." },
-      { question: "Do you modernise applications during migration?", answer: "This service focuses on rehosting and replatforming so workloads reach AWS quickly and with low risk. Refactoring applications is handled by our AWS application modernisation service, often once migration is complete." },
+      { question: "Do you modernise applications during migration?", answer: <>{"This service focuses on rehosting and replatforming so workloads reach AWS quickly and with low risk. Refactoring applications is handled by our "}<Link href="/aws-application-modernisation-managed-services" className="contextual-internal-link">AWS application modernisation</Link>{" service, often once migration is complete."}</> },
       { question: "What happens after cutover?", answer: "Each wave includes 30 days of hypercare: monitoring performance, resolving issues and tuning instance sizes. Workloads then move into 24/7 managed operations or are handed to your team with runbooks." },
     ],
     businessChallenges: ["Downtime risks", "Legacy hardware dependency", "Cloud skill gaps"],
@@ -1100,7 +1101,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Moving an application to EC2 unchanged is often the right first step, but it does not change how the application scales, deploys or fails. Monoliths on virtual machines still need large release windows, scale as one unit and tie teams together. Modernisation changes the application itself so it can take advantage of managed AWS services.",
-      "Devopstrio refactors applications after or instead of a rehost. We break monoliths into services running on Amazon ECS, Amazon EKS or AWS Fargate, move suitable workloads to AWS Lambda, expose them through Amazon API Gateway, coordinate processes with AWS Step Functions and decouple them with Amazon EventBridge, SQS and SNS. Data moves to managed databases such as Amazon Aurora and DynamoDB. Discovery, wave planning and data-centre exit sit with our AWS cloud migration service.",
+      <>{"Devopstrio refactors applications after or instead of a rehost. We break monoliths into services running on "}<Link href="/aws-container-managed-services" className="contextual-internal-link">Amazon ECS</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">Amazon EKS</Link>{" or AWS Fargate, move suitable workloads to AWS Lambda, expose them through Amazon API Gateway, coordinate processes with AWS Step Functions and decouple them with Amazon EventBridge, SQS and SNS. Data moves to managed databases such as Amazon Aurora and DynamoDB. Discovery, wave planning and data-centre exit sit with our AWS cloud migration service."}</>,
     ],
     challenges: [
       "Monolithic applications need long release windows, so small changes wait weeks to reach production.",
@@ -1189,7 +1190,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is application modernisation different from your AWS cloud migration service?", answer: "Cloud migration moves workloads to AWS, typically by rehosting or replatforming them in planned waves out of a data centre. Application modernisation changes the application itself, refactoring it into containers, serverless functions and event-driven services, either after a migration or as the migration route for a specific application." },
+      { question: "How is application modernisation different from your AWS cloud migration service?", answer: <><Link href="/aws-cloud-migration-managed-services" className="contextual-internal-link">Cloud migration</Link>{" moves workloads to AWS, typically by rehosting or replatforming them in planned waves out of a data centre. Application modernisation changes the application itself, refactoring it into containers, serverless functions and event-driven services, either after a migration or as the migration route for a specific application."}</> },
       { question: "What is the strangler fig pattern?", answer: "It is a way to replace a legacy application gradually. A routing layer, such as Amazon API Gateway or an Application Load Balancer, sits in front of the monolith. New services take over individual functions one at a time until the old application can be retired, avoiding a risky big-bang rewrite." },
       { question: "Should we use containers or Lambda?", answer: "It depends on the component. Lambda suits event-driven, short-running and spiky workloads. Containers on ECS, EKS or Fargate suit long-running services, steady traffic and applications with specific runtime needs. Most modernised applications use both." },
       { question: "Can you help us move off a commercial database?", answer: "Yes. We assess each database and, where it makes sense, migrate it to Amazon Aurora or Amazon RDS using AWS DMS and DMS Schema Conversion. For SQL Server applications, Babelfish for Aurora PostgreSQL can reduce the code changes needed." },
@@ -1254,7 +1255,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     solutionHeading: "24/7 Managed AWS Threat Defense",
     solutionDescription:
-      "We deliver unified Cloud Security Posture Management (CSPM) and threat detection backed by our 24/7 Security Operations Centre.",
+      <>{"We deliver unified Cloud Security Posture Management (CSPM) and "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">threat detection</Link>{" backed by our 24/7 Security Operations Centre."}</>,
     differentiatorBullets: [
       "Turnkey Amazon GuardDuty threat monitoring covering EC2, S3, RDS, and EKS workloads",
       "Automated incident containment playbooks isolating compromised instances and revoking IAM sessions",
@@ -1464,8 +1465,8 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is this different from your AWS security management service?", answer: "Security management covers the broader security programme, including posture, IAM and perimeter controls. Threat detection is focused on managed detection and response: watching GuardDuty, Inspector and Security Hub findings 24/7, investigating them and containing confirmed threats." },
-      { question: "Which GuardDuty protection plans do you enable?", answer: "We select plans based on your workloads. Typically this includes S3 Protection, EKS Protection, Runtime Monitoring for EC2, ECS and EKS, Malware Protection for EC2 and S3, RDS Protection for Aurora, and Lambda Protection. We review cost and coverage with you before enabling each." },
+      { question: "How is this different from your AWS security management service?", answer: <><Link href="/aws-security-managed-services" className="contextual-internal-link">Security management</Link>{" covers the broader security programme, including posture, IAM and perimeter controls. Threat detection is focused on managed detection and response: watching GuardDuty, Inspector and Security Hub findings 24/7, investigating them and containing confirmed threats."}</> },
+      { question: "Which GuardDuty protection plans do you enable?", answer: <>{"We select plans based on your workloads. Typically this includes S3 Protection, EKS Protection, Runtime Monitoring for EC2, "}<Link href="/aws-container-managed-services" className="contextual-internal-link">ECS</Link>{" and EKS, Malware Protection for EC2 and S3, "}<Link href="/aws-database-managed-services" className="contextual-internal-link">RDS</Link>{" Protection for Aurora, and Lambda Protection. We review cost and coverage with you before enabling each."}</> },
       { question: "Will automated response actions affect production without our approval?", answer: "Only where you have pre-approved them. We agree each playbook with you and set whether it runs automatically, for example revoking an exposed access key, or waits for analyst or client approval, for example isolating a production instance." },
       { question: "Can you work with our existing SIEM?", answer: "Yes. Amazon Security Lake stores data in the open OCSF format, so findings and logs can be shared with SIEM tools such as Microsoft Sentinel, Splunk or Google Security Operations through subscriber access." },
     ],
@@ -1509,7 +1510,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "AWS estates rarely stay small. New teams, products and environments each want their own accounts, and without a deliberate structure that growth produces inconsistent controls, unmanaged root users, untagged resources and audit findings that take weeks to answer.",
-      "Devopstrio designs and runs governance for multi-account AWS. We build the AWS Organizations hierarchy and Control Tower landing zone, apply Service Control Policies and Resource Control Policies, centralise access through IAM Identity Center, enforce tagging policies, and run AWS Config rules, conformance packs and Audit Manager to produce evidence for ISO 27001, CIS and NCSC Cloud Security Principles. Threat monitoring and incident response sit with our AWS threat detection service.",
+      <>{"Devopstrio designs and runs governance for multi-account AWS. We build the AWS Organizations hierarchy and Control Tower landing zone, apply Service Control Policies and Resource Control Policies, centralise access through IAM Identity Center, enforce tagging policies, and run AWS Config rules, conformance packs and Audit Manager to produce evidence for ISO 27001, CIS and NCSC Cloud Security Principles. Threat monitoring and incident response sit with our "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">AWS threat detection</Link>{" service."}</>,
     ],
     challenges: [
       "Accounts created ad hoc, with inconsistent baselines, logging and network configuration.",
@@ -1653,7 +1654,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Modern engineering organizations require automated, reliable deployment pipelines to deliver software at speed. Manual console edits, fragile build scripts, and unversioned infrastructure configs create bottlenecks and introduce production outages.",
-      "Devopstrio manages and modernizes your AWS DevOps workflows. We build self-healing CI/CD pipelines, implement secure container registries (ECR), automate Infrastructure as Code with Terraform and AWS CDK, and manage auto-scaling build runners.",
+      <>{"Devopstrio manages and modernizes your AWS DevOps workflows. We build self-healing "}<Link href="/aws-ci-cd-pipelines-managed-services" className="contextual-internal-link">CI/CD pipelines</Link>{", implement secure container registries (ECR), automate "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Infrastructure as Code</Link>{" with Terraform and AWS CDK, and manage auto-scaling build runners."}</>,
     ],
     challenges: [
       "Slow, manual deployment processes delaying feature delivery to customers.",
@@ -1768,7 +1769,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Releasing software to AWS often depends on a handful of hand-built pipelines, static access keys stored as CI secrets and deployment steps that only one engineer understands. Releases become infrequent and risky, and when a deployment fails, rolling back is manual and slow.",
-      "Devopstrio designs, builds and operates CI/CD pipelines for AWS workloads. We work with CodePipeline, CodeBuild and CodeDeploy or with GitHub Actions and GitLab CI connected to AWS through OIDC, implement blue/green and canary releases for ECS, EKS, Lambda and EC2, manage artefacts in ECR and CodeArtifact, embed security scanning and report DORA metrics. Infrastructure provisioning code and its workflows sit with our AWS infrastructure as code service.",
+      <>{"Devopstrio designs, builds and operates CI/CD pipelines for AWS workloads. We work with CodePipeline, CodeBuild and CodeDeploy or with GitHub Actions and GitLab CI connected to AWS through OIDC, implement blue/green and canary releases for "}<Link href="/aws-container-managed-services" className="contextual-internal-link">ECS</Link>{", EKS, Lambda and EC2, manage artefacts in ECR and CodeArtifact, embed security scanning and report DORA metrics. Infrastructure provisioning code and its workflows sit with our "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">AWS infrastructure as code</Link>{" service."}</>,
     ],
     challenges: [
       "Static AWS access keys stored in CI systems, creating a standing credential exposure risk.",
@@ -1902,7 +1903,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Many AWS estates are only partly in code. Some resources were built in the console, others by scripts, and Terraform state files are shared by hand or stored on laptops. Changes are hard to review, environments drift apart and nobody is sure whether the code still matches what is running.",
-      "Devopstrio builds and maintains infrastructure as code for AWS. We work in Terraform, OpenTofu, AWS CDK and CloudFormation, creating versioned module libraries, secure remote state, scheduled drift detection and policy-as-code checks with OPA and Checkov, all delivered through pull request review and GitOps workflows. Application build and release pipelines sit with our AWS CI/CD pipelines service.",
+      <>{"Devopstrio builds and maintains infrastructure as code for AWS. We work in Terraform, OpenTofu, AWS CDK and CloudFormation, creating versioned module libraries, secure remote state, scheduled drift detection and policy-as-code checks with OPA and Checkov, all delivered through pull request review and GitOps workflows. Application build and release pipelines sit with our "}<Link href="/aws-ci-cd-pipelines-managed-services" className="contextual-internal-link">AWS CI/CD pipelines</Link>{" service."}</>,
     ],
     challenges: [
       "Resources created in the console with no code, making environments impossible to reproduce.",
@@ -1991,7 +1992,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Terraform, OpenTofu, AWS CDK or CloudFormation: which should we use?", answer: "It depends on your team and estate. Terraform and OpenTofu suit multi-cloud teams and have a large module ecosystem. AWS CDK suits developers who prefer general-purpose languages. CloudFormation integrates natively with AWS services such as Control Tower and Service Catalog. We work with all four and can help you standardise." },
+      { question: "Terraform, OpenTofu, AWS CDK or CloudFormation: which should we use?", answer: <>{"It depends on your team and estate. Terraform and OpenTofu suit multi-cloud teams and have a large module ecosystem. AWS CDK suits developers who prefer general-purpose languages. CloudFormation integrates natively with AWS services such as "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">Control Tower</Link>{" and Service Catalog. We work with all four and can help you standardise."}</> },
       { question: "Can you bring resources built in the console under code?", answer: "Yes. We use Terraform import blocks, OpenTofu import and CloudFormation resource import to adopt existing resources without recreating them, prioritising critical infrastructure first." },
       { question: "How do you detect and handle drift?", answer: "We run scheduled Terraform plans and CloudFormation drift detection against each environment. Detected drift is reported, investigated and either reverted to match code or brought into code through a reviewed change." },
       { question: "How is this different from your AWS CI/CD pipelines service?", answer: "This service covers infrastructure code: modules, state, policy checks and the plan and apply workflow. The CI/CD pipelines service covers application build, test and release. Many clients use both, sharing the same OIDC and approval model." },
@@ -2036,7 +2037,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Running Kubernetes in production requires deep expertise in cluster networking, storage classes, security policies, and continuous lifecycle maintenance. As Kubernetes releases new versions every four months, falling behind risks end-of-support and security vulnerabilities.",
-      "Devopstrio manages mission-critical Amazon EKS clusters. We handle zero-downtime control plane and managed node pool upgrades, optimize cluster autoscaling with Karpenter, enforce network policies (AWS VPC CNI), and secure container workloads with Amazon GuardDuty for EKS.",
+      <>{"Devopstrio manages mission-critical Amazon EKS clusters. We handle zero-downtime control plane and managed node pool upgrades, optimize cluster autoscaling with Karpenter, enforce network policies (AWS VPC CNI), and secure container workloads with "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">Amazon GuardDuty</Link>{" for EKS."}</>,
     ],
     challenges: [
       "Fear of breaking production workloads during mandatory quarterly EKS version upgrades.",
@@ -2108,7 +2109,7 @@ export const awsServices: CloudServiceItem[] = [
       { question: "How does Karpenter improve on traditional Cluster Autoscaler?", answer: "Karpenter observes unscheduled pods, evaluates their specific resource requirements, and bypasses node groups to launch the exact right-sized EC2 instance directly in under 45 seconds." },
       { question: "What happens if we fall behind on EKS version upgrades?", answer: "Each Kubernetes version receives 14 months of EKS standard support, then moves to extended support for a further 12 months at a higher hourly cluster charge. We plan upgrades so clusters stay within standard support, checking deprecated APIs and add-on compatibility before each one." },
       { question: "Should we use EKS Auto Mode or manage nodes ourselves?", answer: "EKS Auto Mode hands node provisioning, scaling and patching to AWS, which suits teams that want less to operate. Self-managed Karpenter and managed node groups give more control over instance types, AMIs and configuration. We assess your workloads and recommend the right fit." },
-      { question: "Do you also manage Amazon ECS and AWS Fargate?", answer: "Yes, through our dedicated AWS container management service. This service focuses on Amazon EKS and the Kubernetes ecosystem around it." },
+      { question: "Do you also manage Amazon ECS and AWS Fargate?", answer: <>{"Yes, through our dedicated "}<Link href="/aws-container-managed-services" className="contextual-internal-link">AWS container management</Link>{" service. This service focuses on Amazon EKS and the Kubernetes ecosystem around it."}</> },
     ],
     businessChallenges: ["Kubernetes complexity", "Version deprecations", "Runaway cluster costs"],
     devopstrioSolution: "Managed EKS operations ensuring zero-downtime upgrades and optimized cluster scaling.",
@@ -2149,7 +2150,7 @@ export const awsServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client retains ownership of all AWS accounts, clusters, registries and images.", approved: true },
     ],
     overviewParagraphs: [
-      "Not every containerised workload needs Kubernetes. Amazon ECS, with EC2 or AWS Fargate capacity, runs production services with far less platform overhead, and AWS App Runner covers simple web services. But these platforms still need operating: task definitions drift, images go unscanned, scaling policies lag behind demand and capacity providers are left on defaults that waste money.",
+      <>{"Not every containerised workload needs "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">Kubernetes</Link>{". Amazon ECS, with EC2 or AWS Fargate capacity, runs production services with far less platform overhead, and AWS App Runner covers simple web services. But these platforms still need operating: task definitions drift, images go unscanned, scaling policies lag behind demand and capacity providers are left on defaults that waste money."}</>,
       "Devopstrio runs your non-Kubernetes container estate on AWS. We manage ECS clusters on EC2 and Fargate, capacity providers and service auto scaling, Amazon ECR repositories with lifecycle policies and vulnerability scanning, App Runner services, and CloudWatch Container Insights monitoring. Amazon EKS clusters are covered by our Amazon EKS management service.",
     ],
     challenges: [
@@ -2364,7 +2365,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Can you help migrate our self-hosted database to Amazon Aurora?", answer: "Yes. We utilize AWS Database Migration Service (DMS) and Schema Conversion Tool (SCT) to migrate databases to Amazon Aurora with minimal downtime." },
+      { question: "Can you help migrate our self-hosted database to Amazon Aurora?", answer: <>{"Yes. We utilize AWS Database Migration Service (DMS) and Schema Conversion Tool (SCT) to migrate databases to "}<Link href="/aws-aurora-managed-services" className="contextual-internal-link">Amazon Aurora</Link>{" with minimal downtime."}</> },
       { question: "Which Amazon RDS engines do you support?", answer: "We manage RDS for PostgreSQL, MySQL, MariaDB, SQL Server, Oracle and Db2, including licence-included and bring-your-own-licence options where the engine supports them." },
       { question: "What is RDS Extended Support and how do we avoid it?", answer: "When a major engine version reaches the end of RDS standard support, AWS moves instances onto paid Extended Support rather than upgrading them. We track end-of-support dates and plan major version upgrades ahead of time, using Blue/Green Deployments to minimise downtime." },
       { question: "How do RDS Blue/Green Deployments reduce upgrade risk?", answer: "A synchronised copy of the production database is created and upgraded in a separate staging environment. Once it is validated, switchover typically completes in under a minute, and the original environment is kept so you can fall back if needed." },
@@ -2408,7 +2409,7 @@ export const awsServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client retains ownership of all AWS accounts, clusters, snapshots and encryption keys.", approved: true },
     ],
     overviewParagraphs: [
-      "Amazon Aurora is not just a faster RDS engine. Its shared, distributed storage, up to 15 Aurora Replicas, Serverless v2 capacity, Global Database and choice of Standard or I/O-Optimized storage give you design options that standard RDS does not, and each one changes availability, performance and cost in different ways.",
+      <>{"Amazon Aurora is not just a faster "}<Link href="/aws-database-managed-services" className="contextual-internal-link">RDS</Link>{" engine. Its shared, distributed storage, up to 15 Aurora Replicas, Serverless v2 capacity, Global Database and choice of Standard or I/O-Optimized storage give you design options that standard RDS does not, and each one changes availability, performance and cost in different ways."}</>,
       "Devopstrio operates Aurora MySQL and Aurora PostgreSQL as a specialist service. We design replica and failover topology, size Serverless v2 capacity ranges, run Global Database for cross-region reads and recovery, tune queries with CloudWatch Database Insights, choose the right storage configuration on cost, and use blue/green deployments for upgrades. Amazon RDS for other engines is covered by our Amazon RDS management service.",
     ],
     challenges: [
@@ -2543,7 +2544,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "In an era of rising ransomware threats and hardware outages, unverified backups are an existential risk. Many enterprises only discover that their backup snapshots are corrupted or unrecoverable during an actual disaster.",
-      "Devopstrio designs, manages, and regularly tests comprehensive AWS Backup and Disaster Recovery solutions. Utilizing AWS Backup Vault Lock, cross-region and cross-account replication, and automated test failovers, we ensure your business can recover rapidly with zero data loss.",
+      <>{"Devopstrio designs, manages, and regularly tests comprehensive AWS Backup and "}<Link href="/aws-disaster-recovery-managed-services" className="contextual-internal-link">Disaster Recovery</Link>{" solutions. Utilizing AWS Backup Vault Lock, cross-region and cross-account replication, and automated test failovers, we ensure your business can recover rapidly with zero data loss."}</>,
     ],
     challenges: [
       "Uncertainty whether existing snapshots can be restored within acceptable business timeframes.",
@@ -2757,7 +2758,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is this different from your AWS Backup service?", answer: "Our AWS Backup service manages backup policies, vaults, retention and Vault Lock. Disaster recovery covers restoring whole services: recovery objectives, strategy, replication of running workloads, failover automation, runbooks and drills." },
+      { question: "How is this different from your AWS Backup service?", answer: <>{"Our "}<Link href="/aws-backup-disaster-recovery-managed-services" className="contextual-internal-link">AWS Backup</Link>{" service manages backup policies, vaults, retention and Vault Lock. Disaster recovery covers restoring whole services: recovery objectives, strategy, replication of running workloads, failover automation, runbooks and drills."}</> },
       { question: "Which DR strategy do we need?", answer: "It depends on each workload's RPO, RTO and budget. Backup and restore is cheapest but slowest. Pilot light keeps core data replicated with minimal compute. Warm standby runs a scaled-down copy. Multi-site active/active serves traffic from more than one region. Most estates use a mix." },
       { question: "What does AWS Elastic Disaster Recovery do?", answer: "AWS Elastic Disaster Recovery continuously replicates servers, from on-premises, other clouds or another AWS Region, into a low-cost staging area. During a drill or disaster it launches recovery instances, and its point-in-time recovery helps restore to a state before an attack." },
       { question: "How often should we run DR drills?", answer: "We agree a schedule based on criticality and regulatory needs, typically at least annually for each tier and more often for critical services. DRS test launches let us run drills without affecting production." },
@@ -2822,7 +2823,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Unified AWS Hybrid Operations",
     solutionDescription:
-      "We implement and operate AWS Outposts and hybrid connectivity to provide a seamless AWS experience across physical and cloud locations.",
+      <>{"We implement and operate "}<Link href="/aws-outposts-operations-managed-services" className="contextual-internal-link">AWS Outposts</Link>{" and hybrid connectivity to provide a seamless AWS experience across physical and cloud locations."}</>,
     differentiatorBullets: [
       "Turnkey AWS Outposts rack and server lifecycle management",
       "Redundant AWS Direct Connect and transit gateway hybrid networking",
@@ -2882,7 +2883,7 @@ export const awsServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "What services run locally on AWS Outposts?", answer: "AWS Outposts supports Amazon EC2, Amazon EBS, Amazon S3, Amazon ECS, Amazon EKS, and Amazon RDS locally on your hardware." },
+      { question: "What services run locally on AWS Outposts?", answer: <>{"AWS Outposts supports Amazon EC2, Amazon EBS, Amazon S3, "}<Link href="/aws-container-managed-services" className="contextual-internal-link">Amazon ECS</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">Amazon EKS</Link>{", and Amazon RDS locally on your hardware."}</> },
       { question: "Can you manage our existing on-premises servers without Outposts?", answer: "Yes. We register on-premises Windows and Linux servers with AWS Systems Manager through hybrid activations, so they are patched, inventoried and accessed through Session Manager in the same way as EC2 instances." },
       { question: "How do you make Direct Connect resilient?", answer: "We follow AWS Direct Connect resiliency recommendations, using connections at more than one Direct Connect location where the workload requires it, with Site-to-Site VPN as a backup path and BGP tuned for predictable failover. Failover is tested on a schedule." },
       { question: "How does this service relate to your AWS Outposts operations service?", answer: "This service covers the wider hybrid estate: connectivity, hybrid DNS, on-premises server management and governance across sites and AWS Regions. Day-to-day running of Outposts racks and servers is covered in depth by our dedicated AWS Outposts operations service." },
@@ -2927,7 +2928,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Some workloads cannot run in an AWS Region: data that must stay in a specific building or country, systems that need single-digit millisecond latency to factory equipment, trading venues or users, or sites that must keep processing locally. AWS Outposts brings AWS infrastructure on site, and AWS Local Zones place AWS compute closer to population and industry centres.",
-      "Devopstrio operates these edge and on-premises AWS footprints. We plan Outposts rack and server capacity, configure the service link, local gateway and customer-owned IP pools, place workloads between Outposts, Local Zones and the parent Region, monitor capacity and connectivity, and coordinate hardware lifecycle with AWS. General hybrid connectivity such as Direct Connect and VPN sits with our AWS hybrid cloud management service.",
+      <>{"Devopstrio operates these edge and on-premises AWS footprints. We plan Outposts rack and server capacity, configure the service link, local gateway and customer-owned IP pools, place workloads between Outposts, Local Zones and the parent Region, monitor capacity and connectivity, and coordinate hardware lifecycle with AWS. General hybrid connectivity such as Direct Connect and VPN sits with our "}<Link href="/aws-hybrid-cloud-managed-services" className="contextual-internal-link">AWS hybrid cloud management</Link>{" service."}</>,
     ],
     challenges: [
       "Fixed Outposts capacity that runs out because instance slots were not planned against workload growth.",
@@ -2937,7 +2938,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     solutionHeading: "AWS Operations at the Edge",
     solutionDescription:
-      "We treat Outposts and Local Zones as part of your AWS estate, with the same Infrastructure as Code, monitoring and change control, plus the capacity and site planning that fixed on-premises hardware needs.",
+      <>{"We treat Outposts and Local Zones as part of your AWS estate, with the same "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Infrastructure as Code</Link>{", monitoring and change control, plus the capacity and site planning that fixed on-premises hardware needs."}</>,
     differentiatorBullets: [
       "Capacity planning for Outposts instance slots, EBS and S3 on Outposts against workload forecasts",
       "Local gateway route tables, customer-owned IP pools and on-premises routing designed with your network team",

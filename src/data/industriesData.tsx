@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
 export interface IndustryItem {
   id: string;
   slug: string;
@@ -10,10 +12,10 @@ export interface IndustryItem {
   btnText: string;
   slaTag: string;
   highlights: string[];
-  challenges: string[];
-  solutions: string[];
+  challenges: ReactNode[];
+  solutions: ReactNode[];
   compliance: string[];
-  keyCapabilities: string[];
+  keyCapabilities: ReactNode[];
   metrics: { value: string; label: string }[];
   seoTitle?: string;
   seoDescription?: string;
@@ -37,22 +39,22 @@ export const industriesData: IndustryItem[] = [
     challenges: [
       "Strict regulatory oversight requiring audited encryption, zero-loss transaction logs, and continuous SOC containment.",
       "Sophisticated spear-phishing, ransomware, and volumetric DDoS attacks aimed at payment gateways.",
-      "Legacy mainframe infrastructure coupled with modern hybrid cloud migration friction.",
+      <>{"Legacy mainframe infrastructure coupled with modern "}<Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"hybrid cloud migration"}</Link>{" friction."}</>,
       "Strict operational resilience mandates with near-zero RTO/RPO expectations."
     ],
     solutions: [
-      "Dedicated DevSecOps & SRE pods monitoring core transaction rails 24/7/365.",
-      "Automated continuous compliance enforcement mapped to FCA guidelines and ISO 27001.",
-      "Immutable multi-region cloud backup vaults ensuring rapid recovery even in extreme disaster scenarios.",
-      "Zero-Trust Network Access (ZTNA) and hardware-backed MFA across all remote trading environments."
+      <>{"Dedicated "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevSecOps"}</Link>{" & "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE pods"}</Link>{" monitoring core transaction rails 24/7/365."}</>,
+      <>{"Automated continuous "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"compliance enforcement"}</Link>{" mapped to FCA guidelines and ISO 27001."}</>,
+      <>{"Immutable multi-region "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"cloud backup vaults"}</Link>{" ensuring rapid recovery even in extreme disaster scenarios."}</>,
+      <><Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust Network Access (ZTNA)"}</Link>{" and hardware-backed MFA across all remote trading environments."}</>
     ],
     compliance: ["FCA UK", "PCI-DSS Level 1", "SOC 2 Type II", "ISO 27001", "GDPR / DPA 2018"],
     keyCapabilities: [
       "Sub-millisecond Transaction Routing",
-      "Air-Gapped Backup Vaults",
-      "24/7 Human-Led MDR & Threat Hunting",
+      <>{"Air-Gapped "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Backup Vaults"}</Link></>,
+      <>{"24/7 Human-Led "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"MDR & Threat Hunting"}</Link></>,
       "Confidential Compute Enclaves",
-      "Automated Audit Trail Generation"
+      <>{"Automated "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"Audit Trail Generation"}</Link></>
     ],
     metrics: [
       { value: "99.999%", label: "Platform Availability" },
@@ -81,18 +83,18 @@ export const industriesData: IndustryItem[] = [
       "Stringent patient privacy regulations including NHS DSPT, Caldicott Principles, and GDPR."
     ],
     solutions: [
-      "Fully compliant Azure Health Cloud and AWS for Health managed architectures.",
-      "Medical endpoint lifecycle management with zero-touch Intune provisioning for clinical tablets and workstations.",
-      "Micro-segmented clinical networks preventing lateral threat movement into patient diagnostic systems.",
-      "Guaranteed under 10-minute remote helpdesk SLAs directly supporting frontline medical teams."
+      <>{"Fully compliant "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" Health Cloud and "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" for Health managed architectures."}</>,
+      <>{"Medical "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"endpoint lifecycle management"}</Link>{" with zero-touch Intune provisioning for clinical tablets and workstations."}</>,
+      <>{"Micro-segmented "}<Link href="/network-managed-services" className="contextual-internal-link">{"clinical networks"}</Link>{" preventing lateral threat movement into patient diagnostic systems."}</>,
+      <>{"Guaranteed under 10-minute "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"remote helpdesk"}</Link>{" SLAs directly supporting frontline medical teams."}</>
     ],
     compliance: ["NHS Data Security and Protection Toolkit (DSPT)", "UK GDPR", "Cyber Essentials Plus", "Caldicott Principles", "HIPAA on request (US clients)"],
     keyCapabilities: [
-      "Zero-Trust Medical Access",
+      <><Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust Medical Access"}</Link></>,
       "Continuous DICOM/PACS Storage Management",
-      "Rapid Clinician Helpdesk (< 10 min)",
-      "Automated Vulnerability Patching",
-      "Disaster Recovery for Clinical Records"
+      <>{"Rapid "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"Clinician Helpdesk"}</Link>{" (< 10 min)"}</>,
+      <>{"Automated "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"Vulnerability Patching"}</Link></>,
+      <><Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster Recovery"}</Link>{" for Clinical Records"}</>
     ],
     metrics: [
       { value: "100%", label: "DSPT Security Conformance" },
@@ -116,22 +118,22 @@ export const industriesData: IndustryItem[] = [
     highlights: ["Sub-second Auto-scale", "Multi-Region DB", "Global Edge CDN", "FinOps Savings"],
     challenges: [
       "Catastrophic revenue loss during peak shopping events (Black Friday, Cyber Monday, seasonal promotions).",
-      "Cart abandonment caused by sluggish page load times and unoptimized database queries.",
-      "Spiraling multi-cloud infrastructure bills during rapid international catalog expansion.",
+      <>{"Cart abandonment caused by sluggish page load times and unoptimized "}<Link href="/database-managed-services" className="contextual-internal-link">{"database queries"}</Link>{"."}</>,
+      <>{"Spiraling "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"multi-cloud infrastructure"}</Link>{" bills during rapid international catalog expansion."}</>,
       "Card fraud, credential stuffing, and scraper bots overwhelming checkout flows."
     ],
     solutions: [
-      "Automated container auto-scaling on Kubernetes that reacts in milliseconds to real-time traffic spikes.",
+      <>{"Automated container auto-scaling on "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" that reacts in milliseconds to real-time traffic spikes."}</>,
       "Global CDN caching with edge compute reducing checkout response times to under 300ms worldwide.",
-      "Embedded FinOps cost optimization ensuring you only pay for compute capacity utilized during seasonal highs.",
-      "Managed WAF and Cloudflare bot management shielding transaction gateways from malicious automation."
+      <>{"Embedded "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps cost optimization"}</Link>{" ensuring you only pay for compute capacity utilized during seasonal highs."}</>,
+      <><Link href="/cloud-security-managed-services" className="contextual-internal-link">{"Managed WAF"}</Link>{" and Cloudflare bot management shielding transaction gateways from malicious automation."}</>
     ],
     compliance: ["PCI-DSS Level 1", "GDPR", "ISO 27001", "SOC 2 Type II"],
     keyCapabilities: [
       "Predictive Auto-Scaling for Sales Events",
-      "FinOps Cloud Waste Elimination",
+      <><Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps Cloud Waste Elimination"}</Link></>,
       "Sub-300ms Global Edge Latency",
-      "Active-Active Multi-Region Databases",
+      <>{"Active-Active "}<Link href="/database-managed-services" className="contextual-internal-link">{"Multi-Region Databases"}</Link></>,
       "24/7 War-Room Engineering During Holidays"
     ],
     metrics: [
@@ -161,18 +163,18 @@ export const industriesData: IndustryItem[] = [
       "Handling cross-border mergers and confidential files without enterprise data loss prevention (DLP)."
     ],
     solutions: [
-      "Zero-Trust workstation and mobile device management powered by Microsoft 365 E5 and Intune.",
-      "Automated data classification and data loss prevention (DLP) preventing unauthorized external file sharing.",
+      <><Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust"}</Link>{" workstation and mobile "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device management"}</Link>{" powered by "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365 E5"}</Link>{" and Intune."}</>,
+      <>{"Automated data classification and "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"data loss prevention (DLP)"}</Link>{" preventing unauthorized external file sharing."}</>,
       "Dedicated VIP concierge support providing priority assistance to senior partners and leadership.",
-      "Cyber Essentials Plus accreditation readiness and routine simulated phishing drills."
+      <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials Plus accreditation"}</Link>{" readiness and routine simulated phishing drills."}</>
     ],
     compliance: ["Solicitors Regulation Authority (SRA)", "Cyber Essentials Plus", "ISO 27001", "GDPR"],
     keyCapabilities: [
       "Client Matter Isolation & Access Controls",
       "Encrypted Email & Secure File Portals",
       "Dedicated Partner White-Glove Support",
-      "Continuous Device Hardening",
-      "Automated Regulatory Backup Archive"
+      <>{"Continuous "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"Device Hardening"}</Link></>,
+      <>{"Automated "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Regulatory Backup Archive"}</Link></>
     ],
     metrics: [
       { value: "100%", label: "Audit & Cyber Insurance Readiness" },
@@ -201,14 +203,14 @@ export const industriesData: IndustryItem[] = [
       "ERP system outages disconnecting warehouse logistics, inventory tracking, and client deliveries."
     ],
     solutions: [
-      "Purdue Model network architecture isolating critical OT and SCADA environments from business enterprise networks.",
-      "Ruggedized edge compute management ensuring real-time machine telemetry continues even during WAN outages.",
-      "Round-the-clock physical server and VMware cluster monitoring with automated hardware failover.",
-      "Strict Disaster Recovery plans guaranteeing plant operations can resume within minutes of an incident."
+      <>{"Purdue Model "}<Link href="/network-managed-services" className="contextual-internal-link">{"network architecture"}</Link>{" isolating critical OT and SCADA environments from business enterprise networks."}</>,
+      <>{"Ruggedized "}<Link href="/hybrid-cloud-infrastructure-managed-services" className="contextual-internal-link">{"edge compute management"}</Link>{" ensuring real-time machine telemetry continues even during WAN outages."}</>,
+      <>{"Round-the-clock "}<Link href="/server-managed-services" className="contextual-internal-link">{"physical server"}</Link>{" and VMware cluster monitoring with automated hardware failover."}</>,
+      <>{"Strict "}<Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster Recovery"}</Link>{" plans guaranteeing plant operations can resume within minutes of an incident."}</>
     ],
     compliance: ["IEC 62443 Industrial Cybersecurity", "ISO 27001", "Cyber Essentials Plus", "NIST CSF"],
     keyCapabilities: [
-      "Purdue Model OT Network Isolation",
+      <>{"Purdue Model OT "}<Link href="/network-managed-services" className="contextual-internal-link">{"Network Isolation"}</Link></>,
       "High-Availability Edge Computing",
       "Real-Time SCADA/ICS Telemetry",
       "Predictive Maintenance Monitoring",
@@ -235,23 +237,23 @@ export const industriesData: IndustryItem[] = [
     slaTag: "99.999% SLA",
     highlights: ["Kubernetes Platform", "ArgoCD GitOps", "Multi-Cloud FinOps", "24/7 SRE Coverage"],
     challenges: [
-      "Developer burnout from exhausting 24/7 pager rotations and constant cloud infrastructure firefighting.",
-      "Slow, manual deployment pipelines introducing production bugs and service degradations.",
-      "Unpredictable cloud bills on AWS and Azure inflating operational costs faster than MRR growth.",
+      <>{"Developer burnout from exhausting 24/7 pager rotations and constant "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" firefighting."}</>,
+      <>{"Slow, manual "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"deployment pipelines"}</Link>{" introducing production bugs and service degradations."}</>,
+      <>{"Unpredictable "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"cloud bills"}</Link>{" on "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" inflating operational costs faster than MRR growth."}</>,
       "Customer enterprise procurement requiring rigorous SOC 2 Type II and ISO 27001 security proofs."
     ],
     solutions: [
-      "Turnkey internal developer platforms built on Kubernetes, ArgoCD, and Infrastructure as Code (Terraform).",
-      "24/7 follow-the-sun SRE team managing production incidents with a sub-8-minute response SLA.",
-      "Automated FinOps governance eliminating idle cloud resources and locking in savings plan discounts.",
-      "Codified security guardrails (Shift-Left DevSecOps) catching vulnerabilities directly in pull requests."
+      <>{"Turnkey "}<Link href="/platform-engineering-managed-services" className="contextual-internal-link">{"internal developer platforms"}</Link>{" built on "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", ArgoCD, and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" ("}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{")."}</>,
+      <>{"24/7 follow-the-sun "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE team"}</Link>{" managing production incidents with a sub-8-minute response SLA."}</>,
+      <>{"Automated "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps governance"}</Link>{" eliminating idle cloud resources and locking in savings plan discounts."}</>,
+      <>{"Codified security guardrails (Shift-Left "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevSecOps"}</Link>{") catching vulnerabilities directly in pull requests."}</>
     ],
     compliance: ["SOC 2 Type II", "ISO 27001", "GDPR", "Cyber Essentials Plus"],
     keyCapabilities: [
-      "24/7 Follow-the-Sun SRE On-Call",
-      "GitOps Automated CI/CD (ArgoCD / GitHub Actions)",
+      <>{"24/7 Follow-the-Sun "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE On-Call"}</Link></>,
+      <><Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"GitOps Automated CI/CD"}</Link>{" (ArgoCD / GitHub Actions)"}</>,
       "Zero-Downtime Blue/Green Deployments",
-      "Cost-Aware Kubernetes Autoscaling",
+      <>{"Cost-Aware "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes Autoscaling"}</Link></>,
       "Enterprise SOC 2 Certification Assistance"
     ],
     metrics: [
@@ -275,20 +277,20 @@ export const industriesData: IndustryItem[] = [
     slaTag: "Zero Dispatch Delay",
     highlights: ["SD-WAN Failover", "Warehouse Wi-Fi 6", "Fleet Telemetry", "Real-time ERP Uptime"],
     challenges: [
-      "Spotty warehouse Wi-Fi causing barcode scanners to disconnect and paralyzing order fulfillment.",
+      <>{"Spotty "}<Link href="/network-managed-services" className="contextual-internal-link">{"warehouse Wi-Fi"}</Link>{" causing barcode scanners to disconnect and paralyzing order fulfillment."}</>,
       "Single-point-of-failure internet connections causing costly distribution center standstills.",
-      "Real-time fleet tracking and dispatch ERP systems requiring non-stop database synchronizations."
+      <>{"Real-time fleet tracking and dispatch ERP systems requiring non-stop "}<Link href="/database-managed-services" className="contextual-internal-link">{"database synchronizations"}</Link>{"."}</>
     ],
     solutions: [
-      "High-density industrial Wi-Fi 6 design with active cellular failover (SD-WAN) across every distribution depot.",
-      "Centralized device lifecycle management and remote configuration for ruggedized Android warehouse scanners.",
-      "24/7 infrastructure observability ensuring enterprise ERP platforms remain responsive around the clock."
+      <>{"High-density industrial Wi-Fi 6 design with active cellular failover ("}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{") across every distribution depot."}</>,
+      <>{"Centralized "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device lifecycle management"}</Link>{" and remote configuration for ruggedized Android warehouse scanners."}</>,
+      <>{"24/7 "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"infrastructure observability"}</Link>{" ensuring enterprise ERP platforms remain responsive around the clock."}</>
     ],
     compliance: ["ISO 27001", "Cyber Essentials Plus", "GDPR"],
     keyCapabilities: [
-      "Dual-Carrier SD-WAN Automated Failover",
+      <>{"Dual-Carrier "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{" Automated Failover"}</>,
       "Warehouse High-Density Wi-Fi Optimization",
-      "Ruggedized Mobile Device MDM",
+      <>{"Ruggedized Mobile "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Device MDM"}</Link></>,
       "24/7 Supply Chain Telemetry Support"
     ],
     metrics: [
@@ -317,14 +319,14 @@ export const industriesData: IndustryItem[] = [
       "Campus networks overwhelmed by peak student Wi-Fi traffic during exam periods."
     ],
     solutions: [
-      "Automated zero-touch device enrollment for student fleets with strict cloud content filtering.",
-      "Robust campus-wide network upgrades with secure segregation between student and administrative networks.",
-      "Cost-effective educational Microsoft 365 and Google Workspace administration with enterprise cybersecurity."
+      <>{"Automated zero-touch "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device enrollment"}</Link>{" for student fleets with strict cloud content filtering."}</>,
+      <>{"Robust campus-wide "}<Link href="/network-managed-services" className="contextual-internal-link">{"network upgrades"}</Link>{" with secure segregation between student and administrative networks."}</>,
+      <>{"Cost-effective educational "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" and Google Workspace administration with "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"enterprise cybersecurity"}</Link>{"."}</>
     ],
     compliance: ["DfE Cyber Standards", "Cyber Essentials", "GDPR", "EdTech Safeguarding"],
     keyCapabilities: [
-      "Student & Faculty Device MDM",
-      "High-Bandwidth Campus Wi-Fi 6",
+      <>{"Student & Faculty "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Device MDM"}</Link></>,
+      <>{"High-Bandwidth "}<Link href="/network-managed-services" className="contextual-internal-link">{"Campus Wi-Fi"}</Link>{" 6"}</>,
       "Automated Safe Search & Content Guardrails",
       "Cost-Optimized Education Licensing"
     ],
@@ -339,8 +341,8 @@ export const industriesData: IndustryItem[] = [
     slug: "public-sector",
     category: "PUBLIC SECTOR & GOVERNMENT",
     name: "Public Sector & Government",
-    seoTitle: "Public Sector & Government Managed IT Services | Devopstrio",
-    seoDescription: "Crown Commercial Service aligned cloud and managed IT services for UK public sector bodies. Sovereign UK data residency, official-sensitive frameworks, and 24/7 SOC defense.",
+    seoTitle: "Public Sector Managed IT Services | Devopstrio",
+    seoDescription: "Managed IT services for public sector organisations, with secure cloud, user support and resilient infrastructure. Talk to Devopstrio.",
     tagline: "Sovereign UK cloud architectures, G-Cloud alignment, and certified cyber defense for government bodies and local authorities.",
     heroHeadline: "Managed IT Services for the Public Sector",
     heroSubheadline: "Deliver citizen-first public services with sovereign UK data governance, OFFICIAL-SENSITIVE compliance, and proactive 24/7 UK-based security operations.",
@@ -354,16 +356,16 @@ export const industriesData: IndustryItem[] = [
       "Sophisticated nation-state cyber threats targeting local authority and governmental networks."
     ],
     solutions: [
-      "Sovereign UK data center hosting with automated multi-region backup across UK South and UK West.",
-      "Modernization of legacy civil service workloads into containerized, secure digital platforms.",
-      "Continuous 24/7 UK-based SOC monitoring, zero-trust access control, and proactive threat hunting."
+      <>{"Sovereign UK "}<Link href="/hosting-managed-services" className="contextual-internal-link">{"data center hosting"}</Link>{" with automated "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"multi-region backup"}</Link>{" across UK South and UK West."}</>,
+      <><Link href="/application-modernisation-managed-services" className="contextual-internal-link">{"Modernization of legacy civil service workloads"}</Link>{" into containerized, secure digital platforms."}</>,
+      <>{"Continuous 24/7 UK-based "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"SOC monitoring"}</Link>{", "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust access control"}</Link>{", and proactive "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"threat hunting"}</Link>{"."}</>
     ],
     compliance: ["Cyber Essentials Plus", "UK GDPR", "ISO 27001", "NCSC CAF Aligned"],
     keyCapabilities: [
       "UK Sovereign Data Residency",
       "G-Cloud Aligned Deployments",
       "Citizen Portal High Availability",
-      "Zero-Trust Public Network Segregation"
+      <><Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust"}</Link>{" Public "}<Link href="/network-managed-services" className="contextual-internal-link">{"Network Segregation"}</Link></>
     ],
     metrics: [
       { value: "100%", label: "UK Data Sovereignty" },
@@ -386,13 +388,13 @@ export const industriesData: IndustryItem[] = [
     slaTag: "Zero Ingest Latency",
     highlights: ["4K/8K Remote Rigs", "Multi-Petabyte Storage", "Cloud Render Bursting", "TPN Security Aligned"],
     challenges: [
-      "Terabyte-scale raw video files overwhelming local networks and slowing down collaborative editing workflows.",
+      <>{"Terabyte-scale raw video files overwhelming "}<Link href="/network-managed-services" className="contextual-internal-link">{"local networks"}</Link>{" and slowing down collaborative editing workflows."}</>,
       "Creative talent distributed across global time zones needing low-latency remote access to editing workstations.",
       "Content piracy risks and intellectual property leaks during pre-release production stages."
     ],
     solutions: [
-      "Dedicated ultra-high-speed NVMe shared storage architectures with automated cold-tier archiving.",
-      "Zero-latency virtual creative desktop instances with dedicated GPU passthrough for editors and animators.",
+      <>{"Dedicated ultra-high-speed NVMe "}<Link href="/infrastructure-managed-services" className="contextual-internal-link">{"shared storage architectures"}</Link>{" with automated cold-tier archiving."}</>,
+      <>{"Zero-latency "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"virtual creative desktop instances"}</Link>{" with dedicated GPU passthrough for editors and animators."}</>,
       "Air-gapped production zones, watermarking guardrails, and encrypted transport aligned with TPN guidelines."
     ],
     compliance: ["TPN Aligned", "UK GDPR", "Cyber Essentials Plus", "ISO 27001"],
@@ -400,7 +402,7 @@ export const industriesData: IndustryItem[] = [
       "High-Bandwidth Media Asset Management",
       "GPU Cloud Workstations for Remote Editors",
       "Elastic Render-Farm Bursting",
-      "Production Network Security Isolation"
+      <>{"Production "}<Link href="/network-managed-services" className="contextual-internal-link">{"Network Security Isolation"}</Link></>
     ],
     metrics: [
       { value: "10Gbps+", label: "Studio Storage Throughput" },
@@ -413,8 +415,8 @@ export const industriesData: IndustryItem[] = [
     slug: "energy-utilities",
     category: "ENERGY & UTILITIES",
     name: "Energy, Utilities & Cleantech",
-    seoTitle: "Energy & Utilities Managed IT Services | Devopstrio",
-    seoDescription: "High-resilience cloud infrastructure and IT management for energy providers, renewable grids, and utilities. SCADA telemetry monitoring and 24/7 disaster recovery.",
+    seoTitle: "Managed IT for Energy & Utilities | Devopstrio",
+    seoDescription: "Managed IT for energy and utility firms. Support critical systems with secure infrastructure, monitoring and recovery planning. Talk to us.",
     tagline: "Mission-critical IT resilience, field IoT telemetry, and regulatory compliance for modern energy and utilities grids.",
     heroHeadline: "Managed IT Services for Energy and Utilities",
     heroSubheadline: "Safeguard distributed grid telemetry, ensure continuous billing operations, and defend critical utility systems with 24/7 proactive engineering.",
@@ -428,15 +430,15 @@ export const industriesData: IndustryItem[] = [
       "Legacy utility billing systems struggling to process high-frequency smart meter telemetry feeds."
     ],
     solutions: [
-      "Air-gapped operational technology (OT) monitoring with unidirectional security gateways.",
-      "Resilient edge IoT collectors feeding scalable cloud analytics pipelines for real-time grid balancing.",
-      "Automated active-active multi-region cloud disaster recovery ensuring zero downtime for customer portals."
+      <>{"Air-gapped "}<Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"operational technology (OT) monitoring"}</Link>{" with unidirectional security gateways."}</>,
+      <>{"Resilient edge IoT collectors feeding scalable "}<Link href="/cloud-data-platform-managed-services" className="contextual-internal-link">{"cloud analytics pipelines"}</Link>{" for real-time grid balancing."}</>,
+      <>{"Automated active-active multi-region "}<Link href="/draas-managed-services" className="contextual-internal-link">{"cloud disaster recovery"}</Link>{" ensuring zero downtime for customer portals."}</>
     ],
     compliance: ["NIS Directive Aligned", "ISO 27001", "Cyber Essentials Plus", "UK GDPR"],
     keyCapabilities: [
       "Critical National Infrastructure Hardening",
-      "Real-Time Smart Meter Data Pipelines",
-      "Multi-Region Active-Active Cloud Architecture",
+      <>{"Real-Time "}<Link href="/cloud-data-platform-managed-services" className="contextual-internal-link">{"Smart Meter Data Pipelines"}</Link></>,
+      <>{"Multi-Region Active-Active "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Cloud Architecture"}</Link></>,
       "24/7 Incident War Room Coverage"
     ],
     metrics: [
@@ -465,16 +467,16 @@ export const industriesData: IndustryItem[] = [
       "Lost, stolen, or damaged tablets and laptops compromising project schematics and contractor access."
     ],
     solutions: [
-      "Plug-and-play 'Site-in-a-Box' 5G SD-WAN units providing secure, multi-carrier connectivity within 24 hours.",
+      <>{"Plug-and-play 'Site-in-a-Box' 5G "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{" units providing secure, multi-carrier connectivity within 24 hours."}</>,
       "Cloud file optimization and local caching servers ensuring fast rendering of Autodesk and Revit files.",
-      "Centralized Mobile Device Management (MDM) with automated remote wipe for lost field hardware."
+      <>{"Centralized "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Mobile Device Management (MDM)"}</Link>{" with automated remote wipe for lost field hardware."}</>
     ],
     compliance: ["Cyber Essentials Plus", "UK GDPR", "ISO 27001", "BSI PAS 1192 Aligned"],
     keyCapabilities: [
       "Jobsite Rapid Cellular Broadband (5G/LTE)",
       "BIM Cloud Collaboration Architecture",
-      "Field Ruggedized Tablet Management",
-      "Contractor Zero-Trust Network Access"
+      <>{"Field Ruggedized "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Tablet Management"}</Link></>,
+      <>{"Contractor "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust Network Access"}</Link></>
     ],
     metrics: [
       { value: "< 24 Hrs", label: "New Site Turn-Up Time" },
@@ -487,8 +489,8 @@ export const industriesData: IndustryItem[] = [
     slug: "non-profit-charities",
     category: "NON-PROFIT & THIRD SECTOR",
     name: "Non-Profit & Third Sector",
-    seoTitle: "Charity & Non-Profit Managed IT Support | Devopstrio",
-    seoDescription: "Cost-optimized managed IT services and cloud solutions for UK charities, social enterprises, and non-profits. Maximizing Microsoft grant funding and donor security.",
+    seoTitle: "IT Support for Charities & Non-Profits | Devopstrio",
+    seoDescription: "Managed IT support for charities and non-profits. Protect donor data, support staff and volunteers, and keep IT costs predictable.",
     tagline: "Maximize non-profit technology grants, protect donor records, and empower volunteers with cost-effective managed IT.",
     heroHeadline: "Managed IT Services for Charities",
     heroSubheadline: "Unlock free and discounted Microsoft 365 cloud grants, protect donor and volunteer data under UK GDPR, and keep remote charity teams fully supported.",
@@ -502,16 +504,16 @@ export const industriesData: IndustryItem[] = [
       "High volunteer turnover leading to orphan accounts and data leakage of confidential donor records."
     ],
     solutions: [
-      "Grant-optimized licensing architecture securing free Microsoft 365 Business Premium allocations for eligible charities.",
+      <>{"Grant-optimized licensing architecture securing free "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365 Business Premium"}</Link>{" allocations for eligible charities."}</>,
       "Automated volunteer onboarding/offboarding workflows preventing unauthorized data retention.",
-      "Enterprise-grade email security, anti-phishing protection, and multi-factor authentication scaled for non-profit budgets."
+      <>{"Enterprise-grade "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"email security"}</Link>{", anti-phishing protection, and multi-factor authentication scaled for non-profit budgets."}</>
     ],
     compliance: ["Charity Commission Guidelines", "Cyber Essentials", "UK GDPR", "PCI-DSS for Donations"],
     keyCapabilities: [
       "Non-Profit Cloud Grant Maximization",
       "Donor CRM Security & UK GDPR Compliance",
-      "Flexible Remote Staff & Volunteer Support",
-      "Cost-Controlled Predictable Monthly Retainers"
+      <>{"Flexible "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"Remote Staff & Volunteer Support"}</Link></>,
+      <>{"Cost-Controlled "}<Link href="/pricing" className="contextual-internal-link">{"Predictable Monthly Retainers"}</Link></>
     ],
     metrics: [
       { value: "£10K+", label: "Avg Annual Grant Savings" },

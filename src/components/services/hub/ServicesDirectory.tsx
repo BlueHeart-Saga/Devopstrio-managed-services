@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import type { HubCard, HubCategoryId } from "@/data/managedServicesHub";
 import { CardCta, GLASS_CARD, HubSectionHeading } from "./HubSectionHeading";
+import { getPlainText } from "@/components/seo/Schemas";
 
 interface DirectoryCategory {
   id: HubCategoryId;
@@ -55,7 +56,7 @@ export function ServicesDirectory({ cards, categories }: ServicesDirectoryProps)
       if (!q) return true;
       return [card.title, card.description, card.badge, categoryName[card.categoryId]]
         .filter(Boolean)
-        .some((text) => text!.toLowerCase().includes(q));
+        .some((text) => getPlainText(text).toLowerCase().includes(q));
     });
   }, [cards, filter, query, categoryName]);
 

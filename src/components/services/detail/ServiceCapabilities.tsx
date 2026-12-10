@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
+import { getPlainText } from "@/components/seo/Schemas";
 
 export interface CapabilityItem {
   number: string;
   title: string;
-  description: string;
-  deliverables: string[];
+  description: React.ReactNode;
+  deliverables: React.ReactNode[];
   iconType?: "helpdesk" | "endpoint" | "identity" | "patching" | "security" | "lifecycle" | "default";
 }
 
@@ -53,7 +54,7 @@ export const ServiceCapabilities: React.FC<ServiceCapabilitiesProps> = ({
               </h3>
 
               <p
-                title={cap.description}
+                title={getPlainText(cap.description)}
                 className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed line-clamp-3 min-h-[3lh]"
               >
                 {cap.description}
@@ -65,7 +66,7 @@ export const ServiceCapabilities: React.FC<ServiceCapabilitiesProps> = ({
                 <p className="text-sm font-medium text-rose-400 mb-3">Key deliverables</p>
                 <ul className="space-y-2.5 min-h-[calc(3*1.5rem+2*0.625rem)]">
                   {cap.deliverables.slice(0, 3).map((item, dIdx) => (
-                    <li key={dIdx} title={item} className="text-sm sm:text-[15px] leading-6 text-zinc-300 flex items-center gap-2.5">
+                    <li key={dIdx} title={getPlainText(item)} className="text-sm sm:text-[15px] leading-6 text-zinc-300 flex items-center gap-2.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                       <span className="truncate">{item}</span>
                     </li>

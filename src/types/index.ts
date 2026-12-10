@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type BusinessSize = 'startup' | 'sme' | 'mid-market' | 'enterprise';
 
 export type ServiceCategory =
@@ -66,33 +68,33 @@ export interface ServiceItem {
   claims?: ServiceClaim[];
 
   // Overview
-  overviewParagraphs?: string[];
-  challenges?: string[];
+  overviewParagraphs?: ReactNode[];
+  challenges?: ReactNode[];
   solutionHeading?: string;
-  solutionDescription?: string;
-  differentiatorBullets?: string[];
+  solutionDescription?: ReactNode;
+  differentiatorBullets?: ReactNode[];
 
   // Capabilities
   capabilities?: {
     number: string;
     title: string;
-    description: string;
-    deliverables: string[];
+    description: ReactNode;
+    deliverables: ReactNode[];
     iconType?: "helpdesk" | "endpoint" | "identity" | "patching" | "security" | "lifecycle" | "default";
   }[];
 
   // Inclusions
   inclusions?: {
     title: string;
-    description: string;
-    items: string[];
+    description: ReactNode;
+    items: ReactNode[];
   }[];
 
   // Lifecycle
   lifecycleSteps?: {
     step: string;
     title: string;
-    description: string;
+    description: ReactNode;
     outcome: string;
   }[];
 
@@ -106,7 +108,7 @@ export interface ServiceItem {
   benefits?: {
     metric: string;
     label: string;
-    description: string;
+    description: ReactNode;
     classification: ClaimClassification;
   }[];
 
@@ -114,7 +116,7 @@ export interface ServiceItem {
   industries?: {
     name: string;
     slug?: string;
-    description: string;
+    description: ReactNode;
     complianceTags?: string[];
     href?: string;
     iconType?: "finance" | "healthcare" | "legal" | "tech";
@@ -126,9 +128,9 @@ export interface ServiceItem {
     /** Case study heading; falls back to the component's default title. */
     title?: string;
     industry: string;
-    clientProfile: string;
-    challenge: string;
-    solution: string;
+    clientProfile: ReactNode;
+    challenge: ReactNode;
+    solution: ReactNode;
     outcomes: {
       stat: string;
       label: string;
@@ -141,7 +143,7 @@ export interface ServiceItem {
   // FAQs
   faqs: {
     question: string;
-    answer: string;
+    answer: ReactNode;
   }[];
 
   // Related services
@@ -150,7 +152,7 @@ export interface ServiceItem {
   // Conversion
   finalCta?: {
     heading: string;
-    description: string;
+    description: ReactNode;
     primaryLabel: string;
     primaryHref: string;
     secondaryLabel?: string;
@@ -158,18 +160,18 @@ export interface ServiceItem {
   };
 
   // Base / catalogue fields
-  businessChallenges: string[];
-  devopstrioSolution: string;
+  businessChallenges: ReactNode[];
+  devopstrioSolution: ReactNode;
   scopeOfServices: {
     title: string;
-    description: string;
+    description: ReactNode;
   }[];
   keyCapabilities: string[];
   technologies: string[];
   businessBenefits: {
     metric: string;
     label: string;
-    description: string;
+    description: ReactNode;
   }[];
 }
 
@@ -200,7 +202,7 @@ export interface GlobalOffice {
 
 export interface FAQItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
   category?: string;
 }
 
@@ -210,8 +212,8 @@ export interface CaseStudy {
   clientIndustry: string;
   companySize: string;
   image?: string;
-  challenge: string;
-  solution: string;
+  challenge: ReactNode;
+  solution: ReactNode;
   results: {
     metric: string;
     label: string;

@@ -48,13 +48,13 @@ export const ServiceFinderPreview: React.FC = () => {
         {
           title: "Managed FinOps & Cost Optimization",
           href: "/finops-managed-services",
-          desc: "Targeted 20–40% reduction in monthly cloud invoices through rightsizing & reservation governance.",
+          desc: <>{"Targeted 20–40% reduction in monthly cloud invoices through "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"rightsizing & reservation governance"}</Link>{"."}</>,
           tag: "Top Match",
         },
         {
           title: tech === "aws" ? "AWS Managed Services" : "Azure Managed Services",
           href: tech === "aws" ? "/aws-managed-services" : "/azure-managed-services",
-          desc: "24/7 proactive cloud architecture, monitoring, and automated workload governance.",
+          desc: <>{"24/7 proactive "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"cloud architecture"}</Link>{", monitoring, and automated "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"workload governance"}</Link>{"."}</>,
           tag: "Recommended",
         },
       ];
@@ -63,13 +63,13 @@ export const ServiceFinderPreview: React.FC = () => {
         {
           title: "Managed IT Services",
           href: "/it-managed-services",
-          desc: "End-to-end device management, out-of-hours patching, and 10-minute helpdesk SLAs.",
+          desc: <>{"End-to-end "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device management"}</Link>{", out-of-hours patching, and 10-minute "}<Link href="/service-level-agreements" className="contextual-internal-link">{"helpdesk SLAs"}</Link>{"."}</>,
           tag: "Top Match",
         },
         {
           title: "Backup & Disaster Recovery",
           href: "/backup-disaster-recovery-managed-services",
-          desc: "Immutable air-gapped backups with guaranteed sub-hour recovery time objectives.",
+          desc: <>{"Immutable "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"air-gapped backups"}</Link>{" with guaranteed sub-hour recovery time objectives."}</>,
           tag: "Essential",
         },
       ];
@@ -84,7 +84,7 @@ export const ServiceFinderPreview: React.FC = () => {
         {
           title: "Managed Cybersecurity (24/7 SOC & MDR)",
           href: "/cybersecurity-managed-services",
-          desc: "Round-the-clock telemetry surveillance and sub-15 minute threat containment.",
+          desc: <>{"Round-the-clock telemetry surveillance and sub-15 minute "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"threat containment"}</Link>{"."}</>,
           tag: "Continuous Defense",
         },
       ];
@@ -93,13 +93,13 @@ export const ServiceFinderPreview: React.FC = () => {
         {
           title: "Managed DevOps & Platform Engineering",
           href: "/devops-managed-services",
-          desc: "GitOps automation, automated CI/CD pipelines, and Kubernetes orchestration.",
+          desc: <><Link href="/devops-managed-services" className="contextual-internal-link">{"GitOps automation"}</Link>{", "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"automated CI/CD pipelines"}</Link>{", and "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes orchestration"}</Link>{"."}</>,
           tag: "Top Match",
         },
         {
           title: "SRE & Observability Services",
           href: "/sre-observability-managed-services",
-          desc: "99.99% uptime guarantee with distributed telemetry and error budget alerting.",
+          desc: <>{"99.99% uptime guarantee with "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"distributed telemetry"}</Link>{" and error budget alerting."}</>,
           tag: "Reliability",
         },
       ];

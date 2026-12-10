@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 
 export const TrustBar: React.FC = () => {
@@ -30,7 +31,7 @@ export const TrustBar: React.FC = () => {
       {/* Section Title: Clean title only, without eyebrow or subtext */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-light text-white tracking-wide drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-          Technologies Powering Our Managed IT Services
+          Technologies Powering Our <Link href="/it-managed-services" className="contextual-internal-link">Managed IT Services</Link>
         </h2>
       </div>
 

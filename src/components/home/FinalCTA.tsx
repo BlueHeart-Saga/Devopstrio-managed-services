@@ -6,11 +6,11 @@ import { ChevronRight } from "lucide-react";
 
 export const FinalCTA: React.FC = () => {
   const stats = [
-    { value: "99.999%", label: "Uptime SLA Guarantee" },
-    { value: "< 8 Min", label: "P1 Incident Response" },
-    { value: "24/7/365", label: "Follow-the-Sun SRE" },
-    { value: "38%", label: "Average Cloud Savings" },
-    { value: "100%", label: "Compliance Pass Rate" },
+    { value: "99.999%", label: <><Link href="/service-level-agreements" className="contextual-internal-link">{"Uptime SLA Guarantee"}</Link></> },
+    { value: "< 8 Min", label: <><Link href="/service-level-agreements" className="contextual-internal-link">{"P1 Incident Response"}</Link></> },
+    { value: "24/7/365", label: <><Link href="/sre-observability-managed-services" className="contextual-internal-link">{"Follow-the-Sun SRE"}</Link></> },
+    { value: "38%", label: <><Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Average Cloud Savings"}</Link></> },
+    { value: "100%", label: <><Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"Compliance Pass Rate"}</Link></> },
   ];
 
   return (

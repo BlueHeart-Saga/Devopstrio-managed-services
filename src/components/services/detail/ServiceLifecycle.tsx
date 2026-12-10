@@ -7,7 +7,7 @@ import Link from "next/link";
 export interface LifecycleStep {
   step: string;
   title: string;
-  description: string;
+  description: React.ReactNode;
   outcome: string;
 }
 

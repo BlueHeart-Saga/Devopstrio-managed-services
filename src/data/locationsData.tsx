@@ -1,3 +1,5 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 export interface LocationDetail {
   slug: string;
   name: string;
@@ -11,20 +13,20 @@ export interface LocationDetail {
   responseTime: string;
   onsiteEta: string;
   keyIndustries: string[];
-  localChallenges: string[];
+  localChallenges: ReactNode[];
   servicesOffered: {
     title: string;
-    description: string;
+    description: ReactNode;
     icon: string;
   }[];
   whyChooseUs: {
     metric: string;
     label: string;
-    description: string;
+    description: ReactNode;
   }[];
   faqs: {
     q: string;
-    a: string;
+    a: ReactNode;
   }[];
 }
 
@@ -46,8 +48,8 @@ export const locationsData: LocationDetail[] = [
     keyIndustries: ["Financial Services & FinTech", "Legal & Professional Services", "Media & Creative Agencies", "Healthcare & Life Sciences", "High-Growth Tech Startups"],
     localChallenges: [
       "Slow, unresponsive helpdesks costing hours of employee billable time across London offices.",
-      "Fragmented hybrid workplace setups causing VPN instability and collaboration friction.",
-      "Mounting regulatory compliance demands (FCA, Cyber Essentials Plus, ISO 27001, GDPR).",
+      <>{"Fragmented hybrid workplace setups causing "}<Link href="/network-managed-services" className="contextual-internal-link">{"VPN"}</Link>{" instability and collaboration friction."}</>,
+      <>{"Mounting regulatory compliance demands (FCA, "}<Link href="/locations/cyber-essentials-london" className="contextual-internal-link">{"Cyber Essentials Plus"}</Link>{", ISO 27001, GDPR)."}</>,
       "Expensive in-house recruitment bottlenecks with surging London tech salary overheads."
     ],
     servicesOffered: [
@@ -58,30 +60,30 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Fully Managed Workplace & M365",
-        description: "Zero-touch laptop provisioning, Microsoft Intune MDM, Entra ID identity security, and fleet lifecycle management.",
+        description: <>{"Zero-touch "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"laptop provisioning"}</Link>{", Microsoft "}<Link href="/locations/microsoft-365-support-london" className="contextual-internal-link">{"Intune"}</Link>{" MDM, "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" identity security, and fleet lifecycle management."}</>,
         icon: "Laptop"
       },
       {
         title: "Cybersecurity & 24/7 SOC Surveillance",
-        description: "UK government accredited Cyber Essentials certification, MDR threat hunting, and automated perimeter hardening.",
+        description: <>{"UK government accredited Cyber Essentials certification, "}<Link href="/locations/managed-detection-response-london" className="contextual-internal-link">{"MDR"}</Link>{" threat hunting, and automated perimeter hardening."}</>,
         icon: "ShieldCheck"
       },
       {
         title: "Cloud Infrastructure & FinOps",
-        description: "Certified Microsoft Azure, AWS, and GCP cloud architecture, multi-cloud governance, and typically 20–40% cost elimination.",
+        description: <>{"Certified "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Microsoft Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{", and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"GCP"}</Link>{" cloud architecture, multi-cloud governance, and typically 20–40% cost elimination."}</>,
         icon: "Cloud"
       }
     ],
     whyChooseUs: [
       { metric: "< 15 min", label: "P1 Incident Triage SLA", description: "Contractually backed emergency response time." },
-      { metric: "99.99%", label: "Target Infrastructure Uptime", description: "Proactive monitoring preventing downtime." },
+      { metric: "99.99%", label: "Target Infrastructure Uptime", description: <><Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"Proactive monitoring"}</Link>{" preventing downtime."}</> },
       { metric: "45 min", label: "Central London Onsite SLA", description: "Emergency field engineers on call across London." },
       { metric: "100%", label: "Client Root Sovereignty", description: "You maintain complete ownership of all licenses & data." }
     ],
     faqs: [
       {
         q: "How quickly can your London engineers respond to an IT emergency?",
-        a: "Our contractual Service Level Agreement guarantees an under 15-minute response for critical P1 emergencies by senior engineers. For on-site hardware failures, our field team dispatches within 45 minutes across Central London."
+        a: <>{"Our contractual "}<Link href="/service-level-agreements" className="contextual-internal-link">{"Service Level Agreement"}</Link>{" guarantees an under 15-minute response for critical P1 emergencies by senior engineers. For on-site hardware failures, our field team dispatches within 45 minutes across Central London."}</>
       },
       {
         q: "Do you support hybrid London teams with remote staff outside London?",
@@ -110,8 +112,8 @@ export const locationsData: LocationDetail[] = [
     keyIndustries: ["Investment Management & Banking", "FinTech & Algorithmic Trading", "Commercial Law Firms", "Lloyd's Insurance Syndicates"],
     localChallenges: [
       "Zero tolerance for trading desk or client portal downtime.",
-      "Strict FCA, SOC 2 Type II, and ISO 27001 regulatory compliance and audit readiness.",
-      "Complex hybrid cloud architecture spanning private financial data centres and Azure."
+      <>{"Strict FCA, SOC 2 Type II, and ISO 27001 regulatory compliance and "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"audit readiness"}</Link>{"."}</>,
+      <>{"Complex "}<Link href="/hybrid-cloud-managed-services" className="contextual-internal-link">{"hybrid cloud"}</Link>{" architecture spanning private financial data centres and "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{"."}</>
     ],
     servicesOffered: [
       {
@@ -126,7 +128,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Secure Cloud & Hybrid Architecture",
-        description: "Azure Financial Services Blueprint deployment, private cloud interconnects, and strict zero-trust identity.",
+        description: <>{"Azure "}<Link href="/industries/financial-services" className="contextual-internal-link">{"Financial Services"}</Link>{" Blueprint deployment, private cloud interconnects, and strict "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust"}</Link>{" identity."}</>,
         icon: "Lock"
       }
     ],
@@ -138,7 +140,7 @@ export const locationsData: LocationDetail[] = [
     faqs: [
       {
         q: "Can you help our City firm prepare for FCA regulatory audits?",
-        a: "Yes. We configure automated logging, role-based access control, data loss prevention (DLP), and immutable cloud backups to ensure your systems pass FCA technology reviews with ease."
+        a: <>{"Yes. We configure automated logging, role-based access control, data loss prevention (DLP), and immutable "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"cloud backups"}</Link>{" to ensure your systems pass FCA technology reviews with ease."}</>
       }
     ]
   },
@@ -175,7 +177,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Confidential Cloud Data Rooms",
-        description: "Strictly partitioned SharePoint & Azure environments with dynamic watermarking and zero-trust permissions.",
+        description: <>{"Strictly partitioned "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"SharePoint"}</Link>{" & "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" environments with dynamic watermarking and "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust"}</Link>{" permissions."}</>,
         icon: "Cloud"
       }
     ],
@@ -236,7 +238,7 @@ export const locationsData: LocationDetail[] = [
     faqs: [
       {
         q: "Can you help our tech startup achieve SOC 2 compliance?",
-        a: "Yes. We configure automated endpoint MDM, disk encryption, centralized identity (Okta/Entra ID), and vulnerability scanning required by Vanta, Drata, and SOC 2 auditors."
+        a: <>{"Yes. We configure automated endpoint "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"MDM"}</Link>{", disk encryption, centralized identity (Okta/"}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{"), and "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability scanning"}</Link>{" required by Vanta, Drata, and SOC 2 auditors."}</>
       }
     ]
   },
@@ -285,7 +287,7 @@ export const locationsData: LocationDetail[] = [
     faqs: [
       {
         q: "Do you understand creative software and heavy video workflows?",
-        a: "Yes. Our engineers specialize in high-bandwidth NAS/SAN storage, color-calibrated display networks, Adobe Creative Suite, and hybrid cloud archiving."
+        a: <>{"Yes. Our engineers specialize in high-bandwidth NAS/SAN storage, color-calibrated display networks, Adobe Creative Suite, and "}<Link href="/hybrid-cloud-managed-services" className="contextual-internal-link">{"hybrid cloud"}</Link>{" archiving."}</>
       }
     ]
   },
@@ -312,7 +314,7 @@ export const locationsData: LocationDetail[] = [
     servicesOffered: [
       {
         title: "CAD & BIM Cloud Optimization",
-        description: "Azure Virtual Desktop (AVD) with dedicated GPU acceleration for heavy 3D architectural rendering anywhere.",
+        description: <><Link href="/azure-virtual-desktop-managed-services" className="contextual-internal-link">{"Azure Virtual Desktop"}</Link>{" (AVD) with dedicated GPU acceleration for heavy 3D architectural rendering anywhere."}</>,
         icon: "Cpu"
       },
       {
@@ -322,7 +324,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Studio Network Resilience",
-        description: "Dual-WAN failover internet and managed SD-WAN connecting London studios with regional construction sites.",
+        description: <>{"Dual-WAN failover internet and managed "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{" connecting London studios with regional construction sites."}</>,
         icon: "Globe"
       }
     ],
@@ -365,7 +367,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Hybrid Studio Cloud Migration",
-        description: "Seamless migration of bulky design assets to Microsoft SharePoint, Teams, and Azure Files with zero downtime.",
+        description: <>{"Seamless migration of bulky design assets to Microsoft "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"SharePoint"}</Link>{", Teams, and "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" Files with zero downtime."}</>,
         icon: "Cloud"
       }
     ],
@@ -403,7 +405,7 @@ export const locationsData: LocationDetail[] = [
     servicesOffered: [
       {
         title: "CQC & NHS DSPT Compliance Alignment",
-        description: "Complete technical compliance including encrypted backups, access control matrices, and audit logging.",
+        description: <>{"Complete technical compliance including "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"encrypted backups"}</Link>{", access control matrices, and audit logging."}</>,
         icon: "ShieldCheck"
       },
       {
@@ -450,7 +452,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Cloud Creative Collaboration",
-        description: "Google Workspace & Microsoft 365 hybrid integrations with Slack, Figma, and Dropbox Enterprise.",
+        description: <>{"Google Workspace & "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" hybrid integrations with Slack, Figma, and Dropbox Enterprise."}</>,
         icon: "Cloud"
       }
     ],
@@ -482,7 +484,7 @@ export const locationsData: LocationDetail[] = [
     keyIndustries: ["Commercial Law & Professional Services", "Maritime & Global Logistics", "Healthcare & Biomedical Research", "Financial Consultancies"],
     localChallenges: [
       "High volume of corporate data traffic across hybrid workforces.",
-      "24/7 operational requirements for international supply chain and legal partners."
+      <>{"24/7 operational requirements for international "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"supply chain"}</Link>{" and legal partners."}</>
     ],
     servicesOffered: [
       {
@@ -492,7 +494,7 @@ export const locationsData: LocationDetail[] = [
       },
       {
         title: "Disaster Recovery & Business Continuity",
-        description: "Immutable cloud backups with RTO < 1 hour, ensuring business resilience against ransomware and outages.",
+        description: <>{"Immutable "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"cloud backups"}</Link>{" with RTO < 1 hour, ensuring business resilience against ransomware and outages."}</>,
         icon: "LifeBuoy"
       }
     ],
@@ -524,17 +526,17 @@ export const locationsData: LocationDetail[] = [
     keyIndustries: ["Policy Consultancies & Public Affairs", "Charities & Global NGOs", "Corporate Headquarters", "Engineering Consultancies"],
     localChallenges: [
       "Heightened nation-state cyber threat risks and sensitive public interest data.",
-      "Demands for strict Cyber Essentials and ISO 27001 regulatory frameworks."
+      <>{"Demands for strict "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and ISO 27001 regulatory frameworks."}</>
     ],
     servicesOffered: [
       {
         title: "Government & NGO Cybersecurity",
-        description: "Multi-layered defense, zero-trust endpoint access, and advanced email anti-phishing protection.",
+        description: <>{"Multi-layered defense, "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust"}</Link>{" endpoint access, and advanced email anti-phishing protection."}</>,
         icon: "ShieldAlert"
       },
       {
         title: "Hybrid Boardroom Collaboration",
-        description: "Encrypted Microsoft Teams and Zoom Room integration for sensitive stakeholder briefings.",
+        description: <>{"Encrypted "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft Teams"}</Link>{" and Zoom Room integration for sensitive stakeholder briefings."}</>,
         icon: "Users"
       }
     ],
@@ -565,7 +567,7 @@ export const locationsData: LocationDetail[] = [
     onsiteEta: "Within 40 mins",
     keyIndustries: ["Multinational Corporate HQs", "Biotechnology & Pharmaceuticals", "Media & Entertainment Broadcasters", "E-commerce Retailers"],
     localChallenges: [
-      "Large-scale multi-floor office networks requiring robust Wi-Fi roaming and SD-WAN.",
+      <>{"Large-scale multi-floor office networks requiring robust Wi-Fi roaming and "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{"."}</>,
       "Coordination with overseas parent companies and international IT governance."
     ],
     servicesOffered: [
@@ -587,7 +589,7 @@ export const locationsData: LocationDetail[] = [
     faqs: [
       {
         q: "Do you offer co-managed IT support to assist our existing in-house IT team?",
-        a: "Yes. We act as an extension of your internal team, taking on overnight 24/7 tier 1/2 helpdesk tickets or handling specialized cloud infrastructure projects."
+        a: <>{"Yes. We act as an extension of your internal team, taking on overnight 24/7 tier 1/2 "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{" tickets or handling specialized "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" projects."}</>
       }
     ]
   },
@@ -607,13 +609,13 @@ export const locationsData: LocationDetail[] = [
     onsiteEta: "Within 45 mins",
     keyIndustries: ["Logistics & Distribution", "Commercial Construction & Real Estate", "Retail & Wholesale Trade", "Technology & Business Services"],
     localChallenges: [
-      "Aging on-premise physical servers slowing down daily warehouse and office operations.",
-      "High IT costs from legacy suppliers without modern proactive monitoring."
+      <>{"Aging on-premise "}<Link href="/server-managed-services" className="contextual-internal-link">{"physical servers"}</Link>{" slowing down daily warehouse and office operations."}</>,
+      <>{"High IT costs from legacy suppliers without modern "}<Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"proactive monitoring"}</Link>{"."}</>
     ],
     servicesOffered: [
       {
         title: "Cloud Migration & Server Modernization",
-        description: "Retire expensive on-premise physical servers and migrate to Microsoft 365 and Azure cloud with zero disruption.",
+        description: <>{"Retire expensive on-premise physical servers and migrate to "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" and "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" cloud with zero disruption."}</>,
         icon: "Cloud"
       },
       {
@@ -629,7 +631,7 @@ export const locationsData: LocationDetail[] = [
     faqs: [
       {
         q: "How can Croydon businesses reduce IT support costs without sacrificing quality?",
-        a: "Our fixed-fee managed IT model consolidates your helpdesk, antivirus, backup, and cloud licensing under one predictable monthly contract, typically saving clients 25-40% compared to fragmented vendors."
+        a: <>{"Our fixed-fee "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT"}</Link>{" model consolidates your "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", antivirus, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{", and cloud licensing under one predictable monthly contract, typically saving clients 25-40% compared to fragmented vendors."}</>
       }
     ]
   }

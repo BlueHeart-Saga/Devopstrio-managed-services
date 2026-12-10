@@ -1,25 +1,27 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 export interface LocalServiceCopy {
-  intro: string[];
-  localPoints: string[];
-  faqs: { q: string; a: string }[];
+  intro: ReactNode[];
+  localPoints: ReactNode[];
+  faqs: { q: string; a: ReactNode }[];
 }
 
 // Generated from reviewed local SEO copy; keyed by page slug, e.g. "azure-cost-optimization-london".
 export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   "managed-it-services-london": {
     "intro": [
-      "Devopstrio runs managed IT for London organisations of every size, from City finance houses and Holborn law firms to Shoreditch start-ups and Soho creative studios. One monthly service covers the helpdesk, device fleets, servers, networks, Microsoft 365, cloud platforms and security, so your people can get on with their work instead of chasing IT problems.",
+      <>{"Devopstrio runs "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT"}</Link>{" for London organisations of every size, from City finance houses and Holborn "}<Link href="/industries/professional-services" className="contextual-internal-link">{"law firms"}</Link>{" to Shoreditch start-ups and Soho creative studios. One monthly service covers the "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", device fleets, servers, networks, Microsoft 365, cloud platforms and security, so your people can get on with their work instead of chasing IT problems."}</>,
       "The service is run from our City Road office at 128 City Road, EC1V 2NX, with engineers monitoring and responding 24/7/365. Priority 1 incidents get a response in under 15 minutes, whether the problem hits during the morning rush or at 3am on a bank holiday."
     ],
     "localPoints": [
       "A London-based team working on GMT / BST, so support hours match your trading day",
-      "Controls and reporting aligned to UK GDPR, Cyber Essentials and FCA operational resilience expectations",
+      <>{"Controls and reporting aligned to UK GDPR, "}<Link href="/locations/cyber-essentials-london" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and FCA operational resilience expectations"}</>,
       "One provider for workplace IT, cloud, security and networks instead of a patchwork of suppliers"
     ],
     "faqs": [
       {
         "q": "What does managed IT from Devopstrio cover for a London business?",
-        "a": "It covers user support, laptop and mobile management, servers and networks, Microsoft 365, cloud platforms on Azure, AWS or Google Cloud, backup and security monitoring. We agree the exact scope with you and run it under one SLA with a single monthly fee."
+        "a": <>{"It covers user support, laptop and mobile management, servers and networks, "}<Link href="/locations/microsoft-365-support-london" className="contextual-internal-link">{"Microsoft 365"}</Link>{", "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud platforms"}</Link>{" on "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", AWS or Google Cloud, backup and security monitoring. We agree the exact scope with you and run it under one SLA with a single monthly fee."}</>
       },
       {
         "q": "Do you only support businesses in the City?",
@@ -33,7 +35,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-managed-services-london": {
     "intro": [
-      "Many London firms moved to the cloud quickly and now run sprawling estates across Azure, AWS and Google Cloud with no one owning day-to-day operations. Devopstrio takes on that operational work, covering monitoring, patching, backups, security and cost control, so your in-house team can focus on product and client work.",
+      <>{"Many London firms moved to the cloud quickly and now run sprawling estates across "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" with no one owning day-to-day operations. Devopstrio takes on that operational work, covering monitoring, patching, backups, security and cost control, so your in-house team can focus on product and client work."}</>,
       "Our City Road office in London runs the service around the clock, with 24/7/365 monitoring and a target availability of 99.99% for the platforms we manage. When a P1 alert fires, an engineer responds in under 15 minutes."
     ],
     "localPoints": [
@@ -48,7 +50,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "We use more than one cloud provider. Is that a problem?",
-        "a": "No. Plenty of London organisations run Microsoft 365 and Azure alongside AWS or Google Cloud. We manage them as one estate with shared monitoring, patching standards and reporting."
+        "a": <>{"No. Plenty of London organisations run "}<Link href="/locations/microsoft-365-support-london" className="contextual-internal-link">{"Microsoft 365"}</Link>{" and Azure alongside AWS or Google Cloud. We manage them as one estate with shared monitoring, patching standards and reporting."}</>
       },
       {
         "q": "How do you schedule maintenance for London businesses?",
@@ -58,13 +60,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-managed-services-london": {
     "intro": [
-      "Microsoft Azure is the default cloud for a large share of London's law firms, accountancies and financial services businesses, often because it sits alongside Microsoft 365. Devopstrio manages those Azure estates end to end: virtual machine fleets, automated patching, subscription governance, backups and monitoring.",
+      <><Link href="/azure-managed-services" className="contextual-internal-link">{"Microsoft Azure"}</Link>{" is the default cloud for a large share of London's "}<Link href="/industries/professional-services" className="contextual-internal-link">{"law firms"}</Link>{", accountancies and "}<Link href="/industries/financial-services" className="contextual-internal-link">{"financial services"}</Link>{" businesses, often because it sits alongside Microsoft 365. Devopstrio manages those Azure estates end to end: virtual machine fleets, automated patching, subscription governance, backups and monitoring."}</>,
       "Engineers at our City Road office in London watch your Azure environment 24/7 and respond to P1 incidents in under 15 minutes. Changes run through a controlled process with clear records, which helps when auditors or regulators ask how the platform is run."
     ],
     "localPoints": [
       "Azure UK South (London) and UK West regions used for UK data residency",
-      "Subscription governance and audit trails that support FCA and PRA operational resilience reviews",
-      "Tight integration with the Microsoft 365 and Entra ID estates most London offices already run"
+      <><Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Subscription governance"}</Link>{" and audit trails that support FCA and PRA operational resilience reviews"}</>,
+      <>{"Tight integration with the "}<Link href="/locations/microsoft-365-support-london" className="contextual-internal-link">{"Microsoft 365"}</Link>{" and "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" estates most London offices already run"}</>
     ],
     "faqs": [
       {
@@ -73,18 +75,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you take over an Azure environment another provider built?",
-        "a": "Yes. We start with a review of your subscriptions, networking, identity and backups, fix the most serious risks first, then move the estate onto our monitoring and patching standards without disrupting your users."
+        "a": <>{"Yes. We start with a review of your subscriptions, networking, identity and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backups"}</Link>{", fix the most serious risks first, then move the estate onto our monitoring and patching standards without disrupting your users."}</>
       },
       {
         "q": "Does Azure management include security monitoring?",
-        "a": "Yes. We configure Microsoft Defender for Cloud, policy guardrails and alerting, and our team acts on security findings as part of the service. Deeper SOC coverage is available through our managed cybersecurity service."
+        "a": <>{"Yes. We configure "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Microsoft Defender for Cloud"}</Link>{", "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"policy guardrails"}</Link>{" and alerting, and our team acts on security findings as part of the service. Deeper "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"SOC coverage"}</Link>{" is available through our managed cybersecurity service."}</>
       }
     ]
   },
   "aws-managed-services-london": {
     "intro": [
-      "London's SaaS companies, fintechs and digital media firms often build on Amazon Web Services from day one, then find that running it well takes more engineers than they can hire. Devopstrio operates AWS environments for them, covering EC2 fleets, EKS clusters, multi-AZ resilience, CloudWatch monitoring and patching.",
-      "We run the service from our City Road office in London, with 24/7/365 monitoring and a P1 response target of under 15 minutes. Your developers keep shipping while we handle the operational load behind them."
+      <>{"London's "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{", "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintechs"}</Link>{" and digital media firms often build on "}<Link href="/aws-managed-services" className="contextual-internal-link">{"Amazon Web Services"}</Link>{" from day one, then find that running it well takes more engineers than they can hire. Devopstrio operates AWS environments for them, covering EC2 fleets, EKS clusters, multi-AZ resilience, CloudWatch monitoring and patching."}</>,
+      <>{"We run the service from our City Road office in London, with 24/7/365 monitoring and a "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{" of under 15 minutes. Your developers keep shipping while we handle the operational load behind them."}</>
     ],
     "localPoints": [
       "Workloads hosted in the AWS Europe (London) region, eu-west-2, for UK data residency",
@@ -94,22 +96,22 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Do you use the AWS London region?",
-        "a": "Yes. For London clients we normally run production in AWS Europe (London), eu-west-2, spread across multiple availability zones. We can add a second region for disaster recovery if your risk profile needs it."
+        "a": <>{"Yes. For London clients we normally run production in AWS Europe (London), eu-west-2, spread across multiple availability zones. We can add a second region for "}<Link href="/locations/disaster-recovery-london" className="contextual-internal-link">{"disaster recovery"}</Link>{" if your risk profile needs it."}</>
       },
       {
         "q": "We are a fast-growing London start-up. Is AWS management worth it for us?",
-        "a": "It often is once your platform carries paying customers. We take on monitoring, patching, backups and on-call so your small engineering team is not woken at night, and we scale the service as you grow."
+        "a": <>{"It often is once your platform carries paying customers. We take on monitoring, patching, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backups"}</Link>{" and on-call so your small engineering team is not woken at night, and we scale the service as you grow."}</>
       },
       {
         "q": "Do you manage containers on AWS as well as servers?",
-        "a": "Yes. We run Amazon EKS clusters, ECS services and serverless workloads alongside EC2, with the same monitoring, alerting and change control across all of them."
+        "a": <>{"Yes. We run "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"Amazon EKS"}</Link>{" clusters, "}<Link href="/aws-container-managed-services" className="contextual-internal-link">{"ECS services"}</Link>{" and serverless workloads alongside "}<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">{"EC2"}</Link>{", with the same monitoring, alerting and change control across all of them."}</>
       }
     ]
   },
   "google-cloud-managed-services-london": {
     "intro": [
-      "Google Cloud is popular with London's data-heavy businesses, from adtech and media analytics firms to research teams using BigQuery and Vertex AI. Devopstrio manages those environments, covering Compute Engine fleets, GKE clusters, BigQuery infrastructure, monitoring and patching.",
-      "The service runs from our City Road office in London with 24/7 coverage and a P1 response target of under 15 minutes. We give your data and engineering teams a stable platform so they can spend their time on analysis and product work."
+      <><Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" is popular with London's data-heavy businesses, from adtech and media analytics firms to research teams using "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" and Vertex AI. Devopstrio manages those environments, covering "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" fleets, GKE clusters, BigQuery infrastructure, monitoring and patching."}</>,
+      <>{"The service runs from our City Road office in London with 24/7 coverage and a "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{" of under 15 minutes. We give your data and engineering teams a stable platform so they can spend their time on analysis and product work."}</>
     ],
     "localPoints": [
       "Google Cloud's London region, europe-west2, used to keep data in the UK",
@@ -127,13 +129,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you support GKE clusters?",
-        "a": "Yes. We handle GKE upgrades, node pools, autoscaling, network policy and workload monitoring, so your team does not have to track every Kubernetes release."
+        "a": <>{"Yes. We handle "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" upgrades, node pools, autoscaling, network policy and workload monitoring, so your team does not have to track every "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" release."}</>
       }
     ]
   },
   "azure-cost-optimization-london": {
     "intro": [
-      "Azure bills at London organisations tend to grow faster than anyone planned, with idle virtual machines, oversized databases and forgotten test subscriptions adding up month after month. Devopstrio runs ongoing Azure cost optimisation that rightsizes resources, removes waste and plans Reservations and Savings Plans around how you actually use the platform.",
+      <><Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" bills at London organisations tend to grow faster than anyone planned, with idle virtual machines, oversized databases and forgotten test subscriptions adding up month after month. Devopstrio runs ongoing "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Azure cost optimisation"}</Link>{" that rightsizes resources, removes waste and plans Reservations and Savings Plans around how you actually use the platform."}</>,
       "Our City Road office in London delivers the work as a continuous service, with engineers reviewing spend and applying changes safely rather than producing a one-off report. Cost changes go through the same 24/7 monitored change process as the rest of your platform, so savings never come at the cost of stability."
     ],
     "localPoints": [
@@ -144,7 +146,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "How do you find savings in our Azure estate?",
-        "a": "We analyse Azure Cost Management data and Azure Advisor recommendations, then check them against real usage. Typical actions include rightsizing VMs, shutting down idle resources, moving storage to cheaper tiers and buying Reservations or Savings Plans where usage is steady."
+        "a": <>{"We analyse Azure Cost Management data and Azure Advisor recommendations, then check them against real usage. Typical actions include "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"rightsizing"}</Link>{" VMs, shutting down idle resources, moving storage to cheaper tiers and buying Reservations or Savings Plans where usage is steady."}</>
       },
       {
         "q": "Will cost optimisation affect our systems' performance?",
@@ -152,13 +154,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you report Azure costs by department or client?",
-        "a": "Yes. We set up tagging and cost allocation so London firms can see spend by team, project or client matter, which is useful for professional services businesses that recharge costs."
+        "a": <>{"Yes. We set up tagging and cost allocation so London firms can see spend by team, project or client matter, which is useful for "}<Link href="/industries/professional-services" className="contextual-internal-link">{"professional services"}</Link>{" businesses that recharge costs."}</>
       }
     ]
   },
   "aws-cost-optimization-london": {
     "intro": [
-      "For London SaaS and fintech businesses, AWS is often the second-largest cost after salaries, and investors increasingly ask how it is controlled. Devopstrio runs continuous AWS cost optimisation: rightsizing EC2 and RDS, removing waste, using spot capacity where it is safe and planning Savings Plans and Reserved Instances.",
+      <>{"For London SaaS and "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintech"}</Link>{" businesses, "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" is often the second-largest cost after salaries, and investors increasingly ask how it is controlled. Devopstrio runs continuous "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"AWS cost optimisation"}</Link>{": rightsizing EC2 and RDS, removing waste, using spot capacity where it is safe and planning Savings Plans and Reserved Instances."}</>,
       "We deliver the service from our City Road office in London using native AWS tools such as Cost Explorer and Compute Optimizer, so there is no extra platform to buy. All changes go through 24/7 monitored change control, protecting the availability your customers rely on."
     ],
     "localPoints": [
@@ -183,13 +185,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-migration-london": {
     "intro": [
-      "Many London organisations still run critical systems from comms rooms in their own offices or racks in Docklands data centres, and lease renewals or office moves often force a decision. Devopstrio plans and runs wave-based migrations of servers, applications, databases and whole data centres to Azure, AWS or Google Cloud.",
+      <>{"Many London organisations still run critical systems from comms rooms in their own offices or racks in Docklands data centres, and lease renewals or office moves often force a decision. Devopstrio plans and runs wave-based migrations of servers, applications, databases and whole data centres to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{"."}</>,
       "Our City Road office in London leads each migration, with tested cutovers, rollback plans and post-migration hypercare. Cutovers are scheduled out of hours with engineers on hand 24/7, and P1 issues during hypercare get a response in under 15 minutes."
     ],
     "localPoints": [
       "Target environments in UK cloud regions so data stays in the UK after the move",
       "Cutovers timed around London trading hours, month-end and client deadlines",
-      "Migration planning that fits office moves and data centre lease exits"
+      <><Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"Migration planning"}</Link>{" that fits office moves and data centre lease exits"}</>
     ],
     "faqs": [
       {
@@ -202,14 +204,14 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Will our data stay in the UK after migration?",
-        "a": "Yes, if that is a requirement. We build the landing zone in UK regions such as Azure UK South, AWS London or Google Cloud London and restrict other regions by policy."
+        "a": <>{"Yes, if that is a requirement. We build the "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{" in UK regions such as Azure UK South, AWS London or Google Cloud London and restrict other regions by policy."}</>
       }
     ]
   },
   "cloud-security-london": {
     "intro": [
-      "London firms hold valuable data, from client funds and deal documents to patient records and unreleased media, which makes their cloud estates an attractive target. Devopstrio secures Azure, AWS and Google Cloud environments with posture management, least-privilege identity, encryption and key management, workload protection and the removal of risky misconfigurations.",
-      "Our team at City Road in London monitors cloud security findings 24/7, and critical issues get a response in under 15 minutes. We fix problems directly in your environment rather than handing you a long list of findings."
+      <>{"London firms hold valuable data, from client funds and deal documents to patient records and unreleased media, which makes their cloud estates an attractive target. Devopstrio secures "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" environments with posture management, least-privilege identity, encryption and key management, workload protection and the removal of risky misconfigurations."}</>,
+      <>{"Our team at City Road in London monitors "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"cloud security"}</Link>{" findings 24/7, and critical issues get a response in under 15 minutes. We fix problems directly in your environment rather than handing you a long list of findings."}</>
     ],
     "localPoints": [
       "Controls mapped to UK GDPR and the Data Protection Act 2018",
@@ -233,12 +235,12 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-cybersecurity-london": {
     "intro": [
-      "London's financial, legal and professional services firms face constant phishing, ransomware and business email compromise attempts. Devopstrio provides managed cybersecurity as a monthly service, running firewalls, endpoint protection, email filtering, identity and MFA, patch baselines and SIEM alert triage, backed by a 24/7 security operations function.",
+      <>{"London's financial, legal and "}<Link href="/industries/professional-services" className="contextual-internal-link">{"professional services"}</Link>{" firms face constant phishing, ransomware and business email compromise attempts. Devopstrio provides "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"managed cybersecurity"}</Link>{" as a monthly service, running firewalls, "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint protection"}</Link>{", email filtering, identity and MFA, patch baselines and SIEM alert triage, backed by a 24/7 security operations function."}</>,
       "The service is run from our City Road office in London, with analysts watching alerts around the clock and P1 incidents answered in under 15 minutes. You get one team accountable for your security controls instead of several disconnected tools."
     ],
     "localPoints": [
       "Security operations on GMT / BST, so incidents are handled by people who know your business hours",
-      "Support for Cyber Essentials and Cyber Essentials Plus readiness as part of the service",
+      <>{"Support for "}<Link href="/locations/cyber-essentials-london" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and Cyber Essentials Plus readiness as part of the service"}</>,
       "Reporting that helps boards and compliance teams meet FCA and UK GDPR expectations"
     ],
     "faqs": [
@@ -258,7 +260,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-detection-response-london": {
     "intro": [
-      "Attackers often target London businesses outside office hours, knowing that an alert raised on a Friday night may sit unread until Monday. Devopstrio's managed detection and response service watches endpoint, identity and cloud telemetry continuously, hunts for threats and contains incidents fast.",
+      <>{"Attackers often target London businesses outside office hours, knowing that an alert raised on a Friday night may sit unread until Monday. Devopstrio's "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"managed detection and response"}</Link>{" service watches endpoint, identity and cloud telemetry continuously, hunts for threats and contains incidents fast."}</>,
       "Analysts working from our City Road office in London and our wider team provide 24/7/365 coverage, with P1 response in under 15 minutes. When we find an active threat, we isolate affected devices and accounts immediately, then guide you through recovery."
     ],
     "localPoints": [
@@ -269,7 +271,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "How is MDR different from antivirus?",
-        "a": "Antivirus blocks known threats. MDR adds people who analyse behaviour across endpoints, identities and cloud services, hunt for attackers that slipped past automated tools and take action to contain them."
+        "a": <>{"Antivirus blocks known threats. MDR adds people who analyse behaviour across endpoints, identities and "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud services"}</Link>{", hunt for attackers that slipped past automated tools and take action to contain them."}</>
       },
       {
         "q": "Can MDR help if we have to report a breach to the ICO?",
@@ -277,13 +279,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you work with our existing security tools?",
-        "a": "Often, yes. We can work with established endpoint and SIEM platforms such as Microsoft Defender and Sentinel. Where tools are missing or weak, we recommend what to add."
+        "a": <>{"Often, yes. We can work with established endpoint and SIEM platforms such as Microsoft Defender and "}<Link href="/azure-sentinel-siem-managed-services" className="contextual-internal-link">{"Sentinel"}</Link>{". Where tools are missing or weak, we recommend what to add."}</>
       }
     ]
   },
   "cyber-essentials-london": {
     "intro": [
-      "Cyber Essentials is increasingly required by London clients and public bodies, including central government contracts, NHS trusts and many City firms vetting their suppliers. Devopstrio takes organisations through Cyber Essentials and Cyber Essentials Plus, from gap analysis and technical remediation to completing the self-assessment and preparing for the Plus audit.",
+      <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" is increasingly required by London clients and public bodies, including central government contracts, NHS trusts and many City firms vetting their suppliers. Devopstrio takes organisations through Cyber Essentials and Cyber Essentials Plus, from gap analysis and technical remediation to completing the self-assessment and preparing for the Plus audit."}</>,
       "We run the work from our City Road office in London, fixing issues such as unsupported software, weak MFA and firewall gaps directly. After certification, our 24/7 monitoring helps keep your controls in shape so annual renewal is not a scramble."
     ],
     "localPoints": [
@@ -308,13 +310,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "microsoft-365-support-london": {
     "intro": [
-      "Microsoft 365 is the working backbone of most London offices, from Teams calls with clients to SharePoint document libraries holding years of matter files. Devopstrio manages and secures it, covering Exchange Online, SharePoint, Teams governance, Intune device management and Entra ID with Zero Trust access policies.",
+      <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" is the working backbone of most London offices, from Teams calls with clients to SharePoint document libraries holding years of matter files. Devopstrio manages and secures it, covering Exchange Online, SharePoint, Teams governance, Intune "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device management"}</Link>{" and "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" with Zero Trust access policies."}</>,
       "Support comes from our City Road office in London, with 24/7 monitoring of sign-in risk and service issues and a P1 response in under 15 minutes. Users get quick help with day-to-day problems, and administrators get a well-governed tenant."
     ],
     "localPoints": [
       "Tenant settings, retention and data handling aligned to UK GDPR",
-      "Conditional Access and MFA configured to reduce email fraud risk for City and legal firms",
-      "User support on GMT / BST for staff in the office, at home or travelling"
+      <>{"Conditional Access and MFA configured to reduce email fraud risk for City and "}<Link href="/industries/professional-services" className="contextual-internal-link">{"legal firms"}</Link></>,
+      <><Link href="/it-support-managed-services" className="contextual-internal-link">{"User support"}</Link>{" on GMT / BST for staff in the office, at home or travelling"}</>
     ],
     "faqs": [
       {
@@ -333,13 +335,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "outsourced-it-support-london": {
     "intro": [
-      "Hiring and keeping in-house IT staff is expensive in London, and a single IT person cannot cover every skill or every hour. Devopstrio acts as a complete outsourced IT department, providing the helpdesk, infrastructure administration, cybersecurity and virtual CIO guidance for organisations that would rather not build their own.",
+      <>{"Hiring and keeping in-house IT staff is expensive in London, and a single IT person cannot cover every skill or every hour. Devopstrio acts as a complete "}<Link href="/outsourced-it-support-managed-services" className="contextual-internal-link">{"outsourced IT department"}</Link>{", providing the "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure administration"}</Link>{", cybersecurity and virtual CIO guidance for organisations that would rather not build their own."}</>,
       "We deliver it from our City Road office in London, with support available 24/7/365 and P1 issues answered in under 15 minutes. Your staff contact one team for everything, from a locked account to a strategic technology decision."
     ],
     "localPoints": [
       "A full IT team for less than the cost of hiring several London-salaried specialists",
       "Support hours that match your GMT / BST working day, with out-of-hours cover included",
-      "Virtual CIO input on budgets, risk and suppliers as part of the service"
+      <><Link href="/locations/it-strategy-consulting-london" className="contextual-internal-link">{"Virtual CIO"}</Link>{" input on budgets, risk and suppliers as part of the service"}</>
     ],
     "faqs": [
       {
@@ -358,7 +360,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "co-managed-it-london": {
     "intro": [
-      "Plenty of London organisations have a capable internal IT team that is stretched thin, short of specialist skills or unable to cover nights and weekends. Devopstrio's co-managed IT adds our engineers, tooling and out-of-hours cover alongside your people, while you keep control of priorities and decisions.",
+      <>{"Plenty of London organisations have a capable internal IT team that is stretched thin, short of specialist skills or unable to cover nights and weekends. Devopstrio's "}<Link href="/co-managed-it-managed-services" className="contextual-internal-link">{"co-managed IT"}</Link>{" adds our engineers, tooling and out-of-hours cover alongside your people, while you keep control of priorities and decisions."}</>,
       "We work from our City Road office in London as an extension of your team, picking up the areas you hand over, such as overnight monitoring, security or cloud. With 24/7/365 coverage, your internal staff no longer carry the on-call burden alone."
     ],
     "localPoints": [
@@ -369,7 +371,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "How do you split responsibilities with our IT team?",
-        "a": "We agree a clear responsibility matrix at the start. For example, your team might own user support during the day while we cover monitoring, patching, security and out-of-hours incidents."
+        "a": <>{"We agree a clear responsibility matrix at the start. For example, your team might own "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"user support"}</Link>{" during the day while we cover monitoring, patching, security and out-of-hours incidents."}</>
       },
       {
         "q": "Will our internal team lose control?",
@@ -377,17 +379,17 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can co-managed IT support a project as well as daily operations?",
-        "a": "Yes. Many London clients bring us in for a project, such as a cloud migration or security upgrade, while we also cover ongoing operations, so their team is not pulled away from daily work."
+        "a": <>{"Yes. Many London clients bring us in for a project, such as a "}<Link href="/locations/cloud-migration-london" className="contextual-internal-link">{"cloud migration"}</Link>{" or security upgrade, while we also cover ongoing operations, so their team is not pulled away from daily work."}</>
       }
     ]
   },
   "it-strategy-consulting-london": {
     "intro": [
-      "London SMEs and mid-market firms often reach a point where IT has grown without a plan, with overlapping suppliers, ageing systems and spending nobody can fully explain. Devopstrio's IT strategy consulting builds technology roadmaps tied to business goals, covering budgeting, IT audits, supplier rationalisation, compliance alignment and fractional CIO advice.",
+      <>{"London SMEs and mid-market firms often reach a point where IT has grown without a plan, with overlapping suppliers, ageing systems and spending nobody can fully explain. Devopstrio's "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy consulting"}</Link>{" builds technology roadmaps tied to business goals, covering budgeting, IT audits, supplier rationalisation, compliance alignment and fractional CIO advice."}</>,
       "Consultants from our City Road office in London work with your leadership team and present findings in plain business terms. Because we also run 24/7 managed services, our recommendations are grounded in what it takes to operate the systems day to day."
     ],
     "localPoints": [
-      "Roadmaps that account for UK GDPR, Cyber Essentials and FCA expectations",
+      <>{"Roadmaps that account for UK GDPR, "}<Link href="/locations/cyber-essentials-london" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and FCA expectations"}</>,
       "Supplier reviews that reflect pricing and contract norms in the UK market",
       "Board-ready reporting for London leadership teams and investors"
     ],
@@ -408,7 +410,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "disaster-recovery-london": {
     "intro": [
-      "For London businesses, an outage can come from ransomware, a failed server, a fire or flood in an office building, or a supplier failure, and regulators expect firms to recover within set tolerances. Devopstrio's disaster recovery as a service replicates critical systems to Azure, AWS or Google Cloud, with defined recovery point and recovery time objectives, documented runbooks and regular tested failovers.",
+      <>{"For London businesses, an outage can come from ransomware, a failed server, a fire or flood in an office building, or a supplier failure, and regulators expect firms to recover within set tolerances. Devopstrio's "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery as a service"}</Link>{" replicates critical systems to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud, with defined recovery point and recovery time objectives, documented runbooks and regular tested failovers."}</>,
       "The service is run from our City Road office in London, with replication monitored 24/7. If you need to invoke DR, our engineers respond in under 15 minutes and lead the failover with you."
     ],
     "localPoints": [
@@ -423,7 +425,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Is disaster recovery the same as backup?",
-        "a": "No. Backups protect data. Disaster recovery restores whole working systems within an agreed time, using replicated environments that can take over production when needed."
+        "a": <>{"No. "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Backups"}</Link>{" protect data. Disaster recovery restores whole working systems within an agreed time, using replicated environments that can take over production when needed."}</>
       },
       {
         "q": "How often do you test failover?",
@@ -433,12 +435,12 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "network-management-london": {
     "intro": [
-      "London organisations often run networks across several offices, flexible workspaces and homes, with staff expecting fast Wi-Fi and reliable video calls wherever they sit. Devopstrio manages business networks end to end, covering SD-WAN, enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies.",
+      <>{"London organisations often run networks across several offices, flexible workspaces and homes, with staff expecting fast Wi-Fi and reliable video calls wherever they sit. Devopstrio manages business networks end to end, covering "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{", "}<Link href="/network-managed-services" className="contextual-internal-link">{"enterprise Wi-Fi"}</Link>{", site-to-site VPNs and next-generation firewall policies."}</>,
       "Our City Road office in London monitors your network 24/7, picking up failing links, saturated circuits and security events before users notice. P1 network outages get a response in under 15 minutes."
     ],
     "localPoints": [
       "Experience with multi-floor offices, serviced workspaces and multi-site London estates",
-      "Firewall policies and logging that support Cyber Essentials and UK GDPR",
+      <>{"Firewall policies and logging that support "}<Link href="/locations/cyber-essentials-london" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and UK GDPR"}</>,
       "Coordination with UK carriers and broadband providers when circuits fail"
     ],
     "faqs": [
@@ -448,7 +450,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you deal with our internet provider when there is an outage?",
-        "a": "Yes. We raise and chase faults with your carriers and broadband suppliers, and where you have backup links, we make sure traffic fails over automatically."
+        "a": <>{"Yes. We raise and chase faults with your carriers and broadband suppliers, and where you have "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" links, we make sure traffic fails over automatically."}</>
       },
       {
         "q": "Can you help with an office move in London?",
@@ -458,7 +460,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-devops-london": {
     "intro": [
-      "London's technology and fintech companies compete hard for DevOps and platform engineers, and many teams lose weeks to broken pipelines and manual releases. Devopstrio's managed DevOps runs your build, test and deployment pipelines, infrastructure as code, artifact governance and deployment gates, so developers can release with confidence.",
+      <>{"London's technology and "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintech"}</Link>{" companies compete hard for "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" and platform engineers, and many teams lose weeks to broken pipelines and manual releases. Devopstrio's managed DevOps runs your build, test and "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"deployment pipelines"}</Link>{", infrastructure as code, artifact governance and deployment gates, so developers can release with confidence."}</>,
       "Engineers at our City Road office in London work alongside your developers in the same time zone, with 24/7 coverage for pipeline and production issues. P1 incidents, such as a failed production deployment, get a response in under 15 minutes."
     ],
     "localPoints": [
@@ -469,7 +471,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Which DevOps tools do you work with?",
-        "a": "We work with common tools such as GitHub Actions, Azure DevOps, GitLab CI, Terraform, OpenTofu, Ansible and Bicep. We usually build on what your team already uses."
+        "a": <>{"We work with common tools such as GitHub Actions, "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link>{", GitLab CI, "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", OpenTofu, Ansible and Bicep. We usually build on what your team already uses."}</>
       },
       {
         "q": "Can managed DevOps help a regulated fintech?",
@@ -483,7 +485,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "kubernetes-management-london": {
     "intro": [
-      "Kubernetes runs production workloads for many London SaaS platforms, trading systems and streaming services, but keeping clusters secure and up to date is demanding work. Devopstrio manages production clusters on AKS, EKS, GKE and self-managed platforms, covering provisioning, security hardening, autoscaling, ingress and zero-downtime version upgrades.",
+      <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" runs production workloads for many London SaaS platforms, trading systems and streaming services, but keeping clusters secure and up to date is demanding work. Devopstrio manages production clusters on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", GKE and self-managed platforms, covering provisioning, security hardening, autoscaling, ingress and zero-downtime version upgrades."}</>,
       "We deliver the service from our City Road office in London, with 24/7 monitoring of cluster and workload health. P1 incidents get a response in under 15 minutes, so a failing node or broken deployment is dealt with quickly."
     ],
     "localPoints": [
@@ -494,7 +496,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Which Kubernetes platforms do you manage?",
-        "a": "We manage Azure Kubernetes Service, Amazon EKS, Google Kubernetes Engine and self-managed clusters. Most London clients run managed services in a UK region."
+        "a": <>{"We manage Azure Kubernetes Service, Amazon EKS, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Google Kubernetes Engine"}</Link>{" and self-managed clusters. Most London clients run managed services in a UK region."}</>
       },
       {
         "q": "How do you upgrade clusters without downtime?",
@@ -508,13 +510,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-it-services-nashville": {
     "intro": [
-      "Devopstrio provides managed IT services for organizations across Middle Tennessee, from healthcare operators and music and media businesses in Nashville to distribution firms along the I-40, I-65 and I-24 corridors. We take on device fleet monitoring, user support, infrastructure administration, cloud operations and security as one service with defined SLAs. Whether you need full day-to-day IT management or help with a single area such as Microsoft 365, cybersecurity or disaster recovery, this page is the starting point for every service we offer in the Nashville area.",
+      <>{"Devopstrio provides "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT services"}</Link>{" for organizations across Middle Tennessee, from "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" operators and music and media businesses in Nashville to distribution firms along the I-40, I-65 and I-24 corridors. We take on device fleet monitoring, "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"user support"}</Link>{", infrastructure administration, cloud operations and security as one service with defined SLAs. Whether you need full day-to-day IT management or help with a single area such as Microsoft 365, cybersecurity or disaster recovery, this page is the starting point for every service we offer in the Nashville area."}</>,
       "Our Mt. Juliet office at 522 Aventura Dr, in the Nashville area, anchors the service, backed by 24/7/365 monitoring and a < 15 min response target for P1 incidents. Work is scheduled around US Central Time, and our wider team covers the overnight hours so issues are picked up whenever they occur."
     ],
     "localPoints": [
       "Account management and planning from our Mt. Juliet office, aligned to US Central Time business hours",
       "Controls mapped to HIPAA, SOC 2, PCI-DSS and the Tennessee Information Protection Act where they apply to you",
-      "24/7/365 monitoring with a < 15 min P1 response target and a 99.99% target availability for managed platforms"
+      <>{"24/7/365 monitoring with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{" and a 99.99% target availability for managed platforms"}</>
     ],
     "faqs": [
       {
@@ -523,22 +525,22 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Which Nashville-area industries do you support?",
-        "a": "We work most often with healthcare and life sciences organizations, music, media and creative businesses, logistics and supply chain companies, and technology and SaaS firms. The service adapts to each sector's compliance needs, such as HIPAA for healthcare data or PCI-DSS for card payments."
+        "a": <>{"We work most often with healthcare and life sciences organizations, music, media and creative businesses, "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"logistics"}</Link>{" and supply chain companies, and technology and "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS firms"}</Link>{". The service adapts to each sector's compliance needs, such as HIPAA for healthcare data or PCI-DSS for card payments."}</>
       },
       {
         "q": "What does managed IT cover for a Nashville business?",
-        "a": "It typically includes help desk support, device and server monitoring, patching, backup, Microsoft 365 administration, network management and security tooling under one agreement. You can also add cloud management, managed detection and response, disaster recovery or IT strategy consulting as your needs grow."
+        "a": <>{"It typically includes help desk support, device and "}<Link href="/server-managed-services" className="contextual-internal-link">{"server monitoring"}</Link>{", patching, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{", "}<Link href="/locations/microsoft-365-support-nashville" className="contextual-internal-link">{"Microsoft 365"}</Link>{" administration, network management and security tooling under one agreement. You can also add cloud management, managed detection and response, disaster recovery or IT strategy consulting as your needs grow."}</>
       }
     ]
   },
   "cloud-managed-services-nashville": {
     "intro": [
-      "Nashville organizations increasingly run workloads across Microsoft Azure, AWS and Google Cloud, often without an in-house team to watch them around the clock. Our cloud managed service takes on monitoring, patching, backups, security and cost control for those platforms, so a growing healthcare provider or SaaS company in Middle Tennessee can focus on its own product and patients.",
+      <>{"Nashville organizations increasingly run workloads across "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Microsoft Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{", often without an in-house team to watch them around the clock. Our cloud managed service takes on monitoring, patching, backups, security and cost control for those platforms, so a growing healthcare provider or SaaS company in Middle Tennessee can focus on its own product and patients."}</>,
       "The service is run from our Mt. Juliet office in the Nashville area, with planning and reviews held during Central Time hours. Monitoring and incident response continue 24/7, with a < 15 min target for P1 incidents."
     ],
     "localPoints": [
       "One team for Azure, AWS and Google Cloud estates, coordinated from Mt. Juliet",
-      "Cloud regions and backup locations chosen to keep regulated data inside the United States",
+      <>{"Cloud regions and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" locations chosen to keep regulated data inside the United States"}</>,
       "Monthly operations and cost reviews scheduled in US Central Time"
     ],
     "faqs": [
@@ -548,7 +550,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "How do you handle HIPAA workloads in the cloud?",
-        "a": "For healthcare clients we use HIPAA-eligible cloud services, enforce encryption and access logging, and keep protected health information in US regions. We document the controls so they can support your own HIPAA risk assessment."
+        "a": <>{"For "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" clients we use HIPAA-eligible "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud services"}</Link>{", enforce encryption and access logging, and keep protected health information in US regions. We document the controls so they can support your own HIPAA risk assessment."}</>
       },
       {
         "q": "Who responds if something fails overnight?",
@@ -558,8 +560,8 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-managed-services-nashville": {
     "intro": [
-      "For Nashville-area organizations built on Microsoft, Azure often hosts line-of-business applications, file services and identity alongside Microsoft 365. We manage Azure virtual machine fleets, patching, subscription governance and monitoring, which suits healthcare groups, professional firms and media companies in Middle Tennessee that want Azure run properly without hiring a dedicated cloud team.",
-      "Day-to-day administration and governance reviews are led from our Mt. Juliet office in the Nashville area on Central Time. Azure Monitor alerts are handled 24/7, with a < 15 min P1 response target."
+      <>{"For Nashville-area organizations built on Microsoft, "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" often hosts line-of-business applications, file services and identity alongside "}<Link href="/locations/microsoft-365-support-nashville" className="contextual-internal-link">{"Microsoft 365"}</Link>{". We manage Azure virtual machine fleets, patching, "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"subscription governance"}</Link>{" and monitoring, which suits healthcare groups, professional firms and media companies in Middle Tennessee that want Azure run properly without hiring a dedicated cloud team."}</>,
+      <>{"Day-to-day administration and governance reviews are led from our Mt. Juliet office in the Nashville area on Central Time. Azure Monitor alerts are handled 24/7, with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
     ],
     "localPoints": [
       "Workloads placed in US Azure regions, such as South Central US or East US, to meet data residency needs",
@@ -573,18 +575,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you take over an Azure environment set up by another provider?",
-        "a": "Yes. We start with an assessment of subscriptions, networking, identity and backups, fix urgent risks, then bring the environment under our monitoring and change process."
+        "a": <>{"Yes. We start with an assessment of subscriptions, networking, identity and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backups"}</Link>{", fix urgent risks, then bring the environment under our monitoring and change process."}</>
       },
       {
         "q": "Do you manage Azure Virtual Desktop for remote staff?",
-        "a": "Yes. Nashville-area firms with hybrid teams often use Azure Virtual Desktop, and we handle host pools, images, scaling and user support as part of the managed service."
+        "a": <>{"Yes. Nashville-area firms with hybrid teams often use "}<Link href="/azure-virtual-desktop-managed-services" className="contextual-internal-link">{"Azure Virtual Desktop"}</Link>{", and we handle host pools, images, scaling and "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"user support"}</Link>{" as part of the managed service."}</>
       }
     ]
   },
   "aws-managed-services-nashville": {
     "intro": [
-      "Many SaaS startups and digital teams in Nashville build on Amazon Web Services, and the healthcare technology firms that cluster around the city's large health systems often do too. We provide 24/7 AWS operations covering EC2 fleets, multi-AZ resilience and CloudWatch monitoring, so engineering teams can spend their time on product work rather than infrastructure.",
-      "Our Mt. Juliet office in the Nashville area coordinates onboarding, architecture reviews and reporting in Central Time. Incidents are worked around the clock with a < 15 min P1 response target."
+      <>{"Many SaaS startups and digital teams in Nashville build on "}<Link href="/aws-managed-services" className="contextual-internal-link">{"Amazon Web Services"}</Link>{", and the "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" technology firms that cluster around the city's large health systems often do too. We provide 24/7 AWS operations covering "}<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">{"EC2 fleets"}</Link>{", multi-AZ resilience and CloudWatch monitoring, so engineering teams can spend their time on product work rather than infrastructure."}</>,
+      <>{"Our Mt. Juliet office in the Nashville area coordinates onboarding, architecture reviews and reporting in Central Time. Incidents are worked around the clock with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
     ],
     "localPoints": [
       "Production workloads designed across multiple Availability Zones in US AWS regions",
@@ -594,7 +596,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Which AWS region do Nashville companies usually use?",
-        "a": "US East (Ohio) and US East (N. Virginia) are common choices for Middle Tennessee because of latency and service availability. We pick regions based on your users, compliance needs and disaster recovery plan."
+        "a": <>{"US East (Ohio) and US East (N. Virginia) are common choices for Middle Tennessee because of latency and service availability. We pick regions based on your users, compliance needs and "}<Link href="/locations/disaster-recovery-nashville" className="contextual-internal-link">{"disaster recovery"}</Link>{" plan."}</>
       },
       {
         "q": "Can you support a Nashville health tech company on AWS?",
@@ -608,7 +610,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "google-cloud-managed-services-nashville": {
     "intro": [
-      "Google Cloud appeals to Nashville organizations with heavy data and analytics needs, from media companies working with streaming and audience data to logistics firms tracking freight across Middle Tennessee. We manage Compute Engine fleets, Google Cloud Monitoring and patching so those platforms stay stable and secure.",
+      <><Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" appeals to Nashville organizations with heavy data and analytics needs, from media companies working with streaming and audience data to "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"logistics"}</Link>{" firms tracking freight across Middle Tennessee. We manage "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" fleets, Google Cloud Monitoring and patching so those platforms stay stable and secure."}</>,
       "The service is coordinated from our Mt. Juliet office in the Nashville area during Central Time hours, with 24/7 monitoring behind it. P1 incidents carry a < 15 min response target."
     ],
     "localPoints": [
@@ -619,11 +621,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Is Google Cloud a good fit for Nashville media and analytics teams?",
-        "a": "It can be, especially where BigQuery and data pipelines are central to the business. We help run the infrastructure around those workloads so your analysts and developers are not stuck managing servers."
+        "a": <>{"It can be, especially where "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" and "}<Link href="/cloud-data-platform-managed-services" className="contextual-internal-link">{"data pipelines"}</Link>{" are central to the business. We help run the infrastructure around those workloads so your analysts and developers are not stuck managing servers."}</>
       },
       {
         "q": "Can you manage Google Cloud alongside Microsoft 365?",
-        "a": "Yes. Many Nashville businesses use Microsoft 365 for productivity and Google Cloud for applications. We manage both and connect identity so staff do not juggle separate logins."
+        "a": <>{"Yes. Many Nashville businesses use "}<Link href="/locations/microsoft-365-support-nashville" className="contextual-internal-link">{"Microsoft 365"}</Link>{" for productivity and Google Cloud for applications. We manage both and connect identity so staff do not juggle separate logins."}</>
       },
       {
         "q": "What happens when a Google Cloud service has an outage?",
@@ -633,7 +635,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-cost-optimization-nashville": {
     "intro": [
-      "As Nashville companies have grown quickly, Azure bills have often grown faster, with oversized VMs, forgotten test environments and unused reservations. Our Azure cost optimization service uses billing and usage data to plan reservations and Azure Savings Plans, adopt Spot instances where suitable and remove waste for Middle Tennessee organizations.",
+      <>{"As Nashville companies have grown quickly, "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" bills have often grown faster, with oversized VMs, forgotten test environments and unused reservations. Our "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Azure cost optimization"}</Link>{" service uses billing and usage data to plan reservations and Azure Savings Plans, adopt Spot instances where suitable and remove waste for Middle Tennessee organizations."}</>,
       "Analysis and recommendations come from our Mt. Juliet office in the Nashville area, with findings reviewed in Central Time meetings. Savings changes are made in agreed windows, and the environments stay under 24/7 monitoring throughout."
     ],
     "localPoints": [
@@ -644,11 +646,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "How quickly can a Nashville business see Azure savings?",
-        "a": "Quick wins such as deleting idle resources and rightsizing VMs usually show up on the next monthly bill. Reservation and Savings Plan commitments take longer to plan because they depend on stable usage patterns."
+        "a": <>{"Quick wins such as deleting idle resources and "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"rightsizing"}</Link>{" VMs usually show up on the next monthly bill. Reservation and Savings Plan commitments take longer to plan because they depend on stable usage patterns."}</>
       },
       {
         "q": "Will cost cutting affect HIPAA or security controls?",
-        "a": "No. We do not remove logging, backups or security tooling to save money. Recommendations are checked against your compliance requirements before anything changes."
+        "a": <>{"No. We do not remove logging, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backups"}</Link>{" or security tooling to save money. Recommendations are checked against your compliance requirements before anything changes."}</>
       },
       {
         "q": "Can you help us forecast Azure spend for next year?",
@@ -658,7 +660,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "aws-cost-optimization-nashville": {
     "intro": [
-      "Nashville's SaaS and health tech companies often scale on AWS faster than they review the bill. Our AWS cost optimization service tackles Savings Plans, Reserved Instance management, Graviton migration and idle resource cleanup, giving finance and engineering teams in Middle Tennessee a clearer view of where the money goes.",
+      <>{"Nashville's SaaS and health tech companies often scale on "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" faster than they review the bill. Our "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"AWS cost optimization"}</Link>{" service tackles Savings Plans, Reserved Instance management, Graviton migration and idle resource cleanup, giving finance and engineering teams in Middle Tennessee a clearer view of where the money goes."}</>,
       "The work is led from our Mt. Juliet office in the Nashville area, with recommendations walked through in Central Time sessions. Approved changes are rolled out carefully while 24/7 monitoring watches for any performance impact."
     ],
     "localPoints": [
@@ -683,13 +685,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-migration-nashville": {
     "intro": [
-      "Many Middle Tennessee organizations still run key systems in local server rooms or colocation facilities, from practice management platforms to warehouse and freight applications. Our cloud migration service moves servers, applications, databases and data centers to Azure, AWS or Google Cloud in planned waves, with tested cutover, rollback and hypercare.",
-      "Discovery, planning and stakeholder workshops are run from our Mt. Juliet office in the Nashville area on Central Time. Cutovers are scheduled for low-traffic windows, and our 24/7 team supports the hypercare period with a < 15 min P1 response target."
+      <>{"Many Middle Tennessee organizations still run key systems in local server rooms or colocation facilities, from practice management platforms to warehouse and freight applications. Our "}<Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"cloud migration"}</Link>{" service moves servers, applications, databases and data centers to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud in planned waves, with tested cutover, rollback and hypercare."}</>,
+      <>{"Discovery, planning and stakeholder workshops are run from our Mt. Juliet office in the Nashville area on Central Time. Cutovers are scheduled for low-traffic windows, and our 24/7 team supports the hypercare period with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
     ],
     "localPoints": [
       "Cutover windows planned around your Central Time operating hours and peak seasons",
       "Target environments built in US regions to keep regulated data onshore",
-      "HIPAA and PCI-DSS controls designed into the landing zone before data moves"
+      <>{"HIPAA and PCI-DSS controls designed into the "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{" before data moves"}</>
     ],
     "faqs": [
       {
@@ -708,8 +710,8 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-security-nashville": {
     "intro": [
-      "Cloud misconfigurations are a common cause of data exposure, and for Nashville healthcare, payments and SaaS organizations the consequences can include regulatory action as well as lost trust. Our cloud security service covers posture management, least-privilege identity, encryption and key management, workload protection and remediation of misconfigurations across Azure, AWS and Google Cloud.",
-      "Security reviews and remediation planning are led from our Mt. Juliet office in the Nashville area during Central Time hours. Critical findings are tracked 24/7, with a < 15 min P1 response target."
+      <>{"Cloud misconfigurations are a common cause of data exposure, and for Nashville "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{", payments and SaaS organizations the consequences can include regulatory action as well as lost trust. Our "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"cloud security"}</Link>{" service covers posture management, least-privilege identity, encryption and key management, workload protection and remediation of misconfigurations across "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", AWS and Google Cloud."}</>,
+      <>{"Security reviews and remediation planning are led from our Mt. Juliet office in the Nashville area during Central Time hours. Critical findings are tracked 24/7, with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
     ],
     "localPoints": [
       "Posture checks mapped to HIPAA, SOC 2 and PCI-DSS control requirements",
@@ -723,7 +725,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you help prepare for a SOC 2 audit?",
-        "a": "Yes. Many Nashville SaaS companies need SOC 2 to win enterprise customers. We put cloud controls in place and collect evidence that supports your audit, working alongside your chosen auditor."
+        "a": <>{"Yes. Many Nashville "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{" need SOC 2 to win enterprise customers. We put cloud controls in place and collect evidence that supports your audit, working alongside your chosen auditor."}</>
       },
       {
         "q": "How often do you check our cloud for misconfigurations?",
@@ -733,7 +735,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-cybersecurity-nashville": {
     "intro": [
-      "Healthcare organizations are frequent ransomware targets, and Nashville's concentration of health systems, clinics and their suppliers makes strong security a priority across Middle Tennessee. Our managed cybersecurity service combines a 24/7 security operations center, managed detection and response and endpoint defense under one provider.",
+      <><Link href="/industries/healthcare" className="contextual-internal-link">{"Healthcare"}</Link>{" organizations are frequent ransomware targets, and Nashville's concentration of health systems, clinics and their suppliers makes strong security a priority across Middle Tennessee. Our "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"managed cybersecurity"}</Link>{" service combines a 24/7 security operations center, "}<Link href="/locations/managed-detection-response-nashville" className="contextual-internal-link">{"managed detection and response"}</Link>{" and endpoint defense under one provider."}</>,
       "The program is managed from our Mt. Juliet office in the Nashville area, where security reviews and planning take place in Central Time. Our SOC watches for threats 24/7/365, with a < 15 min response target for P1 incidents."
     ],
     "localPoints": [
@@ -748,7 +750,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "What is included in your managed cybersecurity service?",
-        "a": "It covers 24/7 SOC monitoring, endpoint detection and response, threat hunting, incident containment, vulnerability scanning and security reporting. The exact scope is agreed based on your risks and existing tools."
+        "a": <>{"It covers 24/7 SOC monitoring, endpoint detection and response, threat hunting, incident containment, "}<Link href="/locations/vulnerability-management-nashville" className="contextual-internal-link">{"vulnerability scanning"}</Link>{" and security reporting. The exact scope is agreed based on your risks and existing tools."}</>
       },
       {
         "q": "Can you work with our existing security tools?",
@@ -758,7 +760,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-detection-response-nashville": {
     "intro": [
-      "Threats rarely arrive during office hours, and a ransomware attack that starts on a Friday night can halt a Nashville clinic, studio or distribution center by Monday morning. Our managed detection and response service provides continuous threat hunting, behavioral endpoint telemetry, alert correlation and rapid containment for organizations across Middle Tennessee.",
+      <>{"Threats rarely arrive during office hours, and a ransomware attack that starts on a Friday night can halt a Nashville clinic, studio or distribution center by Monday morning. Our "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"managed detection and response"}</Link>{" service provides continuous threat hunting, behavioral endpoint telemetry, alert correlation and rapid containment for organizations across Middle Tennessee."}</>,
       "Onboarding, tuning and incident reviews are coordinated from our Mt. Juliet office in the Nashville area on Central Time. Analysts monitor and respond 24/7/365, with a < 15 min target to begin containment of P1 threats."
     ],
     "localPoints": [
@@ -783,7 +785,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "vulnerability-management-nashville": {
     "intro": [
-      "Unpatched systems remain one of the easiest ways into a network, whether that is an internet-facing firewall at a Nashville media company or an old server in a Mt. Juliet warehouse. Our vulnerability management service runs continuous automated scanning across your external perimeter and internal devices, prioritizes findings by real risk and drives patch remediation.",
+      <>{"Unpatched systems remain one of the easiest ways into a network, whether that is an internet-facing firewall at a Nashville media company or an old server in a Mt. Juliet warehouse. Our "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{" service runs continuous automated scanning across your external perimeter and internal devices, prioritizes findings by real risk and drives patch remediation."}</>,
       "Scans and remediation plans are managed from our Mt. Juliet office in the Nashville area, with reporting delivered in Central Time. Critical exposures are flagged 24/7 so urgent fixes do not wait for the next business day."
     ],
     "localPoints": [
@@ -798,7 +800,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can vulnerability scanning help with PCI-DSS for Nashville retailers and venues?",
-        "a": "Yes. Businesses that take card payments, including restaurants, venues and retailers, generally need regular vulnerability scans under PCI-DSS. We run internal scans and help coordinate external scans with an approved scanning vendor where required."
+        "a": <>{"Yes. Businesses that take card payments, including restaurants, venues and "}<Link href="/industries/retail-ecommerce" className="contextual-internal-link">{"retailers"}</Link>{", generally need regular vulnerability scans under PCI-DSS. We run internal scans and help coordinate external scans with an approved scanning vendor where required."}</>
       },
       {
         "q": "Do you just send reports, or do you fix the issues?",
@@ -808,11 +810,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "microsoft-365-support-nashville": {
     "intro": [
-      "Microsoft 365 is the daily workspace for many Nashville offices, from law firms and accounting practices to healthcare administration and music industry management companies. We provide administration and security for Exchange Online, SharePoint, Teams, Intune device management and Microsoft Entra ID, with a Zero Trust approach to identity.",
+      <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" is the daily workspace for many Nashville offices, from "}<Link href="/industries/professional-services" className="contextual-internal-link">{"law firms"}</Link>{" and accounting practices to "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" administration and music industry management companies. We provide administration and security for Exchange Online, SharePoint, Teams, Intune device management and Microsoft Entra ID, with a Zero Trust approach to identity."}</>,
       "Support is delivered from our Mt. Juliet office in the Nashville area during Central Time business hours, with 24/7 monitoring of security alerts and service health. Account compromises and other P1 issues have a < 15 min response target."
     ],
     "localPoints": [
-      "User support available throughout the Central Time working day",
+      <><Link href="/it-support-managed-services" className="contextual-internal-link">{"User support"}</Link>{" available throughout the Central Time working day"}</>,
       "Data loss prevention and retention policies configured for HIPAA needs",
       "Intune policies for staff working between Nashville offices, home and the road"
     ],
@@ -833,7 +835,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "outsourced-it-support-nashville": {
     "intro": [
-      "Many small and mid-sized businesses around Nashville, Mt. Juliet, Franklin and Murfreesboro do not have the scale to justify a full internal IT department. Our outsourced IT support acts as that department, covering help desk, infrastructure administration, cybersecurity and vCIO leadership under one agreement.",
+      <>{"Many small and mid-sized businesses around Nashville, Mt. Juliet, Franklin and Murfreesboro do not have the scale to justify a full internal IT department. Our "}<Link href="/outsourced-it-support-managed-services" className="contextual-internal-link">{"outsourced IT support"}</Link>{" acts as that department, covering "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"help desk"}</Link>{", "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure administration"}</Link>{", cybersecurity and vCIO leadership under one agreement."}</>,
       "The service is anchored at our Mt. Juliet office in the Nashville area, with help desk coverage through the Central Time working day. Critical systems are monitored 24/7, and P1 incidents carry a < 15 min response target."
     ],
     "localPoints": [
@@ -852,18 +854,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "What does vCIO leadership include?",
-        "a": "A virtual CIO meets with your leadership regularly to review technology risks, budgets and roadmaps, so IT decisions support where the business is heading."
+        "a": <>{"A "}<Link href="/locations/it-strategy-consulting-nashville" className="contextual-internal-link">{"virtual CIO"}</Link>{" meets with your leadership regularly to review technology risks, budgets and roadmaps, so IT decisions support where the business is heading."}</>
       }
     ]
   },
   "co-managed-it-nashville": {
     "intro": [
-      "Middle Tennessee's competitive tech job market can leave internal IT teams stretched, especially at fast-growing healthcare, logistics and technology organizations. Our co-managed IT service adds Devopstrio engineers, tooling and out-of-hours cover alongside your staff, so you keep control while we fill gaps in skills, capacity and coverage.",
+      <>{"Middle Tennessee's competitive tech job market can leave internal IT teams stretched, especially at fast-growing "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{", "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"logistics"}</Link>{" and technology organizations. Our "}<Link href="/co-managed-it-managed-services" className="contextual-internal-link">{"co-managed IT"}</Link>{" service adds Devopstrio engineers, tooling and out-of-hours cover alongside your staff, so you keep control while we fill gaps in skills, capacity and coverage."}</>,
       "Collaboration with your team runs through our Mt. Juliet office in the Nashville area, with shared ticket queues and stand-ups on Central Time. Our engineers provide 24/7 cover for nights, weekends and holidays when your team is off."
     ],
     "localPoints": [
       "Nights, weekends and holiday cover outside your Central Time schedule",
-      "Shared service desk and documentation, so nothing is lost between teams",
+      <>{"Shared "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"service desk"}</Link>{" and documentation, so nothing is lost between teams"}</>,
       "Specialist help for projects such as cloud, security or compliance work"
     ],
     "faqs": [
@@ -883,7 +885,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "it-strategy-consulting-nashville": {
     "intro": [
-      "Nashville's growth has pushed many local organizations to rethink their technology, whether that means scaling systems for new locations, preparing for acquisition or meeting stricter compliance demands from health system partners. Our IT strategy consulting delivers technology roadmaps tied to business goals, IT budgeting, audits, vendor rationalization, compliance alignment and fractional CIO advice.",
+      <>{"Nashville's growth has pushed many local organizations to rethink their technology, whether that means scaling systems for new locations, preparing for acquisition or meeting stricter compliance demands from health system partners. Our "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy consulting"}</Link>{" delivers technology roadmaps tied to business goals, IT budgeting, audits, vendor rationalization, compliance alignment and fractional CIO advice."}</>,
       "Workshops and leadership sessions are led from our Mt. Juliet office in the Nashville area during Central Time hours. Recommendations draw on the same team that provides 24/7 operations, so plans stay grounded in how systems actually run."
     ],
     "localPoints": [
@@ -908,7 +910,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "disaster-recovery-nashville": {
     "intro": [
-      "Middle Tennessee has seen how quickly severe weather can disrupt business, from flooding to tornadoes, and a cyberattack can be just as damaging. Our disaster recovery service replicates critical systems to Azure, AWS or Google Cloud, with defined RPO and RTO targets, documented recovery plans and regularly tested failovers.",
+      <>{"Middle Tennessee has seen how quickly severe weather can disrupt business, from flooding to tornadoes, and a cyberattack can be just as damaging. Our "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" service replicates critical systems to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud, with defined RPO and RTO targets, documented recovery plans and regularly tested failovers."}</>,
       "Recovery planning and test scheduling are coordinated from our Mt. Juliet office in the Nashville area on Central Time. If you need to fail over, our team is available 24/7/365 to run the plan with you."
     ],
     "localPoints": [
@@ -919,7 +921,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Why replicate Nashville systems to a different region?",
-        "a": "A disaster that affects Middle Tennessee could also affect a nearby backup site. Replicating to a cloud region in another part of the country keeps your recovery copy away from the same local risk."
+        "a": <>{"A disaster that affects Middle Tennessee could also affect a nearby "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" site. Replicating to a cloud region in another part of the country keeps your recovery copy away from the same local risk."}</>
       },
       {
         "q": "How often do you test failover?",
@@ -933,11 +935,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "network-management-nashville": {
     "intro": [
-      "Organizations that operate across Middle Tennessee, such as multi-site clinics, venues and distribution centers along I-40 and I-24, depend on networks that connect every location reliably. Our network management service covers SD-WAN, enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies end to end.",
+      <>{"Organizations that operate across Middle Tennessee, such as multi-site clinics, venues and distribution centers along I-40 and I-24, depend on networks that connect every location reliably. Our "}<Link href="/network-managed-services" className="contextual-internal-link">{"network management"}</Link>{" service covers "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{", enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies end to end."}</>,
       "Network design and change planning are handled from our Mt. Juliet office in the Nashville area during Central Time hours. Links, devices and firewalls are monitored 24/7, with a < 15 min response target for P1 outages."
     ],
     "localPoints": [
-      "SD-WAN and VPN links between Nashville-area sites and cloud platforms",
+      <>{"SD-WAN and VPN links between Nashville-area sites and "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud platforms"}</Link></>,
       "Firewall and segmentation rules supporting PCI-DSS and HIPAA requirements",
       "Maintenance windows set outside your Central Time operating hours"
     ],
@@ -958,13 +960,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-devops-nashville": {
     "intro": [
-      "Nashville's growing software community, including health tech and music technology startups, needs reliable release pipelines without building a large platform team. Our managed DevOps service covers GitOps workflows, automated CI/CD pipelines, Kubernetes cluster administration and infrastructure as code.",
-      "Pipeline design and sprint planning are coordinated from our Mt. Juliet office in the Nashville area on Central Time, so we work in step with your developers. Production platforms are monitored 24/7, with a < 15 min P1 response target."
+      <>{"Nashville's growing software community, including health tech and music technology startups, needs reliable release pipelines without building a large platform team. Our "}<Link href="/devops-managed-services" className="contextual-internal-link">{"managed DevOps"}</Link>{" service covers GitOps workflows, automated "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" cluster administration and infrastructure as code."}</>,
+      <>{"Pipeline design and sprint planning are coordinated from our Mt. Juliet office in the Nashville area on Central Time, so we work in step with your developers. Production platforms are monitored 24/7, with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
     ],
     "localPoints": [
       "Collaboration with your engineers during US Central Time working hours",
       "Pipelines with security scanning and audit trails that support SOC 2",
-      "Infrastructure as code that keeps every environment consistent and reviewable"
+      <><Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as code"}</Link>{" that keeps every environment consistent and reviewable"}</>
     ],
     "faqs": [
       {
@@ -973,7 +975,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Which CI/CD tools do you work with?",
-        "a": "We commonly work with GitHub Actions, Azure DevOps, GitLab CI and Argo CD, and we can build on the tools your team already uses."
+        "a": <>{"We commonly work with GitHub Actions, "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link>{", GitLab CI and Argo CD, and we can build on the tools your team already uses."}</>
       },
       {
         "q": "How does managed DevOps help with SOC 2?",
@@ -983,7 +985,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "kubernetes-management-nashville": {
     "intro": [
-      "Kubernetes gives Nashville SaaS and health tech companies a flexible way to scale, but running production clusters safely takes specialist skills. Our Kubernetes management service handles cluster provisioning, security hardening, pod autoscaling, ingress configuration and zero-downtime version upgrades on AKS, EKS, GKE and self-managed platforms.",
+      <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" gives Nashville SaaS and health tech companies a flexible way to scale, but running production clusters safely takes specialist skills. Our Kubernetes management service handles cluster provisioning, security hardening, pod autoscaling, ingress configuration and zero-downtime version upgrades on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", GKE and self-managed platforms."}</>,
       "Cluster planning and upgrade scheduling run through our Mt. Juliet office in the Nashville area on Central Time. Our engineers watch cluster health 24/7 and respond to P1 incidents within a < 15 min target."
     ],
     "localPoints": [
@@ -994,7 +996,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Should our Nashville startup use managed Kubernetes or self-host?",
-        "a": "Most smaller teams are better served by AKS, EKS or GKE, which handle the control plane for you. We can help you decide based on cost, skills and workload needs."
+        "a": <>{"Most smaller teams are better served by AKS, EKS or "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{", which handle the control plane for you. We can help you decide based on cost, skills and workload needs."}</>
       },
       {
         "q": "How do you upgrade clusters without downtime?",
@@ -1008,18 +1010,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-it-services-bengaluru": {
     "intro": [
-      "Bengaluru runs on technology, from SaaS and product companies along the Outer Ring Road to global capability centres in Whitefield and fintech, biotech and e-commerce firms across the city. Our managed IT services give these organisations one accountable partner for end-user devices, service desk, Microsoft 365, networks, cloud platforms and security, so internal teams can stay focused on the product. Engagements cover everything from a single fast-growing start-up office to multi-floor GCC campuses supporting teams in other time zones.",
+      <>{"Bengaluru runs on technology, from SaaS and product companies along the Outer Ring Road to global capability centres in Whitefield and "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintech"}</Link>{", biotech and "}<Link href="/industries/retail-ecommerce" className="contextual-internal-link">{"e-commerce"}</Link>{" firms across the city. Our "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT services"}</Link>{" give these organisations one accountable partner for end-user devices, service desk, Microsoft 365, networks, cloud platforms and security, so internal teams can stay focused on the product. Engagements cover everything from a single fast-growing start-up office to multi-floor GCC campuses supporting teams in other time zones."}</>,
       "The service is run from our Embassy Golf Links office in Bengaluru, with a 24/7/365 operations desk that monitors, patches and supports your estate around the clock. Priority 1 incidents receive a response in under 15 minutes, and every engagement is backed by a 99.99% target availability for the platforms we manage."
     ],
     "localPoints": [
-      "Service desk and escalation staffed in India Standard Time, with overnight cover for teams supporting US and European headquarters",
+      <><Link href="/it-support-managed-services" className="contextual-internal-link">{"Service desk"}</Link>{" and escalation staffed in India Standard Time, with overnight cover for teams supporting US and European headquarters"}</>,
       "Controls and reporting aligned to the DPDP Act 2023, CERT-In directions, ISO 27001 and RBI guidelines for regulated entities",
-      "One contract spanning devices, Microsoft 365, networks, Azure, AWS, Google Cloud and security operations"
+      <>{"One contract spanning devices, "}<Link href="/locations/microsoft-365-support-bengaluru" className="contextual-internal-link">{"Microsoft 365"}</Link>{", networks, "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{", Google Cloud and security operations"}</>
     ],
     "faqs": [
       {
         "q": "Which Bengaluru organisations is managed IT a good fit for?",
-        "a": "It suits SaaS and product companies, global capability centres, fintech and banking firms, healthcare and biotech businesses and retail or e-commerce teams that want their day-to-day IT handled to a defined SLA. We support both single offices and companies with staff spread across Bengaluru and other Indian cities."
+        "a": <>{"It suits SaaS and product companies, global capability centres, fintech and banking firms, "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" and biotech businesses and retail or e-commerce teams that want their day-to-day IT handled to a defined SLA. We support both single offices and companies with staff spread across Bengaluru and other Indian cities."}</>
       },
       {
         "q": "Can you support a global capability centre that works to its parent company's IT standards?",
@@ -1027,24 +1029,24 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "How do you handle CERT-In incident reporting for Bengaluru clients?",
-        "a": "Our 24/7 security monitoring is set up to identify reportable incidents quickly and support you in meeting the CERT-In six-hour reporting window. We also help configure log retention and time synchronisation in line with the CERT-In directions, and keep a clear record of actions taken during an incident."
+        "a": <>{"Our 24/7 "}<Link href="/locations/managed-detection-response-bengaluru" className="contextual-internal-link">{"security monitoring"}</Link>{" is set up to identify reportable incidents quickly and support you in meeting the CERT-In six-hour reporting window. We also help configure log retention and time synchronisation in line with the CERT-In directions, and keep a clear record of actions taken during an incident."}</>
       }
     ]
   },
   "cloud-managed-services-bengaluru": {
     "intro": [
-      "Many Bengaluru product companies were built on the cloud from day one, and their platforms now span several accounts, subscriptions or projects that need consistent care. Our cloud managed services take on the daily operation of Azure, AWS and Google Cloud estates: monitoring, patching, backups, security baselines and cost control. That frees engineering teams in the city's SaaS and GCC sector to spend their time on features rather than platform upkeep.",
+      <>{"Many Bengaluru product companies were built on the cloud from day one, and their platforms now span several accounts, subscriptions or projects that need consistent care. Our "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud managed services"}</Link>{" take on the daily operation of "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and Google Cloud estates: monitoring, patching, backups, security baselines and cost control. That frees engineering teams in the city's SaaS and GCC sector to spend their time on features rather than platform upkeep."}</>,
       "Operations are coordinated from our Embassy Golf Links office in Bengaluru and run 24/7/365, with alerts triaged by engineers rather than left in a queue. Priority 1 cloud incidents receive a response in under 15 minutes against a 99.99% target availability."
     ],
     "localPoints": [
-      "Experience operating workloads in India regions, including Azure Central India, AWS Mumbai and Hyderabad, and Google Cloud Mumbai and Delhi",
-      "Backup and log retention configured with DPDP Act 2023 and CERT-In requirements in mind",
+      <>{"Experience operating workloads in India regions, including Azure Central India, AWS Mumbai and Hyderabad, and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" Mumbai and Delhi"}</>,
+      <><Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Backup"}</Link>{" and log retention configured with DPDP Act 2023 and CERT-In requirements in mind"}</>,
       "Monthly service reviews scheduled in India Standard Time, with written reports for global stakeholders"
     ],
     "faqs": [
       {
         "q": "Do you manage multi-cloud estates for Bengaluru companies?",
-        "a": "Yes. It is common for Bengaluru SaaS firms to run production on one provider and analytics or acquired products on another. We manage Azure, AWS and Google Cloud under one runbook, one monitoring view and one escalation path."
+        "a": <>{"Yes. It is common for Bengaluru "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS firms"}</Link>{" to run production on one provider and analytics or acquired products on another. We manage Azure, AWS and Google Cloud under one runbook, one monitoring view and one escalation path."}</>
       },
       {
         "q": "Can our data stay in India cloud regions?",
@@ -1058,12 +1060,12 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-managed-services-bengaluru": {
     "intro": [
-      "Microsoft Azure is a common choice for Bengaluru global capability centres whose parent companies already standardise on Microsoft, and for fintech and healthcare firms that rely on Entra ID and Microsoft 365. Our Azure managed services cover virtual machine fleets, automated patching, subscription governance, monitoring and backup, run to a contractual SLA. The aim is a stable, well-governed Azure estate that your developers can build on with confidence.",
+      <><Link href="/azure-managed-services" className="contextual-internal-link">{"Microsoft Azure"}</Link>{" is a common choice for Bengaluru global capability centres whose parent companies already standardise on Microsoft, and for "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintech"}</Link>{" and "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" firms that rely on Entra ID and Microsoft 365. Our Azure managed services cover virtual machine fleets, automated patching, subscription governance, monitoring and backup, run to a contractual SLA. The aim is a stable, well-governed Azure estate that your developers can build on with confidence."}</>,
       "Azure operations are managed from our Embassy Golf Links office in Bengaluru with 24/7/365 monitoring and on-call engineers. Priority 1 incidents receive a response in under 15 minutes, with a 99.99% target availability for the services in scope."
     ],
     "localPoints": [
       "Workload placement across Azure Central India (Pune), South India (Chennai) and West India (Mumbai)",
-      "Azure Policy and logging baselines mapped to the DPDP Act 2023 and RBI guidelines where relevant",
+      <><Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" and logging baselines mapped to the DPDP Act 2023 and RBI guidelines where relevant"}</>,
       "Change windows planned around India Standard Time and your headquarters' business hours"
     ],
     "faqs": [
@@ -1073,21 +1075,21 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you take over an Azure estate set up by our parent company?",
-        "a": "Yes. We start with a review of the existing landing zone, policies and access, then agree which subscriptions we manage and how we work with the global cloud team. Nothing is changed without an agreed plan."
+        "a": <>{"Yes. We start with a review of the existing "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{", policies and access, then agree which subscriptions we manage and how we work with the global cloud team. Nothing is changed without an agreed plan."}</>
       },
       {
         "q": "Do you help with Azure governance for RBI-regulated entities?",
-        "a": "We help regulated Bengaluru clients put in place access controls, audit logging, encryption and backup practices that support RBI guidance on IT governance and outsourcing. Your compliance team keeps ownership of regulatory sign-off."
+        "a": <>{"We help regulated Bengaluru clients put in place access controls, audit logging, encryption and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" practices that support RBI guidance on IT governance and outsourcing. Your compliance team keeps ownership of regulatory sign-off."}</>
       }
     ]
   },
   "aws-managed-services-bengaluru": {
     "intro": [
-      "AWS underpins a large share of Bengaluru's start-ups and scale-ups, from consumer apps and e-commerce platforms to B2B SaaS products selling worldwide. Our AWS managed services handle EC2 fleet operations, multi-AZ resilience, CloudWatch monitoring, patching and backup, so that a growing product does not depend on one or two engineers being on call every night. We work with the infrastructure you already have rather than forcing a rebuild.",
+      <><Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" underpins a large share of Bengaluru's start-ups and scale-ups, from consumer apps and "}<Link href="/industries/retail-ecommerce" className="contextual-internal-link">{"e-commerce"}</Link>{" platforms to B2B SaaS products selling worldwide. Our AWS managed services handle "}<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">{"EC2"}</Link>{" fleet operations, multi-AZ resilience, CloudWatch monitoring, patching and backup, so that a growing product does not depend on one or two engineers being on call every night. We work with the infrastructure you already have rather than forcing a rebuild."}</>,
       "We run AWS operations from our Embassy Golf Links office in Bengaluru, with a 24/7/365 team watching your environment. Priority 1 incidents receive a response in under 15 minutes, against a 99.99% target availability."
     ],
     "localPoints": [
-      "Hands-on with the AWS Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) regions for in-country hosting and disaster recovery",
+      <>{"Hands-on with the AWS Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) regions for in-country hosting and "}<Link href="/locations/disaster-recovery-bengaluru" className="contextual-internal-link">{"disaster recovery"}</Link></>,
       "CloudTrail and log retention set up to support CERT-In's 180-day log retention requirement",
       "Escalation contacts available in India Standard Time, with overnight cover for global launches"
     ],
@@ -1098,17 +1100,17 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "We are a fast-growing start-up. Is AWS managed services too heavy for us?",
-        "a": "Not necessarily. We scope the service to what you run today, whether that is a handful of accounts or a full AWS Organization, and grow it as your platform does. Many smaller teams start with monitoring, patching and backup only."
+        "a": <>{"Not necessarily. We scope the service to what you run today, whether that is a handful of accounts or a full AWS Organization, and grow it as your platform does. Many smaller teams start with monitoring, patching and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" only."}</>
       },
       {
         "q": "Do you manage containers and serverless on AWS as well as EC2?",
-        "a": "Yes. We support EC2, ECS, EKS, Lambda and the managed databases most Bengaluru product teams rely on. For heavier Kubernetes use, our Kubernetes management service can be added alongside."
+        "a": <>{"Yes. We support EC2, ECS, "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", Lambda and the managed databases most Bengaluru product teams rely on. For heavier "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" use, our Kubernetes management service can be added alongside."}</>
       }
     ]
   },
   "google-cloud-managed-services-bengaluru": {
     "intro": [
-      "Google Cloud is popular with Bengaluru teams working on data platforms, analytics and machine learning, including AI start-ups and the data units of larger GCCs. Our Google Cloud managed services cover Compute Engine fleets, Cloud Monitoring, automated patching, IAM hygiene and backup, delivered to a contractual SLA. This gives data and engineering teams a dependable platform underneath BigQuery, GKE and their wider pipelines.",
+      <><Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" is popular with Bengaluru teams working on data platforms, analytics and machine learning, including AI start-ups and the data units of larger GCCs. Our Google Cloud managed services cover "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" fleets, Cloud Monitoring, automated patching, IAM hygiene and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{", delivered to a contractual SLA. This gives data and engineering teams a dependable platform underneath BigQuery, GKE and their wider pipelines."}</>,
       "Google Cloud environments are operated from our Embassy Golf Links office in Bengaluru, with 24/7/365 monitoring and response. Priority 1 incidents receive a response in under 15 minutes, with a 99.99% target availability."
     ],
     "localPoints": [
@@ -1119,7 +1121,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Do you support data and AI workloads on Google Cloud?",
-        "a": "Yes. Alongside core infrastructure, we look after the platform that BigQuery, Vertex AI and GKE workloads depend on, including networking, IAM, quotas and monitoring. Your data scientists keep ownership of models and pipelines."
+        "a": <>{"Yes. Alongside core infrastructure, we look after the platform that "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{", Vertex AI and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" workloads depend on, including networking, IAM, quotas and monitoring. Your data scientists keep ownership of models and pipelines."}</>
       },
       {
         "q": "Can personal data processed on Google Cloud stay in India?",
@@ -1133,7 +1135,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-cost-optimization-bengaluru": {
     "intro": [
-      "As Bengaluru SaaS companies and GCCs scale on Azure, spend often grows faster than usage, through oversized VMs, idle resources and workloads left on pay-as-you-go pricing. Our Azure cost optimisation service uses billing and utilisation data to right-size resources, plan reservations and Azure Savings Plans, use Spot capacity where it is safe, and remove waste. Finance and engineering get a shared, evidence-based view of where the money goes.",
+      <>{"As Bengaluru "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{" and GCCs scale on "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", spend often grows faster than usage, through oversized VMs, idle resources and workloads left on pay-as-you-go pricing. Our "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Azure cost optimisation"}</Link>{" service uses billing and utilisation data to right-size resources, plan reservations and Azure Savings Plans, use Spot capacity where it is safe, and remove waste. Finance and engineering get a shared, evidence-based view of where the money goes."}</>,
       "The work is led from our Embassy Golf Links office in Bengaluru, with cost anomaly alerts monitored 24/7 so that unexpected spikes are caught early. Savings actions are agreed with your team before anything is changed."
     ],
     "localPoints": [
@@ -1158,7 +1160,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "aws-cost-optimization-bengaluru": {
     "intro": [
-      "For Bengaluru start-ups watching runway and scale-ups preparing for their next funding round, the AWS bill is often one of the largest costs after salaries. Our AWS cost optimisation service covers Savings Plans and Reserved Instance planning, right-sizing, Graviton migration where workloads support it, and automated removal of idle resources. The result is a lower, more predictable bill without slowing product delivery.",
+      <>{"For Bengaluru start-ups watching runway and scale-ups preparing for their next funding round, the "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" bill is often one of the largest costs after salaries. Our "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"AWS cost optimisation"}</Link>{" service covers Savings Plans and Reserved Instance planning, right-sizing, Graviton migration where workloads support it, and automated removal of idle resources. The result is a lower, more predictable bill without slowing product delivery."}</>,
       "We run engagements from our Embassy Golf Links office in Bengaluru and monitor for spend anomalies 24/7, so a misconfigured job does not quietly burn budget over a weekend. Recommendations are ranked by saving and effort so your team can act on the easiest wins first."
     ],
     "localPoints": [
@@ -1183,7 +1185,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-migration-bengaluru": {
     "intro": [
-      "Bengaluru organisations are still moving workloads out of on-premises server rooms and co-location racks, from established IT services and manufacturing firms to banks and hospitals modernising legacy systems. Our cloud migration service plans and executes wave-based moves of servers, applications, databases and data centres to Azure, AWS or Google Cloud. Each wave has a tested cutover, a rollback plan and a period of hypercare afterwards.",
+      <>{"Bengaluru organisations are still moving workloads out of on-premises server rooms and co-location racks, from established IT services and "}<Link href="/industries/manufacturing" className="contextual-internal-link">{"manufacturing"}</Link>{" firms to banks and hospitals modernising legacy systems. Our "}<Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"cloud migration"}</Link>{" service plans and executes wave-based moves of servers, applications, databases and data centres to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", AWS or Google Cloud. Each wave has a tested cutover, a rollback plan and a period of hypercare afterwards."}</>,
       "Migrations are planned and run from our Embassy Golf Links office in Bengaluru, with cutovers scheduled for low-traffic windows and 24/7 support throughout. During hypercare, Priority 1 issues receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1202,13 +1204,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "What happens after the migration is complete?",
-        "a": "Each wave is followed by hypercare, where we watch performance, cost and stability closely and fix issues quickly. Many clients then move into our cloud managed services so the same team keeps running the platform."
+        "a": <>{"Each wave is followed by hypercare, where we watch performance, cost and stability closely and fix issues quickly. Many clients then move into our "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud managed services"}</Link>{" so the same team keeps running the platform."}</>
       }
     ]
   },
   "cloud-security-bengaluru": {
     "intro": [
-      "Bengaluru's SaaS companies handle customer data from around the world, and enterprise buyers increasingly ask hard questions about cloud security before they sign. Our cloud security service secures Azure, AWS and Google Cloud estates through posture management, least-privilege identity, encryption and key management, workload protection and remediation of misconfigurations. It gives you evidence to show customers and auditors, not just a tidier console.",
+      <>{"Bengaluru's "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{" handle customer data from around the world, and enterprise buyers increasingly ask hard questions about "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"cloud security"}</Link>{" before they sign. Our cloud security service secures "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", AWS and Google Cloud estates through posture management, least-privilege identity, encryption and key management, workload protection and remediation of misconfigurations. It gives you evidence to show customers and auditors, not just a tidier console."}</>,
       "The service is delivered from our Embassy Golf Links office in Bengaluru, with cloud security alerts monitored 24/7/365. Critical findings receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1233,7 +1235,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-cybersecurity-bengaluru": {
     "intro": [
-      "Bengaluru's concentration of technology firms, fintechs and GCCs makes the city an attractive target for phishing, ransomware and credential theft. Our managed cybersecurity service provides a 24/7 security operations centre, managed detection and response, endpoint protection and security policy management as one service. It gives organisations without a large in-house security team the coverage that attackers assume they lack.",
+      <>{"Bengaluru's concentration of technology firms, "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintechs"}</Link>{" and GCCs makes the city an attractive target for phishing, ransomware and credential theft. Our "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"managed cybersecurity"}</Link>{" service provides a 24/7 security operations centre, "}<Link href="/locations/managed-detection-response-bengaluru" className="contextual-internal-link">{"managed detection and response"}</Link>{", endpoint protection and security policy management as one service. It gives organisations without a large in-house security team the coverage that attackers assume they lack."}</>,
       "Security operations are run from our Embassy Golf Links office in Bengaluru, 24/7/365, with Priority 1 incidents receiving a response in under 15 minutes. Your team gets clear reports on what was detected, what was contained and what still needs attention."
     ],
     "localPoints": [
@@ -1244,7 +1246,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "What does managed cybersecurity include for a Bengaluru business?",
-        "a": "It brings together round-the-clock monitoring, endpoint protection, threat detection and response, and security policy management. The exact scope is shaped around your size, your risks and any sector rules you work under."
+        "a": <>{"It brings together round-the-clock monitoring, "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint protection"}</Link>{", threat detection and response, and security policy management. The exact scope is shaped around your size, your risks and any sector rules you work under."}</>
       },
       {
         "q": "Can you help us respond to a data breach under the DPDP Act?",
@@ -1258,7 +1260,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-detection-response-bengaluru": {
     "intro": [
-      "Attackers often time intrusions for nights and weekends, when Bengaluru teams are offline but their global customers are not. Our managed detection and response service combines continuous threat hunting, behavioural endpoint telemetry and correlated alerting with rapid containment. Suspicious activity is investigated and acted on by analysts, not just forwarded as another email alert.",
+      <>{"Attackers often time intrusions for nights and weekends, when Bengaluru teams are offline but their global customers are not. Our "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"managed detection and response"}</Link>{" service combines continuous threat hunting, behavioural endpoint telemetry and correlated alerting with rapid containment. Suspicious activity is investigated and acted on by analysts, not just forwarded as another email alert."}</>,
       "MDR is delivered from our Embassy Golf Links office in Bengaluru with analysts on shift 24/7/365. Priority 1 threats receive a response in under 15 minutes, including isolating affected endpoints where you have authorised us to."
     ],
     "localPoints": [
@@ -1283,7 +1285,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "vulnerability-management-bengaluru": {
     "intro": [
-      "Bengaluru's product companies ship code daily, and every release, new cloud resource and laptop adds potential exposure. Our vulnerability management service runs continuous automated scanning across external perimeters, internal networks, cloud assets and endpoints, then prioritises findings by real-world risk. Patching and remediation are tracked so issues are closed, not just reported.",
+      <>{"Bengaluru's product companies ship code daily, and every release, new cloud resource and laptop adds potential exposure. Our "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{" service runs continuous automated scanning across external perimeters, internal networks, cloud assets and endpoints, then prioritises findings by real-world risk. Patching and remediation are tracked so issues are closed, not just reported."}</>,
       "The service is run from our Embassy Golf Links office in Bengaluru, with scanning and critical alerts covered 24/7. Newly published critical vulnerabilities affecting your estate are flagged quickly, with Priority 1 response in under 15 minutes."
     ],
     "localPoints": [
@@ -1308,8 +1310,8 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "microsoft-365-support-bengaluru": {
     "intro": [
-      "Microsoft 365 is the daily workspace for many Bengaluru GCCs, IT services firms and professional teams, from Teams meetings with overseas colleagues to SharePoint and OneDrive document storage. Our Microsoft 365 support covers Exchange Online, SharePoint, Teams governance, Intune device management and Microsoft Entra ID security. We keep the tenant well-run and secure so people can simply get on with their work.",
-      "Support is delivered from our Embassy Golf Links office in Bengaluru, with the service desk and tenant monitoring available 24/7/365. Priority 1 issues, such as a widespread sign-in or mail outage, receive a response in under 15 minutes."
+      <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" is the daily workspace for many Bengaluru GCCs, IT services firms and professional teams, from Teams meetings with overseas colleagues to SharePoint and OneDrive document storage. Our Microsoft 365 support covers Exchange Online, SharePoint, Teams governance, Intune "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device management"}</Link>{" and Microsoft "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" security. We keep the tenant well-run and secure so people can simply get on with their work."}</>,
+      <>{"Support is delivered from our Embassy Golf Links office in Bengaluru, with the "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"service desk"}</Link>{" and tenant monitoring available 24/7/365. Priority 1 issues, such as a widespread sign-in or mail outage, receive a response in under 15 minutes."}</>
     ],
     "localPoints": [
       "Tenant data location reviewed against Microsoft's India datacentre options where residency matters",
@@ -1333,7 +1335,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "outsourced-it-support-bengaluru": {
     "intro": [
-      "Many Bengaluru start-ups and mid-sized firms reach a point where an office manager or a busy engineer can no longer handle IT on the side. Our outsourced IT support provides a complete technology function: helpdesk, infrastructure administration, cybersecurity and vCIO guidance. You get a full IT department without the cost and difficulty of hiring each role in a competitive Bengaluru talent market.",
+      <>{"Many Bengaluru start-ups and mid-sized firms reach a point where an office manager or a busy engineer can no longer handle IT on the side. Our "}<Link href="/outsourced-it-support-managed-services" className="contextual-internal-link">{"outsourced IT support"}</Link>{" provides a complete technology function: "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure administration"}</Link>{", cybersecurity and vCIO guidance. You get a full IT department without the cost and difficulty of hiring each role in a competitive Bengaluru talent market."}</>,
       "The service is run from our Embassy Golf Links office in Bengaluru, with helpdesk and monitoring cover 24/7/365. Priority 1 incidents receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1358,7 +1360,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "co-managed-it-bengaluru": {
     "intro": [
-      "Bengaluru companies often have capable in-house IT teams that are stretched by growth, hiring competition or the demands of supporting colleagues in other time zones. Our co-managed IT service extends your team with Devopstrio engineers, tooling and out-of-hours cover. You keep control of IT decisions while we fill the gaps in skills, capacity and coverage.",
+      <>{"Bengaluru companies often have capable in-house IT teams that are stretched by growth, hiring competition or the demands of supporting colleagues in other time zones. Our "}<Link href="/co-managed-it-managed-services" className="contextual-internal-link">{"co-managed IT"}</Link>{" service extends your team with Devopstrio engineers, tooling and out-of-hours cover. You keep control of IT decisions while we fill the gaps in skills, capacity and coverage."}</>,
       "Co-managed engagements are run from our Embassy Golf Links office in Bengaluru, with our engineers available 24/7/365 to back up your team. Priority 1 incidents receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1369,7 +1371,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "How do you split responsibilities with our internal IT team?",
-        "a": "We agree a responsibility matrix at the start, covering who handles service desk tiers, projects, monitoring and out-of-hours work. It is reviewed regularly as your needs change."
+        "a": <>{"We agree a responsibility matrix at the start, covering who handles "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"service desk"}</Link>{" tiers, projects, monitoring and out-of-hours work. It is reviewed regularly as your needs change."}</>
       },
       {
         "q": "Can you cover IT while we struggle to hire in Bengaluru?",
@@ -1383,7 +1385,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "it-strategy-consulting-bengaluru": {
     "intro": [
-      "Fast growth in Bengaluru can leave companies with a tangle of tools, contracts and cloud accounts that no one planned as a whole. Our IT strategy consulting builds technology roadmaps tied to business goals, covering IT budgeting, audits, vendor rationalisation, compliance alignment and fractional CIO advice. It suits founders preparing to scale, GCCs setting up or expanding, and established firms modernising legacy IT.",
+      <>{"Fast growth in Bengaluru can leave companies with a tangle of tools, contracts and cloud accounts that no one planned as a whole. Our "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy consulting"}</Link>{" builds technology roadmaps tied to business goals, covering IT budgeting, audits, vendor rationalisation, compliance alignment and fractional CIO advice. It suits founders preparing to scale, GCCs setting up or expanding, and established firms modernising legacy IT."}</>,
       "Engagements are led from our Embassy Golf Links office in Bengaluru, with working sessions held in person at our office or remotely. Recommendations are practical and costed, so they can be acted on rather than filed away."
     ],
     "localPoints": [
@@ -1408,13 +1410,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "disaster-recovery-bengaluru": {
     "intro": [
-      "For Bengaluru fintechs, e-commerce platforms and hospitals, an outage caused by hardware failure, ransomware or a regional cloud problem can quickly become a business and regulatory issue. Our disaster recovery as a service replicates critical systems to Azure, AWS or Google Cloud, with defined RPO and RTO targets and documented recovery plans. Failovers are tested on a regular schedule, so recovery is proven rather than assumed.",
+      <>{"For Bengaluru "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintechs"}</Link>{", "}<Link href="/industries/retail-ecommerce" className="contextual-internal-link">{"e-commerce"}</Link>{" platforms and hospitals, an outage caused by hardware failure, ransomware or a regional cloud problem can quickly become a business and regulatory issue. Our "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery as a service"}</Link>{" replicates critical systems to Azure, AWS or Google Cloud, with defined RPO and RTO targets and documented recovery plans. Failovers are tested on a regular schedule, so recovery is proven rather than assumed."}</>,
       "The service is managed from our Embassy Golf Links office in Bengaluru, with replication health monitored 24/7/365. If a disaster is declared, Priority 1 response begins in under 15 minutes."
     ],
     "localPoints": [
-      "Recovery sites in a second India region, such as AWS Hyderabad or Azure South India, to keep data in-country",
+      <>{"Recovery sites in a second India region, such as "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" Hyderabad or "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" South India, to keep data in-country"}</>,
       "Recovery plans and test records that support RBI business continuity expectations for regulated entities",
-      "Immutable backups to help recover from ransomware without paying attackers"
+      <><Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Immutable backups"}</Link>{" to help recover from ransomware without paying attackers"}</>
     ],
     "faqs": [
       {
@@ -1433,7 +1435,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "network-management-bengaluru": {
     "intro": [
-      "Bengaluru companies often run offices in several tech parks across the city, plus sites in other Indian cities and remote staff on home broadband. Our network management service covers business networks, SD-WAN, enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies end to end. We keep connections fast and secure, and deal with carriers on your behalf when links fail.",
+      <>{"Bengaluru companies often run offices in several tech parks across the city, plus sites in other Indian cities and remote staff on home broadband. Our "}<Link href="/network-managed-services" className="contextual-internal-link">{"network management"}</Link>{" service covers business networks, "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{", enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies end to end. We keep connections fast and secure, and deal with carriers on your behalf when links fail."}</>,
       "Networks are monitored and managed from our Embassy Golf Links office in Bengaluru, 24/7/365. Priority 1 network outages receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1448,7 +1450,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you handle ISP outages for us?",
-        "a": "Yes. When a link fails, we diagnose the fault, raise and chase tickets with the carrier and switch traffic to backup links where they exist, keeping you informed throughout."
+        "a": <>{"Yes. When a link fails, we diagnose the fault, raise and chase tickets with the carrier and switch traffic to "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" links where they exist, keeping you informed throughout."}</>
       },
       {
         "q": "Can you improve Wi-Fi in a busy open-plan office?",
@@ -1458,7 +1460,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-devops-bengaluru": {
     "intro": [
-      "Bengaluru's engineering-heavy SaaS and product companies depend on fast, reliable releases, but building and maintaining pipelines and infrastructure takes time away from product work. Our managed DevOps service runs GitOps workflows, automated CI/CD pipelines, Kubernetes cluster administration and infrastructure-as-code management for you. Developers get dependable delivery tooling, and leaders get fewer late-night release incidents.",
+      <>{"Bengaluru's engineering-heavy SaaS and product companies depend on fast, reliable releases, but building and maintaining pipelines and infrastructure takes time away from product work. Our "}<Link href="/devops-managed-services" className="contextual-internal-link">{"managed DevOps"}</Link>{" service runs GitOps workflows, automated "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" cluster administration and infrastructure-as-code management for you. Developers get dependable delivery tooling, and leaders get fewer late-night release incidents."}</>,
       "Managed DevOps is delivered from our Embassy Golf Links office in Bengaluru, with pipelines and platforms monitored 24/7/365. Priority 1 incidents, such as a blocked production deployment, receive a response in under 15 minutes."
     ],
     "localPoints": [
@@ -1469,7 +1471,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Which CI/CD tools do you support?",
-        "a": "We work with common tools including GitHub Actions, GitLab CI, Azure DevOps and Jenkins, along with Argo CD or Flux for GitOps. We usually improve what you already use rather than replacing it."
+        "a": <>{"We work with common tools including GitHub Actions, GitLab CI, "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link>{" and Jenkins, along with Argo CD or Flux for GitOps. We usually improve what you already use rather than replacing it."}</>
       },
       {
         "q": "Can managed DevOps work with our existing platform team?",
@@ -1477,17 +1479,17 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you write infrastructure as code for us?",
-        "a": "Yes. We use Terraform, Bicep or similar tools to define infrastructure in version control, so changes are reviewed, repeatable and easy to roll back."
+        "a": <>{"Yes. We use "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", Bicep or similar tools to define infrastructure in version control, so changes are reviewed, repeatable and easy to roll back."}</>
       }
     ]
   },
   "kubernetes-management-bengaluru": {
     "intro": [
-      "Kubernetes is widely used across Bengaluru's SaaS, fintech and e-commerce companies, but running production clusters well demands skills that are scarce and expensive to retain. Our Kubernetes management service covers cluster provisioning, security hardening, pod autoscaling, ingress configuration and zero-downtime version upgrades across AKS, EKS, GKE and self-managed clusters. Your engineers can focus on services while we look after the platform beneath them.",
+      <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" is widely used across Bengaluru's SaaS, "}<Link href="/industries/financial-services" className="contextual-internal-link">{"fintech"}</Link>{" and "}<Link href="/industries/retail-ecommerce" className="contextual-internal-link">{"e-commerce"}</Link>{" companies, but running production clusters well demands skills that are scarce and expensive to retain. Our Kubernetes management service covers cluster provisioning, security hardening, pod autoscaling, ingress configuration and zero-downtime version upgrades across AKS, EKS, GKE and self-managed clusters. Your engineers can focus on services while we look after the platform beneath them."}</>,
       "Clusters are managed from our Embassy Golf Links office in Bengaluru, with 24/7/365 monitoring and on-call response. Priority 1 incidents receive a response in under 15 minutes, against a 99.99% target availability."
     ],
     "localPoints": [
-      "Clusters hosted in India regions on AKS, EKS or GKE where data residency matters",
+      <>{"Clusters hosted in India regions on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" or "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" where data residency matters"}</>,
       "Hardened cluster configurations and audit logging aligned to ISO 27001 and CERT-In directions",
       "Upgrade windows planned around India Standard Time and high-traffic sale periods"
     ],
@@ -1508,18 +1510,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-it-services-chennai": {
     "intro": [
-      "Devopstrio provides managed IT services to Chennai organisations across manufacturing, technology, banking and logistics, taking care of end-user support, device fleets, servers, networks, cloud platforms and security under one agreement. Whether you run a plant in the Sriperumbudur–Oragadam belt, a SaaS team on the OMR IT corridor or a back-office operation serving global clients, we manage the day-to-day so your people can focus on the business.",
+      <>{"Devopstrio provides "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT services"}</Link>{" to Chennai organisations across "}<Link href="/industries/manufacturing" className="contextual-internal-link">{"manufacturing"}</Link>{", technology, "}<Link href="/industries/financial-services" className="contextual-internal-link">{"banking"}</Link>{" and logistics, taking care of end-user support, device fleets, servers, networks, cloud platforms and security under one agreement. Whether you run a plant in the Sriperumbudur–Oragadam belt, a SaaS team on the OMR IT corridor or a back-office operation serving global clients, we manage the day-to-day so your people can focus on the business."}</>,
       "Our office at Primus Building, SP-7A, Guindy Industrial Estate, Chennai 600032 anchors the service, with engineers working in India Standard Time and a 24/7/365 operations desk behind them. Every account has a named service lead, monthly reporting and a < 15 min response target for P1 incidents."
     ],
     "localPoints": [
-      "Helpdesk, monitoring and escalation run on IST, with 24/7/365 cover for out-of-hours incidents and shift-based plants",
+      <><Link href="/it-support-managed-services" className="contextual-internal-link">{"Helpdesk"}</Link>{", monitoring and escalation run on IST, with 24/7/365 cover for out-of-hours incidents and shift-based plants"}</>,
       "Controls and records aligned with the DPDP Act 2023, CERT-In directions and ISO 27001",
-      "One provider for workplace IT, cloud, networks, cybersecurity and OT-aware support for manufacturers"
+      <>{"One provider for workplace IT, cloud, networks, "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"cybersecurity"}</Link>{" and OT-aware support for manufacturers"}</>
     ],
     "faqs": [
       {
         "q": "Which Chennai businesses do you provide managed IT services for?",
-        "a": "We work mainly with manufacturing and industrial firms, technology and SaaS companies, banking and financial services operations, and logistics businesses. The service covers end users, devices, servers, networks, Microsoft 365, cloud platforms and security, scaled to the size of the organisation."
+        "a": <>{"We work mainly with manufacturing and industrial firms, technology and "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{", banking and financial services operations, and "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"logistics"}</Link>{" businesses. The service covers end users, devices, servers, networks, "}<Link href="/locations/microsoft-365-support-chennai" className="contextual-internal-link">{"Microsoft 365"}</Link>{", cloud platforms and security, scaled to the size of the organisation."}</>
       },
       {
         "q": "Where is your Chennai office and how is support delivered?",
@@ -1527,13 +1529,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Can you support factories that run night shifts around Chennai?",
-        "a": "Yes. Many plants in the Sriperumbudur, Oragadam and Ambattur areas operate around the clock, so our 24/7 desk handles incidents at any hour with a < 15 min P1 response target. We also take care to separate office IT from production networks, following IEC 62443 principles."
+        "a": <>{"Yes. Many plants in the Sriperumbudur, Oragadam and Ambattur areas operate around the clock, so our 24/7 desk handles incidents at any hour with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{". We also take care to separate office IT from production networks, following IEC 62443 principles."}</>
       }
     ]
   },
   "cloud-managed-services-chennai": {
     "intro": [
-      "Cloud managed services from Devopstrio give Chennai teams day-to-day operation of their Azure, AWS or Google Cloud platform, covering monitoring, patching, backups, security and cost control. It suits OMR software firms running customer-facing SaaS as much as manufacturers moving ERP and MES-adjacent workloads off ageing on-premises servers.",
+      <><Link href="/cloud-managed-services" className="contextual-internal-link">{"Cloud managed services"}</Link>{" from Devopstrio give Chennai teams day-to-day operation of their "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud platform, covering monitoring, patching, backups, security and cost control. It suits OMR software firms running customer-facing SaaS as much as manufacturers moving ERP and MES-adjacent workloads off ageing on-premises servers."}</>,
       "Engineers at our Guindy office in Chennai own your runbooks, alerts and change process, backed by a 24/7/365 operations rota. You get a single team accountable for the platform rather than separate contracts per cloud."
     ],
     "localPoints": [
@@ -1544,7 +1546,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Do you manage more than one cloud for Chennai companies?",
-        "a": "Yes. We run Azure, AWS and Google Cloud environments, and many Chennai clients use two of them. One team handles monitoring, patching, backup and security across all of them with shared reporting."
+        "a": <>{"Yes. We run Azure, AWS and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" environments, and many Chennai clients use two of them. One team handles monitoring, patching, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" and security across all of them with shared reporting."}</>
       },
       {
         "q": "Can our data stay in India?",
@@ -1558,18 +1560,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-managed-services-chennai": {
     "intro": [
-      "Devopstrio runs Microsoft Azure estates for Chennai organisations, from virtual machine fleets and subscription governance to automated patching and backup. With Microsoft's South India region based in Chennai, many local firms already host on Azure and want an engineering team close to both the platform and their own operations.",
+      <>{"Devopstrio runs "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Microsoft Azure"}</Link>{" estates for Chennai organisations, from virtual machine fleets and "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"subscription governance"}</Link>{" to automated patching and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{". With Microsoft's South India region based in Chennai, many local firms already host on Azure and want an engineering team close to both the platform and their own operations."}</>,
       "We deliver the service from our Guindy office in Chennai, with engineers on IST during the day and a 24/7/365 desk covering incidents overnight. Governance, policy and access reviews are documented so your audit and security teams can see what has changed and why."
     ],
     "localPoints": [
       "Experience designing resilient pairs across Azure South India (Chennai) and Central India (Pune)",
-      "Azure Policy and Defender for Cloud baselines mapped to ISO 27001 and CERT-In requirements",
+      <>{"Azure Policy and "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Defender for Cloud"}</Link>{" baselines mapped to ISO 27001 and CERT-In requirements"}</>,
       "Hybrid connectivity for Guindy, Ambattur and Sriperumbudur sites into Azure"
     ],
     "faqs": [
       {
         "q": "Do you work with the Azure South India region in Chennai?",
-        "a": "Yes. Azure South India is located in Chennai and is a common choice for local workloads. We often pair it with Central India for disaster recovery so services can fail over within the country."
+        "a": <>{"Yes. Azure South India is located in Chennai and is a common choice for local workloads. We often pair it with Central India for "}<Link href="/locations/disaster-recovery-chennai" className="contextual-internal-link">{"disaster recovery"}</Link>{" so services can fail over within the country."}</>
       },
       {
         "q": "Can you take over an Azure environment that another partner built?",
@@ -1577,18 +1579,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "How do you handle Azure access for our Chennai staff and contractors?",
-        "a": "We use Microsoft Entra ID with role-based access, Privileged Identity Management for admin rights and regular access reviews. This keeps contractor and vendor access time-limited and logged."
+        "a": <>{"We use Microsoft "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" with role-based access, Privileged Identity Management for admin rights and regular access reviews. This keeps contractor and vendor access time-limited and logged."}</>
       }
     ]
   },
   "aws-managed-services-chennai": {
     "intro": [
-      "Our AWS managed service covers EC2 fleet operations, multi-AZ resilience, CloudWatch monitoring and patching for Chennai businesses running on Amazon Web Services. Product companies along the OMR corridor and logistics firms handling port and freight data are typical users, needing production stability without building a large in-house operations team.",
+      <>{"Our "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" managed service covers "}<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">{"EC2"}</Link>{" fleet operations, multi-AZ resilience, CloudWatch monitoring and patching for Chennai businesses running on Amazon Web Services. Product companies along the OMR corridor and "}<Link href="/industries/logistics-transportation" className="contextual-internal-link">{"logistics"}</Link>{" firms handling port and freight data are typical users, needing production stability without building a large in-house operations team."}</>,
       "The service is run from our Guindy office in Chennai, with on-shift engineers in IST and 24/7/365 incident cover. We work through your AWS Organizations structure and change process rather than around it."
     ],
     "localPoints": [
       "Architecture across AWS Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) regions",
-      "Guardrails with AWS Config, Security Hub and GuardDuty aligned to ISO 27001 controls",
+      <>{"Guardrails with AWS Config, Security Hub and "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">{"GuardDuty"}</Link>{" aligned to ISO 27001 controls"}</>,
       "Monthly service reviews scheduled in IST with your engineering leads"
     ],
     "faqs": [
@@ -1598,7 +1600,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you support SaaS companies with global customers?",
-        "a": "Yes. Many Chennai SaaS firms serve customers in the US and Europe, so we manage multi-region deployments and keep 24/7 cover in place for traffic peaks outside Indian working hours."
+        "a": <>{"Yes. Many Chennai "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS firms"}</Link>{" serve customers in the US and Europe, so we manage multi-region deployments and keep 24/7 cover in place for traffic peaks outside Indian working hours."}</>
       },
       {
         "q": "Will you need root access to our AWS accounts?",
@@ -1608,13 +1610,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "google-cloud-managed-services-chennai": {
     "intro": [
-      "Devopstrio manages Google Cloud for Chennai organisations, covering Compute Engine fleets, GKE clusters, Cloud Monitoring, patching and IAM. It is a good fit for analytics-heavy teams, such as manufacturers collecting production data or fintech operations using BigQuery for reporting.",
+      <>{"Devopstrio manages "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" for Chennai organisations, covering "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" fleets, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{", Cloud Monitoring, patching and IAM. It is a good fit for analytics-heavy teams, such as manufacturers collecting production data or fintech operations using BigQuery for reporting."}</>,
       "Our Guindy office in Chennai leads the service with IST-based engineers and a 24/7/365 operations desk for incidents. Projects, folders and organisation policies are kept tidy so that growth does not turn into sprawl."
     ],
     "localPoints": [
       "Deployments in Google Cloud Mumbai and Delhi regions to keep data in India",
       "Organisation policies and VPC Service Controls for sensitive financial and customer data",
-      "Support for factory data pipelines feeding BigQuery and Looker dashboards"
+      <>{"Support for factory "}<Link href="/cloud-data-platform-managed-services" className="contextual-internal-link">{"data pipelines"}</Link>{" feeding "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" and Looker dashboards"}</>
     ],
     "faqs": [
       {
@@ -1623,7 +1625,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Which Google Cloud regions keep data in India?",
-        "a": "Google Cloud has regions in Mumbai and Delhi. We place workloads and backups there when data residency matters and record the locations to support your DPDP Act 2023 compliance."
+        "a": <>{"Google Cloud has regions in Mumbai and Delhi. We place workloads and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backups"}</Link>{" there when data residency matters and record the locations to support your DPDP Act 2023 compliance."}</>
       },
       {
         "q": "Can you manage GKE as well as virtual machines?",
@@ -1633,7 +1635,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "azure-cost-optimization-chennai": {
     "intro": [
-      "Azure cost optimisation from Devopstrio helps Chennai finance and IT teams cut cloud spend through rightsizing, reservations, Azure Savings Plans, Spot capacity and removal of idle resources. Manufacturers whose workloads follow production schedules and SaaS firms with uneven usage both tend to carry spend that can be reduced without affecting performance.",
+      <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Azure cost optimisation"}</Link>{" from Devopstrio helps Chennai finance and IT teams cut "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"cloud spend"}</Link>{" through rightsizing, reservations, "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" Savings Plans, Spot capacity and removal of idle resources. Manufacturers whose workloads follow production schedules and SaaS firms with uneven usage both tend to carry spend that can be reduced without affecting performance."}</>,
       "Analysts at our Guindy office in Chennai review your billing data, agree changes with your teams and track savings month by month. Our 24/7 operations desk watches for cost anomalies so a runaway workload is caught before the invoice arrives."
     ],
     "localPoints": [
@@ -1658,8 +1660,8 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "aws-cost-optimization-chennai": {
     "intro": [
-      "Our AWS cost optimisation service reduces Amazon Web Services bills for Chennai businesses using Savings Plans, Reserved Instances, Graviton migration and automated clean-up of idle resources. It is especially useful for fast-growing OMR software companies whose AWS usage has outpaced any formal cost governance.",
-      "The work is led from our Guindy office in Chennai, combining FinOps reviews with engineering changes we can make ourselves. Anomaly alerts are monitored by our 24/7/365 operations desk."
+      <>{"Our "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"AWS cost optimisation"}</Link>{" service reduces "}<Link href="/aws-managed-services" className="contextual-internal-link">{"Amazon Web Services"}</Link>{" bills for Chennai businesses using Savings Plans, Reserved Instances, Graviton migration and automated clean-up of idle resources. It is especially useful for fast-growing OMR software companies whose AWS usage has outpaced any formal cost governance."}</>,
+      <>{"The work is led from our Guindy office in Chennai, combining "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" reviews with engineering changes we can make ourselves. Anomaly alerts are monitored by our 24/7/365 operations desk."}</>
     ],
     "localPoints": [
       "Graviton suitability assessments for containerised and Linux workloads",
@@ -1683,7 +1685,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-migration-chennai": {
     "intro": [
-      "Devopstrio plans and runs cloud migrations for Chennai organisations, moving servers, applications, databases and whole data centres to Azure, AWS or Google Cloud in tested waves. Many local firms still run critical systems in server rooms at plants or in Guindy and Ambattur offices, and want to modernise without disrupting production or customer service.",
+      <>{"Devopstrio plans and runs "}<Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"cloud migrations"}</Link>{" for Chennai organisations, moving servers, applications, databases and whole data centres to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud in tested waves. Many local firms still run critical systems in server rooms at plants or in Guindy and Ambattur offices, and want to modernise without disrupting production or customer service."}</>,
       "Migration engineers based at our Guindy office in Chennai handle discovery, wave planning, cutover and rollback, followed by a hypercare period. Cutovers are scheduled around plant shifts and business peaks, with our 24/7 desk on standby throughout."
     ],
     "localPoints": [
@@ -1698,7 +1700,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Which cloud should a Chennai company migrate to?",
-        "a": "It depends on your applications, licensing and skills. Azure suits Microsoft-heavy estates and has a region in Chennai, while AWS and Google Cloud have strong options in Mumbai, Hyderabad and Delhi. We compare them during assessment."
+        "a": <>{"It depends on your applications, licensing and skills. Azure suits Microsoft-heavy estates and has a region in Chennai, while AWS and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" have strong options in Mumbai, Hyderabad and Delhi. We compare them during assessment."}</>
       },
       {
         "q": "What happens after the migration is complete?",
@@ -1708,13 +1710,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "cloud-security-chennai": {
     "intro": [
-      "Devopstrio secures Azure, AWS and Google Cloud estates for Chennai organisations with posture management, least-privilege identity, encryption, key management and workload protection. Banking operations centres, SaaS providers and manufacturers sharing data with global parents all need cloud environments that stand up to customer and auditor scrutiny.",
+      <>{"Devopstrio secures "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" estates for Chennai organisations with posture management, least-privilege identity, encryption, key management and workload protection. Banking operations centres, SaaS providers and manufacturers sharing data with global parents all need cloud environments that stand up to customer and auditor scrutiny."}</>,
       "Security engineers at our Guindy office in Chennai find and fix misconfigurations, then keep posture under watch through our 24/7/365 operations desk. Findings are reported in plain language with clear owners and dates."
     ],
     "localPoints": [
       "Cloud controls mapped to ISO 27001 and the DPDP Act 2023",
       "Incident processes that support CERT-In's 6-hour reporting direction",
-      "Key management and encryption suited to financial services data"
+      <>{"Key management and encryption suited to "}<Link href="/industries/financial-services" className="contextual-internal-link">{"financial services"}</Link>{" data"}</>
     ],
     "faqs": [
       {
@@ -1727,18 +1729,18 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you secure all three major clouds?",
-        "a": "Yes. We work across Azure, AWS and Google Cloud using their native security tools plus posture management, so Chennai firms with mixed estates get consistent controls."
+        "a": <>{"Yes. We work across Azure, AWS and Google Cloud using their native security tools plus "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"posture management"}</Link>{", so Chennai firms with mixed estates get consistent controls."}</>
       }
     ]
   },
   "managed-cybersecurity-chennai": {
     "intro": [
-      "Devopstrio's managed cybersecurity service gives Chennai organisations a security operations centre, 24/7 detection and response, endpoint protection and ongoing hardening without building an in-house SOC. Automotive suppliers facing customer security questionnaires, financial services back offices and logistics firms are among those who benefit from a dedicated security partner.",
+      <>{"Devopstrio's "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"managed cybersecurity"}</Link>{" service gives Chennai organisations a security operations centre, 24/7 detection and response, "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint protection"}</Link>{" and ongoing hardening without building an in-house SOC. Automotive suppliers facing customer security questionnaires, "}<Link href="/industries/financial-services" className="contextual-internal-link">{"financial services"}</Link>{" back offices and logistics firms are among those who benefit from a dedicated security partner."}</>,
       "We deliver it from our Guindy office in Chennai, with analysts on IST and the SOC staffed 24/7/365. Monthly reports explain threats seen, actions taken and the risks still open."
     ],
     "localPoints": [
       "Security programme aligned with ISO 27001, CERT-In directions and the DPDP Act 2023",
-      "IEC 62443-informed protection for manufacturers with connected production lines",
+      <>{"IEC 62443-informed protection for "}<Link href="/industries/manufacturing" className="contextual-internal-link">{"manufacturers"}</Link>{" with connected production lines"}</>,
       "Support with supplier security assessments from global automotive and banking customers"
     ],
     "faqs": [
@@ -1748,7 +1750,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "What does your SOC monitor?",
-        "a": "Endpoints, servers, identity, email, cloud platforms and network devices, with alerts correlated and triaged by analysts 24/7/365. Confirmed threats are contained under a < 15 min P1 response target."
+        "a": <>{"Endpoints, servers, identity, email, "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud platforms"}</Link>{" and network devices, with alerts correlated and triaged by analysts 24/7/365. Confirmed threats are contained under a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>
       },
       {
         "q": "Can you help us meet CERT-In requirements?",
@@ -1758,7 +1760,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "managed-detection-response-chennai": {
     "intro": [
-      "Managed detection and response from Devopstrio adds continuous threat hunting, behavioural endpoint telemetry and fast containment to Chennai organisations' existing security tools. It is aimed at firms where a single compromised laptop or server could stop a production line, a payments operation or a customer platform.",
+      <><Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed detection and response"}</Link>{" from Devopstrio adds continuous threat hunting, behavioural endpoint telemetry and fast containment to Chennai organisations' existing security tools. It is aimed at firms where a single compromised laptop or server could stop a production line, a payments operation or a customer platform."}</>,
       "Analysts at our Guindy office in Chennai work alongside a 24/7/365 SOC rota, so detections are investigated as they happen rather than the next working day. Containment actions, such as isolating a device, follow playbooks you approve in advance."
     ],
     "localPoints": [
@@ -1783,7 +1785,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "vulnerability-management-chennai": {
     "intro": [
-      "Devopstrio runs continuous vulnerability management for Chennai organisations, scanning external perimeters, internal networks, endpoints and cloud resources, then prioritising fixes by real risk. Manufacturers with long-lived systems, SaaS companies shipping code weekly and financial services operations under audit all need a steady view of what is exposed.",
+      <>{"Devopstrio runs continuous "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{" for Chennai organisations, scanning external perimeters, internal networks, endpoints and cloud resources, then prioritising fixes by real risk. "}<Link href="/industries/manufacturing" className="contextual-internal-link">{"Manufacturers"}</Link>{" with long-lived systems, "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{" shipping code weekly and financial services operations under audit all need a steady view of what is exposed."}</>,
       "The programme is managed from our Guindy office in Chennai, with remediation tracked to agreed timelines and urgent exposures escalated by our 24/7/365 desk. We can also apply patches ourselves where we manage the systems."
     ],
     "localPoints": [
@@ -1808,7 +1810,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "microsoft-365-support-chennai": {
     "intro": [
-      "Devopstrio supports Microsoft 365 for Chennai organisations, covering Exchange Online, SharePoint, Teams governance, Intune device management and Microsoft Entra ID security. Companies with staff split between corporate offices, plants and remote working find a well-run Microsoft 365 tenant removes much of their daily IT friction.",
+      <>{"Devopstrio supports "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" for Chennai organisations, covering Exchange Online, SharePoint, Teams governance, Intune "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device management"}</Link>{" and Microsoft "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" security. Companies with staff split between corporate offices, plants and remote working find a well-run Microsoft 365 tenant removes much of their daily IT friction."}</>,
       "Our Guindy office in Chennai handles user requests, tenant administration and security configuration in IST, with 24/7/365 cover for outages and account compromise. Changes are documented so your team always knows how the tenant is set up."
     ],
     "localPoints": [
@@ -1833,7 +1835,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "outsourced-it-support-chennai": {
     "intro": [
-      "Outsourced IT support from Devopstrio gives Chennai businesses a complete technology department: helpdesk, infrastructure administration, cybersecurity and vCIO guidance. It works well for growing firms in Guindy, Ambattur and along OMR that need dependable IT but do not want to hire and retain a full in-house team.",
+      <><Link href="/outsourced-it-support-managed-services" className="contextual-internal-link">{"Outsourced IT support"}</Link>{" from Devopstrio gives Chennai businesses a complete technology department: "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure administration"}</Link>{", cybersecurity and vCIO guidance. It works well for growing firms in Guindy, Ambattur and along OMR that need dependable IT but do not want to hire and retain a full in-house team."}</>,
       "Support is delivered from our Guindy office in Chennai, with a service desk on IST and 24/7/365 escalation for anything critical. A named lead learns your business so tickets are handled with context, not from a script."
     ],
     "localPoints": [
@@ -1844,7 +1846,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "What does outsourced IT support include for a Chennai SME?",
-        "a": "User helpdesk, device and server management, Microsoft 365, networks, backup, security and vendor management, plus regular planning sessions with a vCIO. It replaces or supplements an internal IT function."
+        "a": <>{"User helpdesk, device and "}<Link href="/server-managed-services" className="contextual-internal-link">{"server management"}</Link>{", "}<Link href="/locations/microsoft-365-support-chennai" className="contextual-internal-link">{"Microsoft 365"}</Link>{", networks, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{", security and vendor management, plus regular planning sessions with a vCIO. It replaces or supplements an internal IT function."}</>
       },
       {
         "q": "How quickly do you respond to support requests?",
@@ -1858,7 +1860,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "co-managed-it-chennai": {
     "intro": [
-      "Co-managed IT from Devopstrio extends your in-house team in Chennai with extra engineers, tooling and out-of-hours cover while you keep control of priorities and decisions. It suits companies with a capable internal IT team, such as a plant IT function or a GCC's local operations group, that is stretched by projects, skills gaps or after-hours work.",
+      <><Link href="/co-managed-it-managed-services" className="contextual-internal-link">{"Co-managed IT"}</Link>{" from Devopstrio extends your in-house team in Chennai with extra engineers, tooling and out-of-hours cover while you keep control of priorities and decisions. It suits companies with a capable internal IT team, such as a plant IT function or a GCC's local operations group, that is stretched by projects, skills gaps or after-hours work."}</>,
       "We work from our Guindy office in Chennai on shared tickets, shared monitoring and agreed responsibilities. Our 24/7/365 desk covers nights and weekends so your own staff are not on call every night."
     ],
     "localPoints": [
@@ -1877,13 +1879,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you help with projects as well as support?",
-        "a": "Yes. Our engineers can take on cloud migrations, security improvements or network upgrades alongside your team, so business-as-usual work does not stall."
+        "a": <>{"Yes. Our engineers can take on "}<Link href="/locations/cloud-migration-chennai" className="contextual-internal-link">{"cloud migrations"}</Link>{", security improvements or network upgrades alongside your team, so business-as-usual work does not stall."}</>
       }
     ]
   },
   "it-strategy-consulting-chennai": {
     "intro": [
-      "Devopstrio's IT strategy consulting helps Chennai leadership teams build technology roadmaps tied to business goals, covering budgets, audits, vendor rationalisation, compliance and fractional CIO advice. It is useful for family-owned manufacturers modernising their operations, scaling SaaS companies and firms preparing for new customer or regulatory demands.",
+      <>{"Devopstrio's "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy consulting"}</Link>{" helps Chennai leadership teams build technology roadmaps tied to business goals, covering budgets, audits, vendor rationalisation, compliance and fractional CIO advice. It is useful for family-owned "}<Link href="/industries/manufacturing" className="contextual-internal-link">{"manufacturers"}</Link>{" modernising their operations, scaling "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS companies"}</Link>{" and firms preparing for new customer or regulatory demands."}</>,
       "Consultants at our Guindy office in Chennai work with your management through structured workshops and reviews. Recommendations are practical, costed and prioritised, and our 24/7 operations team can deliver them if you choose."
     ],
     "localPoints": [
@@ -1902,13 +1904,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "Do you advise manufacturers on connecting plants to the cloud?",
-        "a": "Yes. We help plan how plant systems, ERP and cloud analytics connect, with network segmentation and security that follow IEC 62443 principles."
+        "a": <>{"Yes. We help plan how plant systems, ERP and "}<Link href="/cloud-data-platform-managed-services" className="contextual-internal-link">{"cloud analytics"}</Link>{" connect, with "}<Link href="/network-managed-services" className="contextual-internal-link">{"network segmentation"}</Link>{" and security that follow IEC 62443 principles."}</>
       }
     ]
   },
   "disaster-recovery-chennai": {
     "intro": [
-      "Devopstrio provides disaster recovery as a service for Chennai organisations, replicating critical systems to Azure, AWS or Google Cloud with defined RPO and RTO targets and regularly tested failovers. Chennai's northeast monsoon and cyclone season, along with memories of the 2015 floods, make tested recovery plans a practical necessity rather than a box to tick.",
+      <>{"Devopstrio provides "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery as a service"}</Link>{" for Chennai organisations, replicating critical systems to "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or Google Cloud with defined RPO and RTO targets and regularly tested failovers. Chennai's northeast monsoon and cyclone season, along with memories of the 2015 floods, make tested recovery plans a practical necessity rather than a box to tick."}</>,
       "Our Guindy office in Chennai designs, documents and rehearses the recovery plan with you, and our 24/7/365 desk can start a failover at any hour. After each test we report what worked, what did not and what we changed."
     ],
     "localPoints": [
@@ -1933,7 +1935,7 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "network-management-chennai": {
     "intro": [
-      "Devopstrio manages business networks for Chennai organisations, including SD-WAN, enterprise Wi-Fi, site-to-site VPNs and next-generation firewall policies. Companies linking a head office in the city with plants in Sriperumbudur or Oragadam, warehouses near the port and remote staff need a network that is monitored and maintained, not just installed.",
+      <>{"Devopstrio manages business networks for Chennai organisations, including "}<Link href="/hybrid-cloud-sd-wan-managed-services" className="contextual-internal-link">{"SD-WAN"}</Link>{", "}<Link href="/network-managed-services" className="contextual-internal-link">{"enterprise Wi-Fi"}</Link>{", site-to-site VPNs and next-generation firewall policies. Companies linking a head office in the city with plants in Sriperumbudur or Oragadam, warehouses near the port and remote staff need a network that is monitored and maintained, not just installed."}</>,
       "Network engineers at our Guindy office in Chennai handle configuration, changes and carrier liaison, while our 24/7/365 desk watches links and devices around the clock. Firewall rules and topology are documented and reviewed regularly."
     ],
     "localPoints": [
@@ -1952,13 +1954,13 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
       },
       {
         "q": "What happens if a site's internet link fails?",
-        "a": "With dual carriers and SD-WAN, traffic moves to the backup link automatically. Our 24/7 desk raises the fault with the carrier and tracks it until the primary link is restored."
+        "a": <>{"With dual carriers and SD-WAN, traffic moves to the "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" link automatically. Our 24/7 desk raises the fault with the carrier and tracks it until the primary link is restored."}</>
       }
     ]
   },
   "managed-devops-chennai": {
     "intro": [
-      "Managed DevOps from Devopstrio gives Chennai engineering teams GitOps workflows, automated CI/CD pipelines, infrastructure as code and Kubernetes administration run as an ongoing service. It fits product companies on the OMR corridor and in-house development teams at banks and manufacturers who want faster, safer releases without growing a large platform team.",
+      <><Link href="/devops-managed-services" className="contextual-internal-link">{"Managed DevOps"}</Link>{" from Devopstrio gives Chennai engineering teams GitOps workflows, automated "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"infrastructure as code"}</Link>{" and Kubernetes administration run as an ongoing service. It fits product companies on the OMR corridor and in-house development teams at banks and manufacturers who want faster, safer releases without growing a large platform team."}</>,
       "Our DevOps engineers at the Guindy office in Chennai work inside your repositories and tooling, on IST, with 24/7/365 cover for production pipeline and platform incidents. We aim to leave your developers with clearer workflows, not more tooling to learn."
     ],
     "localPoints": [
@@ -1969,11 +1971,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
     "faqs": [
       {
         "q": "Which CI/CD tools do you work with?",
-        "a": "We work with GitHub Actions, Azure DevOps, GitLab CI and similar tools, and with Argo CD or Flux for GitOps. We usually build on what your Chennai team already uses."
+        "a": <>{"We work with GitHub Actions, "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link>{", GitLab CI and similar tools, and with Argo CD or Flux for GitOps. We usually build on what your Chennai team already uses."}</>
       },
       {
         "q": "Can you support releases for customers in the US and Europe?",
-        "a": "Yes. Our 24/7/365 cover means releases and rollbacks outside IST business hours have engineers available, which suits SaaS firms with overseas customers."
+        "a": <>{"Yes. Our 24/7/365 cover means releases and rollbacks outside IST business hours have engineers available, which suits "}<Link href="/industries/technology-software" className="contextual-internal-link">{"SaaS firms"}</Link>{" with overseas customers."}</>
       },
       {
         "q": "How do you keep pipelines secure?",
@@ -1983,11 +1985,11 @@ export const LOCAL_SERVICE_COPY: Record<string, LocalServiceCopy> = {
   },
   "kubernetes-management-chennai": {
     "intro": [
-      "Devopstrio manages production Kubernetes for Chennai organisations, covering cluster provisioning, security hardening, autoscaling, ingress configuration and zero-downtime upgrades on AKS, EKS, GKE or self-managed clusters. Chennai SaaS teams and digital units within banks and manufacturers increasingly run customer-facing services on Kubernetes and need it operated reliably.",
+      <>{"Devopstrio manages production "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" for Chennai organisations, covering cluster provisioning, security hardening, autoscaling, ingress configuration and zero-downtime upgrades on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", GKE or self-managed clusters. Chennai SaaS teams and digital units within banks and manufacturers increasingly run customer-facing services on Kubernetes and need it operated reliably."}</>,
       "Engineers at our Guindy office in Chennai look after your clusters day to day, with a 24/7/365 rota handling node failures, capacity problems and incidents. Upgrades follow a tested, documented process so version drift does not build up."
     ],
     "localPoints": [
-      "Clusters in Indian cloud regions, including AKS in Azure South India (Chennai)",
+      <>{"Clusters in Indian cloud regions, including AKS in "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" South India (Chennai)"}</>,
       "Pod security, network policies and image scanning aligned to ISO 27001",
       "Planned upgrade cadence that keeps clusters on supported versions"
     ],

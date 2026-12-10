@@ -3,7 +3,7 @@ import { AccordionFaqSection } from "@/components/ui/AccordionFaqSection";
 
 export interface FaqItem {
   question: string;
-  answer: string;
+  answer: React.ReactNode;
   tags?: string[];
 }
 

@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { 
   Cpu, 
   ShieldCheck, 
@@ -12,32 +13,32 @@ export const WhyDevopstrio: React.FC = () => {
   const reasons = [
     {
       title: "Principal-Led Technical Superiority",
-      desc: "No junior-only ticket triage. Our engagements are led by seasoned cloud architects, certified Kubernetes administrators, and senior DevOps engineers.",
+      desc: <>{"No junior-only ticket triage. Our engagements are led by seasoned "}<Link href="/cloud-consulting-managed-services" className="contextual-internal-link">{"cloud architects"}</Link>{", certified "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes administrators"}</Link>{", and senior "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps engineers"}</Link>{"."}</>,
       icon: <Cpu className="w-5 h-5 text-brand-red" />,
     },
     {
       title: "24/7 Follow-the-Sun Operations",
-      desc: "Synchronized engineering centers in London, the US, and India ensure your production systems receive round-the-clock proactive monitoring with zero handover delays.",
+      desc: <>{"Synchronized engineering centers in "}<Link href="/locations/managed-it-services-london" className="contextual-internal-link">{"London"}</Link>{", "}<Link href="/locations/managed-it-services-usa" className="contextual-internal-link">{"the US"}</Link>{", and "}<Link href="/locations/managed-it-services-india" className="contextual-internal-link">{"India"}</Link>{" ensure your production systems receive round-the-clock "}<Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"proactive monitoring"}</Link>{" with zero handover delays."}</>,
       icon: <Clock className="w-5 h-5 text-brand-red" />,
     },
     {
       title: "Zero Vendor Lock-In & Full Sovereignty",
-      desc: "You retain root ownership of all cloud subscriptions, repositories, and credentials. We configure infrastructure using open, standard tools (Terraform, Kubernetes, Ansible).",
+      desc: <>{"You retain root ownership of all cloud subscriptions, repositories, and credentials. We configure infrastructure using open, standard tools ("}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Ansible"}</Link>{")."}</>,
       icon: <Layers className="w-5 h-5 text-brand-red" />,
     },
     {
       title: "Proactive Waste Reduction & FinOps",
-      desc: "We treat your cloud budget like our own. Continuous architectural rightsizing and reservation optimization typically saves our clients 30% to 45% on monthly spend.",
+      desc: <>{"We treat your cloud budget like our own. Continuous "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"architectural rightsizing"}</Link>{" and "}<Link href="/finops-managed-services" className="contextual-internal-link">{"reservation optimization"}</Link>{" typically saves our clients 30% to 45% on monthly spend."}</>,
       icon: <TrendingDown className="w-5 h-5 text-brand-red" />,
     },
     {
       title: "Security-First & Compliance Aligned",
-      desc: "Cyber Essentials certified and ISO 27001 aligned. Every configuration, endpoint, and pipeline is hardened against real-world attack vectors.",
+      desc: <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" certified and "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"ISO 27001"}</Link>{" aligned. Every configuration, "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint"}</Link>{", and pipeline is hardened against real-world attack vectors."}</>,
       icon: <ShieldCheck className="w-5 h-5 text-brand-red" />,
     },
     {
       title: "Contractually Backed Financial SLAs",
-      desc: "We stand behind our commitments with strict service level guarantees: under 15 minutes for critical incidents and 99.99% availability.",
+      desc: <>{"We stand behind our commitments with strict "}<Link href="/service-level-agreements" className="contextual-internal-link">{"service level guarantees"}</Link>{": under 15 minutes for critical incidents and 99.99% availability."}</>,
       icon: <Users className="w-5 h-5 text-brand-red" />,
     },
   ];

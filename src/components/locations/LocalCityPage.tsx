@@ -80,10 +80,10 @@ export function LocalCityPage({ city }: { city: LocalCity }) {
           <div className={`${GLASS} lg:col-span-7 p-7 sm:p-9 space-y-5`}>
             <h2 className="text-2xl sm:text-3xl font-light text-white">How we support {city.name}</h2>
             <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {city.localPoints.map((pt) => (
-                <li key={pt} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
+              {city.localPoints.map((pt, idx) => (
+                <li key={idx} className="py-4 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200">
                   <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                  {pt}
+                  <span>{pt}</span>
                 </li>
               ))}
             </ul>

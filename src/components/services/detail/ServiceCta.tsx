@@ -7,7 +7,7 @@ export interface ServiceCtaProps {
   serviceTitle: string;
   finalCta?: {
     heading?: string;
-    description?: string;
+    description?: React.ReactNode;
     primaryLabel?: string;
     primaryHref?: string;
     secondaryLabel?: string;

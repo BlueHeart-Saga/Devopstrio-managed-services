@@ -13,22 +13,22 @@ import {
 export const CybersecuritySection: React.FC = () => {
   const securityFeatures = [
     {
-      title: "24/7 Managed Detection & Response (MDR)",
-      desc: "Human-led SOC monitoring correlated with machine learning behavioral telemetry to isolate compromised devices in seconds.",
+      title: <>{"24/7 "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed Detection & Response (MDR)"}</Link></>,
+      desc: <>{"Human-led "}<Link href="/security-managed-services" className="contextual-internal-link">{"SOC monitoring"}</Link>{" correlated with machine learning behavioral telemetry to isolate compromised devices in seconds."}</>,
       icon: <Eye className="w-5 h-5 text-brand-red" />,
     },
     {
-      title: "Cyber Essentials & Plus Accreditation",
-      desc: "Full technical gap analysis, firewall configuration, multi-factor enforcement, and certified submission assistance.",
+      title: <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials & Plus Accreditation"}</Link></>,
+      desc: <>{"Full technical gap analysis, "}<Link href="/network-managed-services" className="contextual-internal-link">{"firewall configuration"}</Link>{", multi-factor enforcement, and certified submission assistance."}</>,
       icon: <FileCheck2 className="w-5 h-5 text-brand-red" />,
     },
     {
-      title: "Continuous Vulnerability Management",
-      desc: "Daily automated external perimeter and internal server scans with prioritized, automated patch remediation.",
+      title: <><Link href="/vulnerability-managed-services" className="contextual-internal-link">{"Continuous Vulnerability Management"}</Link></>,
+      desc: <>{"Daily automated external perimeter and "}<Link href="/server-managed-services" className="contextual-internal-link">{"internal server scans"}</Link>{" with prioritized, automated patch remediation."}</>,
       icon: <Lock className="w-5 h-5 text-brand-red" />,
     },
     {
-      title: "Zero-Trust Architecture & IAM Governance",
+      title: <><Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust Architecture"}</Link>{" & "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"IAM Governance"}</Link></>,
       desc: "Strict conditional access policies, phishing-resistant MFA, and least-privilege role boundaries across all cloud tenants.",
       icon: <ShieldCheck className="w-5 h-5 text-brand-red" />,
     },

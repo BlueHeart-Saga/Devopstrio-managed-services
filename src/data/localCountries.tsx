@@ -1,3 +1,5 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Country, OfficeKey } from "./localSeo";
 
 /**
@@ -22,9 +24,9 @@ export interface LocalCountry {
   tagline: string;
   heroTitle: string;
   heroSubheadline: string;
-  challenges: string[];
-  deliver: { title: string; description: string }[];
-  faqs: { q: string; a: string }[];
+  challenges: ReactNode[];
+  deliver: { title: string; description: ReactNode }[];
+  faqs: { q: string; a: ReactNode }[];
 }
 
 export const countryHubSlug = (key: LocalCountry["key"]) => `managed-it-services-${key}`;
@@ -46,33 +48,33 @@ export const LOCAL_COUNTRIES: LocalCountry[] = [
     heroSubheadline:
       "From our London Head Office on City Road, we run IT, Azure, AWS and Google Cloud environments for organisations across the UK, with 24/7/365 monitoring and UK data residency by default.",
     challenges: [
-      "Meeting UK GDPR, Cyber Essentials and FCA operational resilience expectations without a large in-house team.",
+      <>{"Meeting UK GDPR, "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" and FCA operational resilience expectations without a large in-house team."}</>,
       "Supporting hybrid teams spread across offices, homes and client sites with secure, reliable access.",
-      "Cloud bills on Azure and AWS growing faster than the business, with no clear owner for cost.",
+      <>{"Cloud bills on "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" and "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" growing faster than the business, with no clear owner for cost."}</>,
       "Recruiting and keeping skilled cloud and security engineers in a competitive UK market.",
     ],
     deliver: [
       {
         title: "24/7 Service Desk",
-        description: "UK-hours and out-of-hours support for users, devices and Microsoft 365, with a < 15 min P1 response target.",
+        description: <>{"UK-hours and out-of-hours support for users, devices and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{", with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>,
       },
       {
         title: "Cloud Operations",
-        description: "Managed Azure, AWS and Google Cloud in UK regions, with monitoring, patching, backup and cost control.",
+        description: <>{"Managed Azure, AWS and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" in UK regions, with monitoring, patching, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" and cost control."}</>,
       },
       {
         title: "Cybersecurity & Compliance",
-        description: "Cyber Essentials, managed detection and response, and evidence you can use for UK GDPR and FCA audits.",
+        description: <>{"Cyber Essentials, "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"managed detection and response"}</Link>{", and evidence you can use for UK GDPR and FCA audits."}</>,
       },
       {
         title: "Strategy & Projects",
-        description: "Cloud migration, IT strategy and modernisation projects planned and delivered by senior engineers.",
+        description: <><Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"Cloud migration"}</Link>{", "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy"}</Link>{" and modernisation projects planned and delivered by senior engineers."}</>,
       },
     ],
     faqs: [
       {
         q: "Do you support businesses outside London?",
-        a: "Yes. We support organisations across England, Scotland, Wales and Northern Ireland. Our office is in London, and almost all managed IT and cloud work is delivered remotely, so location rarely affects the service you receive.",
+        a: <>{"Yes. We support organisations across England, Scotland, Wales and Northern Ireland. Our office is in London, and almost all "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT"}</Link>{" and cloud work is delivered remotely, so location rarely affects the service you receive."}</>,
       },
       {
         q: "Where are your UK offices?",
@@ -101,26 +103,26 @@ export const LOCAL_COUNTRIES: LocalCountry[] = [
       "Our Bengaluru and Chennai teams run IT, Azure, AWS and Google Cloud environments for organisations across India, with 24/7/365 monitoring and data kept in India regions where you need it.",
     challenges: [
       "Preparing for the Digital Personal Data Protection Act 2023 and CERT-In incident reporting directions.",
-      "Scaling cloud platforms quickly for fast-growing products while keeping costs predictable.",
+      <>{"Scaling "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud platforms"}</Link>{" quickly for fast-growing products while keeping costs predictable."}</>,
       "Securing plants, branches and remote teams spread across several states.",
-      "Keeping experienced cloud, DevOps and security engineers as the market competes for them.",
+      <>{"Keeping experienced cloud, "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" and security engineers as the market competes for them."}</>,
     ],
     deliver: [
       {
         title: "24/7 Operations",
-        description: "Round-the-clock monitoring, service desk and incident response, with a < 15 min P1 response target.",
+        description: <>{"Round-the-clock monitoring, "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"service desk"}</Link>{" and incident response, with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>,
       },
       {
         title: "Cloud & DevOps",
-        description: "Managed Azure, AWS and Google Cloud, Kubernetes and CI/CD pipelines for product and platform teams.",
+        description: <>{"Managed "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{", Kubernetes and CI/CD pipelines for product and platform teams."}</>,
       },
       {
         title: "Security & Compliance",
-        description: "Managed detection and response, vulnerability management and controls aligned to DPDP, CERT-In and ISO 27001.",
+        description: <><Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed detection and response"}</Link>{", "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{" and controls aligned to DPDP, CERT-In and ISO 27001."}</>,
       },
       {
         title: "Cost Optimisation",
-        description: "Rightsizing, reservations and FinOps reporting so cloud spend tracks business growth.",
+        description: <><Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Rightsizing"}</Link>{", reservations and "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps reporting"}</Link>{" so cloud spend tracks business growth."}</>,
       },
     ],
     faqs: [
@@ -130,7 +132,7 @@ export const LOCAL_COUNTRIES: LocalCountry[] = [
       },
       {
         q: "Do you work with organisations outside Bengaluru and Chennai?",
-        a: "Yes. We support organisations in Hyderabad, Mumbai, Pune, Coimbatore, Kochi, Thoothukudi and elsewhere. Almost all managed IT and cloud work is delivered remotely, with 24/7/365 coverage.",
+        a: <>{"Yes. We support organisations in Hyderabad, Mumbai, Pune, Coimbatore, Kochi, Thoothukudi and elsewhere. Almost all "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT"}</Link>{" and cloud work is delivered remotely, with 24/7/365 coverage."}</>,
       },
       {
         q: "Can you support CERT-In incident reporting?",
@@ -157,24 +159,24 @@ export const LOCAL_COUNTRIES: LocalCountry[] = [
       "Meeting HIPAA, SOC 2 and PCI-DSS expectations with a lean internal IT team.",
       "Supporting teams across several states and time zones with consistent, secure access.",
       "Ransomware and phishing risk rising faster than in-house security coverage.",
-      "Cloud costs on AWS and Azure growing without clear ownership or reporting.",
+      <><Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Cloud costs"}</Link>{" on "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" growing without clear ownership or reporting."}</>,
     ],
     deliver: [
       {
         title: "24/7 Help Desk",
-        description: "Support for users, devices and Microsoft 365 across US time zones, with a < 15 min P1 response target.",
+        description: <>{"Support for users, devices and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" across US time zones, with a < 15 min "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 response target"}</Link>{"."}</>,
       },
       {
         title: "Cloud Operations",
-        description: "Managed Azure, AWS and Google Cloud in US regions, with monitoring, patching, backup and cost control.",
+        description: <>{"Managed Azure, AWS and "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link>{" in US regions, with monitoring, patching, "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup"}</Link>{" and cost control."}</>,
       },
       {
         title: "Security Operations",
-        description: "Managed detection and response, vulnerability management and controls aligned to HIPAA, SOC 2 and PCI-DSS.",
+        description: <><Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed detection and response"}</Link>{", "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{" and controls aligned to HIPAA, SOC 2 and PCI-DSS."}</>,
       },
       {
         title: "Strategy & Migration",
-        description: "Cloud migration, IT strategy and disaster recovery planning led by senior engineers.",
+        description: <><Link href="/cloud-migration-managed-services" className="contextual-internal-link">{"Cloud migration"}</Link>{", "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy"}</Link>{" and "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" planning led by senior engineers."}</>,
       },
     ],
     faqs: [

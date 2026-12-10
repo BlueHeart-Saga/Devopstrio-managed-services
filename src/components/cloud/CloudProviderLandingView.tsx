@@ -11,19 +11,19 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 const ENGAGEMENT_STEPS = [
   {
     title: "Discovery Audit",
-    description: "A non-intrusive review of your estate under mutual NDA: architecture, security posture, spend and operational gaps.",
+    description: <>{"A non-intrusive review of your estate under mutual NDA: "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"architecture"}</Link>{", "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"security posture"}</Link>{", spend and operational gaps."}</>,
   },
   {
     title: "Baseline & Landing Zone",
-    description: "We codify guardrails, identity, networking and monitoring as Infrastructure as Code, so the estate is reproducible.",
+    description: <>{"We codify "}<Link href="/cloud-governance-managed-services" className="contextual-internal-link">{"guardrails"}</Link>{", identity, networking and monitoring as "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{", so the estate is reproducible."}</>,
   },
   {
     title: "Onboard to 24/7 Operations",
-    description: "Runbooks, alert routing and escalation paths go live, typically within 7–14 business days.",
+    description: <>{"Runbooks, "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"alert routing"}</Link>{" and escalation paths go live, typically within 7\u201314 business days."}</>,
   },
   {
     title: "Continuous Optimisation",
-    description: "Monthly service reviews covering reliability, FinOps savings, patch compliance and roadmap.",
+    description: <>{"Monthly service reviews covering reliability, "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps savings"}</Link>{", patch compliance and roadmap."}</>,
   },
 ];
 
@@ -186,7 +186,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
               {provider.servicesDirectoryDescription ||
-                `Explore our comprehensive range of specialized managed services, consulting, security, and platform engineering for ${provider.name}.`}
+                <>{"Explore our comprehensive range of specialized "}<Link href="/managed-services" className="contextual-internal-link">{"managed services"}</Link>{", "}<Link href="/cloud-consulting-managed-services" className="contextual-internal-link">{"consulting"}</Link>{", "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"security"}</Link>{", and "}<Link href="/platform-engineering-managed-services" className="contextual-internal-link">{"platform engineering"}</Link>{" for "}{provider.name}{"."}</>}
             </p>
           </div>
 

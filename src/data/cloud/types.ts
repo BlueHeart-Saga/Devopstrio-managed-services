@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ServiceItem } from "@/types";
 
 export interface CloudProviderInfo {
@@ -16,8 +17,8 @@ export interface CloudProviderInfo {
   accentBorder: string;
   heroHeadline: string;
   heroSubheadline: string;
-  overviewDescription: string;
-  marketLeadershipQuote: string;
+  overviewDescription: ReactNode;
+  marketLeadershipQuote: ReactNode;
   stats: {
     value: string;
     label: string;
@@ -25,13 +26,13 @@ export interface CloudProviderInfo {
   }[];
   pillars: {
     title: string;
-    description: string;
+    description: ReactNode;
     /** Official logo marks (paths under /public) shown on the pillar card. */
     logos: string[];
   }[];
   faqs: {
     question: string;
-    answer: string;
+    answer: ReactNode;
   }[];
   servicesDirectoryTitle?: string;
   servicesDirectoryDescription?: string;
@@ -40,7 +41,14 @@ export interface CloudProviderInfo {
   faqSubtitle?: string;
 }
 
-export type CloudServiceItem = ServiceItem & {
+// Only contextual prose fields may contain React links; identifiers and SEO fields stay strings.
+type ContextualProseKey = "description" | "answer" | "solutionDescription" | "solution" | "challenge" | "clientProfile" | "devopstrioSolution" | "overviewParagraphs" | "challenges" | "differentiatorBullets" | "businessChallenges";
+type WidenProse<T> = T extends string ? ReactNode : T extends readonly (infer U)[] ? WidenProse<U>[] : T;
+type ContextualService<T> = T extends readonly (infer U)[] ? ContextualService<U>[] : T extends object ? {
+  [K in keyof T]: K extends ContextualProseKey ? WidenProse<T[K]> : ContextualService<T[K]>;
+} : T;
+
+export type CloudServiceItem = ContextualService<ServiceItem> & {
   providerId: string;
   providerSlug: string;
   providerName: string;

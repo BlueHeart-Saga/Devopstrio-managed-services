@@ -143,10 +143,10 @@ export function CountryHubPage({ country: c }: { country: LocalCountry }) {
             </p>
           </div>
           <ul className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {c.challenges.map((ch) => (
-              <li key={ch} className="py-5 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200 leading-relaxed">
+            {c.challenges.map((ch, idx) => (
+              <li key={idx} className="py-5 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200 leading-relaxed">
                 <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                {ch}
+                <span>{ch}</span>
               </li>
             ))}
           </ul>

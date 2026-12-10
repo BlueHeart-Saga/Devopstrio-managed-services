@@ -412,8 +412,8 @@ export function PricingInteractiveClient() {
                           {plan.leadFeature}
                         </div>
                       )}
-                      {plan.features.map((feat) => (
-                        <div key={feat} className="flex items-start gap-3 text-base sm:text-[17px] font-light text-zinc-200 leading-relaxed">
+                      {plan.features.map((feat, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-3 text-base sm:text-[17px] font-light text-zinc-200 leading-relaxed">
                           <CheckCircle2 className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </div>

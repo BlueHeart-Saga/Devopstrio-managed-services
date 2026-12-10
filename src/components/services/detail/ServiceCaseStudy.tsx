@@ -8,9 +8,9 @@ export interface CaseStudyData {
   type?: "verified" | "representative";
   title?: string;
   industry: string;
-  clientProfile: string;
-  challenge: string;
-  solution: string;
+  clientProfile: React.ReactNode;
+  challenge: React.ReactNode;
+  solution: React.ReactNode;
   outcomes: {
     stat: string;
     label: string;
@@ -45,7 +45,9 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
                 </h3>
                 {/* "Representative … (X)" → "X": the * footnote below already marks representative scenarios */}
                 <p className="text-[15px] sm:text-base text-zinc-400">
-                  {caseStudy.clientProfile.replace(/^Representative[^(]*\((.*)\)\s*$/i, "$1")}
+                  {typeof caseStudy.clientProfile === "string"
+                    ? caseStudy.clientProfile.replace(/^Representative[^(]*\((.*)\)\s*$/i, "$1")
+                    : caseStudy.clientProfile}
                 </p>
               </div>
 

@@ -7,7 +7,7 @@ import { ClaimClassification } from "@/types";
 export interface BenefitItem {
   metric: string;
   label: string;
-  description: string;
+  description: React.ReactNode;
   classification?: ClaimClassification;
 }
 

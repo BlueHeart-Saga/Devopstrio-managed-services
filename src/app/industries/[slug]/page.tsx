@@ -306,10 +306,10 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
             <div key={col.label} className={`${GLASS} ${col.box} p-7 sm:p-9 space-y-6`}>
               <h3 className="text-sm font-light uppercase tracking-widest text-zinc-400">{col.label}</h3>
               <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {col.items.map((item) => (
-                  <li key={item} className={`py-5 flex items-start gap-3 text-base sm:text-lg font-light leading-relaxed ${col.text}`}>
+                {col.items.map((item, idx) => (
+                  <li key={idx} className={`py-5 flex items-start gap-3 text-base sm:text-lg font-light leading-relaxed ${col.text}`}>
                     <span aria-hidden className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${col.dot}`} />
-                    {item}
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -333,7 +333,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
           <ol className="lg:col-span-8 grid grid-cols-1 lg:grid-cols-4">
             {industry.keyCapabilities.slice(0, 4).map((cap, i) => (
               <li
-                key={cap}
+                key={i}
                 className="flex flex-col justify-between gap-10 border-t lg:border-t-0 lg:border-l border-white/15 py-6 lg:py-2 lg:px-5 lg:min-h-[20rem]"
               >
                 <span className="text-sm font-light text-zinc-500">{String(i + 1).padStart(2, "0")}</span>

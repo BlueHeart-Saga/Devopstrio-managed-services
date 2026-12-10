@@ -12,29 +12,29 @@ import {
 export const DevOpsSection: React.FC = () => {
   const devopsPillars = [
     {
-      title: "GitOps & CI/CD Release Pipelines",
-      desc: "Fully automated build, test, and zero-downtime deployment workflows using GitHub Actions, GitLab CI, and ArgoCD.",
+      title: <><Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"GitOps & CI/CD Release Pipelines"}</Link></>,
+      desc: <>{"Fully automated build, test, and zero-downtime deployment workflows using "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"GitHub Actions"}</Link>{", GitLab CI, and ArgoCD."}</>,
       icon: <GitMerge className="w-5 h-5 text-brand-red" />,
       metric: "10x",
       metricLabel: "Faster Release Cadence",
     },
     {
-      title: "Kubernetes Cluster Fleet Management",
-      desc: "Production AKS, EKS, and GKE provisioning, automated node autoscaling, ingress security, and seamless cluster version upgrades.",
+      title: <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes Cluster Fleet Management"}</Link></>,
+      desc: <>{"Production "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" provisioning, automated node autoscaling, ingress security, and seamless cluster version upgrades."}</>,
       icon: <Boxes className="w-5 h-5 text-brand-red" />,
       metric: "Zero",
       metricLabel: "Downtime Deployments",
     },
     {
-      title: "100% Infrastructure as Code (IaC)",
-      desc: "Codified, version-controlled cloud environments managed via Terraform, OpenTofu, and Ansible, eliminating human configuration drift.",
+      title: <>{"100% "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as Code (IaC)"}</Link></>,
+      desc: <>{"Codified, version-controlled cloud environments managed via "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", OpenTofu, and Ansible, eliminating human configuration drift."}</>,
       icon: <Terminal className="w-5 h-5 text-brand-red" />,
       metric: "100%",
       metricLabel: "Environment Parity",
     },
     {
-      title: "SRE & 24/7 Observability Pods",
-      desc: "Distributed tracing, synthetic uptime checks, SLO/SLI error budgeting, and sub-15 minute P1 emergency incident response.",
+      title: <><Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE & 24/7 Observability Pods"}</Link></>,
+      desc: <><Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"Distributed tracing"}</Link>{", synthetic uptime checks, SLO/SLI error budgeting, and sub-15 minute "}<Link href="/service-level-agreements" className="contextual-internal-link">{"P1 emergency incident response"}</Link>{"."}</>,
       icon: <Activity className="w-5 h-5 text-brand-red" />,
       metric: "99.99%",
       metricLabel: "Availability SLA",

@@ -6,6 +6,7 @@ import { PricingInteractiveClient } from "@/components/pricing/PricingInteractiv
 import { PRICING_FAQS, MSP_CATEGORIES } from "@/data/pricingData";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
+import { getPlainText } from "@/components/seo/Schemas";
 
 export const metadata: Metadata = buildMetadata({
   title: "Managed Services Pricing Guide 2026 | Devopstrio",
@@ -96,14 +97,14 @@ function buildServiceSchema(category: (typeof MSP_CATEGORIES)[number]) {
       return {
         "@type": "Offer",
         name: `${category.name} — ${plan.name}`,
-        description: plan.description,
+        description: getPlainText(plan.description),
       };
     }
 
     return {
       "@type": "Offer",
       name: `${category.name} — ${plan.name}`,
-      description: plan.description,
+      description: getPlainText(plan.description),
       price: gbpPrice,
       priceCurrency: "GBP",
       priceSpecification: {
@@ -124,7 +125,7 @@ function buildServiceSchema(category: (typeof MSP_CATEGORIES)[number]) {
     "@type": "Service",
     "@id": `https://msp.devopstrio.co.uk/pricing#${category.id}`,
     name: category.name,
-    description: category.intro,
+    description: getPlainText(category.intro),
     provider: {
       "@id": "https://devopstrio.co.uk/#organization",
     },

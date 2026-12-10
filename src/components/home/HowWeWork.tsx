@@ -7,37 +7,37 @@ export const HowWeWork: React.FC = () => {
     {
       num: "01",
       name: "Discovery",
-      desc: "Comprehensive review of your business goals, pain points, team workflows, and regulatory compliance requirements.",
+      desc: <>{"Comprehensive review of your business goals, pain points, team workflows, and "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"regulatory compliance requirements"}</Link>{"."}</>,
     },
     {
       num: "02",
       name: "Assessment",
-      desc: "Deep health scan across your cloud environments, network firewalls, endpoints, user directories, and existing costs.",
+      desc: <>{"Deep health scan across your "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"cloud environments"}</Link>{", "}<Link href="/network-managed-services" className="contextual-internal-link">{"network firewalls"}</Link>{", "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoints"}</Link>{", user directories, and existing costs."}</>,
     },
     {
       num: "03",
       name: "Planning",
-      desc: "Drafting of clear architecture blueprints, customized SLA agreements, escalation paths, and risk mitigation strategies.",
+      desc: <>{"Drafting of clear "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"architecture blueprints"}</Link>{", customized "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA agreements"}</Link>{", escalation paths, and risk mitigation strategies."}</>,
     },
     {
       num: "04",
       name: "Onboarding",
-      desc: "Silent agent rollouts, zero-touch MDM enrollment, alerting configuration, and non-intrusive shadow engineering.",
+      desc: <>{"Silent agent rollouts, "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"zero-touch MDM enrollment"}</Link>{", alerting configuration, and non-intrusive shadow engineering."}</>,
     },
     {
       num: "05",
       name: "Implementation",
-      desc: "Remediation of critical vulnerabilities, deployment of automated CI/CD pipelines, and establishing immutable backups.",
+      desc: <>{"Remediation of "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"critical vulnerabilities"}</Link>{", deployment of "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"automated CI/CD pipelines"}</Link>{", and establishing "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"immutable backups"}</Link>{"."}</>,
     },
     {
       num: "06",
       name: "24/7 Monitoring",
-      desc: "Real-time telemetry surveillance, active threat hunting, automated alert correlation, and rapid incident response.",
+      desc: <>{"Real-time telemetry surveillance, "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"active threat hunting"}</Link>{", automated "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"alert correlation"}</Link>{", and rapid incident response."}</>,
     },
     {
       num: "07",
       name: "Continuous Tuning",
-      desc: "Quarterly vCIO strategy sessions, monthly FinOps waste elimination, and ongoing capacity forecasting.",
+      desc: <>{"Quarterly "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"vCIO strategy sessions"}</Link>{", monthly "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps waste elimination"}</Link>{", and ongoing capacity forecasting."}</>,
     },
   ];
 

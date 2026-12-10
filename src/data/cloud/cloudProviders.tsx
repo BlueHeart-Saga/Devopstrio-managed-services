@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CloudProviderInfo } from "./types";
 
 export const cloudProviders: Record<string, CloudProviderInfo> = {
@@ -25,9 +26,9 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     heroSubheadline:
       "Full-lifecycle Azure cloud architecture, migration roadmaps, landing zones, and enterprise consulting delivered by certified Microsoft engineers.",
     overviewDescription:
-      "Devopstrio delivers principal-led Microsoft Azure managed services for modern enterprises. From multi-region Azure landing zones and Cloud Adoption Framework (CAF) governance to automated FinOps cost optimization and Azure Virtual Desktop operations, we keep your Microsoft cloud resilient, compliant, and cost-efficient.",
+      <>{"Devopstrio delivers principal-led Microsoft Azure "}<Link href="/azure-managed-services" className="contextual-internal-link">{"managed services"}</Link>{" for modern enterprises. From multi-region Azure landing zones and Cloud Adoption Framework (CAF) governance to automated FinOps "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"cost optimization"}</Link>{" and "}<Link href="/azure-virtual-desktop-managed-services" className="contextual-internal-link">{"Azure Virtual Desktop"}</Link>{" operations, we keep your Microsoft cloud resilient, compliant, and cost-efficient."}</>,
     marketLeadershipQuote:
-      "Devopstrio's Azure practice combines deep Microsoft ecosystem mastery with high-velocity DevOps engineering—transforming complex cloud estates into high-availability engines.",
+      <>{"Devopstrio's Azure practice combines deep Microsoft ecosystem mastery with high-velocity "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"DevOps engineering"}</Link>{"—transforming complex cloud estates into high-availability engines."}</>,
     stats: [
       { value: "35%+", label: "Avg. Azure Cost Reduction", disclaimer: "Achieved through FinOps, spot instances, and reservation management." },
       { value: "< 15m", label: "P1 Incident Triage SLA", disclaimer: "Contractually guaranteed under enterprise SRE agreements." },
@@ -42,7 +43,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "AKS & Cloud-Native Modernization",
-        description: "Managed Kubernetes clusters with GitOps delivery.",
+        description: <>{"Managed "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{" with "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" delivery."}</>,
         logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
@@ -52,7 +53,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "Continuous Azure FinOps Optimization",
-        description: "Rightsizing, reservations and Hybrid Benefit savings.",
+        description: <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Rightsizing"}</Link>{", reservations and Hybrid Benefit savings."}</>,
         logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
       },
     ],
@@ -70,7 +71,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       {
         question: "Can you assist with migration from on-premises or other clouds to Azure?",
         answer:
-          "Yes. Our Azure migration framework leverages Azure Migrate, Database Migration Service (DMS), and automated IaC to deliver zero-data-loss lift-and-shift or container re-platforming.",
+          <>{"Yes. Our Azure migration framework leverages Azure Migrate, Database "}<Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Migration Service"}</Link>{" (DMS), and automated "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" to deliver zero-data-loss lift-and-shift or container "}<Link href="/azure-application-modernisation-managed-services" className="contextual-internal-link">{"re-platforming"}</Link>{"."}</>,
       },
     ],
   },
@@ -91,7 +92,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     heroSubheadline:
       "Well-Architected AWS cloud solutions, multi-AZ VPC infrastructure, cloud migrations, and platform engineering for modern enterprises.",
     overviewDescription:
-      "Devopstrio manages complex, mission-critical AWS environments for high-growth enterprises and digital natives. We engineer resilient multi-AZ VPC architectures, automate deployments with Terraform and CloudFormation, safeguard environments with AWS Security Hub and GuardDuty, and drive aggressive cost savings through Compute Optimizer and Savings Plans.",
+      <>{"Devopstrio manages complex, mission-critical AWS environments for high-growth enterprises and digital natives. We engineer resilient multi-AZ VPC architectures, automate deployments with Terraform and CloudFormation, safeguard environments with "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">{"AWS Security Hub"}</Link>{" and "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">{"GuardDuty"}</Link>{", and drive aggressive cost savings through Compute Optimizer and "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"Savings Plans"}</Link>{"."}</>,
     marketLeadershipQuote:
       "From high-throughput fintech APIs to global media streaming, our AWS certified engineers guarantee 99.99% reliability, rock-solid security, and transparent cloud economics.",
     stats: [
@@ -108,17 +109,17 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "Amazon EKS & Serverless Scale",
-        description: "EKS, Lambda and Fargate workloads at scale.",
+        description: <><Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", Lambda and Fargate workloads at scale."}</>,
         logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
         title: "Automated AWS Threat Detection",
-        description: "Security Hub, GuardDuty, WAF and zero-trust IAM.",
+        description: <>{"Security Hub, GuardDuty, WAF and "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust"}</Link>{" IAM."}</>,
         logos: ["/assets/tech-logos/AWS.svg"],
       },
       {
         title: "FinOps & Graviton Modernization",
-        description: "Graviton migrations and Savings Plans management.",
+        description: <>{"Graviton migrations and "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"Savings Plans"}</Link>{" management."}</>,
         logos: ["/assets/tech-logos/AWS.svg"],
       },
     ],
@@ -136,7 +137,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       {
         question: "What monitoring tools do you use for AWS?",
         answer:
-          "We combine native AWS CloudWatch and AWS X-Ray with modern observability platforms like Datadog, Prometheus, Grafana, and OpenTelemetry.",
+          <>{"We combine native AWS CloudWatch and AWS X-Ray with modern "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"observability platforms"}</Link>{" like Datadog, Prometheus, Grafana, and "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{"."}</>,
       },
     ],
   },
@@ -157,7 +158,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     heroSubheadline:
       "Enterprise Google Cloud Platform architecture, Anthos hybrid configurations, BigQuery data platforms, and Well-Architected consulting.",
     overviewDescription:
-      "Devopstrio provides comprehensive managed operations for Google Cloud Platform. As Kubernetes and cloud-native pioneers, we specialize in scaling GKE clusters with Autopilot, optimizing high-throughput BigQuery data warehouses, securing cloud perimeters with Cloud Armor and SCC, and driving maximum efficiency with Committed Use Discounts.",
+      <>{"Devopstrio provides comprehensive "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed operations"}</Link>{" for Google Cloud Platform. As Kubernetes and cloud-native pioneers, we specialize in scaling GKE clusters with Autopilot, optimizing high-throughput "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery data warehouses"}</Link>{", securing cloud perimeters with Cloud Armor and SCC, and driving maximum efficiency with "}<Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"Committed Use Discounts"}</Link>{"."}</>,
     marketLeadershipQuote:
       "Harness the power of Google Cloud's world-class network, data engines, and AI infrastructure with a dedicated team of certified Google Cloud SREs.",
     stats: [
@@ -169,7 +170,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     pillars: [
       {
         title: "GKE Autopilot & Platform Engineering",
-        description: "Managed GKE clusters, service mesh and GitOps.",
+        description: <>{"Managed "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{", service mesh and "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{"."}</>,
         logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
       {
@@ -192,7 +193,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       {
         question: "Can Devopstrio manage both Google Cloud standard VMs and GKE clusters?",
         answer:
-          "Yes. We support hybrid GCP architectures including Compute Engine VM fleets, Cloud SQL databases, Serverless Cloud Run services, and GKE clusters.",
+          <>{"Yes. We support hybrid GCP architectures including "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine VM fleets"}</Link>{", "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL databases"}</Link>{", Serverless Cloud Run services, and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{"."}</>,
       },
       {
         question: "How do you help optimize BigQuery costs?",
@@ -223,7 +224,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     heroSubheadline:
       "Bridge on-premises data centers, VMware private clouds, and public clouds into unified, secure, high-performance hybrid infrastructure.",
     overviewDescription:
-      "Modern enterprises rarely exist entirely in one location. Devopstrio's Hybrid Cloud Managed Services unite legacy on-premises data centres, colocation facilities, and public clouds into an integrated, secure operational fabric. Utilizing Azure Arc, AWS Outposts, SD-WAN, and high-speed dedicated interconnects, we eliminate data silos and operational fragmentation.",
+      <>{"Modern enterprises rarely exist entirely in one location. Devopstrio's Hybrid Cloud Managed Services unite legacy on-premises data centres, colocation facilities, and public clouds into an integrated, secure operational fabric. Utilizing "}<Link href="/azure-arc-managed-services" className="contextual-internal-link">{"Azure Arc"}</Link>{", "}<Link href="/aws-outposts-operations-managed-services" className="contextual-internal-link">{"AWS Outposts"}</Link>{", SD-WAN, and high-speed "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"dedicated interconnects"}</Link>{", we eliminate data silos and operational fragmentation."}</>,
     marketLeadershipQuote:
       "Bridge legacy investments with modern cloud agility. Devopstrio unifies on-premises infrastructure and hyperscale cloud into one manageable, high-performance ecosystem.",
     stats: [
@@ -240,12 +241,12 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "Dedicated Interconnect & SD-WAN",
-        description: "ExpressRoute, Direct Connect and resilient VPNs.",
+        description: <>{"ExpressRoute, "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Direct Connect"}</Link>{" and resilient VPNs."}</>,
         logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg"],
       },
       {
         title: "Hybrid Backup & Ransomware Defense",
-        description: "Immutable backups with automated failover.",
+        description: <><Link href="/hybrid-cloud-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Immutable backups"}</Link>{" with automated failover."}</>,
         logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
       },
       {
@@ -263,12 +264,12 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       {
         question: "How do you ensure security between on-premises and the cloud?",
         answer:
-          "We enforce encrypted transit via IPsec/MACsec, microsegmented firewall zones, centralized identity synchronization (Entra ID Connect), and unified SOC monitoring.",
+          <>{"We enforce encrypted transit via IPsec/MACsec, microsegmented firewall zones, "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"centralized identity"}</Link>{" synchronization (Entra ID Connect), and unified SOC monitoring."}</>,
       },
       {
         question: "Can we use Azure Arc or AWS Outposts with your service?",
         answer:
-          "Yes. We specialize in Azure Arc-enabled servers and Kubernetes, as well as AWS Outposts deployments for low-latency on-premises requirements.",
+          <>{"Yes. We specialize in "}<Link href="/azure-arc-managed-services" className="contextual-internal-link">{"Azure Arc-enabled servers"}</Link>{" and "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", as well as "}<Link href="/aws-outposts-operations-managed-services" className="contextual-internal-link">{"AWS Outposts"}</Link>{" deployments for low-latency on-premises requirements."}</>,
       },
     ],
   },
@@ -289,7 +290,7 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
     heroSubheadline:
       "Unified multi-cloud architecture, cross-cloud governance, and automated FinOps across Microsoft Azure, AWS, and Google Cloud estates.",
     overviewDescription:
-      "Enterprise growth often results in multi-cloud estates with disparate tools, divergent security baselines, and runaway expenses. Devopstrio provides a consolidated Multi-Cloud Managed Service that unifies operations across Microsoft Azure, AWS, and Google Cloud. We deliver centralized observability, cross-cloud FinOps governance, and consistent Zero-Trust security.",
+      <>{"Enterprise growth often results in multi-cloud estates with disparate tools, divergent security baselines, and runaway expenses. Devopstrio provides a consolidated "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"Multi-Cloud Managed Service"}</Link>{" that unifies operations across Microsoft Azure, AWS, and Google Cloud. We deliver "}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"centralized observability"}</Link>{", cross-cloud FinOps governance, and consistent "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust security"}</Link>{"."}</>,
     marketLeadershipQuote:
       "One accountable partner, one unified SLA, total operational visibility across every cloud your enterprise relies on.",
     stats: [
@@ -311,12 +312,12 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "Cross-Cloud Security & CSPM",
-        description: "Consistent compliance and zero-trust access.",
+        description: <>{"Consistent compliance and "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust access"}</Link>{"."}</>,
         logos: ["/assets/tech-logos/Microsoft-Azure.svg","/assets/tech-logos/AWS.svg","/assets/tech-logos/Google_Cloud.svg"],
       },
       {
         title: "Cloud-Agnostic Platform Engineering",
-        description: "Portable Terraform, Kubernetes and CI/CD.",
+        description: <>{"Portable "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" and "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{"."}</>,
         logos: ["/assets/tech-logos/Kubernetes.svg"],
       },
     ],
@@ -329,12 +330,12 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       {
         question: "How do you handle cross-cloud networking and data transfer costs?",
         answer:
-          "We architect efficient cross-cloud network topologies using transit gateways, cloud interconnects, and data caching strategies to minimize egress fees.",
+          <>{"We architect efficient cross-cloud network topologies using transit gateways, "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"cloud interconnects"}</Link>{", and data caching strategies to minimize egress fees."}</>,
       },
       {
         question: "Can you help migrate workloads between clouds if needed?",
         answer:
-          "Yes. We design containerized, portable cloud-native architectures that facilitate seamless migration and disaster recovery between Azure, AWS, and GCP.",
+          <>{"Yes. We design containerized, portable cloud-native architectures that facilitate seamless migration and "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" between "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and GCP."}</>,
       },
     ],
   },

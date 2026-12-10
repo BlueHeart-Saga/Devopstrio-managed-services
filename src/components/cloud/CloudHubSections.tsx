@@ -69,7 +69,7 @@ export const CloudHubSections: React.FC = () => {
               One Team for Every Cloud You Run
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-              {totalServices} managed services across five cloud practices, under one SLA and one 24/7 operations team.
+              {totalServices} managed services across five cloud practices, under one <Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link> and one <Link href="/how-we-work" className="contextual-internal-link">{"24/7 operations team"}</Link>.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export const CloudHubSections: React.FC = () => {
               Find the Right Service
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-              Pick a service type, then the cloud you run on. &ldquo;All clouds&rdquo; covers the service across every platform.
+              Pick a service type, then the cloud you run on. &ldquo;<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"All clouds"}</Link>&rdquo; covers the service across every platform.
             </p>
           </div>
 

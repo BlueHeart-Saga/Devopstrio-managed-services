@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CloudServiceItem } from "./types";
 
 export const multiCloudServices: CloudServiceItem[] = [
@@ -56,8 +57,8 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "24/7/365", label: "Cross-Cloud Operations Coverage", classification: "operational", disclaimer: "One operations team monitoring and responding to incidents in Azure, AWS and Google Cloud around the clock.", approved: true },
     ],
     overviewParagraphs: [
-      "Enterprise expansion often results in a heterogeneous multi-cloud footprint. Running workloads across Microsoft Azure, Amazon Web Services, and Google Cloud Platform provides best-of-breed services and avoids vendor lock-in, but managing separate vendor relationships and monitoring tools creates operational complexity and security blind spots.",
-      "Devopstrio delivers an integrated Multi-Cloud Managed Service. We provide a single accountable engineering team operating across Azure, AWS, and GCP. Utilizing centralized observability (Datadog/OpenTelemetry), unified Cloud Security Posture Management, and cross-cloud FinOps, we keep your entire cloud estate resilient, compliant, and cost-efficient.",
+      <>{"Enterprise expansion often results in a heterogeneous multi-cloud footprint. Running workloads across "}<Link href="/azure" className="contextual-internal-link">{"Microsoft Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"Amazon Web Services"}</Link>{", and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud Platform"}</Link>{" provides best-of-breed services and avoids vendor lock-in, but managing separate vendor relationships and monitoring tools creates operational complexity and security blind spots."}</>,
+      <>{"Devopstrio delivers an integrated Multi-Cloud Managed Service. We provide a single accountable engineering team operating across Azure, AWS, and GCP. Utilizing "}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"centralized observability"}</Link>{" (Datadog/"}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{"), unified "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"Cloud Security"}</Link>{" Posture Management, and cross-cloud FinOps, we keep your entire cloud estate resilient, compliant, and cost-efficient."}</>,
     ],
     challenges: [
       "Disparate monitoring tools and fragmented incident alerting creating finger-pointing during cross-cloud outages.",
@@ -69,15 +70,15 @@ export const multiCloudServices: CloudServiceItem[] = [
     solutionDescription:
       "We provide centralized 24/7 SRE operations, automated cross-cloud governance, and consistent security policies under a single contractual SLA.",
     differentiatorBullets: [
-      "Single pane of glass monitoring unifying Azure Monitor, AWS CloudWatch, and GCP Monitoring",
-      "Unified Cloud Security Posture Management (CSPM) enforcing consistent CIS benchmarks across all clouds",
-      "Consolidated FinOps reporting providing granular unit economics across all cloud invoices",
+      <>{"Single pane of glass monitoring unifying "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" Monitor, "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" CloudWatch, and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" Monitoring"}</>,
+      <>{"Unified "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"Cloud Security"}</Link>{" Posture Management (CSPM) enforcing consistent CIS benchmarks across all clouds"}</>,
+      <>{"Consolidated "}<Link href="/multi-cloud-finops-managed-services" className="contextual-internal-link">{"FinOps reporting"}</Link>{" providing granular unit economics across all cloud invoices"}</>,
       "One change, patching and backup process applied to every cloud, with a single service desk and escalation path",
     ],
     capabilities: [
       { number: "01", title: "Unified Multi-Cloud Observability & Alerting", description: "Telemetry streamed from Azure, AWS, and GCP into one high-priority queue with automated deduplication.", deliverables: ["Single cross-cloud dashboard", "Automated alert correlation", "24/7 response to critical incidents"] },
       { number: "02", title: "Cross-Cloud Security & CSPM Governance", description: "Applying consistent identity, encryption, and network microsegmentation policies across every cloud environment.", deliverables: ["Unified CSPM compliance audits", "Central IAM entitlement reviews", "Automated misconfiguration fixes"] },
-      { number: "03", title: "Multi-Cloud Infrastructure as Code (IaC)", description: "Standardising deployments with modular Terraform/OpenTofu component libraries and automated state management.", deliverables: ["Multi-provider Terraform modules", "Automated drift detection", "Standardised CI/CD release pipelines"] },
+      { number: "03", title: "Multi-Cloud Infrastructure as Code (IaC)", description: <>{"Standardising deployments with modular "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{"/OpenTofu component libraries and automated state management."}</>, deliverables: ["Multi-provider Terraform modules", "Automated drift detection", "Standardised CI/CD release pipelines"] },
       { number: "04", title: "Patching, Backup and Change Operations", description: "Operating one maintenance and change process across Azure, AWS and Google Cloud, using Azure Update Manager, AWS Systems Manager Patch Manager and Google Cloud VM Manager beside each provider's native backup service.", deliverables: ["Cross-cloud patch schedules with compliance reporting", "Backup policies and scheduled restore tests", "Change advisory process and maintenance windows"] },
       { number: "05", title: "Cross-Cloud Identity and Access Operations", description: "Handling joiner, mover and leaver changes, privileged access requests and break-glass procedures identically in Azure, AWS and Google Cloud, through your central identity provider.", deliverables: ["Joiner, mover and leaver runbooks for each cloud", "Just-in-time privileged access handling", "Monthly report of access exceptions"] },
       { number: "06", title: "Provider Case and Escalation Management", description: "Serving as your single point of contact for Microsoft, AWS and Google support, raising and progressing cases under your current support plans and tracking provider service health notices.", deliverables: ["Provider case raising and follow-up", "Tracking of service health and planned maintenance", "Escalation log within the monthly service report"] },
@@ -89,8 +90,8 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     lifecycleSteps: [
       { step: "01", title: "Multi-Cloud Discovery", description: "Auditing subscriptions, accounts, and projects across Azure, AWS, and GCP.", outcome: "Multi-Cloud Health & Security Scorecard." },
-      { step: "02", title: "Control Plane Unification", description: "Rolling out unified observability, CSPM policies, and Terraform modules.", outcome: "Single pane of glass governance." },
-      { step: "03", title: "Continuous 24/7 Operations", description: "Proactive monitoring, incident resolution, patching, and FinOps governance.", outcome: "99.99% multi-cloud estate availability." },
+      { step: "02", title: "Control Plane Unification", description: <>{"Rolling out unified observability, CSPM policies, and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform modules"}</Link>{"."}</>, outcome: "Single pane of glass governance." },
+      { step: "03", title: "Continuous 24/7 Operations", description: <>{"Proactive monitoring, incident resolution, patching, and "}<Link href="/multi-cloud-finops-managed-services" className="contextual-internal-link">{"FinOps governance"}</Link>{"."}</>, outcome: "99.99% multi-cloud estate availability." },
       { step: "04", title: "Monthly Service Review", description: "Examining SLA performance, incidents, problem records, patch compliance and restore test results across all three clouds with your service owner.", outcome: "Agreed service improvement actions with named owners." },
       { step: "05", title: "Quarterly Operations and Risk Review", description: "Assessing repeat incidents, capacity trends, provider changes and security findings, then updating runbooks and monitoring thresholds to suit.", outcome: "Updated runbooks, alerting and operational risk register." },
       { step: "06", title: "Annual Service Roadmap", description: "Planning the coming year of operational improvements, such as automating routine tasks, consolidating tooling and changing cloud scope.", outcome: "Board-ready operations roadmap for the multi-cloud estate." },
@@ -130,11 +131,11 @@ export const multiCloudServices: CloudServiceItem[] = [
       { question: "How does Devopstrio manage incidents that span multiple cloud providers?", answer: "We run unified observability platforms (such as Datadog or OpenTelemetry) that trace requests across clouds. When an incident hits, our single SRE team investigates end-to-end, removing vendor finger-pointing." },
       { question: "How do you access our Azure, AWS and Google Cloud environments?", answer: "We rely on each provider's delegated access model: Azure Lighthouse for Azure, cross-account IAM roles for AWS and IAM grants at organisation, folder or project level for Google Cloud. Access is linked to named engineers via your identity provider, and you keep ownership of every tenant, account and project." },
       { question: "Do you replace the support plans we hold with each cloud provider?", answer: "No. We act as your first line for all three clouds and raise and manage cases with Microsoft, AWS and Google on your behalf using your existing support plans, so your teams deal with one partner instead of three." },
-      { question: "How is this different from your Multi-Cloud Governance service?", answer: "Managed Services runs your estate day to day: monitoring, incident response, patching, backup and change. Governance defines and maintains the rules those operations follow, such as hierarchy, policy as code, tagging, identity federation and compliance evidence." },
+      { question: "How is this different from your Multi-Cloud Governance service?", answer: <>{"Managed Services runs your estate day to day: monitoring, incident response, patching, backup and change. Governance defines and maintains the rules those operations follow, such as hierarchy, "}<Link href="/multi-cloud-governance-managed-services" className="contextual-internal-link">{"policy as code"}</Link>{", tagging, "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"identity federation"}</Link>{" and compliance evidence."}</> },
     ],
     businessChallenges: ["Tool sprawl", "Vendor finger-pointing", "Inconsistent security"],
     devopstrioSolution: "Unified multi-cloud managed services offering single-pane governance and 24/7 cross-cloud SRE support.",
-    scopeOfServices: [{ title: "Multi-Cloud Operations", description: "24/7 cross-cloud monitoring and incident response." }],
+    scopeOfServices: [{ title: "Multi-Cloud Operations", description: <>{"24/7 "}<Link href="/multi-cloud-monitoring-observability-managed-services" className="contextual-internal-link">{"cross-cloud monitoring"}</Link>{" and incident response."}</> }],
     keyCapabilities: ["Single Pane Monitoring", "Unified CSPM", "Multi-Provider Terraform", "Cross-Cloud FinOps"],
     technologies: ["Azure", "AWS", "Google Cloud", "Terraform", "Datadog"],
     businessBenefits: [{ metric: "100%", label: "Unified SLA", description: "One accountable partner." }],
@@ -196,47 +197,47 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Policies held as open code in your repositories, using native provider controls and OPA.", approved: true },
     ],
     overviewParagraphs: [
-      "Each hyperscaler has its own governance model. Azure uses management groups and Azure Policy, AWS uses Organizations with service control policies, and Google Cloud uses folders and the Organization Policy Service. When each cloud is governed separately, the same rule ends up written three different ways, enforced unevenly and reported in three formats that auditors cannot easily compare.",
-      "Devopstrio builds one governance model and maps it onto each provider's native controls. We define a common control set, align the account, subscription and project hierarchy, express guardrails as policy-as-code, standardise tagging and labelling, federate identity from a single identity provider and produce compliance reporting across all three clouds. Day-to-day cross-cloud operations and incident response sit with our Multi-Cloud Managed Services.",
+      <>{"Each hyperscaler has its own governance model. "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" uses management groups and "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{", AWS uses Organizations with service control policies, and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" uses folders and the Organization Policy Service. When each cloud is governed separately, the same rule ends up written three different ways, enforced unevenly and reported in three formats that auditors cannot easily compare."}</>,
+      <>{"Devopstrio builds one governance model and maps it onto each provider's native controls. We define a common control set, align the account, subscription and project hierarchy, express guardrails as policy-as-code, standardise tagging and labelling, federate identity from a single identity provider and produce compliance reporting across all three clouds. Day-to-day cross-cloud operations and incident response sit with our "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"Multi-Cloud Managed Services"}</Link>{"."}</>,
     ],
     challenges: [
-      "The same security rule is implemented differently in Azure Policy, AWS SCPs and Google Cloud Organization Policy, with gaps between them.",
+      <>{"The same security rule is implemented differently in "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{", "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">{"AWS SCPs"}</Link>{" and "}<Link href="/gcp-governance-managed-services" className="contextual-internal-link">{"Google Cloud Organization Policy"}</Link>{", with gaps between them."}</>,
       "Inconsistent tags and labels make it impossible to attribute cost, ownership or data classification across clouds.",
       "Separate identity stores per cloud lead to orphaned accounts, standing privileged access and slow leaver processes.",
       "Auditors receive three different compliance reports with no common control mapping.",
     ],
     solutionHeading: "Define Once, Enforce Everywhere",
     solutionDescription:
-      "We maintain a single, version-controlled control set and translate it into each provider's native guardrails, with OPA covering infrastructure code and Kubernetes, so governance is consistent, testable and evidenced across your whole cloud estate.",
+      <>{"We maintain a single, version-controlled control set and translate it into each provider's native guardrails, with OPA covering infrastructure code and "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", so governance is consistent, testable and evidenced across your whole cloud estate."}</>,
     differentiatorBullets: [
-      "A common control framework mapped to CIS Benchmarks, ISO 27001 and NCSC Cloud Security Principles",
+      <>{"A common control framework mapped to CIS Benchmarks, ISO 27001 and NCSC "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"Cloud Security"}</Link>{" Principles"}</>,
       "Guardrails held as code and deployed through pipelines, never configured by hand in portals",
-      "Native preventive controls in each cloud, with OPA checks in CI pipelines and Kubernetes admission control",
+      <>{"Native preventive controls in each cloud, with OPA checks in CI pipelines and "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" admission control"}</>,
       "One identity provider federated to every cloud, with just-in-time privileged access",
     ],
     capabilities: [
       {
         number: "01",
         title: "Hierarchy and Landing Zone Alignment",
-        description: "Bringing Azure management groups and subscriptions, AWS Organizations OUs and accounts, and Google Cloud folders and projects into one environment and ownership model.",
+        description: <>{"Bringing "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" management groups and subscriptions, "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">{"AWS Organizations"}</Link>{" OUs and accounts, and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" folders and projects into one environment and ownership model."}</>,
         deliverables: ["Hierarchy design across clouds", "Vending standards for accounts, subscriptions and projects", "Naming conventions for environment and ownership"],
       },
       {
         number: "02",
         title: "Unified Policy as Code",
-        description: "Turning one common control set into Azure Policy, AWS service control and resource control policies, and Google Cloud Organization Policy constraints, plus OPA rules for Terraform plans and Kubernetes clusters.",
+        description: <>{"Turning one common control set into Azure Policy, "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" service control and resource control policies, and "}<Link href="/gcp-governance-managed-services" className="contextual-internal-link">{"Google Cloud Organization Policy"}</Link>{" constraints, plus OPA rules for "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" plans and Kubernetes clusters."}</>,
         deliverables: ["Shared control catalogue with mappings for each cloud", "Policy-as-code repository with CI pipeline", "Process for policy exemptions and waivers"],
       },
       {
         number: "03",
         title: "Tagging Standards and Identity Federation",
-        description: "Setting one tag and label schema enforced in every cloud, and federating Microsoft Entra ID or your preferred identity provider with AWS IAM Identity Center and Google Cloud.",
+        description: <>{"Setting one tag and label schema enforced in every cloud, and federating "}<Link href="/insights/white-paper/microsoft-entra-id-services-uk-6b03ec0f23d2c7f892b5b907" className="contextual-internal-link">{"Microsoft Entra ID"}</Link>{" or your preferred identity provider with "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" IAM Identity Center and Google Cloud."}</>,
         deliverables: ["Required tag and label schema with enforcement policies", "Design for federated SSO and SCIM provisioning", "Privileged access and break-glass approach"],
       },
       {
         number: "04",
         title: "Cross-Cloud Compliance Reporting",
-        description: "Gathering posture findings from Microsoft Defender for Cloud, AWS Security Hub and Google Security Command Center into a single view mapped to your control framework.",
+        description: <>{"Gathering posture findings from "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Microsoft Defender for Cloud"}</Link>{", "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">{"AWS Security Hub"}</Link>{" and Google "}<Link href="/cloud-security-managed-services" className="contextual-internal-link">{"Security Command Center"}</Link>{" into a single view mapped to your control framework."}</>,
         deliverables: ["Single compliance dashboard", "Monthly report on control effectiveness", "Audit evidence pack for each framework"],
       },
       { number: "05", title: "Data Residency and Encryption Guardrails", description: "Applying allowed regions, customer-managed key requirements and public access restrictions consistently in each cloud, through native location policies and Azure Key Vault, AWS KMS and Google Cloud KMS.", deliverables: ["Allowed region and residency policies for each cloud", "Customer-managed key standard with key ownership model", "Guardrails against public exposure of storage and databases"] },
@@ -278,7 +279,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       industry: "Banking & Financial Services",
       clientProfile: "Representative scenario: a 450-staff UK specialist lender running core systems on Azure, with AWS and Google Cloud for data and digital products.",
       challenge: "Security rules were authored separately in Azure Policy, AWS service control policies and Google Cloud Organization Policy, and several did not align. Tags were applied unevenly and internal audit received three compliance reports that could not be checked against one control set.",
-      solution: "Devopstrio created a common control catalogue mapped to CIS Benchmarks and ISO 27001, then implemented it as policy as code in each cloud's native guardrails, with OPA checks on Terraform plans. Identity was federated from Microsoft Entra ID to all three clouds, and posture findings merged into one compliance view with monthly evidence packs.",
+      solution: <>{"Devopstrio created a common control catalogue mapped to CIS Benchmarks and ISO 27001, then implemented it as policy as code in each cloud's native guardrails, with OPA checks on Terraform plans. Identity was federated from "}<Link href="/insights/white-paper/microsoft-entra-id-services-uk-6b03ec0f23d2c7f892b5b907" className="contextual-internal-link">{"Microsoft Entra ID"}</Link>{" to all three clouds, and posture findings merged into one compliance view with monthly evidence packs."}</>,
       outcomes: [
         { stat: "Audit-ready", label: "A single evidence pack per framework across all three clouds" },
         { stat: "100%", label: "The lender owns its policy code, hierarchies and identity configuration" },
@@ -360,8 +361,8 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "Scored", label: "Workload Portability Assessment", classification: "operational", disclaimer: "Each in-scope workload is assessed and scored for proprietary service dependencies and portability effort.", approved: true },
     ],
     overviewParagraphs: [
-      "Adopting multiple public cloud providers without a coherent architecture strategy results in duplicated operational costs, incompatible tooling, and steep integration friction. Selecting which workloads run on Azure, AWS, or GCP requires a deep understanding of each provider's distinct strengths and pricing models.",
-      "Devopstrio's Multi-Cloud Consulting Practice provides strategic, vendor-neutral advisory. We help enterprise leadership define multi-cloud governance frameworks, design portable containerized architectures using Kubernetes and Terraform, model cross-cloud network topologies, and mitigate vendor lock-in.",
+      <>{"Adopting multiple public cloud providers without a coherent architecture strategy results in duplicated operational costs, incompatible tooling, and steep integration friction. Selecting which workloads run on "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", or "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" requires a deep understanding of each provider's distinct strengths and pricing models."}</>,
+      <>{"Devopstrio's Multi-Cloud Consulting Practice provides strategic, vendor-neutral advisory. We help enterprise leadership define multi-cloud governance frameworks, design portable containerized architectures using "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", model cross-cloud network topologies, and mitigate vendor lock-in."}</>,
     ],
     challenges: [
       "Accidental multi-cloud sprawl caused by decentralized teams adopting different providers without governance.",
@@ -371,19 +372,19 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Strategic Multi-Cloud Architecture",
     solutionDescription:
-      "We partner with your technology leadership to design coherent, scalable, and portable multi-cloud architectures backed by concrete IaC blueprints.",
+      <>{"We partner with your technology leadership to design coherent, scalable, and portable multi-cloud architectures backed by concrete "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" blueprints."}</>,
     differentiatorBullets: [
       "Completely vendor-neutral guidance objectively matching workloads to the best cloud provider",
-      "Portable architecture blueprints leveraging Kubernetes, Helm, and Terraform",
-      "Cross-cloud network design minimizing data egress fees between Azure, AWS, and GCP",
+      <>{"Portable architecture blueprints leveraging "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", Helm, and Terraform"}</>,
+      <>{"Cross-cloud network design minimizing data egress fees between "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link></>,
       "Knowledge transfer built into every engagement, so your engineers can own and extend the deliverables",
     ],
     capabilities: [
       { number: "01", title: "Multi-Cloud Strategy & Governance Framework", description: "Setting principles for cloud provider selection, subscription hierarchies, and central security controls.", deliverables: ["Multi-cloud governance charter", "Provider selection decision matrix", "Central policy blueprint"] },
-      { number: "02", title: "Workload Portability & Container Architecture", description: "Designing containerised microservices and API gateways that run smoothly on AKS, EKS, or GKE.", deliverables: ["Portable Kubernetes blueprint", "Cloud-agnostic CI/CD templates", "Storage abstraction architecture"] },
-      { number: "03", title: "Cross-Cloud Network Architecture", description: "Designing linked network meshes with cloud interconnects, transit gateways, and global DNS.", deliverables: ["Cross-cloud network topology HLD", "Egress fee reduction model", "Global traffic steering design"] },
+      { number: "02", title: "Workload Portability & Container Architecture", description: <>{"Designing containerised microservices and API gateways that run smoothly on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", or GKE."}</>, deliverables: ["Portable Kubernetes blueprint", "Cloud-agnostic CI/CD templates", "Storage abstraction architecture"] },
+      { number: "03", title: "Cross-Cloud Network Architecture", description: <>{"Designing linked network meshes with "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"cloud interconnects"}</Link>{", transit gateways, and global DNS."}</>, deliverables: ["Cross-cloud network topology HLD", "Egress fee reduction model", "Global traffic steering design"] },
       { number: "04", title: "Engineering Enablement and Knowledge Transfer", description: "Hands-on workshops and pairing sessions that walk your engineers through the blueprints, Terraform modules and decisions produced during the engagement.", deliverables: ["Hands-on Terraform and Kubernetes workshops", "Paired delivery of the first workloads on the new blueprint", "Architecture decision records and operating runbooks"] },
-      { number: "05", title: "Proprietary Dependency and Lock-in Assessment", description: "Listing the proprietary managed services each workload depends on, scoring the effort to move or replace them, and recording realistic exit options.", deliverables: ["Proprietary service dependency inventory", "Portability score for each workload", "Lock-in mitigation plan with exit options"] },
+      { number: "05", title: "Proprietary Dependency and Lock-in Assessment", description: <>{"Listing the proprietary "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed services"}</Link>{" each workload depends on, scoring the effort to move or replace them, and recording realistic exit options."}</>, deliverables: ["Proprietary service dependency inventory", "Portability score for each workload", "Lock-in mitigation plan with exit options"] },
       { number: "06", title: "Portable Workload Proof of Concept", description: "Running a representative workload on two providers from the same Terraform modules and pipeline to prove the recommended blueprint before wider adoption.", deliverables: ["Working proof of concept on two clouds", "Findings report with blueprint adjustments", "Reusable pipeline and module templates"] },
     ],
     inclusions: [
@@ -431,14 +432,14 @@ export const multiCloudServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How do you avoid the complexity of managing different proprietary services across clouds?", answer: "We leverage open cloud-native standards (such as Kubernetes for compute, Terraform for infrastructure, and OpenTelemetry for observability) to create a consistent operating layer across all underlying hyperscalers." },
+      { question: "How do you avoid the complexity of managing different proprietary services across clouds?", answer: <>{"We leverage open cloud-native standards (such as Kubernetes for compute, Terraform for infrastructure, and "}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{" for observability) to create a consistent operating layer across all underlying hyperscalers."}</> },
       { question: "How does consulting relate to your Multi-Cloud Strategy and Architecture services?", answer: "Strategy covers the business decisions, such as provider choice, operating model and roadmap, and Architecture covers the detailed technical design. Consulting is a scoped advisory engagement that assesses your current position, answers specific questions such as portability or lock-in, and enables your team, drawing on either service where deeper work is needed." },
       { question: "What do we receive at the end of an engagement?", answer: "Typically a portability assessment, a lock-in mitigation plan, reference blueprints with Terraform modules, architecture decision records and an executive briefing. The exact set is agreed at scoping, and all of it is yours to keep." },
       { question: "Will our engineers be able to maintain what you produce?", answer: "Yes. Workshops and pairing are part of the engagement, decisions are written down as architecture decision records, and code follows standard Terraform and Kubernetes conventions so your team can extend it without us." },
     ],
     businessChallenges: ["Vendor lock-in", "Architectural complexity", "Cross-cloud egress costs"],
     devopstrioSolution: "Vendor-neutral multi-cloud consulting delivering portable architectures and unified governance.",
-    scopeOfServices: [{ title: "Multi-Cloud Strategy", description: "Architecture design and portability modeling." }],
+    scopeOfServices: [{ title: "Multi-Cloud Strategy", description: <><Link href="/multi-cloud-architecture-managed-services" className="contextual-internal-link">{"Architecture design"}</Link>{" and portability modeling."}</> }],
     keyCapabilities: ["Multi-Cloud Strategy", "Vendor Lock-in Mitigation", "Portable Kubernetes", "Cross-Cloud Networking"],
     technologies: ["Azure", "AWS", "Google Cloud", "Terraform", "Kubernetes"],
     businessBenefits: [{ metric: "100%", label: "Portability", description: "Decoupled cloud architecture." }],
@@ -505,20 +506,20 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Once an organisation decides to use more than one cloud, the hard problems are technical. How do networks connect without hairpinning traffic through a data centre? Where should data live so applications are not paying egress charges on every request? Which services can be abstracted, and which are worth using natively? How does a workload actually fail over to another provider?",
-      "Devopstrio's architects answer those questions with designs your engineers can build. We produce reference architectures for portable workloads, cross-cloud network topologies, egress-aware data placement, Kubernetes platforms on AKS, EKS and GKE, and disaster recovery across providers, backed by Terraform modules and tested recovery runbooks. Business-level decisions on whether and why to adopt multi-cloud are covered by our Multi-Cloud Strategy service.",
+      <>{"Devopstrio's architects answer those questions with designs your engineers can build. We produce reference architectures for portable workloads, cross-cloud network topologies, egress-aware data placement, Kubernetes platforms on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and GKE, and "}<Link href="/draas-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" across providers, backed by Terraform modules and tested recovery runbooks. Business-level decisions on whether and why to adopt multi-cloud are covered by our Multi-Cloud Strategy service."}</>,
     ],
     challenges: [
       "Cross-cloud traffic routed through on-premises or over the public internet, adding latency and cost.",
       "Data egress charges between providers that were not modelled at design time.",
-      "Applications tied to proprietary managed services that make portability or failover impractical.",
-      "Disaster recovery plans that assume a second cloud but have never been tested end to end.",
+      <>{"Applications tied to proprietary "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed services"}</Link>{" that make portability or failover impractical."}</>,
+      <><Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster recovery"}</Link>{" plans that assume a second cloud but have never been tested end to end."}</>,
     ],
     solutionHeading: "Reference Architectures Your Teams Can Build",
     solutionDescription:
       "We design each layer, from network and identity to data and platform, with explicit decisions on where to abstract and where to go native, and deliver it as diagrams, decision records and working infrastructure code.",
     differentiatorBullets: [
       "Architecture decision records that explain each portability and native-service trade-off",
-      "Network designs using private connectivity such as ExpressRoute, Direct Connect, Cloud Interconnect and Cross-Cloud Interconnect",
+      <>{"Network designs using private connectivity such as ExpressRoute, "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Direct Connect"}</Link>{", "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{" and Cross-Cloud Interconnect"}</>,
       "Data placement modelled against egress pricing and data gravity before workloads move",
       "Recovery designs validated with planned failover tests across providers",
     ],
@@ -526,7 +527,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       {
         number: "01",
         title: "Portable Workload and Platform Design",
-        description: "Running Kubernetes on AKS, EKS and GKE as a shared runtime, with GitOps delivery and clear rules on which managed services are safe to adopt natively.",
+        description: <>{"Running Kubernetes on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and GKE as a shared runtime, with GitOps delivery and clear rules on which "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed services"}</Link>{" are safe to adopt natively."}</>,
         deliverables: ["Portable workload reference architecture", "Native versus abstracted service decision matrix", "Kubernetes platform baseline across providers"],
       },
       {
@@ -547,7 +548,7 @@ export const multiCloudServices: CloudServiceItem[] = [
         description: "Designing backup and restore, pilot light, warm standby or active-active patterns across clouds, with global traffic management and recovery automation.",
         deliverables: ["DR pattern selection against RTO and RPO", "Global DNS and traffic failover design", "Tested failover runbook"],
       },
-      { number: "05", title: "Identity and Secrets Architecture", description: "Designing how workloads authenticate across clouds without long-lived keys, through workload identity federation, short-lived credentials and a central secrets pattern.", deliverables: ["Cross-cloud workload identity design", "Secrets management and rotation pattern", "Security architecture mapped to governance controls"] },
+      { number: "05", title: "Identity and Secrets Architecture", description: <>{"Designing how workloads authenticate across clouds without long-lived keys, through workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"identity federation"}</Link>{", short-lived credentials and a central secrets pattern."}</>, deliverables: ["Cross-cloud workload identity design", "Secrets management and rotation pattern", "Security architecture mapped to governance controls"] },
       { number: "06", title: "Application Integration and API Design", description: "Designing how services in different clouds communicate, via API gateways, event streaming and messaging patterns that curb chatty cross-cloud calls.", deliverables: ["API gateway and routing design", "Event streaming and messaging pattern selection", "Cross-cloud latency and dependency analysis"] },
     ],
     inclusions: [
@@ -584,9 +585,9 @@ export const multiCloudServices: CloudServiceItem[] = [
       type: "representative",
       title: "Eliminating IT Friction & Standardizing Global Workplace Operations",
       industry: "Logistics & Supply Chain",
-      clientProfile: "Representative scenario: a 1,200-staff UK freight and warehousing operator running tracking systems on Azure and route optimisation on Google Cloud.",
-      challenge: "Traffic between Azure and Google Cloud crossed the public internet via an on-premises data centre, adding latency to shipment tracking and unplanned egress charges. The recovery plan assumed tracking could fail over to the second cloud, but that had never been tested.",
-      solution: "Devopstrio designed private connectivity with Cross-Cloud Interconnect, a shared IP plan and DNS design, and remapped data placement so route optimisation read from a local replica. A warm standby pattern for the tracking platform was built in Terraform and proven in a planned failover exercise.",
+      clientProfile: <>{"Representative scenario: a 1,200-staff UK freight and warehousing operator running tracking systems on "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" and route optimisation on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{"."}</>,
+      challenge: <>{"Traffic between "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" crossed the public internet via an on-premises data centre, adding latency to shipment tracking and unplanned egress charges. The recovery plan assumed tracking could fail over to the second cloud, but that had never been tested."}</>,
+      solution: <>{"Devopstrio designed private connectivity with Cross-Cloud Interconnect, a shared IP plan and DNS design, and remapped data placement so route optimisation read from a local replica. A warm standby pattern for the tracking platform was built in "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" and proven in a planned failover exercise."}</>,
       outcomes: [
         { stat: "Tested", label: "Cross-provider failover proven in a planned exercise" },
         { stat: "Zero", label: "Cross-cloud traffic routed via the on-premises data centre" },
@@ -602,7 +603,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     businessChallenges: ["Unplanned egress costs", "Untested cross-cloud recovery", "Proprietary service dependencies"],
     devopstrioSolution: "Technical multi-cloud architecture covering portable workloads, cross-cloud networking, egress-aware data placement and tested disaster recovery across providers.",
-    scopeOfServices: [{ title: "Platform and Network Design", description: "Kubernetes platforms, portable workloads and cross-cloud network topologies." }, { title: "Data and Resilience Design", description: "Data placement, egress modelling and cross-provider disaster recovery." }],
+    scopeOfServices: [{ title: "Platform and Network Design", description: <><Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" platforms, portable workloads and cross-cloud network topologies."}</> }, { title: "Data and Resilience Design", description: "Data placement, egress modelling and cross-provider disaster recovery." }],
     keyCapabilities: ["Portable Workload Design", "Cross-Cloud Networking", "Egress-Aware Data Placement", "Cross-Provider DR"],
     technologies: ["Kubernetes", "Terraform", "AWS Direct Connect", "Azure ExpressRoute", "Google Cloud Interconnect"],
     businessBenefits: [{ metric: "Tested", label: "Cross-Provider Recovery", description: "Failover validated through planned exercises." }],
@@ -622,9 +623,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     shortDescription:
       "Business-level multi-cloud advice: whether and when to use more than one cloud, provider selection, lock-in versus complexity, concentration risk, operating model and roadmap.",
     slaTier: "Enterprise Advisory",
-    seoTitle: "Multi-Cloud Strategy Services UK | Devopstrio MSP",
+    seoTitle: "Multi-Cloud Strategy Services UK | Devopstrio",
     seoDescription:
-      "Multi-Cloud Strategy Services UK from Devopstrio: vendor-neutral provider selection, concentration risk and exit planning, costed roadmaps and board-ready briefings.",
+      "Plan a multi-cloud strategy across AWS, Azure and Google Cloud that balances cost, resilience and governance. Speak to Devopstrio.",
     seoKeywords: [
       "Multi-Cloud Strategy Services UK",
       "multi-cloud strategy consulting UK",
@@ -684,7 +685,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       "Explicit decision on single-cloud, primary-plus-secondary or workload-distributed multi-cloud, with the reasoning recorded",
       "Weighted provider selection covering service fit, UK region availability, commercial terms, skills and support",
       "Concentration risk and exit planning aligned to FCA and PRA operational resilience and outsourcing expectations",
-      "An operating model covering cloud centre of excellence, platform ownership, FinOps and governance",
+      <>{"An operating model covering cloud centre of excellence, platform ownership, "}<Link href="/multi-cloud-finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" and governance"}</>,
     ],
     capabilities: [
       {
@@ -696,7 +697,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Provider Selection and Workload Placement Principles",
-        description: "Scoring Azure, AWS and Google Cloud against weighted criteria and setting principles for which types of workload belong on which provider.",
+        description: <>{"Scoring "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" against weighted criteria and setting principles for which types of workload belong on which provider."}</>,
         deliverables: ["Weighted provider evaluation matrix", "Workload placement principles", "Summary of commercial and contract considerations"],
       },
       {
@@ -748,7 +749,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       type: "representative",
       title: "Eliminating IT Friction & Standardizing Global Workplace Operations",
       industry: "Energy, Utilities & Cleantech",
-      clientProfile: "Representative scenario: a 900-staff UK regional energy supplier running most systems on Azure, with a growing analytics footprint on AWS.",
+      clientProfile: <>{"Representative scenario: a 900-staff UK regional energy supplier running most systems on "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", with a growing analytics footprint on "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{"."}</>,
       challenge: "The board questioned whether relying on one main cloud provider was acceptable risk for customer billing and metering services, and no exit plan was documented. One team had adopted a second cloud with no agreed reason or operating model.",
       solution: "Devopstrio reviewed the supplier's drivers, scored providers against weighted criteria and costed single-cloud and primary-plus-secondary options, including skills and governance overheads. The engagement delivered a concentration risk assessment, exit strategy for each provider, an operating model with clear ownership and a phased roadmap presented to the board.",
       outcomes: [
@@ -761,8 +762,8 @@ export const multiCloudServices: CloudServiceItem[] = [
     faqs: [
       { question: "Is multi-cloud always the right choice?", answer: "No. For many organisations a well-governed single cloud with a documented exit plan is simpler and cheaper. We recommend multi-cloud only when the drivers, such as regulatory resilience, service fit or customer requirements, justify the extra skills, tooling and governance it requires." },
       { question: "How does multi-cloud relate to FCA and PRA operational resilience?", answer: "The rules require firms to keep important business services within impact tolerances and to manage third-party dependencies, including credible exit plans under PRA SS2/21. Multi-cloud is one way to reduce concentration risk, but not the only one. We assess which approach is proportionate for each important business service." },
-      { question: "How do you stay vendor-neutral?", answer: "We work across Azure, AWS and Google Cloud and score providers against criteria agreed with you before evaluation begins. The scoring, weightings and evidence are all included in the deliverables so you can test the conclusions yourself." },
-      { question: "What happens after the strategy is agreed?", answer: "The roadmap feeds into technical design through our Multi-Cloud Architecture service, governance through Multi-Cloud Governance, and ongoing operations through Multi-Cloud Managed Services. You can also take the deliverables to your own teams or another partner." },
+      { question: "How do you stay vendor-neutral?", answer: <>{"We work across Azure, AWS and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" and score providers against criteria agreed with you before evaluation begins. The scoring, weightings and evidence are all included in the deliverables so you can test the conclusions yourself."}</> },
+      { question: "What happens after the strategy is agreed?", answer: <>{"The roadmap feeds into technical design through our Multi-Cloud Architecture service, governance through Multi-Cloud Governance, and ongoing operations through "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"Multi-Cloud Managed Services"}</Link>{". You can also take the deliverables to your own teams or another partner."}</> },
     ],
     businessChallenges: ["Accidental multi-cloud sprawl", "Regulatory concentration risk", "Unclear operating model"],
     devopstrioSolution: "Vendor-neutral multi-cloud strategy covering drivers, provider selection, concentration risk and exit planning, operating model and a costed roadmap.",
@@ -833,11 +834,11 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Managing cloud costs becomes exponentially harder when divided across multiple providers. Each hyperscaler uses different commitment mechanisms (Reservations, Savings Plans, Committed Use Discounts) and distinct billing schemas, making true unit economics nearly impossible to calculate manually.",
-      "Devopstrio delivers an ongoing Multi-Cloud FinOps partnership. We ingest billing data from Azure, AWS, and Google Cloud into unified analytics dashboards, optimize commitment portfolios across providers, identify cross-cloud egress cost traps, and enforce automated rightsizing.",
+      <>{"Devopstrio delivers an ongoing Multi-Cloud "}<Link href="/multi-cloud-finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" partnership. We ingest billing data from "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", AWS, and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" into unified analytics dashboards, optimize commitment portfolios across providers, identify cross-cloud egress cost traps, and enforce automated rightsizing."}</>,
     ],
     challenges: [
       "Disparate cloud invoices making it impossible for leadership to calculate total cost per customer or product.",
-      "Uncoordinated commitment purchases where one team buys AWS Savings Plans while another buys Azure Reservations without global oversight.",
+      <>{"Uncoordinated commitment purchases where one team buys "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" Savings Plans while another buys "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" Reservations without global oversight."}</>,
       "Runaway data egress fees when moving datasets between different cloud providers.",
       "Idle instances, unattached disks and old snapshots building up in all three clouds with nobody responsible for removing them.",
     ],
@@ -845,7 +846,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     solutionDescription:
       "We combine cross-cloud billing analytics with senior engineering oversight to systematically identify waste, model commitments, and provide executive unit economics.",
     differentiatorBullets: [
-      "Unified multi-cloud dashboard normalizing cost metrics across Azure, AWS, and GCP",
+      <>{"Unified multi-cloud dashboard normalizing cost metrics across Azure, "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link></>,
       "Strategic cross-cloud commitment modeling securing up to 72% discounts across all providers",
       "Network routing and caching optimization minimizing expensive cross-cloud egress fees",
       "Rightsizing driven by each provider's native recommendations, from Azure Advisor, AWS Compute Optimizer and Google Cloud Recommender, validated by our engineers before change",
@@ -853,7 +854,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     capabilities: [
       { number: "01", title: "Consolidated Multi-Cloud Billing Analytics", description: "Pulling in and standardizing billing data from Azure Cost Management, AWS CUR, and GCP Cloud Billing into unified dashboards.", deliverables: ["Single Power BI / Looker dashboard", "Tag standardization schemas", "Unit economics reports"] },
       { number: "02", title: "Cross-Provider Commitment Optimization", description: "Modeling historical baseline usage to coordinate Azure Reservations, AWS Savings Plans, and GCP CUDs within one capital strategy.", deliverables: ["Commitment portfolio overview", "Break-even risk assessment", "Automated alerts on commitment coverage"] },
-      { number: "03", title: "Egress & Architecture Cost Control", description: "Examining data transfer patterns between clouds and applying caching or Direct Connect/ExpressRoute routing to remove egress traps.", deliverables: ["Cross-cloud egress review", "Optimization of direct interconnect routing", "Removal of architectural waste"] },
+      { number: "03", title: "Egress & Architecture Cost Control", description: <>{"Examining data transfer patterns between clouds and applying caching or "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Direct Connect"}</Link>{"/"}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"ExpressRoute"}</Link>{" routing to remove egress traps."}</>, deliverables: ["Cross-cloud egress review", "Optimization of direct interconnect routing", "Removal of architectural waste"] },
       { number: "04", title: "Rightsizing and Waste Elimination", description: "Checking compute, database and storage usage in each cloud, resizing over-provisioned resources and removing or scheduling idle ones via your change process.", deliverables: ["Cross-cloud rightsizing recommendations with forecast savings", "Shutdown schedules for non-production", "Clean-up of orphaned disks, snapshots and IP addresses"] },
       { number: "05", title: "Storage Tiering and Lifecycle Optimisation", description: "Shifting rarely accessed data to cheaper tiers and deleting expired data with Azure Blob lifecycle management, Amazon S3 Intelligent-Tiering and Google Cloud Storage Autoclass.", deliverables: ["Storage access pattern analysis for each cloud", "Tiering and lifecycle policy design", "Clean-up of snapshot and backup retention"] },
       { number: "06", title: "Spot Capacity and Licence Optimisation", description: "Finding fault-tolerant workloads that suit Azure Spot VMs, EC2 Spot Instances or Google Cloud Spot VMs, and cutting licence costs via Azure Hybrid Benefit, bring-your-own-licence and edition reviews.", deliverables: ["Spot suitability assessment for each workload", "Review of licence entitlement and edition", "Implementation plan within your change process"] },
@@ -869,7 +870,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       { step: "03", title: "Strategic Commitment Governance", description: "Buying balanced commitments and enforcing universal tagging policies.", outcome: "Sustained long-term cost efficiency." },
       { step: "04", title: "Monthly Savings Review", description: "Examining new rightsizing, idle resource and storage recommendations from each cloud, and tracking which agreed actions are complete.", outcome: "Prioritised savings actions with change records." },
       { step: "05", title: "Commitment Renewal Planning", description: "Monitoring utilisation of Reservations, Savings Plans and Committed Use Discounts before expiry and recommending renewal, exchange or release.", outcome: "Renewal decisions made before commitments lapse." },
-      { step: "06", title: "Quarterly Architecture Cost Review", description: "Looking past individual resources to design choices such as cross-cloud data flows, managed service tiers and caching that drive recurring cost.", outcome: "Architecture-level savings opportunities for the roadmap." },
+      { step: "06", title: "Quarterly Architecture Cost Review", description: <>{"Looking past individual resources to design choices such as cross-cloud data flows, "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed service"}</Link>{" tiers and caching that drive recurring cost."}</>, outcome: "Architecture-level savings opportunities for the roadmap." },
     ],
     techGroups: [
       { groupName: "FinOps Analytics", technologies: ["Azure Cost Management", "AWS Cost Explorer", "Google Cloud Billing", "Power BI", "Looker"] },
@@ -903,7 +904,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How does Devopstrio normalize costs across different cloud providers?", answer: "We map each provider's raw billing data to the FinOps Foundation Open Cost and Usage Specification (FOCUS), creating a standardized taxonomy for compute, storage, and networking costs across Azure, AWS, and GCP." },
+      { question: "How does Devopstrio normalize costs across different cloud providers?", answer: <>{"We map each provider's raw billing data to the "}<Link href="/multi-cloud-finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" Foundation Open Cost and Usage Specification (FOCUS), creating a standardized taxonomy for compute, storage, and networking costs across Azure, AWS, and GCP."}</> },
       { question: "How is cost optimisation different from your Multi-Cloud FinOps service?", answer: "Cost optimisation delivers direct savings actions: rightsizing, waste removal, commitment purchasing and egress reduction. Our Multi-Cloud FinOps service is the ongoing practice around it, covering allocation, showback and chargeback, budgets, forecasting and the regular cadence with finance and engineering." },
       { question: "Will you change resources in our environments without approval?", answer: "No. Rightsizing, scheduling and clean-up actions are proposed with projected savings and risk, then made through your change process. Low-risk actions, such as deleting confirmed orphaned disks, can be pre-approved as standard changes if you prefer." },
       { question: "How do you decide between Reservations, Savings Plans and Committed Use Discounts?", answer: "We model each provider's steady-state usage separately, then recommend the commitment type, term and coverage level that balances discount against the risk of under-use. Workloads likely to move between clouds or shrink are left on flexible or on-demand pricing." },
@@ -976,11 +977,11 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client retains ownership of all billing accounts, cost datasets and reports.", approved: true },
     ],
     overviewParagraphs: [
-      "When spend is split across Azure, AWS and Google Cloud, each provider reports cost in its own schema, with its own discount model, tagging rules and billing calendar. Finance sees three invoices, engineering sees three consoles, and nobody can answer simple questions such as what a product or customer costs to run across all of them.",
-      "Devopstrio runs a multi-cloud FinOps practice that closes that gap. Following the FinOps Foundation framework, we normalise billing data from every provider to the FOCUS specification, build a single allocation model and cost dashboards, deliver showback and chargeback, set budgets and forecasts, track unit economics, and lead a recurring FinOps cadence with your stakeholders. Rightsizing, commitment purchasing and egress reduction sit with our Multi-Cloud Cost Optimisation service.",
+      <>{"When spend is split across "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{", each provider reports cost in its own schema, with its own discount model, tagging rules and billing calendar. Finance sees three invoices, engineering sees three consoles, and nobody can answer simple questions such as what a product or customer costs to run across all of them."}</>,
+      <>{"Devopstrio runs a multi-cloud FinOps practice that closes that gap. Following the FinOps Foundation framework, we normalise billing data from every provider to the FOCUS specification, build a single allocation model and cost dashboards, deliver showback and chargeback, set budgets and forecasts, track unit economics, and lead a recurring FinOps cadence with your stakeholders. "}<Link href="/multi-cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Rightsizing"}</Link>{", commitment purchasing and egress reduction sit with our Multi-Cloud "}<Link href="/multi-cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Cost Optimisation"}</Link>{" service."}</>,
     ],
     challenges: [
-      "Billing data from Azure, AWS and Google Cloud uses different schemas, so totals and trends cannot be compared like for like.",
+      <>{"Billing data from "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" uses different schemas, so totals and trends cannot be compared like for like."}</>,
       "Tags, labels and account structures differ by provider, leaving large amounts of spend unallocated to any team or product.",
       "Forecasts are built per cloud in separate spreadsheets and rarely reconcile with the combined invoice.",
       "Leadership cannot see whether rising cloud cost reflects business growth or inefficiency on a particular platform.",
@@ -998,7 +999,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       {
         number: "01",
         title: "FOCUS Cost Data Foundation",
-        description: "Setting up FOCUS-format exports from Azure Cost Management, AWS Data Exports and the Google Cloud billing export to BigQuery, and loading them into one cost dataset.",
+        description: <>{"Setting up FOCUS-format exports from Azure Cost Management, AWS Data Exports and the Google Cloud billing export to "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{", and loading them into one cost dataset."}</>,
         deliverables: ["Billing export setup for each provider", "Single FOCUS cost dataset in your data platform", "Checks for data quality and completeness"],
       },
       {
@@ -1019,7 +1020,7 @@ export const multiCloudServices: CloudServiceItem[] = [
         description: "Setting unit cost metrics that span providers, running the FinOps cadence and measuring practice maturity against the FinOps Foundation capability model.",
         deliverables: ["Unit cost metrics with trend reporting", "Terms of reference for the FinOps forum", "FinOps maturity assessment each quarter"],
       },
-      { number: "05", title: "Container and Shared Platform Cost Allocation", description: "Dividing the cost of shared Kubernetes clusters and platform services on AKS, EKS and GKE by namespace, team and product, so shared infrastructure no longer sits in an unallocated bucket.", deliverables: ["Namespace and workload cost allocation with OpenCost or Kubecost", "Shared platform cost distribution rules signed off with finance", "Container cost data merged into the unified FOCUS dataset"] },
+      { number: "05", title: "Container and Shared Platform Cost Allocation", description: <>{"Dividing the cost of shared "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{" and platform services on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and GKE by namespace, team and product, so shared infrastructure no longer sits in an unallocated bucket."}</>, deliverables: ["Namespace and workload cost allocation with OpenCost or Kubecost", "Shared platform cost distribution rules signed off with finance", "Container cost data merged into the unified FOCUS dataset"] },
       { number: "06", title: "Cost Anomaly Detection and Response", description: "Setting up anomaly detection on every provider and in the combined dataset, sending alerts to the owning team and tracking each anomaly through to an explanation or action.", deliverables: ["Anomaly monitors across Microsoft Cost Management, AWS Cost Anomaly Detection and Google Cloud budgets", "Owner-based alerts delivered by email or Microsoft Teams", "Anomaly log with root cause and resolution for monthly review"] },
     ],
     inclusions: [
@@ -1057,8 +1058,8 @@ export const multiCloudServices: CloudServiceItem[] = [
       title: "Eliminating IT Friction & Standardizing Global Workplace Operations",
       industry: "Retail & E-Commerce",
       clientProfile: "Representative scenario: a 600-staff UK online retailer running its storefront on AWS, data platform on Google Cloud and corporate systems on Azure.",
-      challenge: "Finance got three cloud invoices in different formats and could not say what each sales channel cost to run. A large share of spend sat in shared Kubernetes clusters with no owner, and budgets were built per provider in spreadsheets that never matched the combined bill.",
-      solution: "Devopstrio normalised Azure, AWS and Google Cloud billing data to FOCUS in BigQuery, introduced a single allocation taxonomy enforced via tags, labels and AWS Cost Categories, and used OpenCost to divide shared cluster costs by namespace. A monthly FinOps forum of finance and engineering now reviews Looker dashboards, combined forecasts and cost per order.",
+      challenge: <>{"Finance got three cloud invoices in different formats and could not say what each sales channel cost to run. A large share of spend sat in shared "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{" with no owner, and budgets were built per provider in spreadsheets that never matched the combined bill."}</>,
+      solution: <>{"Devopstrio normalised Azure, AWS and Google Cloud billing data to FOCUS in "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{", introduced a single allocation taxonomy enforced via tags, labels and AWS Cost Categories, and used OpenCost to divide shared cluster costs by namespace. A monthly FinOps forum of finance and engineering now reviews Looker dashboards, combined forecasts and cost per order."}</>,
       outcomes: [
         { stat: "Monthly", label: "Cross-cloud cost review run jointly by finance and engineering" },
         { stat: "100%", label: "Billing data from all three providers in a single FOCUS dataset owned by the retailer" },
@@ -1141,19 +1142,19 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Deploying Kubernetes across multiple cloud providers enables exceptional application resilience and geographic flexibility. However, managing divergent Kubernetes versions, differing ingress controllers, and vendor-specific storage classes creates operational friction.",
-      "Devopstrio manages multi-cloud Kubernetes estates as a unified container platform. We administer production clusters across Azure Kubernetes Service (AKS), Amazon EKS, and Google Kubernetes Engine (GKE), deploy centralized GitOps pipelines with ArgoCD, enforce universal security policies, and ensure 24/7 SRE reliability.",
+      <>{"Devopstrio manages multi-cloud Kubernetes estates as a unified container platform. We administer production clusters across "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Azure Kubernetes Service"}</Link>{" ("}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{"), "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"Amazon EKS"}</Link>{", and Google Kubernetes Engine (GKE), deploy centralized GitOps pipelines with ArgoCD, enforce universal security policies, and ensure 24/7 SRE reliability."}</>,
     ],
     challenges: [
-      "Operating separate deployment pipelines for AKS, EKS, and GKE clusters.",
+      <>{"Operating separate deployment pipelines for AKS, "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", and GKE clusters."}</>,
       "Inconsistent security policy enforcement across clusters in different cloud providers.",
       "Quarterly Kubernetes minor version upgrades creating maintenance overhead across multiple clouds.",
       "Different backup approaches in each cloud, leaving stateful workloads without regularly tested restores.",
     ],
     solutionHeading: "Unified Multi-Cluster SRE",
     solutionDescription:
-      "We provide end-to-end administration of your Kubernetes clusters across Azure, AWS, and GCP, giving developers a single, consistent platform to deploy software.",
+      <>{"We provide end-to-end administration of your Kubernetes clusters across "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{", giving developers a single, consistent platform to deploy software."}</>,
     differentiatorBullets: [
-      "Centralized GitOps deployment using ArgoCD pushing synchronized releases across clouds",
+      <>{"Centralized "}<Link href="/devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" deployment using ArgoCD pushing synchronized releases across clouds"}</>,
       "Unified Kubernetes policy governance using Kyverno or OPA Gatekeeper across all clusters",
       "Zero-downtime rolling cluster version upgrades orchestrated by certified Kubernetes engineers",
       "Velero backups with scheduled restore tests, so recovery works the same way on AKS, EKS and GKE",
@@ -1173,7 +1174,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     lifecycleSteps: [
       { step: "01", title: "Cluster Fleet Audit", description: "Reviewing configurations, API deprecations, and ingress topologies across all clouds.", outcome: "Multi-Cluster Kubernetes Health Report." },
-      { step: "02", title: "Platform Standardization", description: "Deploying ArgoCD GitOps, universal policy engines, and standardized ingress.", outcome: "Unified multi-cloud container foundation." },
+      { step: "02", title: "Platform Standardization", description: <>{"Deploying ArgoCD "}<Link href="/devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{", universal policy engines, and standardized ingress."}</>, outcome: "Unified multi-cloud container foundation." },
       { step: "03", title: "Continuous 24/7 SRE", description: "Live cluster telemetry monitoring, automated patching, and incident resolution.", outcome: "99.99% multi-cloud container availability." },
       { step: "04", title: "Upgrade Cycle Planning", description: "Planning the next round of minor version, node image and add-on upgrades against each provider's support calendar, with non-production clusters upgraded and validated first.", outcome: "Agreed upgrade calendar keeping every cluster within standard support." },
       { step: "05", title: "Quarterly Reliability and Capacity Review", description: "Examining incidents, restore test results, node scaling behaviour and policy exceptions across AKS, EKS and GKE with your engineering leads.", outcome: "Prioritised reliability improvements and tuned capacity settings." },
@@ -1202,7 +1203,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       industry: "Logistics & Supply Chain",
       clientProfile: "Representative scenario: a 1,200-staff UK freight and warehousing operator running tracking and routing services on AKS and EKS, with analytics workloads on GKE.",
       challenge: "A different team had built each cluster, with separate deployment pipelines, inconsistent pod security settings and several clusters nearing the end of provider standard support. Backups were set up differently on each cloud and no restore had ever been tested for stateful services.",
-      solution: "Devopstrio shifted all clusters to Argo CD GitOps from a single repository with per-cluster Kustomize overlays, applied a common Kyverno policy set and standardised Velero backups with scheduled restore tests. Upgrades were returned to standard support on every provider, and the clusters now run under 24/7 managed operations.",
+      solution: <>{"Devopstrio shifted all clusters to Argo CD GitOps from a single repository with per-cluster Kustomize overlays, applied a common Kyverno policy set and standardised Velero backups with scheduled restore tests. Upgrades were returned to standard support on every provider, and the clusters now run under 24/7 "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed operations"}</Link>{"."}</>,
       outcomes: [
         { stat: "< 15 min", label: "P1 triage target for critical incidents on every cluster" },
         { stat: "100%", label: "Clusters deployed from a single GitOps repository with the same policy set" },
@@ -1212,7 +1213,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "How does GitOps simplify multi-cloud Kubernetes management?", answer: "GitOps stores all application and infrastructure configurations in Git as the single source of truth. ArgoCD continuously reconciles the live state of your AKS, EKS, and GKE clusters against Git, ensuring consistency and enabling automated rollbacks." },
-      { question: "How is this different from your Multi-Cloud Platform Engineering service?", answer: "This service operates the AKS, EKS and GKE clusters themselves: upgrades, GitOps, policy, backup and 24/7 reliability. Platform engineering builds the developer-facing layer on top, such as the portal, golden path templates and self-service workflows." },
+      { question: "How is this different from your Multi-Cloud Platform Engineering service?", answer: <>{"This service operates the AKS, EKS and GKE clusters themselves: upgrades, GitOps, policy, backup and 24/7 reliability. "}<Link href="/multi-cloud-platform-engineering-managed-services" className="contextual-internal-link">{"Platform engineering"}</Link>{" builds the developer-facing layer on top, such as the portal, golden path templates and self-service workflows."}</> },
       { question: "How do you keep clusters on supported Kubernetes versions across three providers?", answer: "Kubernetes ships around three minor versions a year and each provider sets its own support window. We track AKS, EKS and GKE release calendars, run API deprecation checks, upgrade non-production first and complete production upgrades within standard support, avoiding the extra cost of extended support where possible." },
       { question: "Can workloads still use each cloud's own storage and load balancers?", answer: "Yes. Applications use the same manifests everywhere, with provider-specific settings such as storage classes, load balancer annotations and workload identity handled through Helm values or Kustomize overlays per cluster." },
     ],
@@ -1256,7 +1257,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Teams working across several clouds often end up with a different way of doing everything: separate pipelines, hand-written infrastructure code per provider and long ticket queues for new environments. Developers spend time on cloud plumbing instead of product work, and security and cost standards are applied inconsistently.",
-      "Devopstrio treats the platform as a product. We design and build an internal developer platform that sits above Azure, AWS and Google Cloud: a Backstage portal, golden path templates, reusable Terraform and OpenTofu modules for each provider, Crossplane compositions for self-service resources, and policy guardrails built in. Day-to-day operation of AKS, EKS and GKE clusters sits with our Multi-Cloud Kubernetes service; this service focuses on the developer-facing platform built on top.",
+      <>{"Devopstrio treats the platform as a product. We design and build an internal developer platform that sits above Azure, AWS and Google Cloud: a Backstage portal, golden path templates, reusable Terraform and OpenTofu modules for each provider, Crossplane compositions for self-service resources, and policy guardrails built in. Day-to-day operation of "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{" sits with our Multi-Cloud Kubernetes service; this service focuses on the developer-facing platform built on top."}</>,
     ],
     challenges: [
       "New services take weeks to reach production because each team assembles infrastructure, pipelines and access for each cloud by hand.",
@@ -1269,8 +1270,8 @@ export const multiCloudServices: CloudServiceItem[] = [
       "We build a developer platform with a clear product owner, roadmap and feedback loop, offering paved roads on each cloud so teams move faster while standards for security, cost and reliability are applied by default.",
     differentiatorBullets: [
       "Backstage developer portal with software catalogue, TechDocs and scaffolder templates",
-      "Versioned Terraform and OpenTofu module library with equivalent building blocks for Azure, AWS and Google Cloud",
-      "Crossplane compositions exposing approved cloud resources as self-service Kubernetes APIs",
+      <>{"Versioned "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" and OpenTofu module library with equivalent building blocks for "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", AWS and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link></>,
+      <>{"Crossplane compositions exposing approved cloud resources as self-service "}<Link href="/multi-cloud-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" APIs"}</>,
       "Platform run as a product, with user research, a published roadmap and developer experience measures",
     ],
     capabilities: [
@@ -1289,13 +1290,13 @@ export const multiCloudServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "Reusable Infrastructure Modules",
-        description: "Building a tested, versioned module library in Terraform and OpenTofu, and Crossplane compositions that let teams request approved resources on any cloud.",
+        description: <>{"Building a tested, versioned module library in "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" and OpenTofu, and Crossplane compositions that let teams request approved resources on any cloud."}</>,
         deliverables: ["Module library for Azure, AWS and Google Cloud", "Crossplane compositions and claims", "Automated module testing and release process"],
       },
       {
         number: "04",
         title: "Self-Service Environments and Guardrails",
-        description: "Enabling on-demand creation and teardown of environments, with policy-as-code checks, cost tagging and access controls applied automatically.",
+        description: <>{"Enabling on-demand creation and teardown of environments, with "}<Link href="/multi-cloud-governance-managed-services" className="contextual-internal-link">{"policy-as-code"}</Link>{" checks, cost tagging and access controls applied automatically."}</>,
         deliverables: ["Ephemeral and long-lived environment workflows", "Policy-as-code guardrails with OPA or Kyverno", "Platform adoption and developer experience metrics"],
       },
       { number: "05", title: "Service Scorecards and Maturity Standards", description: "Defining what good looks like for a production service, such as ownership, documentation, test coverage and logging, and showing each service's status in the portal so teams can see and close gaps.", deliverables: ["Service maturity standards agreed with engineering leads", "Scorecards in Backstage or Port linked to catalogue entries", "Quarterly scorecard trend report by team"] },
@@ -1303,13 +1304,13 @@ export const multiCloudServices: CloudServiceItem[] = [
     ],
     inclusions: [
       { title: "Platform Build", description: "The foundations of your internal developer platform.", items: ["Platform reference architecture across providers", "Backstage portal and software catalogue", "Initial golden path templates", "Terraform, OpenTofu and Crossplane module library"] },
-      { title: "Platform Operations", description: "Running the platform as a managed service.", items: ["Portal, template and module maintenance", "Module upgrades as provider APIs change", "Platform incident response under SLA", "Security patching of platform components"] },
+      { title: "Platform Operations", description: <>{"Running the platform as a "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed service"}</Link>{"."}</>, items: ["Portal, template and module maintenance", "Module upgrades as provider APIs change", "Platform incident response under SLA", "Security patching of platform components"] },
       { title: "Platform Product Management", description: "Keeping the platform aligned with developer needs.", items: ["Developer feedback and user research", "Published platform roadmap", "Adoption and lead-time reporting", "Quarterly platform review"] },
     ],
     lifecycleSteps: [
       { step: "01", title: "Platform Discovery", description: "Interviewing development teams, mapping current delivery workflows on each cloud and identifying the highest-value golden paths.", outcome: "Platform vision, reference architecture and prioritised roadmap." },
       { step: "02", title: "Minimum Viable Platform", description: "Delivering the portal, first golden paths, core module library and self-service environments for pilot teams.", outcome: "Working paved road adopted by pilot teams." },
-      { step: "03", title: "Scale and Operate", description: "Onboarding further teams, adding templates and providers, and running the platform under managed operations.", outcome: "Self-service platform in use across the organisation." },
+      { step: "03", title: "Scale and Operate", description: <>{"Onboarding further teams, adding templates and providers, and running the platform under "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"managed operations"}</Link>{"."}</>, outcome: "Self-service platform in use across the organisation." },
       { step: "04", title: "Developer Experience Review", description: "Surveying developers, reviewing adoption and lead-time data and analysing support requests to find where the platform still slows teams down.", outcome: "Evidence-based list of platform improvements ranked by developer impact." },
       { step: "05", title: "Template and Module Lifecycle Management", description: "Releasing new versions of golden paths and modules, helping teams upgrade, and retiring outdated templates as provider services and standards change.", outcome: "Current, supported templates and modules with a clear deprecation path." },
       { step: "06", title: "Quarterly Platform Roadmap Review", description: "Reviewing platform metrics, feedback and business priorities with the platform product owner and engineering leadership to set the next quarter's roadmap.", outcome: "Published platform roadmap agreed with stakeholders." },
@@ -1334,9 +1335,9 @@ export const multiCloudServices: CloudServiceItem[] = [
     caseStudy: {
       type: "representative",
       industry: "Technology & SaaS",
-      clientProfile: "Representative scenario: a UK B2B software company with 400 staff and a dozen product teams deploying to Azure and AWS depending on customer region.",
+      clientProfile: <>{"Representative scenario: a UK B2B software company with 400 staff and a dozen product teams deploying to "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" and "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" depending on customer region."}</>,
       challenge: "Each product team assembled its own repositories, pipelines and Terraform for each cloud, so security and tagging standards varied widely. New services waited in a central operations queue for environments, and nobody could find who owned a given service or where its documentation lived.",
-      solution: "Devopstrio deployed Backstage with a populated software catalogue, built golden path templates for the company's main service types on Azure and AWS, and published a tested OpenTofu module library. Crossplane compositions let teams request approved databases and queues themselves, with policy checks and cost tags applied automatically.",
+      solution: <>{"Devopstrio deployed Backstage with a populated software catalogue, built golden path templates for the company's main service types on Azure and "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and published a tested OpenTofu module library. Crossplane compositions let teams request approved databases and queues themselves, with policy checks and cost tags applied automatically."}</>,
       outcomes: [
         { stat: "Self-service", label: "Approved environments requested through the portal without operations tickets" },
         { stat: "Same day", label: "New services scaffolded with repository, pipeline and infrastructure from a golden path" },
@@ -1345,7 +1346,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is platform engineering different from your Multi-Cloud Kubernetes service?", answer: "Our Multi-Cloud Kubernetes service operates the AKS, EKS and GKE clusters themselves: upgrades, GitOps, policy and 24/7 reliability. Platform engineering builds the developer-facing layer on top, including the portal, golden path templates, infrastructure modules and self-service workflows that teams use to ship software." },
+      { question: "How is platform engineering different from your Multi-Cloud Kubernetes service?", answer: <>{"Our Multi-Cloud Kubernetes service operates the "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and GKE clusters themselves: upgrades, "}<Link href="/devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{", policy and 24/7 reliability. Platform engineering builds the developer-facing layer on top, including the portal, golden path templates, infrastructure modules and self-service workflows that teams use to ship software."}</> },
       { question: "Do we have to use Backstage?", answer: "Backstage is our default because it is open source, widely adopted and extensible. If you already use another portal, such as Port, or prefer a lighter approach, we can build golden paths and self-service around that instead." },
       { question: "Should we use Terraform, OpenTofu or Crossplane?", answer: "They solve different problems and often work together. Terraform or OpenTofu suit foundational infrastructure managed through pipelines, while Crossplane exposes approved resources as Kubernetes APIs for self-service. We recommend the mix that fits your teams and existing code." },
       { question: "Can the platform hide all differences between clouds?", answer: "No, and we do not try to. We standardise the developer experience, guardrails and workflows, while modules still use each provider's native services where they offer clear benefits. The aim is consistency in how teams work, not a lowest-common-denominator abstraction." },
@@ -1389,8 +1390,8 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Dashboards, monitors and alert routes held as code in your repositories, on tooling you own.", approved: true },
     ],
     overviewParagraphs: [
-      "In a distributed multi-cloud architecture, diagnosing application performance bottlenecks and tracing distributed transactions is impossible when relying on isolated provider monitoring tools (Azure Monitor, CloudWatch, GCP Monitoring). Alert fatigue and blind spots cause prolonged outages.",
-      "Devopstrio establishes enterprise-grade multi-cloud observability. We standardize telemetry collection using vendor-neutral OpenTelemetry agents, consolidate metrics, logs, and distributed traces into a centralized platform (such as Datadog or Prometheus/Grafana), implement Service Level Objectives (SLOs), and provide 24/7 incident response.",
+      <>{"In a distributed multi-cloud architecture, diagnosing application performance bottlenecks and tracing distributed transactions is impossible when relying on isolated provider monitoring tools ("}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" Monitor, CloudWatch, "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" Monitoring). Alert fatigue and blind spots cause prolonged outages."}</>,
+      <>{"Devopstrio establishes enterprise-grade multi-cloud observability. We standardize telemetry collection using vendor-neutral "}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{" agents, consolidate metrics, logs, and distributed traces into a centralized platform (such as Datadog or Prometheus/Grafana), implement Service Level Objectives (SLOs), and provide 24/7 incident response."}</>,
     ],
     challenges: [
       "Engineers switching between three different cloud consoles to troubleshoot a single user transaction failure.",
@@ -1402,18 +1403,18 @@ export const multiCloudServices: CloudServiceItem[] = [
     solutionDescription:
       "We provide centralized telemetry ingestion, automated anomaly detection, and contractual 24/7 SRE incident response across your entire multi-cloud estate.",
     differentiatorBullets: [
-      "Vendor-neutral OpenTelemetry instrumentation preventing proprietary APM lock-in",
+      <>{"Vendor-neutral "}<Link href="/multi-cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{" instrumentation preventing proprietary APM lock-in"}</>,
       "Consolidated Datadog or Prometheus/Grafana dashboards providing real-time system health",
       "SLO/SLI error budgeting aligning engineering priorities with actual user experience",
-      "Monitors, dashboards and alert routes managed as Terraform code, so every change is versioned and reviewed",
+      <>{"Monitors, dashboards and alert routes managed as "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" code, so every change is versioned and reviewed"}</>,
     ],
     capabilities: [
-      { number: "01", title: "OpenTelemetry Standardization & Ingestion", description: "Deploying OpenTelemetry collectors across Azure, AWS, and GCP to gather metrics, logs, and traces universally.", deliverables: ["OpenTelemetry collector architecture", "Standardized logging formats", "Trace context propagation"] },
+      { number: "01", title: "OpenTelemetry Standardization & Ingestion", description: <>{"Deploying OpenTelemetry collectors across "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" to gather metrics, logs, and traces universally."}</>, deliverables: ["OpenTelemetry collector architecture", "Standardized logging formats", "Trace context propagation"] },
       { number: "02", title: "Consolidated APM & Real-Time Dashboards", description: "Configuring unified dashboards in Datadog or Grafana visualizing infrastructure health, latency, and throughput.", deliverables: ["Executive service health dashboards", "Cross-cloud metric correlation", "Synthetics and real-user monitoring (RUM)"] },
       { number: "03", title: "SLO Engineering & 24/7 Incident Triage", description: "Defining Service Level Indicators (SLIs) and error budgets, backed by our 24/7 SRE incident response.", deliverables: ["SLO definition documentation", "Error budget alerting rules", "Blameless post-mortem analysis"] },
       { number: "04", title: "Alert Routing and Uptime Monitoring", description: "Tuning thresholds, routing alerts by severity and ownership, and checking public endpoints, DNS and TLS certificates from outside your clouds.", deliverables: ["Severity-based alert routing to PagerDuty, ServiceNow or Microsoft Teams", "External uptime, DNS and certificate expiry checks", "Monitoring-as-code repository"] },
       { number: "05", title: "Centralised Log Management", description: "Collecting platform and application logs from Azure Monitor Logs, CloudWatch Logs and Cloud Logging into one searchable store, with retention set by log type and alerts on known error patterns.", deliverables: ["Log forwarding pipelines from each cloud", "Retention and archive policy by log category", "Log-based alert rules for known failure conditions"] },
-      { number: "06", title: "Automated Monitoring Onboarding", description: "Applying standard monitors, dashboards and alert routes to new resources automatically through Terraform modules and tags, so new services are covered from the day they go live.", deliverables: ["Monitoring templates by resource and service type", "Tag-driven monitor assignment across Azure, AWS and Google Cloud", "Monthly coverage report highlighting unmonitored resources"] },
+      { number: "06", title: "Automated Monitoring Onboarding", description: <>{"Applying standard monitors, dashboards and alert routes to new resources automatically through "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform modules"}</Link>{" and tags, so new services are covered from the day they go live."}</>, deliverables: ["Monitoring templates by resource and service type", "Tag-driven monitor assignment across Azure, AWS and Google Cloud", "Monthly coverage report highlighting unmonitored resources"] },
     ],
     inclusions: [
       { title: "Observability Deliverables", description: "Complete monitoring coverage.", items: ["24/7 SRE metric and alert monitoring", "Monthly SLO error budget reporting", "APM trace optimization workshops", "Quarterly monitoring health reviews"] },
@@ -1448,7 +1449,7 @@ export const multiCloudServices: CloudServiceItem[] = [
     caseStudy: {
       type: "representative",
       industry: "Energy, Utilities & Cleantech",
-      clientProfile: "Representative scenario: a UK renewable energy supplier with 500 staff running customer portals on Azure, metering data pipelines on AWS and analytics on Google Cloud.",
+      clientProfile: <>{"Representative scenario: a UK renewable energy supplier with 500 staff running customer portals on Azure, metering data pipelines on "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and analytics on Google Cloud."}</>,
       challenge: "Operations staff watched three separate provider consoles, and duplicate alerts from overlapping tools meant real incidents were often missed overnight. Public portal endpoints and certificates were not checked from outside the clouds, so customers sometimes reported outages first.",
       solution: "Devopstrio deployed OpenTelemetry collectors on each cloud, consolidated metrics and logs into Grafana with Prometheus and Loki, and rebuilt alert rules as Terraform code with severity-based routing to PagerDuty. External uptime and certificate checks were added for every public endpoint, backed by 24/7 alert triage.",
       outcomes: [
@@ -1503,7 +1504,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client owns all telemetry data, observability accounts, dashboards and SLO definitions.", approved: true },
     ],
     overviewParagraphs: [
-      "Monitoring tells you that something is wrong. Observability helps you understand why. When one user request passes through an API gateway on AWS, a service on Azure and a data store on Google Cloud, provider dashboards each show part of the picture, and engineers lose time joining the pieces together during an incident.",
+      <>{"Monitoring tells you that something is wrong. Observability helps you understand why. When one user request passes through an API gateway on "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", a service on "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" and a data store on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{", provider dashboards each show part of the picture, and engineers lose time joining the pieces together during an incident."}</>,
       "Devopstrio builds observability that follows the request rather than the provider. We instrument applications with OpenTelemetry, propagate trace context across clouds, correlate logs, metrics and traces in a single backend such as Grafana, Datadog, Dynatrace or New Relic, and define service level objectives with error budgets that reflect user experience. Infrastructure alerting, uptime checks and 24/7 alert response sit with our Multi-Cloud Monitoring service.",
     ],
     challenges: [
@@ -1531,7 +1532,7 @@ export const multiCloudServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Distributed Tracing Across Clouds",
-        description: "Propagating trace context through gateways, queues and services on Azure, AWS and Google Cloud, with sampling tuned for cost and diagnostic value.",
+        description: <>{"Propagating trace context through gateways, queues and services on "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{", with sampling tuned for cost and diagnostic value."}</>,
         deliverables: ["End-to-end trace coverage for critical user journeys", "Tail-based sampling configuration", "Service dependency maps"],
       },
       {

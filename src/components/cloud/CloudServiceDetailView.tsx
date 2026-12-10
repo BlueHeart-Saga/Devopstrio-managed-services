@@ -9,8 +9,8 @@ import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 // Reusable Service Detail Page Components
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
 import { ServiceOverview } from "@/components/services/detail/ServiceOverview";
-import { ServiceCapabilities } from "@/components/services/detail/ServiceCapabilities";
-import { ServiceInclusions } from "@/components/services/detail/ServiceInclusions";
+import { ServiceCapabilities, type CapabilityItem } from "@/components/services/detail/ServiceCapabilities";
+import { ServiceInclusions, type InclusionCategory } from "@/components/services/detail/ServiceInclusions";
 import { ServiceLifecycle } from "@/components/services/detail/ServiceLifecycle";
 import { ServiceTechStack } from "@/components/services/detail/ServiceTechStack";
 import { ServiceBenefits } from "@/components/services/detail/ServiceBenefits";
@@ -115,21 +115,21 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
   const differentiatorBullets =
     service.differentiatorBullets || (service.keyCapabilities ? service.keyCapabilities.slice(0, 4) : []);
 
-  const capabilities =
-    service.capabilities ||
+  const capabilities: CapabilityItem[] =
+    (service.capabilities as CapabilityItem[] | undefined) ||
     (service.scopeOfServices || []).map((s, idx) => ({
       number: `0${idx + 1}`,
       title: s.title,
       description: s.description,
       deliverables: [
-        "Senior-led operational delivery",
-        "24/7 proactive monitoring telemetry",
+        <>{"Senior-led "}<Link href="/how-we-work" className="contextual-internal-link">{"operational delivery"}</Link></>,
+        <>{"24/7 "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"proactive monitoring telemetry"}</Link></>,
         "Standardized enterprise documentation",
-      ],
+      ] as React.ReactNode[],
       iconType: "default" as const,
     }));
 
-  const inclusions = service.inclusions || [
+  const inclusions: InclusionCategory[] = (service.inclusions as InclusionCategory[] | undefined) || [
     {
       title: "Core Service Delivery",
       description: "Operational scope delivered under our enterprise managed agreement.",
@@ -137,7 +137,7 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
     },
     {
       title: "Monitoring & Governance",
-      description: "Continuous telemetry, SLA compliance, and health monitoring.",
+      description: <>{"Continuous telemetry, "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA compliance"}</Link>{", and health monitoring."}</>,
       items: (service.keyCapabilities || []).slice(0, 4),
     },
     {
@@ -147,7 +147,7 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
         "24/7 Follow-the-sun operations coverage",
         "Under 15-minute response on P1 incidents",
         "Dedicated Slack/Teams communication channels",
-      ],
+      ] as React.ReactNode[],
     },
   ];
 
@@ -155,37 +155,37 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
     {
       step: "01",
       title: "Discover & Audit",
-      description: "Complete architecture and workload analysis to understand your technical baseline.",
+      description: <>{"Complete "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"architecture and workload analysis"}</Link>{" to understand your technical baseline."}</>,
       outcome: "Architecture Baseline Document",
     },
     {
       step: "02",
       title: "Assess & Plan",
-      description: "Identify operational risks, cost waste, and define contractual SLAs.",
+      description: <>{"Identify operational risks, "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"cost waste"}</Link>{", and define "}<Link href="/service-level-agreements" className="contextual-internal-link">{"contractual SLAs"}</Link>{"."}</>,
       outcome: "Service Design & SLA Contract",
     },
     {
       step: "03",
       title: "Onboard & Stabilize",
-      description: "Integrate monitoring telemetry, configure automation, and establish communication channels.",
+      description: <>{"Integrate "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"monitoring telemetry"}</Link>{", configure automation, and establish communication channels."}</>,
       outcome: "Operational Handoff & Runbooks",
     },
     {
       step: "04",
       title: "24/7 Monitor & Operate",
-      description: "Continuous follow-the-sun engineering coverage across London, USA, and India.",
+      description: <>{"Continuous follow-the-sun engineering coverage across "}<Link href="/locations/managed-it-services-london" className="contextual-internal-link">{"London"}</Link>{", "}<Link href="/locations/managed-it-services-usa" className="contextual-internal-link">{"USA"}</Link>{", and "}<Link href="/locations/managed-it-services-india" className="contextual-internal-link">{"India"}</Link>{"."}</>,
       outcome: "Guaranteed SLA Target & Rapid Triage",
     },
     {
       step: "05",
       title: "Continuous Optimization",
-      description: "Regular architecture audits, performance tuning, and FinOps cost rightsizing.",
+      description: <>{"Regular "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"architecture audits"}</Link>{", performance tuning, and "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps cost rightsizing"}</Link>{"."}</>,
       outcome: "Quarterly Operations Report",
     },
     {
       step: "06",
       title: "Strategic Evolution",
-      description: "Proactive technology roadmap reviews to keep your business ahead of technical debt.",
+      description: <>{"Proactive "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"technology roadmap reviews"}</Link>{" to keep your business ahead of technical debt."}</>,
       outcome: "vCIO Strategic Advisory",
     },
   ];
@@ -240,9 +240,9 @@ export const CloudServiceDetailView: React.FC<CloudServiceDetailViewProps> = ({ 
     industry: "Enterprise Operations",
     clientProfile: `Representative Operational Blueprint (${service.providerName} Deployment)`,
     challenge:
-      "The organization suffered from fragmented cloud operations, unoptimized compute costs, and frequent service delays.",
+      <>{"The organization suffered from fragmented "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud operations"}</Link>{", "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"unoptimized compute costs"}</Link>{", and frequent service delays."}</>,
     solution:
-      `Devopstrio deployed standardized ${service.providerName} landing zones, 24/7 follow-the-sun monitoring, and proactive engineering stewardship.`,
+      <>{"Devopstrio deployed standardized "}{service.providerName}{" landing zones, 24/7 "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"follow-the-sun monitoring"}</Link>{", and proactive engineering stewardship."}</>,
     outcomes: [
       {
         stat: "< 15 Min",

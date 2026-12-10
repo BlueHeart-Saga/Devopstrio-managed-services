@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CloudServiceItem } from "./types";
 
 export const azureServices: CloudServiceItem[] = [
@@ -41,8 +42,8 @@ export const azureServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Tenant Sovereignty", classification: "operational", disclaimer: "Client retains exclusive root ownership of all subscriptions and tenants.", approved: true },
     ],
     overviewParagraphs: [
-      "Managing Microsoft Azure infrastructure requires continuous monitoring, maintenance, security management and performance optimisation. Without ongoing support, businesses may experience operational issues, service disruptions and inefficient resource usage.",
-      "Devopstrio provides Azure managed services UK businesses can use to manage their cloud environments efficiently. We monitor Azure infrastructure, manage cloud resources, maintain security configurations and support ongoing operations. Our approach helps businesses improve cloud performance, reduce operational complexity and maintain reliable Azure environments while focusing on their core business priorities.",
+      <>{"Managing Microsoft "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure infrastructure"}</Link>{" requires continuous monitoring, maintenance, security management and performance optimisation. Without ongoing support, businesses may experience operational issues, service disruptions and inefficient resource usage."}</>,
+      <>{"Devopstrio provides Azure managed services UK businesses can use to manage their cloud environments efficiently. We monitor "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure infrastructure"}</Link>{", manage cloud resources, maintain security configurations and support ongoing operations. Our approach helps businesses improve cloud performance, reduce operational complexity and maintain reliable Azure environments while focusing on their core business priorities."}</>,
     ],
     challenges: [
       "Unplanned Azure VM outages, capacity bottlenecks, and slow troubleshooting.",
@@ -52,19 +53,19 @@ export const azureServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Enterprise Azure Stewardship",
     solutionDescription:
-      "We provide end-to-end administration of your Azure environment using Infrastructure as Code (Bicep/Terraform), Azure Lighthouse, and enterprise-grade monitoring.",
+      <>{"We provide end-to-end administration of your Azure environment using "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Infrastructure as Code (Bicep/Terraform)"}</Link>{", Azure Lighthouse, and enterprise-grade monitoring."}</>,
     differentiatorBullets: [
       "No proprietary portals or billing markups—you retain direct Microsoft billing",
       "Automated out-of-hours patch management with health check rollbacks",
       "Contractual < 15 minute response time for critical production incidents",
-      "Full alignment with Microsoft Cloud Adoption Framework (CAF)",
+      <>{"Full alignment with Microsoft "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"Cloud Adoption Framework (CAF)"}</Link></>,
     ],
     capabilities: [
       { number: "01", title: "Azure Environment Assessment", description: "A review of your subscriptions, resources, security settings, spending and operational processes.", deliverables: ["Environment inventory", "Assessment report", "Priority action plan"] },
-      { number: "02", title: "Landing Zone Management", description: "Organise Azure foundations using Cloud Adoption Framework (CAF) guidance.", deliverables: ["Management group structure", "Azure Policy configuration", "Infrastructure as Code repository"] },
+      { number: "02", title: "Landing Zone Management", description: <>{"Organise Azure foundations using "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"Cloud Adoption Framework (CAF)"}</Link>{" guidance."}</>, deliverables: ["Management group structure", "Azure Policy configuration", "Infrastructure as Code repository"] },
       { number: "03", title: "Monitoring & Incident Management", description: "Review resource activity using Azure Monitor, with 24/7 alert routing and escalation.", deliverables: ["Monitoring dashboards", "Alert rules", "Incident runbooks"] },
-      { number: "04", title: "Security & Identity Management", description: "Manage access and security findings using Microsoft Entra ID and Defender for Cloud.", deliverables: ["Access review", "Security findings report", "Remediation action list"] },
-      { number: "05", title: "Backup & Recovery", description: "Plan backups and recovery using Azure Backup and Azure Site Recovery.", deliverables: ["Backup configuration", "Recovery runbooks", "Test schedule"] },
+      { number: "04", title: "Security & Identity Management", description: <>{"Manage access and security findings using Microsoft Entra ID and "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Defender for Cloud"}</Link>{"."}</>, deliverables: ["Access review", "Security findings report", "Remediation action list"] },
+      { number: "05", title: "Backup & Recovery", description: <>{"Plan backups and recovery using "}<Link href="/azure-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Azure Backup"}</Link>{" and "}<Link href="/azure-disaster-recovery-managed-services" className="contextual-internal-link">{"Azure Site Recovery"}</Link>{"."}</>, deliverables: ["Backup configuration", "Recovery runbooks", "Test schedule"] },
       { number: "06", title: "Azure Virtual Desktop Operations", description: "Manage agreed desktop environments, user access, images and performance monitoring.", deliverables: ["Host pool configuration", "Image update schedule", "Performance report"] },
     ],
     inclusions: [
@@ -113,9 +114,9 @@ export const azureServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "How does Devopstrio connect to our Azure environment?", answer: "We access your tenant securely using Azure Lighthouse or dedicated delegated admin privileges with conditional access and MFA. You maintain full audit logs and root control." },
-      { question: "Do you support hybrid environments connected via ExpressRoute or VPN?", answer: "Yes. Our team manages on-premises to Azure hybrid connections, including ExpressRoute circuits, Site-to-Site VPNs, and Azure Arc deployments." },
+      { question: "Do you support hybrid environments connected via ExpressRoute or VPN?", answer: <>{"Yes. Our team manages on-premises to Azure hybrid connections, including "}<Link href="/azure-network-operations-managed-services" className="contextual-internal-link">{"ExpressRoute"}</Link>{" circuits, Site-to-Site VPNs, and "}<Link href="/azure-arc-managed-services" className="contextual-internal-link">{"Azure Arc"}</Link>{" deployments."}</> },
       { question: "Can you manage Azure environments in specific sovereign or regional data centres?", answer: "Yes. We support all global Azure commercial regions, including UK South, UK West, US East/West, and EU regions with strict data sovereignty compliance." },
-      { question: "What does a typical month of Azure managed operations include?", answer: "Each month covers 24/7 monitoring and incident response, scheduled patch rings through Azure Update Manager, backup and restore checks, Azure Policy compliance review and a health and performance report. Each quarter we add an architecture review with prioritised recommendations." },
+      { question: "What does a typical month of Azure managed operations include?", answer: <>{"Each month covers 24/7 monitoring and incident response, scheduled patch rings through Azure Update Manager, "}<Link href="/azure-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup and restore"}</Link>{" checks, "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" compliance review and a health and performance report. Each quarter we add an "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"architecture review"}</Link>{" with prioritised recommendations."}</> },
     ],
     businessChallenges: ["Unpredictable downtime", "Lack of internal Azure specialists", "Inconsistent patch management"],
     devopstrioSolution: "Enterprise managed services offering 24/7 SRE coverage, automated maintenance, and contractual SLAs.",
@@ -167,17 +168,17 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Choosing the right cloud solutions requires careful planning, technical expertise and a clear understanding of business requirements. Without proper guidance, businesses may face cloud configuration challenges, unnecessary costs and infrastructure limitations.",
-      "Devopstrio provides Azure consulting services UK businesses can use to plan, improve and manage their cloud infrastructure. We assess existing environments, recommend suitable Azure services, develop cloud strategies and guide infrastructure improvements. Our approach helps businesses make informed cloud decisions, improve operational efficiency and align Azure solutions with their technical and business objectives.",
+      <>{"Devopstrio provides Azure consulting services UK businesses can use to plan, improve and manage their cloud infrastructure. We assess existing environments, recommend suitable Azure services, develop "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"cloud strategies"}</Link>{" and guide infrastructure improvements. Our approach helps businesses make informed cloud decisions, improve operational efficiency and align Azure solutions with their technical and business objectives."}</>,
     ],
     challenges: [
-      "Uncertainty around cloud migration scope, licensing dependencies, and hidden costs.",
-      "Fragmented, ad-hoc architectures lacking scalability, disaster recovery, and security baselines.",
+      <>{"Uncertainty around "}<Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"cloud migration"}</Link>{" scope, licensing dependencies, and hidden costs."}</>,
+      <>{"Fragmented, ad-hoc architectures lacking scalability, "}<Link href="/azure-disaster-recovery-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{", and security baselines."}</>,
       "Difficulty aligning business requirements with the vast Microsoft Azure product catalog.",
       "Internal IT skill gaps preventing the adoption of modern infrastructure as code and microservices.",
     ],
     solutionHeading: "Strategic Azure Engineering",
     solutionDescription:
-      "We partner with your leadership to design scalable, secure, and cost-efficient Azure solutions with clear milestones and concrete IaC deliverables.",
+      <>{"We partner with your leadership to design scalable, secure, and cost-efficient Azure solutions with clear milestones and concrete "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" deliverables."}</>,
     differentiatorBullets: [
       "Direct engagement with principal architects—no junior consultants or sales gatekeepers",
       "Production-ready Infrastructure as Code (Bicep/Terraform) delivered alongside architecture blueprints",
@@ -186,9 +187,9 @@ export const azureServices: CloudServiceItem[] = [
     ],
     capabilities: [
       { number: "01", title: "Azure Readiness Assessment", description: "A review of your applications, infrastructure, team skills and business needs.", deliverables: ["Readiness report", "Application inventory", "Priority action plan"] },
-      { number: "02", title: "Cloud Strategy & Adoption Planning", description: "Plan your Azure adoption using Microsoft Cloud Adoption Framework (CAF) guidance.", deliverables: ["Adoption roadmap", "Operating model", "Business case"] },
+      { number: "02", title: "Cloud Strategy & Adoption Planning", description: <>{"Plan your Azure adoption using Microsoft "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"Cloud Adoption Framework (CAF)"}</Link>{" guidance."}</>, deliverables: ["Adoption roadmap", "Operating model", "Business case"] },
       { number: "03", title: "Landing Zone Design", description: "Organise subscriptions, identity, networking and policies before workloads move to Azure.", deliverables: ["Landing zone blueprint", "Access design", "Terraform or Bicep modules"] },
-      { number: "04", title: "Well-Architected Review", description: "Review workloads against reliability, security, cost optimisation, operational excellence and performance efficiency.", deliverables: ["Review findings", "Priority action list", "Leadership briefing"] },
+      { number: "04", title: "Well-Architected Review", description: <>{"Review workloads against reliability, security, "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"cost optimisation"}</Link>{", operational excellence and performance efficiency."}</>, deliverables: ["Review findings", "Priority action list", "Leadership briefing"] },
       { number: "05", title: "Migration & Modernisation Planning", description: "Compare approaches for moving or updating applications, databases and infrastructure.", deliverables: ["Dependency map", "Migration wave plan", "Modernisation options"] },
       { number: "06", title: "Implementation Assurance", description: "Support engineers with design questions and review changes during delivery.", deliverables: ["Design review findings", "Architecture decision records", "Readiness checklist"] },
     ],
@@ -228,7 +229,7 @@ export const azureServices: CloudServiceItem[] = [
       industry: "Legal & Professional Services",
       clientProfile: "Illustrative scenario: A UK logistics company is planning to move business applications to Azure.",
       challenge: "Application dependencies are unclear, and teams need agreement on costs, security and ownership.",
-      solution: "Devopstrio's Microsoft Azure consultancy reviews applications, designs a landing zone and compares migration options. Teams receive a phased roadmap, cost estimates and defined responsibilities.",
+      solution: <>{"Devopstrio's Microsoft Azure consultancy reviews applications, designs a "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{" and compares migration options. Teams receive a phased roadmap, cost estimates and defined responsibilities."}</>,
       outcomes: [
         { stat: "100%", label: "Landing zone delivered as Bicep code in the firm's own repository" },
         { stat: "Board-ready", label: "Risk-prioritised remediation roadmap for the partners' IT committee" },
@@ -237,10 +238,10 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "What is the typical duration of an Azure Architecture Review?", answer: "A focused Well-Architected assessment typically spans 1 to 2 weeks, resulting in an executive briefing and an actionable technical remediation roadmap." },
-      { question: "Do you deliver code or just PowerPoint recommendations?", answer: "We deliver production-ready Infrastructure as Code (Bicep or Terraform) along with comprehensive architecture blueprints so your team can deploy immediately." },
-      { question: "Can you review a single workload rather than our whole Azure estate?", answer: "Yes. Most Well-Architected reviews are scoped to one or a small number of business-critical workloads, using the Azure Well-Architected Review assessment and Azure Advisor findings, then extended to further workloads if needed." },
-      { question: "Can our engineers deploy and maintain the landing zone you design?", answer: "Yes. We build landing zones on the Azure Landing Zones accelerators and Azure Verified Modules in Bicep or Terraform, hand over the repository with pipelines and documentation, and run walkthrough sessions so your team can operate and extend it." },
+      { question: "What is the typical duration of an Azure Architecture Review?", answer: <>{"A focused "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Well-Architected assessment"}</Link>{" typically spans 1 to 2 weeks, resulting in an executive briefing and an actionable technical remediation roadmap."}</> },
+      { question: "Do you deliver code or just PowerPoint recommendations?", answer: <>{"We deliver production-ready "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" ("}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" or Terraform) along with comprehensive architecture blueprints so your team can deploy immediately."}</> },
+      { question: "Can you review a single workload rather than our whole Azure estate?", answer: <>{"Yes. Most "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Well-Architected reviews"}</Link>{" are scoped to one or a small number of business-critical workloads, using the Azure Well-Architected Review assessment and Azure Advisor findings, then extended to further workloads if needed."}</> },
+      { question: "Can our engineers deploy and maintain the landing zone you design?", answer: <>{"Yes. We build "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zones"}</Link>{" on the Azure Landing Zones accelerators and Azure Verified Modules in "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" or Terraform, hand over the repository with pipelines and documentation, and run walkthrough sessions so your team can operate and extend it."}</> },
     ],
     businessChallenges: ["Architectural uncertainty", "Cloud sprawl", "Migration risk"],
     devopstrioSolution: "Principal-led advisory delivering WAF assessments, CAF landing zones, and production IaC blueprints.",
@@ -306,7 +307,7 @@ export const azureServices: CloudServiceItem[] = [
     differentiatorBullets: [
       "Senior advisors who work directly with executive and board stakeholders",
       "Business cases that model cost, risk and value scenarios, not a single headline figure",
-      "Structured use of the Cloud Adoption Framework Strategy and Plan phases and the Azure Migrate business case",
+      <>{"Structured use of the Cloud Adoption Framework Strategy and Plan phases and the "}<Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Azure Migrate"}</Link>{" business case"}</>,
       "Technology-neutral recommendations, including where a workload should stay on-premises or move to SaaS",
     ],
     capabilities: [
@@ -362,7 +363,7 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is Cloud Strategy Advisory different from your Azure consulting services?", answer: "Strategy Advisory works with executive and board stakeholders on why and when to adopt Azure: outcomes, business case, roadmap and operating model. Our Azure consulting service covers the technical design that follows, such as Well-Architected reviews and landing zone architecture." },
+      { question: "How is Cloud Strategy Advisory different from your Azure consulting services?", answer: <>{"Strategy Advisory works with executive and board stakeholders on why and when to adopt Azure: outcomes, business case, roadmap and operating model. Our "}<Link href="/azure-consulting-managed-services" className="contextual-internal-link">{"Azure consulting service"}</Link>{" covers the technical design that follows, such as "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Well-Architected reviews"}</Link>{" and "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{" architecture."}</> },
       { question: "Which parts of the Cloud Adoption Framework does this cover?", answer: "The engagement centres on the CAF Strategy and Plan phases: defining motivations and outcomes, building the business case, rationalising the digital estate and creating the adoption plan. It also sets the governance and operating model principles that the Ready, Govern and Manage phases then implement." },
       { question: "Will the business case always recommend moving to Azure?", answer: "No. We model on-premises, Azure, hybrid and SaaS options side by side. Where a workload is better retained, replaced with SaaS or retired, the business case says so." },
       { question: "Who should be involved from our side?", answer: "Typically the CIO or CTO, a finance lead, the head of security or risk, and representatives of the main business units. Board or investment committee members join for the business case review." },
@@ -416,8 +417,8 @@ export const azureServices: CloudServiceItem[] = [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Savings delivered with native Azure tooling; reservations and savings plans are purchased in your own billing account.", approved: true },
     ],
     overviewParagraphs: [
-      "As Azure environments expand, cloud waste accelerates. Over-provisioned virtual machines, orphaned disks, unutilized App Service plans, and neglected snapshot retention can rapidly inflate monthly expenditure without improving application performance.",
-      "Devopstrio delivers an ongoing FinOps partnership that brings financial accountability to your engineering teams. We analyze your telemetry, execute automated rightsizing, orchestrate 1-year and 3-year Reservations and Savings Plans, and enforce automated shutdown schedules for non-production environments.",
+      <>{"As Azure environments expand, cloud waste accelerates. Over-provisioned virtual machines, orphaned disks, unutilized "}<Link href="/azure-application-modernisation-managed-services" className="contextual-internal-link">{"App Service"}</Link>{" plans, and neglected snapshot retention can rapidly inflate monthly expenditure without improving application performance."}</>,
+      <>{"Devopstrio delivers an ongoing "}<Link href="/azure-finops-managed-services" className="contextual-internal-link">{"FinOps partnership"}</Link>{" that brings financial accountability to your engineering teams. We analyze your telemetry, execute automated rightsizing, orchestrate 1-year and 3-year Reservations and Savings Plans, and enforce automated shutdown schedules for non-production environments."}</>,
     ],
     challenges: [
       "Uncontrolled monthly Azure bill increases without corresponding business growth.",
@@ -430,7 +431,7 @@ export const azureServices: CloudServiceItem[] = [
       "We combine automated cost analysis tools with senior engineering oversight to systematically identify waste, rightsize resources, and implement commitment strategies.",
     differentiatorBullets: [
       "Performance-guaranteed rightsizing—we never downsize without verifying CPU/memory telemetry",
-      "Full leverage of Azure Hybrid Benefit (AHB) for Windows Server and SQL Server licensing",
+      <>{"Full leverage of Azure Hybrid Benefit (AHB) for Windows Server and "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" licensing"}</>,
       "Automated policy enforcement preventing deployment of unauthorized high-cost SKU types",
       "Executive monthly cost reporting with clear unit economics and ROI dashboards",
     ],
@@ -488,9 +489,9 @@ export const azureServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "Will rightsizing our virtual machines impact application performance?", answer: "No. We analyze granular 30-day telemetry (P95/P99 CPU, memory, and IOPS) and execute rightsizing in controlled maintenance windows with instant rollback capability." },
-      { question: "How does Azure Hybrid Benefit reduce our costs?", answer: "If you own existing Windows Server or SQL Server licenses with Software Assurance, Azure Hybrid Benefit allows you to run Azure VMs at the reduced base Linux compute rate, saving up to 40-55%." },
+      { question: "How does Azure Hybrid Benefit reduce our costs?", answer: <>{"If you own existing Windows Server or "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" licenses with Software Assurance, Azure Hybrid Benefit allows you to run "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{" at the reduced base Linux compute rate, saving up to 40-55%."}</> },
       { question: "Should we buy Azure Reservations or an Azure savings plan for compute?", answer: "Reservations give the deepest discount for stable workloads on a specific VM family and region. A savings plan for compute applies an hourly commitment across eligible compute services and regions, so it suits estates that change shape. Most clients use a blend, which we model from your usage history before any purchase." },
-      { question: "How is this service different from your Azure FinOps service?", answer: "Cost optimisation is about direct savings actions: rightsizing, waste removal, storage tiering, licensing and commitment purchasing. Our Azure FinOps service runs the ongoing practice of allocation, showback, budgets and forecasting. Many clients start here and move to FinOps once the quick wins are banked." },
+      { question: "How is this service different from your Azure FinOps service?", answer: <>{"Cost optimisation is about direct savings actions: rightsizing, waste removal, storage tiering, licensing and commitment purchasing. Our "}<Link href="/azure-finops-managed-services" className="contextual-internal-link">{"Azure FinOps service"}</Link>{" runs the ongoing practice of allocation, showback, budgets and forecasting. Many clients start here and move to FinOps once the quick wins are banked."}</> },
     ],
     businessChallenges: ["Runaway cloud spending", "Lack of cost visibility", "Unused commitments"],
     devopstrioSolution: "Managed FinOps providing continuous rightsizing, reservation optimization, and tagging governance.",
@@ -542,7 +543,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "One-off cost reviews deliver a quick reduction, then spend drifts back. Lasting control comes from a FinOps practice: accurate cost allocation, budgets that teams own, forecasts finance can rely on, and a regular forum where engineering and finance make cost decisions together.",
-      "Devopstrio runs that practice for you on Azure. Following the FinOps Foundation framework, we establish allocation through tagging and cost allocation rules, deliver showback and chargeback, set budgets and anomaly alerts, track unit economics, and lead a recurring FinOps cadence with your stakeholders. One-off rightsizing and commitment purchasing sit with our Azure cost optimisation service.",
+      <>{"Devopstrio runs that practice for you on Azure. Following the FinOps Foundation framework, we establish allocation through tagging and cost allocation rules, deliver showback and chargeback, set budgets and anomaly alerts, track unit economics, and lead a recurring FinOps cadence with your stakeholders. One-off "}<Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"rightsizing"}</Link>{" and commitment purchasing sit with our Azure cost optimisation service."}</>,
     ],
     challenges: [
       "Large portions of Azure spend cannot be attributed to a team, product or cost centre.",
@@ -612,7 +613,7 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is FinOps different from your Azure cost optimisation service?", answer: "Cost optimisation focuses on direct savings actions such as rightsizing, waste removal and reservation purchasing. FinOps is the ongoing practice around it: allocation, showback and chargeback, budgets, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend." },
+      { question: "How is FinOps different from your Azure cost optimisation service?", answer: <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Cost optimisation"}</Link>{" focuses on direct savings actions such as rightsizing, waste removal and reservation purchasing. FinOps is the ongoing practice around it: allocation, showback and chargeback, budgets, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend."}</> },
       { question: "What is the difference between showback and chargeback?", answer: "Showback reports each team's Azure costs back to them for visibility. Chargeback goes further and bills those costs to the team's budget or cost centre. Many organisations start with showback and move to chargeback once allocation is accurate and trusted." },
       { question: "How do you handle shared costs that cannot be tagged?", answer: "We use Cost Management cost allocation rules to distribute shared costs, such as hub networking, security tooling or support plans, across consuming subscriptions or teams using agreed proportions." },
       { question: "Do we need a third-party FinOps platform?", answer: "Not usually. We build on Microsoft Cost Management, FOCUS exports, FinOps hubs from the Microsoft FinOps toolkit and Power BI. If you already use a third-party platform, we can work with it." },
@@ -639,9 +640,9 @@ export const azureServices: CloudServiceItem[] = [
     shortDescription:
       "Enterprise management of Azure Virtual Networks, ExpressRoute circuits, Load Balancers, NSGs, and multi-region hybrid compute infrastructure.",
     slaTier: "Enterprise Infrastructure - P1 < 15 min",
-    seoTitle: "Azure Infrastructure Services UK | Cloud Infrastructure Management",
+    seoTitle: "Azure Infrastructure Management UK | Devopstrio",
     seoDescription:
-      "Azure infrastructure services UK for virtual machines, cloud networking, infrastructure management, resource optimisation and reliable Azure environments.",
+      "Azure infrastructure management for UK businesses. Keep servers, networks and storage secure, monitored and cost-controlled. Talk to Devopstrio.",
     sectionCopy: {
       capabilitiesHeading: "Azure Infrastructure Services UK: Core Deliverables",
       capabilitiesSubheading: "Design, build and deployment support for the Microsoft Azure infrastructure that your applications and teams depend on.",
@@ -682,7 +683,7 @@ export const azureServices: CloudServiceItem[] = [
       "Hub-and-spoke VNet architectures with automated routing and inspection",
       "Zero-downtime Application Gateway and Load Balancer SSL/TLS certificate rotation",
       "Proactive capacity forecasting preventing disk exhaustion and quota limits",
-      "All infrastructure changes delivered as Bicep or Terraform through peer-reviewed pipelines",
+      <>{"All infrastructure changes delivered as "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" or "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" through peer-reviewed pipelines"}</>,
     ],
     capabilities: [
       { number: "01", title: "Infrastructure Design & Planning", description: "Plan compute, storage, networking and identity around your workload needs.", deliverables: ["Infrastructure design document", "Service and sizing recommendations", "Dependency and capacity notes"] },
@@ -737,10 +738,10 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Do you manage Azure ExpressRoute and hybrid connections?", answer: "Yes. We manage ExpressRoute circuits, partner interconnects, and redundant Site-to-Site VPN failover tunnels." },
-      { question: "Do you manage our infrastructure through Infrastructure as Code?", answer: "Yes. We bring existing resources under Bicep or Terraform, run changes through peer-reviewed pipelines and check regularly for drift, so the code remains an accurate record of your environment." },
+      { question: "Do you manage Azure ExpressRoute and hybrid connections?", answer: <>{"Yes. We manage "}<Link href="/azure-network-operations-managed-services" className="contextual-internal-link">{"ExpressRoute"}</Link>{" circuits, partner interconnects, and redundant Site-to-Site VPN failover tunnels."}</> },
+      { question: "Do you manage our infrastructure through Infrastructure as Code?", answer: <>{"Yes. We bring existing resources under "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" or "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", run changes through peer-reviewed pipelines and check regularly for drift, so the code remains an accurate record of your environment."}</> },
       { question: "How do you prevent capacity and quota problems?", answer: "We track VM, disk and storage utilisation in Azure Monitor alongside subscription quotas, tune autoscale rules and produce a quarterly capacity forecast so quota increases are requested before they are needed." },
-      { question: "Who handles day-to-day network monitoring and firewall changes?", answer: "Ongoing network monitoring, incident response and controlled network change sit with our Azure network operations service. This service focuses on the compute, storage and infrastructure foundation those networks connect." },
+      { question: "Who handles day-to-day network monitoring and firewall changes?", answer: <>{"Ongoing "}<Link href="/azure-network-operations-managed-services" className="contextual-internal-link">{"network monitoring"}</Link>{", incident response and controlled network change sit with our Azure network operations service. This service focuses on the compute, storage and infrastructure foundation those networks connect."}</> },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
     devopstrioSolution: "24/7 Azure Virtual Network, ExpressRoute, and compute operations engineered for 99.99% availability using Azure Monitor and Policy.",
@@ -862,7 +863,7 @@ export const azureServices: CloudServiceItem[] = [
       industry: "Logistics & Supply Chain",
       clientProfile: "Representative scenario: a UK third-party logistics operator with warehouse sites across the country connected to an Azure-hosted warehouse management system.",
       challenge: "Site VPN tunnels dropped intermittently and took hours to diagnose, and ad hoc firewall changes had twice blocked handheld scanner traffic during live shifts. Warehouses ran around the clock, but nobody watched the network overnight.",
-      solution: "Devopstrio deployed Connection Monitor path tests from each site, added VPN and BGP health alerting, and moved Azure Firewall policy into Terraform with peer-reviewed changes and rollback plans. A 24/7 NOC with runbooks for common site faults took over monitoring and provider escalation.",
+      solution: <>{"Devopstrio deployed Connection Monitor path tests from each site, added VPN and BGP health alerting, and moved Azure Firewall policy into "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" with peer-reviewed changes and rollback plans. A 24/7 NOC with runbooks for common site faults took over monitoring and provider escalation."}</>,
       outcomes: [
         { stat: "24/7/365", label: "Network operations cover aligned to round-the-clock warehouse shifts" },
         { stat: "< 15 min", label: "P1 response target for site connectivity incidents" },
@@ -871,8 +872,8 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How does this differ from your Azure infrastructure management service?", answer: "Infrastructure management covers the wider Azure foundation, including compute, storage and capacity. Network Operations is a dedicated 24/7 NOC service focused on monitoring, incident response and change control for Azure networking: VNets, firewalls, edge services, hybrid connectivity and DNS." },
-      { question: "How do you control changes to firewall and NSG rules?", answer: "Every network rule change goes through a change request with peer review, is deployed through Bicep or Terraform from source control, and has a documented rollback. Emergency changes are reviewed retrospectively and recorded in the same way." },
+      { question: "How does this differ from your Azure infrastructure management service?", answer: <><Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Infrastructure management"}</Link>{" covers the wider Azure foundation, including compute, storage and capacity. Network Operations is a dedicated 24/7 NOC service focused on monitoring, incident response and change control for Azure networking: VNets, firewalls, edge services, "}<Link href="/azure-hybrid-cloud-managed-services" className="contextual-internal-link">{"hybrid connectivity"}</Link>{" and DNS."}</> },
+      { question: "How do you control changes to firewall and NSG rules?", answer: <>{"Every network rule change goes through a change request with peer review, is deployed through "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" or "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" from source control, and has a documented rollback. Emergency changes are reviewed retrospectively and recorded in the same way."}</> },
       { question: "Can you work with our ExpressRoute connectivity provider during an outage?", answer: "Yes. With your authorisation we raise and track faults with your ExpressRoute or telecoms provider, share diagnostics such as BGP and circuit metrics, and keep your team updated until service is restored." },
       { question: "Do you still use NSG flow logs?", answer: "Microsoft is retiring NSG flow logs in favour of virtual network flow logs. We enable VNet flow logs with Traffic Analytics for new deployments and plan migration from NSG flow logs ahead of the retirement date." },
     ],
@@ -926,7 +927,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Migrating enterprise workloads to Microsoft Azure unlocks scalability, modern security, and operational agility. However, without systematic planning, migrations risk unexpected downtime, broken application dependencies, and budget overruns.",
-      "Devopstrio executes structured, low-risk Azure migrations following the Microsoft Cloud Adoption Framework. We assess your estate with Azure Migrate, establish enterprise landing zones, replicate data continuously, and execute seamless cutovers with proven rollback plans.",
+      <>{"Devopstrio executes structured, low-risk Azure migrations following the Microsoft "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"Cloud Adoption Framework"}</Link>{". We assess your estate with Azure Migrate, establish enterprise "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zones"}</Link>{", replicate data continuously, and execute seamless cutovers with proven rollback plans."}</>,
     ],
     challenges: [
       "Complex inter-application dependencies risking operational failure post-migration.",
@@ -936,7 +937,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Methodical Azure Migration Framework",
     solutionDescription:
-      "We provide end-to-end migration management across discovery, landing zone preparation, continuous replication, and cutover execution.",
+      <>{"We provide end-to-end migration management across discovery, "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{" preparation, continuous replication, and cutover execution."}</>,
     differentiatorBullets: [
       "Comprehensive dependency mapping using Azure Migrate and network traffic analysis",
       "Continuous background block-level replication minimizing final cutover windows",
@@ -997,9 +998,9 @@ export const azureServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "How long does a typical migration to Azure take?", answer: "A pilot migration typically executes in 3-4 weeks. Enterprise estates of 50-200 VMs are delivered in structured waves over 2-4 months." },
-      { question: "Can you migrate VMware workloads without changing them?", answer: "Yes. Azure Migrate can replicate VMware VMs agentlessly and rehost them as Azure VMs. Where workloads must remain on vSphere, Azure VMware Solution lets you move them with VMware HCX and keep existing tooling." },
+      { question: "Can you migrate VMware workloads without changing them?", answer: <>{"Yes. Azure Migrate can replicate VMware VMs agentlessly and rehost them as "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{". Where workloads must remain on vSphere, "}<Link href="/azure-hybrid-cloud-managed-services" className="contextual-internal-link">{"Azure VMware Solution"}</Link>{" lets you move them with VMware HCX and keep existing tooling."}</> },
       { question: "What happens if a cutover does not go to plan?", answer: "Each wave has agreed go and no-go criteria and a rehearsed rollback procedure. Because source systems remain intact until sign-off, we can fail back within the cutover window if validation tests fail." },
-      { question: "Do you refactor applications during the migration?", answer: "This service focuses on rehosting servers and data into Azure with minimal change. Refactoring and re-platforming onto Azure PaaS is handled by our Azure application modernisation service, typically once workloads are stable in Azure." },
+      { question: "Do you refactor applications during the migration?", answer: <>{"This service focuses on rehosting servers and data into Azure with minimal change. "}<Link href="/azure-application-modernisation-managed-services" className="contextual-internal-link">{"Refactoring"}</Link>{" and re-platforming onto Azure PaaS is handled by our Azure application modernisation service, typically once workloads are stable in Azure."}</> },
     ],
     businessChallenges: ["Downtime risks", "Legacy hardware dependency", "Cloud skill gaps"],
     devopstrioSolution: "Structured Azure Migrate framework ensuring zero data loss and minimal cutover windows.",
@@ -1040,8 +1041,8 @@ export const azureServices: CloudServiceItem[] = [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "All source code, IaC and pipelines remain in client-owned repositories.", approved: true },
     ],
     overviewParagraphs: [
-      "Many organisations moved their applications to Azure as virtual machines and found the hard problems came with them: monolithic codebases that take weeks to release, unsupported .NET Framework versions, self-managed SQL Server instances and scaling that depends on adding bigger VMs. Rehosting changes where an application runs, not how it is built or operated.",
-      "Devopstrio modernises applications at the code and platform level. We assess each application against the Microsoft Cloud Adoption Framework modernisation strategies, then re-platform onto App Service, Azure Container Apps or Azure Functions, break monoliths into independently deployable services where it pays off, upgrade .NET runtimes, and move data onto managed PaaS databases fronted by Azure API Management.",
+      <>{"Many organisations moved their applications to Azure as virtual machines and found the hard problems came with them: monolithic codebases that take weeks to release, unsupported .NET Framework versions, self-managed "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" instances and scaling that depends on adding bigger VMs. Rehosting changes where an application runs, not how it is built or operated."}</>,
+      <>{"Devopstrio modernises applications at the code and platform level. We assess each application against the Microsoft "}<Link href="/azure-cloud-strategy-advisory-managed-services" className="contextual-internal-link">{"Cloud Adoption Framework"}</Link>{" modernisation strategies, then re-platform onto App Service, Azure Container Apps or Azure Functions, break monoliths into independently deployable services where it pays off, upgrade .NET runtimes, and move data onto "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"managed PaaS databases"}</Link>{" fronted by Azure API Management."}</>,
     ],
     challenges: [
       "Monolithic applications where a small change requires a full regression cycle and a risky weekend release.",
@@ -1056,7 +1057,7 @@ export const azureServices: CloudServiceItem[] = [
       "Per-application decisions (replatform, refactor, rebuild or retire) backed by a scored portfolio assessment",
       "Incremental strangler fig refactoring that keeps the existing application in service throughout",
       "Containers and serverless chosen on workload fit, not preference: App Service, Container Apps, Functions or AKS",
-      "Every modernised service delivered with IaC, CI/CD and observability ready for 24/7 managed operations",
+      <>{"Every modernised service delivered with "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"IaC"}</Link>{", "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{" and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link>{" ready for 24/7 managed operations"}</>,
     ],
     capabilities: [
       {
@@ -1068,7 +1069,7 @@ export const azureServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Containerisation & Re-platforming",
-        description: "Packaging applications as containers and moving them onto managed runtimes such as Azure App Service, Azure Container Apps and, where orchestration control is required, AKS.",
+        description: <>{"Packaging applications as containers and moving them onto managed runtimes such as Azure App Service, Azure Container Apps and, where orchestration control is required, "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{"."}</>,
         deliverables: ["Hardened container images in Azure Container Registry", "App Service or Container Apps environments defined in Bicep/Terraform", "Autoscaling rules based on HTTP, queue and event triggers"],
       },
       {
@@ -1083,7 +1084,7 @@ export const azureServices: CloudServiceItem[] = [
         description: "Publishing consistent, secured APIs through Azure API Management and moving self-managed databases onto Azure SQL Database, Azure SQL Managed Instance, Azure Database for PostgreSQL or Azure Cosmos DB.",
         deliverables: ["API Management gateway with policies, versioning and developer portal", "Database re-platforming and schema compatibility remediation", "Private endpoint networking and Entra ID authentication for data services"],
       },
-      { number: "05", title: "Application Observability and Performance Engineering", description: "Instrumenting modernised services with OpenTelemetry and Application Insights, defining service-level objectives and load testing critical user journeys with Azure Load Testing before each major release.", deliverables: ["Distributed tracing and dependency maps for every modernised service", "Service-level objectives with alert rules tied to user journeys", "Load test plans and baseline performance results in the pipeline"] },
+      { number: "05", title: "Application Observability and Performance Engineering", description: <>{"Instrumenting modernised services with "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{" and Application Insights, defining service-level objectives and load testing critical user journeys with Azure Load Testing before each major release."}</>, deliverables: ["Distributed tracing and dependency maps for every modernised service", "Service-level objectives with alert rules tied to user journeys", "Load test plans and baseline performance results in the pipeline"] },
       { number: "06", title: "Application Identity, Secrets and Configuration Modernisation", description: "Replacing connection strings and embedded credentials with managed identities and Entra ID authentication, moving secrets into Azure Key Vault and externalising settings and feature flags into Azure App Configuration.", deliverables: ["Managed identity design for application-to-service access", "Key Vault references in place of stored secrets", "Centralised configuration and feature flags for progressive rollout"] },
     ],
     inclusions: [
@@ -1094,7 +1095,7 @@ export const azureServices: CloudServiceItem[] = [
     lifecycleSteps: [
       { step: "01", title: "Assess & Prioritise", description: "We analyse code, runtime dependencies, data stores and integrations, then agree the target platform and order of work for each application.", outcome: "Prioritised modernisation roadmap with a clear path per application." },
       { step: "02", title: "Modernise Incrementally", description: "We re-platform or refactor in small releases, routing traffic gradually to new services while the existing application stays live.", outcome: "Modernised components in production without a big-bang rewrite." },
-      { step: "03", title: "Operate & Optimise", description: "Modernised applications move into 24/7 managed operations with performance, cost and reliability tuning.", outcome: "Supportable, observable applications on managed Azure services." },
+      { step: "03", title: "Operate & Optimise", description: <>{"Modernised applications move into "}<Link href="/azure-managed-services" className="contextual-internal-link">{"24/7 managed operations"}</Link>{" with performance, cost and reliability tuning."}</>, outcome: "Supportable, observable applications on managed Azure services." },
       { step: "04", title: "Hypercare and Stabilisation", description: "After each modernised component goes live, engineers who built it stay on hand to watch error rates, latency and user feedback and fix issues before full handover.", outcome: "Stable modernised services formally accepted into managed operations." },
       { step: "05", title: "Performance and Reliability Tuning", description: "We use production telemetry and repeat load tests to tune autoscaling rules, database performance and retry behaviour as real traffic patterns emerge.", outcome: "Services that meet agreed service-level objectives under peak load." },
       { step: "06", title: "Quarterly Portfolio Review", description: "Each quarter we revisit the application portfolio, retire legacy components that the new services have replaced and reprioritise the next applications on the roadmap.", outcome: "An up-to-date modernisation roadmap with legacy footprint steadily reduced." },
@@ -1108,7 +1109,7 @@ export const azureServices: CloudServiceItem[] = [
     benefits: [
       { metric: "99.99%", label: "Target Availability", description: "Zone-redundant managed runtimes and databases replace single-VM deployments.", classification: "contractual" },
       { metric: "24/7/365", label: "Managed Operations", description: "Modernised applications are monitored and supported around the clock after go-live.", classification: "operational" },
-      { metric: "Zero", label: "Vendor Lock-in", description: "Open container standards and client-owned code, IaC and pipelines.", classification: "operational" },
+      { metric: "Zero", label: "Vendor Lock-in", description: <>{"Open container standards and client-owned code, "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" and pipelines."}</>, classification: "operational" },
       { metric: "Incremental", label: "Release-by-Release Delivery", description: "Modernisation is shipped in small releases alongside the live application, with no big-bang rewrite or cutover weekend.", classification: "operational" },
     ],
     industries: [
@@ -1130,9 +1131,9 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is application modernisation different from your Azure cloud migration service?", answer: "Cloud migration moves servers and data into Azure, usually through Azure Migrate waves and rehosting. Application modernisation changes the applications themselves: re-platforming them onto managed runtimes, refactoring code, upgrading frameworks and moving to PaaS databases. Many clients migrate first and modernise afterwards; others modernise instead of rehosting." },
+      { question: "How is application modernisation different from your Azure cloud migration service?", answer: <><Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Cloud migration"}</Link>{" moves servers and data into Azure, usually through Azure Migrate waves and rehosting. Application modernisation changes the applications themselves: re-platforming them onto managed runtimes, refactoring code, upgrading frameworks and moving to PaaS databases. Many clients migrate first and modernise afterwards; others modernise instead of rehosting."}</> },
       { question: "Do we have to rewrite our applications as microservices?", answer: "No. Microservices are not always the right answer. Many applications get most of the benefit from re-platforming onto App Service or Container Apps with a managed database. We only recommend decomposition where independent scaling or release cadence justifies the added complexity." },
-      { question: "When do you recommend Azure Container Apps rather than AKS?", answer: "Azure Container Apps suits most web APIs, background workers and event-driven services because it removes cluster management and supports scale to zero. We recommend AKS where you need full Kubernetes API control, custom operators or very large, multi-team clusters." },
+      { question: "When do you recommend Azure Container Apps rather than AKS?", answer: <>{"Azure Container Apps suits most web APIs, background workers and event-driven services because it removes cluster management and supports scale to zero. We recommend "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{" where you need full Kubernetes API control, custom operators or very large, multi-team clusters."}</> },
       { question: "Can you upgrade our .NET Framework applications to modern .NET?", answer: "Yes. We assess compatibility, remediate unsupported libraries and Windows-specific dependencies, and upgrade to a current long-term support .NET release with automated regression testing, so applications can run on Linux containers or App Service." },
     ],
     businessChallenges: ["Slow, risky releases from monolithic code", "Unsupported legacy frameworks", "Rehosted VMs that do not scale efficiently"],
@@ -1192,12 +1193,12 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Protecting cloud infrastructure requires effective access controls, security monitoring and regular configuration reviews. Misconfigured resources, unauthorised access and security gaps can expose business data and disrupt cloud operations.",
-      "Devopstrio provides Azure security management services UK businesses can use to strengthen their cloud security. We review security configurations, manage access permissions, monitor cloud environments and implement security controls. Our approach helps businesses protect sensitive information, identify potential risks and maintain better visibility across their Microsoft Azure infrastructure.",
+      <>{"Devopstrio provides Azure security management services UK businesses can use to strengthen their cloud security. We review security configurations, manage access permissions, monitor cloud environments and implement security controls. Our approach helps businesses protect sensitive information, identify potential risks and maintain better visibility across their Microsoft "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure infrastructure"}</Link>{"."}</>,
     ],
     challenges: [
       "Alert fatigue from thousands of unprioritized security notifications.",
       "Over-privileged IAM roles and unmanaged service principals creating privilege escalation risks.",
-      "Compliance audit failures due to non-standardized configurations and missing security logs.",
+      <><Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"Compliance audit"}</Link>{" failures due to non-standardized configurations and missing security logs."}</>,
       "Unpatched vulnerabilities and exposed secrets in VMs, containers and application configuration.",
     ],
     solutionHeading: "24/7 Managed Azure Threat Defense",
@@ -1214,7 +1215,7 @@ export const azureServices: CloudServiceItem[] = [
       { number: "02", title: "Identity & Access Management", description: "Manage who can access Azure resources and how permissions are reviewed.", deliverables: ["Microsoft Entra ID configuration review", "Role-based access model", "Privileged access review"] },
       { number: "03", title: "Microsoft Defender for Cloud Management", description: "Configure and review security recommendations across your subscriptions.", deliverables: ["Defender for Cloud configuration", "Secure score review", "Recommendation tracking"] },
       { number: "04", title: "Security Monitoring & Alerting", description: "Collect and review security events from across your Azure environment.", deliverables: ["Microsoft Sentinel configuration", "Alert rules and escalation paths", "Monitoring dashboards"] },
-      { number: "05", title: "Policy, Compliance & Governance", description: "Apply Azure Policy and map controls to your regulatory requirements.", deliverables: ["Azure Policy configuration", "Compliance control mapping", "Evidence and audit support notes"] },
+      { number: "05", title: "Policy, Compliance & Governance", description: <>{"Apply "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" and map controls to your regulatory requirements."}</>, deliverables: ["Azure Policy configuration", "Compliance control mapping", "Evidence and audit support notes"] },
       { number: "06", title: "Security Reviews & Reporting", description: "Review security activity regularly and share clear updates.", deliverables: ["Monthly security report", "Updated risk register", "Leadership summary"] },
     ],
     inclusions: [
@@ -1262,10 +1263,10 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How does Devopstrio manage Microsoft Sentinel data ingestion costs?", answer: "We optimize Sentinel costs by configuring data collection rules (DCRs) to filter redundant event logs and utilize Azure Monitor Basic/Archive logs for long-term compliance retention." },
+      { question: "How does Devopstrio manage Microsoft Sentinel data ingestion costs?", answer: <>{"We optimize "}<Link href="/azure-sentinel-siem-managed-services" className="contextual-internal-link">{"Sentinel"}</Link>{" costs by configuring data collection rules (DCRs) to filter redundant event logs and utilize Azure Monitor Basic/Archive logs for long-term compliance retention."}</> },
       { question: "Which Defender for Cloud plans do we need?", answer: "It depends on your workloads. We assess your estate and enable plans such as Defender for Servers, Containers, Databases, Storage and Defender CSPM only where they add value, then review coverage and cost each quarter." },
-      { question: "How do you improve our Secure Score without disrupting production?", answer: "We prioritise recommendations by risk and effort, test changes in non-production first and apply them through Infrastructure as Code during agreed change windows, tracking Secure Score progress monthly." },
-      { question: "Do you also run Microsoft Sentinel and Azure Policy governance?", answer: "Those are delivered by dedicated services: our managed Microsoft Sentinel SIEM service for detection and SOC response, and our Azure governance service for policy, RBAC and compliance reporting. This service focuses on Defender for Cloud posture, workload protection and identity hardening." },
+      { question: "How do you improve our Secure Score without disrupting production?", answer: <>{"We prioritise recommendations by risk and effort, test changes in non-production first and apply them through "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" during agreed change windows, tracking Secure Score progress monthly."}</> },
+      { question: "Do you also run Microsoft Sentinel and Azure Policy governance?", answer: <>{"Those are delivered by dedicated services: our managed "}<Link href="/azure-sentinel-siem-managed-services" className="contextual-internal-link">{"Microsoft Sentinel SIEM"}</Link>{" service for detection and SOC response, and our "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure governance service"}</Link>{" for policy, RBAC and compliance reporting. This service focuses on Defender for Cloud posture, workload protection and identity hardening."}</> },
     ],
     businessChallenges: ["Cloud breaches", "Compliance audit failures", "Alert fatigue"],
     devopstrioSolution: "24/7 Sentinel SIEM/SOAR and Defender for Cloud management providing continuous threat containment.",
@@ -1319,7 +1320,7 @@ export const azureServices: CloudServiceItem[] = [
     solutionDescription:
       "We combine Sentinel engineering (data, detections and automation) with a 24/7 SOC that triages, investigates and contains incidents, so the platform delivers outcomes rather than dashboards.",
     differentiatorBullets: [
-      "Detection-as-code: analytics rules, hunting queries and workbooks version-controlled and deployed through CI/CD",
+      <>{"Detection-as-code: analytics rules, hunting queries and workbooks version-controlled and deployed through "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"CI/CD"}</Link></>,
       "Ingestion designed by value, routing high-volume, low-value logs to lower-cost tiers instead of the analytics tier",
       "Unified incident handling across Microsoft Sentinel and Defender XDR in the Microsoft Defender portal",
       "Documented escalation paths and automated containment agreed with you before go-live",
@@ -1340,7 +1341,7 @@ export const azureServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "SOAR Playbooks & Incident Automation",
-        description: "Automating enrichment, notification and containment with automation rules and Logic Apps playbooks, such as disabling compromised accounts or isolating devices through Defender for Endpoint.",
+        description: <>{"Automating enrichment, notification and containment with automation rules and Logic Apps playbooks, such as disabling compromised accounts or isolating devices through "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"Defender for Endpoint"}</Link>{"."}</>,
         deliverables: ["Enrichment and triage playbooks", "Approved containment playbooks", "Automation rule library for incident routing"],
       },
       {
@@ -1396,7 +1397,7 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is this different from your Azure Security Management service?", answer: "Azure Security Management focuses on protecting the Azure estate itself: Defender for Cloud posture, workload protection and identity hardening. Sentinel Managed SIEM is a dedicated detection and response service that collects logs from Azure, Microsoft 365, on-premises and third-party sources and has our SOC investigate and respond to incidents 24/7." },
+      { question: "How is this different from your Azure Security Management service?", answer: <><Link href="/azure-security-managed-services" className="contextual-internal-link">{"Azure Security Management"}</Link>{" focuses on protecting the Azure estate itself: Defender for Cloud posture, workload protection and identity hardening. Sentinel Managed SIEM is a dedicated "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"detection and response service"}</Link>{" that collects logs from Azure, "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{", on-premises and third-party sources and has our SOC investigate and respond to incidents 24/7."}</> },
       { question: "How do you keep Sentinel ingestion costs under control?", answer: "We filter and transform data at collection with data collection rules, route high-volume, low-value logs to lower-cost tiers such as the Sentinel data lake or Auxiliary/Basic logs, size commitment tiers to actual usage, and review ingestion by source every month." },
       { question: "Do you work in the Microsoft Defender portal or the Azure portal?", answer: "We operate Sentinel through the unified security operations experience in the Microsoft Defender portal, which Microsoft is making the primary home for Sentinel. This lets our analysts handle Sentinel and Defender XDR incidents in a single queue." },
       { question: "Can we keep our own analysts involved?", answer: "Yes. Many clients run a co-managed model where their team handles business-hours triage and we cover out-of-hours, escalations and detection engineering. Responsibilities and escalation paths are agreed in a runbook before go-live." },
@@ -1448,7 +1449,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "As Azure estates grow, subscriptions multiply, owners change and exceptions accumulate. Without a deliberate governance model, organisations end up with standing Owner permissions, untagged resources nobody can account for, workloads deployed to unapproved regions and a scramble for evidence every time an auditor asks.",
-      "Devopstrio designs and operates Azure governance as a continuous service. We structure management groups and subscriptions in line with Azure landing zone guidance, enforce standards with Azure Policy initiatives, implement least-privilege RBAC with Entra Privileged Identity Management, and map controls to frameworks such as ISO 27001, CIS Microsoft Azure Foundations and the NCSC Cloud Security Principles so compliance evidence is always current.",
+      <>{"Devopstrio designs and operates Azure governance as a continuous service. We structure management groups and subscriptions in line with Azure landing zone guidance, enforce standards with Azure Policy initiatives, implement least-privilege RBAC with Entra Privileged Identity Management, and map controls to frameworks such as ISO 27001, CIS Microsoft Azure Foundations and the NCSC "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Cloud Security"}</Link>{" Principles so compliance evidence is always current."}</>,
     ],
     challenges: [
       "Subscription sprawl with no consistent hierarchy, ownership or policy inheritance.",
@@ -1537,9 +1538,9 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is Azure Governance different from your security management and Sentinel services?", answer: "Governance sets and enforces the rules for how Azure is used: structure, policy, access, tagging and compliance evidence. Security management protects workloads with Defender for Cloud, and Sentinel Managed SIEM detects and responds to active threats. The three work together, but governance is preventive and compliance-focused rather than threat detection." },
+      { question: "How is Azure Governance different from your security management and Sentinel services?", answer: <>{"Governance sets and enforces the rules for how Azure is used: structure, policy, access, tagging and compliance evidence. Security management protects workloads with "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Defender for Cloud"}</Link>{", and "}<Link href="/azure-sentinel-siem-managed-services" className="contextual-internal-link">{"Sentinel Managed SIEM"}</Link>{" detects and responds to active threats. The three work together, but governance is preventive and compliance-focused rather than threat detection."}</> },
       { question: "Will enforcing Azure Policy break our existing workloads?", answer: "We roll out new policies in audit mode first, review the compliance results with your teams and agree exemptions or remediation before switching to deny or automated remediation. Exemptions are recorded with an owner and an expiry date." },
-      { question: "Which compliance frameworks can you report against?", answer: "We commonly configure Defender for Cloud regulatory compliance for the Microsoft cloud security benchmark, ISO 27001, CIS Microsoft Azure Foundations and NIST SP 800-53, and map controls to the NCSC Cloud Security Principles and Cyber Essentials for UK organisations." },
+      { question: "Which compliance frameworks can you report against?", answer: <>{"We commonly configure Defender for Cloud regulatory compliance for the Microsoft cloud security benchmark, ISO 27001, CIS Microsoft Azure Foundations and NIST SP 800-53, and map controls to the NCSC Cloud Security Principles and "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" for UK organisations."}</> },
       { question: "Can you govern subscriptions owned by different business units or suppliers?", answer: "Yes. Management groups and policy inheritance let us apply a common baseline across all subscriptions while allowing scoped differences, and Azure Lighthouse provides delegated, auditable access for suppliers without sharing credentials." },
     ],
     businessChallenges: ["Subscription sprawl", "Excessive standing privileges", "Manual audit evidence gathering"],
@@ -1599,7 +1600,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Managing development and deployment workflows requires automation, continuous monitoring and consistent processes. Without effective DevOps practices, teams may face deployment delays, configuration issues and inefficient development cycles.",
-      "Devopstrio provides Azure DevOps management services UK businesses can use to streamline development, deployment and cloud operations. We configure CI/CD pipelines, automate workflows, manage development environments and monitor deployment processes. Our approach helps businesses reduce manual tasks, improve release efficiency and maintain consistent development and production environments.",
+      <>{"Devopstrio provides Azure DevOps management services UK businesses can use to streamline development, deployment and cloud operations. We configure "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", automate workflows, manage development environments and monitor deployment processes. Our approach helps businesses reduce manual tasks, improve release efficiency and maintain consistent development and production environments."}</>,
     ],
     challenges: [
       "Slow, manual deployment processes delaying feature delivery to customers.",
@@ -1612,7 +1613,7 @@ export const azureServices: CloudServiceItem[] = [
       "We establish secure, scalable developer platforms that empower your engineers to deploy safely with automated governance.",
     differentiatorBullets: [
       "Standardized multi-stage pipelines with automated approval gates and canary rollouts",
-      "GitOps-driven infrastructure management using Terraform and Azure Bicep",
+      <>{"GitOps-driven "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure management"}</Link>{" using "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" and Azure "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Bicep"}</Link></>,
       "Integrated pipeline security scanning using GitHub Advanced Security and Defender for DevOps",
       "Workload identity federation (OpenID Connect) replacing long-lived secrets in pipeline service connections",
     ],
@@ -1672,7 +1673,7 @@ export const azureServices: CloudServiceItem[] = [
       { question: "Do you support GitHub Actions as well as Azure DevOps?", answer: "Yes. We support both Azure DevOps Pipelines and GitHub Actions, including enterprise runner scaling and hybrid workflows." },
       { question: "Can you migrate us from Jenkins or Azure DevOps to GitHub?", answer: "Yes. We migrate repositories and pipelines using GitHub Enterprise Importer and GitHub Actions Importer, convert pipeline logic to reusable workflows, and run both systems in parallel until every team has moved over." },
       { question: "How do you remove secrets from our pipelines?", answer: "We replace stored credentials with workload identity federation for Azure service connections and OpenID Connect for GitHub Actions, move any remaining secrets into Azure Key Vault, and enable secret scanning with push protection so new secrets do not reach your repositories." },
-      { question: "Do you manage Terraform state and Bicep deployments?", answer: "Yes. We store Terraform state in secured, versioned Azure Storage with state locking, run plan and apply through pipelines with approval gates, and use Bicep deployment stacks or what-if checks so every infrastructure change is reviewed before it reaches production." },
+      { question: "Do you manage Terraform state and Bicep deployments?", answer: <>{"Yes. We store "}<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" state in secured, versioned Azure Storage with state locking, run plan and apply through pipelines with approval gates, and use "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" deployment stacks or what-if checks so every infrastructure change is reviewed before it reaches production."}</> },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
     devopstrioSolution: "Managed platform engineering delivering automated Azure DevOps Pipelines, GitHub Actions, and production-ready Bicep and Terraform IaC.",
@@ -1714,7 +1715,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "As engineering organisations scale on Azure, each product team often builds its own way of provisioning infrastructure, wiring up networking, handling secrets and meeting security requirements. The result is duplicated effort, inconsistent environments, long waits for tickets to be actioned and a high cognitive load on developers who would rather ship features.",
-      "Devopstrio builds and runs internal developer platforms on Azure. We work with your teams to define golden paths for the most common workload types, package them as reusable Bicep and Terraform modules and software templates, expose them through a developer portal such as Backstage, and provide self-service environments through Azure Deployment Environments and cloud developer workstations. We run the platform as a product, with a roadmap, user feedback and measured developer experience.",
+      <>{"Devopstrio builds and runs internal developer platforms on Azure. We work with your teams to define golden paths for the most common workload types, package them as reusable "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Bicep"}</Link>{" and Terraform modules and software templates, expose them through a developer portal such as Backstage, and provide self-service environments through Azure Deployment Environments and cloud developer workstations. We run the platform as a product, with a roadmap, user feedback and measured developer experience."}</>,
     ],
     challenges: [
       "Developers waiting days for infrastructure tickets to be fulfilled by a central operations team.",
@@ -1741,7 +1742,7 @@ export const azureServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Golden Paths & Reusable IaC Modules",
-        description: "Designing opinionated, end-to-end templates for common workloads such as web APIs, event-driven services and data pipelines, backed by versioned Bicep and Terraform modules with security and tagging built in.",
+        description: <>{"Designing opinionated, end-to-end templates for common workloads such as web APIs, event-driven services and "}<Link href="/azure-data-platform-managed-services" className="contextual-internal-link">{"data pipelines"}</Link>{", backed by versioned Bicep and Terraform modules with security and tagging built in."}</>,
         deliverables: ["Golden path templates for priority workload types", "Versioned Bicep/Terraform module registry", "Module testing and release process"],
       },
       {
@@ -1794,7 +1795,7 @@ export const azureServices: CloudServiceItem[] = [
       industry: "Technology & SaaS",
       clientProfile: "Representative scenario: a UK B2B SaaS company with 200 engineers across multiple product teams on Azure.",
       challenge: "Product teams raised tickets for every new environment and waited on a small operations team, while each team maintained its own Terraform with different security and tagging practices. New engineers needed weeks to make their first production change, and nobody had a reliable view of which services existed or who owned them.",
-      solution: "Devopstrio worked with the teams to define golden paths for web APIs and event-driven workers on Azure Container Apps, built on Azure Verified Modules with security and tagging built in. A Backstage portal with a software catalogue and scaffolder templates was integrated with Entra ID and GitHub, and Azure Deployment Environments gave developers on-demand, policy-compliant environments.",
+      solution: <>{"Devopstrio worked with the teams to define golden paths for web APIs and event-driven workers on "}<Link href="/azure-application-modernisation-managed-services" className="contextual-internal-link">{"Azure Container Apps"}</Link>{", built on Azure Verified Modules with security and tagging built in. A Backstage portal with a software catalogue and scaffolder templates was integrated with Entra ID and GitHub, and Azure Deployment Environments gave developers on-demand, policy-compliant environments."}</>,
       outcomes: [
         { stat: "Self-service", label: "Environment provisioning from approved templates instead of tickets" },
         { stat: "100%", label: "New services registered in the software catalogue with a named owner" },
@@ -1803,10 +1804,10 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is platform engineering different from your Azure DevOps management service?", answer: "Azure DevOps management administers your CI/CD tooling: pipelines, runners, Azure DevOps and GitHub organisations. Platform engineering builds an internal developer platform on top: golden paths, a developer portal, self-service environments and reusable infrastructure modules, run as a product for your engineering teams." },
-      { question: "Do we have to use Backstage?", answer: "No. Backstage is a common choice because it is open source and extensible, but we can also build on GitHub-native tooling, Azure Deployment Environments or an existing portal. The golden paths and IaC modules are the core of the platform; the portal is how developers reach them." },
+      { question: "How is platform engineering different from your Azure DevOps management service?", answer: <><Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link>{" management administers your "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{" tooling: pipelines, runners, Azure DevOps and GitHub organisations. Platform engineering builds an internal developer platform on top: golden paths, a developer portal, self-service environments and reusable infrastructure modules, run as a product for your engineering teams."}</> },
+      { question: "Do we have to use Backstage?", answer: <>{"No. Backstage is a common choice because it is open source and extensible, but we can also build on GitHub-native tooling, Azure Deployment Environments or an existing portal. The golden paths and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" modules are the core of the platform; the portal is how developers reach them."}</> },
       { question: "How do you measure whether the platform is working?", answer: "We track adoption of golden paths, time to provision environments, time for a new engineer to make a first production change, delivery metrics such as deployment frequency and change failure rate, and regular developer experience surveys." },
-      { question: "Will a platform reduce our teams' flexibility?", answer: "Golden paths are the recommended route, not the only route. Teams can extend or step off a path when they have a genuine need, provided they still meet the guardrails enforced by Azure Policy and pipeline checks." },
+      { question: "Will a platform reduce our teams' flexibility?", answer: <>{"Golden paths are the recommended route, not the only route. Teams can extend or step off a path when they have a genuine need, provided they still meet the guardrails enforced by "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" and pipeline checks."}</> },
     ],
     businessChallenges: ["Slow, ticket-based infrastructure provisioning", "Inconsistent patterns across teams", "High developer cognitive load"],
     devopstrioSolution: "Internal developer platforms on Azure with golden paths, a Backstage developer portal, reusable Bicep/Terraform modules and self-service environments, operated as a product.",
@@ -1880,7 +1881,7 @@ export const azureServices: CloudServiceItem[] = [
       "Automated blue/green and canary cluster upgrade validation eliminating downtime",
       "Modern Azure CNI Overlay networking preventing virtual network IP exhaustion",
       "Integration of GitOps workflows using ArgoCD or Flux for automated application delivery",
-      "Workload Identity, Azure Policy for Kubernetes and Defender for Containers applied as a standard security baseline",
+      <>{"Workload Identity, "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" for Kubernetes and Defender for Containers applied as a standard security baseline"}</>,
     ],
     capabilities: [
       { number: "01", title: "AKS Assessment & Design", description: "A review of your applications, container needs and cluster requirements.", deliverables: ["AKS architecture design", "Node pool and sizing recommendations", "Cluster design document"] },
@@ -1937,8 +1938,8 @@ export const azureServices: CloudServiceItem[] = [
     faqs: [
       { question: "How do you handle AKS version end-of-life deprecations?", answer: "We track Kubernetes release cycles proactively, audit client code for deprecated APIs, and execute scheduled minor version upgrades well before Microsoft's end-of-life dates." },
       { question: "Do you manage AKS Automatic as well as AKS Standard clusters?", answer: "Yes. AKS Automatic takes on more node and configuration management, which suits many new workloads, while AKS Standard gives full control over node pools and networking. We help you decide where each fits and operate both, covering upgrades, security policy, monitoring and cost." },
-      { question: "Can you take over clusters we built ourselves?", answer: "Yes. We start with a cluster health audit covering version support, API deprecations, networking, identity, security policy and backups, remediate the critical findings and then bring the cluster under managed operations." },
-      { question: "Which monitoring tools do you use for AKS?", answer: "We typically use Azure Monitor managed service for Prometheus, Azure Managed Grafana and Container insights, and can integrate with an existing Prometheus, Grafana or third-party observability stack you already run." },
+      { question: "Can you take over clusters we built ourselves?", answer: <>{"Yes. We start with a cluster health audit covering version support, API deprecations, networking, identity, security policy and backups, remediate the critical findings and then bring the cluster under "}<Link href="/azure-managed-services" className="contextual-internal-link">{"managed operations"}</Link>{"."}</> },
+      { question: "Which monitoring tools do you use for AKS?", answer: <>{"We typically use Azure Monitor managed service for Prometheus, Azure Managed Grafana and Container insights, and can integrate with an existing Prometheus, Grafana or third-party "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link>{" stack you already run."}</> },
     ],
     businessChallenges: ["Kubernetes complexity", "Version deprecations", "Runaway cluster costs"],
     devopstrioSolution: "Managed AKS operations ensuring zero-downtime upgrades and optimized cluster scaling.",
@@ -1994,7 +1995,7 @@ export const azureServices: CloudServiceItem[] = [
     differentiatorBullets: [
       "Automated scaling plans powering down idle session hosts during off-peak hours",
       "FSLogix profile containers configured on Azure Files Premium with Cloud Cache redundancy",
-      "Seamless integration with Microsoft 365 Apps and Teams optimization",
+      <>{"Seamless integration with "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" Apps and Teams optimization"}</>,
       "Golden images built and patched through Azure VM Image Builder and versioned in Azure Compute Gallery",
     ],
     capabilities: [
@@ -2012,7 +2013,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     lifecycleSteps: [
       { step: "01", title: "VDI Assessment", description: "Auditing user concurrency, application requirements, and network latency.", outcome: "AVD Sizing & Architecture Plan." },
-      { step: "02", title: "Pilot Deployment", description: "Deploying landing zone, FSLogix storage, and pilot host pools.", outcome: "Validated user experience and login speed." },
+      { step: "02", title: "Pilot Deployment", description: <>{"Deploying "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"landing zone"}</Link>{", FSLogix storage, and pilot host pools."}</>, outcome: "Validated user experience and login speed." },
       { step: "03", title: "Production Scaling & SRE", description: "Expanding to full workforce with automated scaling and 24/7 support.", outcome: "Secure, cost-efficient remote desktop infrastructure." },
       { step: "04", title: "Hypercare and User Adoption", description: "After full rollout we provide extended support, track logon times and connection quality, and run short user guidance sessions to resolve teething issues quickly.", outcome: "Settled users and a stable desktop experience across the workforce." },
       { step: "05", title: "Monthly Image and Application Cycle", description: "Each month we rebuild golden images with the latest updates, refresh app attach packages and roll new session hosts into pools using drain mode.", outcome: "Patched, consistent session hosts with no disruption to users." },
@@ -2049,7 +2050,7 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Can we use our existing Microsoft 365 licenses with Azure Virtual Desktop?", answer: "Yes. Microsoft 365 E3/E5, Business Premium, and Windows Enterprise E3/E5 licenses include Windows 10/11 multi-session usage rights at no extra OS license cost." },
+      { question: "Can we use our existing Microsoft 365 licenses with Azure Virtual Desktop?", answer: <>{"Yes. "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" E3/E5, Business Premium, and Windows Enterprise E3/E5 licenses include Windows 10/11 multi-session usage rights at no extra OS license cost."}</> },
       { question: "Should we choose Azure Virtual Desktop or Windows 365?", answer: "Azure Virtual Desktop suits pooled, multi-session desktops and variable usage where you want control over sizing and scaling. Windows 365 provides a dedicated Cloud PC per user at a fixed monthly price, with less infrastructure to manage. Many organisations use both, and we manage either." },
       { question: "How do you keep AVD costs under control?", answer: "We use AVD scaling plans to deallocate idle session hosts, size host pools to measured user concurrency, use multi-session hosts where applications allow, and apply reservations or savings plans to the baseline capacity that runs every day." },
       { question: "Can we run legacy line-of-business applications on AVD?", answer: "In most cases, yes. We test applications during the pilot, deliver them in the golden image or through app attach, and publish them as RemoteApps where users only need individual applications rather than a full desktop." },
@@ -2115,7 +2116,7 @@ export const azureServices: CloudServiceItem[] = [
       { number: "01", title: "Query Performance Tuning & Optimization", description: "Analyzing Query Store telemetry, eliminating blocking queries, and tuning indexing strategies.", deliverables: ["Query Store bottleneck analysis", "Index maintenance automation", "Execution plan optimization"] },
       { number: "02", title: "High Availability & Failover Groups", description: "Configuring auto-failover groups, zone-redundant storage, and geo-replication for business continuity.", deliverables: ["Auto-failover group configuration", "Quarterly disaster recovery testing", "Geo-replication latency monitoring"] },
       { number: "03", title: "Database Security & Transparent Encryption", description: "Implementing Transparent Data Encryption (TDE), Dynamic Data Masking, and Azure Private Endpoints.", deliverables: ["Customer-managed Key Vault TDE", "Sensitive data discovery & classification", "Auditing and vulnerability assessments"] },
-      { number: "04", title: "Database Cost and Capacity Management", description: "Right-sizing service tiers, consolidating databases into elastic pools and applying reserved capacity and Azure Hybrid Benefit.", deliverables: ["Service tier and vCore right-sizing report", "Elastic pool and serverless recommendations", "Reserved capacity and licence position review"] },
+      { number: "04", title: "Database Cost and Capacity Management", description: <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Right-sizing"}</Link>{" service tiers, consolidating databases into elastic pools and applying reserved capacity and Azure Hybrid Benefit."}</>, deliverables: ["Service tier and vCore right-sizing report", "Elastic pool and serverless recommendations", "Reserved capacity and licence position review"] },
       { number: "05", title: "Cosmos DB and Open-Source Database Operations", description: "Operating Azure Cosmos DB accounts and Azure Database for PostgreSQL and MySQL flexible servers, covering partitioning, throughput, replicas and server parameters.", deliverables: ["Cosmos DB partition key and RU/s reviews", "PostgreSQL and MySQL parameter and replica management", "Hot partition and throttling alert response"] },
       { number: "06", title: "Database Patching, Upgrades and Change Control", description: "Managing maintenance windows, engine version upgrades, compatibility level changes and schema deployments through a controlled release process.", deliverables: ["Maintenance window and upgrade calendar", "Compatibility level and engine upgrade testing", "Schema change review and rollback scripts"] },
     ],
@@ -2164,7 +2165,7 @@ export const azureServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "Do you support Azure Cosmos DB as well as relational SQL databases?", answer: "Yes. We manage Azure Cosmos DB, tuning request units (RU/s), partition key strategies, and global multi-region replication." },
-      { question: "Can you migrate our on-premises SQL Server databases to Azure?", answer: "Yes. We assess compatibility with Azure Migrate and the Azure SQL migration extension, choose between Azure SQL Database, SQL Managed Instance and SQL Server on Azure VMs, and use online migration where supported to keep downtime to a minimum." },
+      { question: "Can you migrate our on-premises SQL Server databases to Azure?", answer: <>{"Yes. We assess compatibility with "}<Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Azure Migrate"}</Link>{" and the Azure SQL migration extension, choose between Azure SQL Database, SQL Managed Instance and SQL Server on "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{", and use online migration where supported to keep downtime to a minimum."}</> },
       { question: "Do you manage Azure Database for PostgreSQL and MySQL?", answer: "Yes. We manage Azure Database for PostgreSQL and Azure Database for MySQL flexible servers, including high availability, read replicas, parameter tuning, maintenance windows, backups and major version upgrades." },
       { question: "Who has access to our databases?", answer: "Access uses Microsoft Entra authentication with named, least-privilege accounts, and privileged access is granted just in time and logged. Your data stays in your own subscriptions and you retain full ownership of it." },
     ],
@@ -2208,7 +2209,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Analytics platforms on Azure have grown into estates of their own: Data Factory and Fabric pipelines feeding a Data Lake Storage Gen2 lakehouse, Spark workloads on Azure Databricks or Fabric, Synapse SQL pools serving reporting, and Power BI semantic models consuming the results. When an overnight load fails or a capacity is throttled, finance dashboards and regulatory reports are late the next morning.",
-      "Devopstrio runs the data engineering platform layer for you. We monitor pipeline runs and Spark jobs, manage Fabric capacities and Databricks workspaces, maintain lake storage structure and access, govern data with Microsoft Purview, and keep compute spend under control. Transactional database administration for Azure SQL and Cosmos DB is covered separately by our Azure Database Management service.",
+      <>{"Devopstrio runs the data engineering platform layer for you. We monitor pipeline runs and Spark jobs, manage Fabric capacities and Databricks workspaces, maintain lake storage structure and access, govern data with Microsoft Purview, and keep compute spend under control. Transactional database administration for Azure SQL and Cosmos DB is covered separately by our "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"Azure Database Management"}</Link>{" service."}</>,
     ],
     challenges: [
       "Overnight Data Factory or Fabric pipeline failures discovered only when business users report stale dashboards.",
@@ -2218,12 +2219,12 @@ export const azureServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Operated, Governed Analytics Platforms",
     solutionDescription:
-      "We combine pipeline observability, capacity and cluster management, Git-based deployment and Microsoft Purview governance into a single managed service for your Azure analytics estate.",
+      <>{"We combine pipeline "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link>{", capacity and cluster management, Git-based deployment and Microsoft Purview governance into a single managed service for your Azure analytics estate."}</>,
     differentiatorBullets: [
       "Run-level alerting on Data Factory, Synapse and Fabric pipelines with documented re-run and backfill procedures",
       "Fabric capacity and Databricks cluster policies that cap spend without blocking engineering teams",
       "Purview scanning, classification and lineage across Data Lake Storage Gen2, Fabric and Databricks Unity Catalog",
-      "Workspace, pipeline and notebook changes promoted through Git integration and deployment pipelines",
+      <>{"Workspace, pipeline and notebook changes promoted through Git integration and "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"deployment pipelines"}</Link></>,
     ],
     capabilities: [
       {
@@ -2250,7 +2251,7 @@ export const azureServices: CloudServiceItem[] = [
         description: "Using Microsoft Purview for data map scanning, classification and lineage, and tracking analytics spend across capacities, clusters and storage.",
         deliverables: ["Purview scan and classification schedules", "End-to-end lineage for priority data products", "Monthly analytics cost and utilisation report"],
       },
-      { number: "05", title: "Data Platform CI/CD and Release Management", description: "Placing pipelines, notebooks, lakehouse definitions and workspace settings under source control and promoting them through test and production with Fabric deployment pipelines, Databricks Asset Bundles and Azure DevOps or GitHub.", deliverables: ["Git integration for Fabric and Databricks workspaces", "Automated promotion between development, test and production", "Release notes and rollback procedures"] },
+      { number: "05", title: "Data Platform CI/CD and Release Management", description: <>{"Placing pipelines, notebooks, lakehouse definitions and workspace settings under source control and promoting them through test and production with Fabric "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"deployment pipelines"}</Link>{", Databricks Asset Bundles and Azure DevOps or GitHub."}</>, deliverables: ["Git integration for Fabric and Databricks workspaces", "Automated promotion between development, test and production", "Release notes and rollback procedures"] },
       { number: "06", title: "Data Platform Security and Access", description: "Securing analytics workspaces with private endpoints, managed virtual networks, Microsoft Entra groups and least-privilege access to lakehouse and catalogue objects.", deliverables: ["Managed VNet and private endpoint configuration", "Entra group-based workspace and catalogue permissions", "Quarterly access review reports"] },
     ],
     inclusions: [
@@ -2300,7 +2301,7 @@ export const azureServices: CloudServiceItem[] = [
       { question: "Should we move from Azure Synapse Analytics to Microsoft Fabric?", answer: "Not automatically. Synapse remains supported, but Microsoft's new analytics investment is focused on Fabric. We assess your dedicated SQL pools, Spark workloads and pipelines, identify what migrates cleanly, and plan a phased move only where it makes operational and commercial sense." },
       { question: "Do you manage Azure Databricks as well as Microsoft Fabric?", answer: "Yes. We manage Azure Databricks workspaces, Unity Catalog, cluster policies and job compute, and many clients run Databricks and Fabric side by side over the same Data Lake Storage Gen2 or OneLake data." },
       { question: "How do you keep Fabric and Databricks costs under control?", answer: "We right-size Fabric capacities and schedule pause and resume where workloads allow, enforce Databricks cluster policies with auto-termination and job clusters, apply storage lifecycle tiering, and report spend by workspace each month." },
-      { question: "Is this the same as your Azure database management service?", answer: "No. Azure Database Management covers transactional databases such as Azure SQL, SQL Managed Instance and Cosmos DB. This service covers analytics and data engineering platforms: pipelines, lakehouses, Spark and data governance." },
+      { question: "Is this the same as your Azure database management service?", answer: <>{"No. "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"Azure Database Management"}</Link>{" covers transactional databases such as Azure SQL, SQL Managed Instance and Cosmos DB. This service covers analytics and data engineering platforms: pipelines, lakehouses, Spark and data governance."}</> },
     ],
     businessChallenges: ["Failed overnight data loads", "Unpredictable analytics spend", "Ungoverned sensitive data in the lake"],
     devopstrioSolution: "Managed operations for Azure analytics platforms covering pipeline monitoring, Fabric and Databricks administration, Purview governance and cost control.",
@@ -2349,7 +2350,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "In an era of rising ransomware threats and hardware outages, unverified backups are an existential risk. Many enterprises only discover that their backup snapshots are corrupted or unrecoverable during an actual disaster.",
-      "Devopstrio designs, manages, and regularly tests comprehensive Azure Backup and Disaster Recovery solutions. Utilizing Azure Site Recovery (ASR), immutable Recovery Services vaults, and automated test failovers, we ensure your business can recover rapidly with zero data loss.",
+      <>{"Devopstrio designs, manages, and regularly tests comprehensive Azure Backup and "}<Link href="/azure-disaster-recovery-managed-services" className="contextual-internal-link">{"Disaster Recovery"}</Link>{" solutions. Utilizing Azure Site Recovery (ASR), immutable Recovery Services vaults, and automated test failovers, we ensure your business can recover rapidly with zero data loss."}</>,
     ],
     challenges: [
       "Uncertainty whether existing backups can be restored within acceptable business timeframes.",
@@ -2359,18 +2360,18 @@ export const azureServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Guaranteed Business Continuity",
     solutionDescription:
-      "We provide immutable, air-gapped backup vaults and automated Azure Site Recovery orchestration, backed by regular scheduled disaster recovery drills.",
+      <>{"We provide immutable, air-gapped backup vaults and automated "}<Link href="/azure-disaster-recovery-managed-services" className="contextual-internal-link">{"Azure Site Recovery"}</Link>{" orchestration, backed by regular scheduled disaster recovery drills."}</>,
     differentiatorBullets: [
       "Immutable vaults with multi-user authorization (MUA) preventing unauthorized deletion",
       "Automated quarterly non-disruptive DR test failovers into isolated test VNets",
       "Contractual RTO and RPO commitments backed by financial service credits",
-      "Azure Policy enrolling every in-scope resource into backup automatically, with protection coverage tracked in backup reports",
+      <><Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" enrolling every in-scope resource into backup automatically, with protection coverage tracked in backup reports"}</>,
     ],
     capabilities: [
       { number: "01", title: "Azure Site Recovery (ASR) Orchestration", description: "Configuring continuous replication between Azure regions (or on-prem to Azure) with automated recovery plans.", deliverables: ["ASR recovery plan runbooks", "Automated VNet failover mapping", "Continuous replication health monitoring"] },
       { number: "02", title: "Immutable Ransomware Backup Vaults", description: "Deploying air-gapped Azure Backup vaults with immutability policies, soft delete, and Multi-User Authorization (MUA).", deliverables: ["Immutability lock configuration", "MUA security guardrails", "Daily backup job verification"] },
       { number: "03", title: "Quarterly Disaster Recovery Drills", description: "Conducting end-to-end simulated disaster recovery tests to validate application integrity and RTO/RPO compliance.", deliverables: ["Isolated test network failover", "Executive DR audit report", "Recovery playbook refinement"] },
-      { number: "04", title: "Backup Policy and Coverage Management", description: "Defining backup and retention policies by workload tier and enforcing them across VMs, SQL Server, SAP HANA, Azure Files, Blob Storage and managed disks.", deliverables: ["Backup and retention policy design", "Azure Policy auto-enrolment of new resources", "Monthly protection coverage report"] },
+      { number: "04", title: "Backup Policy and Coverage Management", description: <>{"Defining backup and retention policies by workload tier and enforcing them across VMs, "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{", SAP HANA, Azure Files, Blob Storage and managed disks."}</>, deliverables: ["Backup and retention policy design", "Azure Policy auto-enrolment of new resources", "Monthly protection coverage report"] },
       { number: "05", title: "Long-Term Retention and Archive Management", description: "Designing daily, weekly, monthly and yearly retention to meet regulatory and contractual obligations, using vault-archive tiering for older recovery points.", deliverables: ["Retention schedule mapped to regulatory obligations", "Vault-archive tier configuration", "Backup storage cost and redundancy review"] },
       { number: "06", title: "Backup Security Monitoring and Reporting", description: "Tracking backup jobs, protection gaps and security events across vaults with Azure Business Continuity Center, backup reports and Azure Monitor alerts.", deliverables: ["Centralised backup alerting and dashboards", "Security alerts for disabled soft delete or policy changes", "Monthly backup compliance report"] },
     ],
@@ -2409,7 +2410,7 @@ export const azureServices: CloudServiceItem[] = [
       industry: "Legal & Professional Services",
       clientProfile: "Representative scenario: a UK law firm with 400 staff holding client files and case management data on Azure VMs and Azure Files.",
       challenge: "Backups were stored in the same subscription as production with no immutability, leaving them exposed to a ransomware attacker with administrator access. Several new file shares had never been added to a backup policy, and restores had not been tested for years.",
-      solution: "Devopstrio moved protection into immutable Recovery Services vaults with soft delete and Multi-User Authorization, and used Azure Policy to enrol new VMs and file shares automatically. Retention was mapped to the firm's file-keeping obligations, and monthly test restores were recorded as evidence for insurers and auditors.",
+      solution: <>{"Devopstrio moved protection into immutable Recovery Services vaults with soft delete and Multi-User Authorization, and used "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" to enrol new VMs and file shares automatically. Retention was mapped to the firm's file-keeping obligations, and monthly test restores were recorded as evidence for insurers and auditors."}</>,
       outcomes: [
         { stat: "100%", label: "In-scope VMs and file shares enrolled in a backup policy" },
         { stat: "Immutable", label: "Recovery points protected against deletion by compromised accounts" },
@@ -2419,7 +2420,7 @@ export const azureServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "Can we test Azure Site Recovery without disrupting live production users?", answer: "Yes. Azure Site Recovery features non-disruptive test failover capabilities, spinning up replica VMs in an isolated test VNet while production remains unaffected." },
-      { question: "Which workloads can Azure Backup protect?", answer: "Azure Backup protects Azure VMs, managed disks, Azure Files, Blob Storage, SQL Server and SAP HANA running in Azure VMs, Azure Database for PostgreSQL and AKS clusters. On-premises servers can be protected with the MARS agent or Microsoft Azure Backup Server." },
+      { question: "Which workloads can Azure Backup protect?", answer: <>{"Azure Backup protects "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{", managed disks, Azure Files, Blob Storage, "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" and SAP HANA running in Azure VMs, Azure Database for PostgreSQL and "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{" clusters. On-premises servers can be protected with the MARS agent or Microsoft Azure Backup Server."}</> },
       { question: "How do immutable vaults protect against ransomware?", answer: "Immutability stops recovery points being deleted or having their retention shortened before they expire. Combined with soft delete and Multi-User Authorization, it means an attacker who gains access to your subscription cannot destroy your backups. Once immutability is locked, it cannot be turned off." },
       { question: "How often do you test restores?", answer: "We agree a schedule with you, typically monthly sample file and VM restores and quarterly restores of critical databases, and record the results and restore times as evidence for auditors and insurers." },
     ],
@@ -2463,7 +2464,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Backups protect data; disaster recovery restores service. When a region, data centre or core platform is lost, the question is how quickly applications come back in a working, connected state and how much recent data is lost. That depends on replication, network design, start-up order and people knowing what to do, all tested before the day it is needed.",
-      "Devopstrio designs and operates disaster recovery on Azure Site Recovery. We replicate Azure VMs between regions or zones, protect on-premises VMware, Hyper-V and physical servers into Azure, build recovery plans with scripted steps, and run scheduled test failovers so recovery times are measured, not assumed. Backup vaults and retention are covered by our Azure Backup service.",
+      <>{"Devopstrio designs and operates disaster recovery on Azure Site Recovery. We replicate "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{" between regions or zones, protect on-premises VMware, Hyper-V and physical servers into Azure, build recovery plans with scripted steps, and run scheduled test failovers so recovery times are measured, not assumed. Backup vaults and retention are covered by our "}<Link href="/azure-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Azure Backup"}</Link>{" service."}</>,
     ],
     challenges: [
       "No agreed RPO and RTO per application, so DR investment is either excessive or inadequate.",
@@ -2552,8 +2553,8 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "What is the difference between this service and Azure Backup?", answer: "Azure Backup protects data with retained restore points in Recovery Services or Backup vaults. Disaster recovery with Azure Site Recovery keeps replicas of whole servers in another region or site so applications can be failed over and running again quickly. Most organisations need both." },
-      { question: "Can you protect on-premises VMware and Hyper-V servers in Azure?", answer: "Yes. VMware VMs are replicated to Azure through the ASR replication appliance, and Hyper-V VMs through the Site Recovery provider on the hosts or via System Center VMM. On failover they run as Azure VMs, and we plan failback once the primary site is restored." },
+      { question: "What is the difference between this service and Azure Backup?", answer: <><Link href="/azure-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Azure Backup"}</Link>{" protects data with retained restore points in Recovery Services or Backup vaults. Disaster recovery with Azure Site Recovery keeps replicas of whole servers in another region or site so applications can be failed over and running again quickly. Most organisations need both."}</> },
+      { question: "Can you protect on-premises VMware and Hyper-V servers in Azure?", answer: <>{"Yes. VMware VMs are replicated to Azure through the ASR replication appliance, and Hyper-V VMs through the Site Recovery provider on the hosts or via System Center VMM. On failover they run as "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{", and we plan failback once the primary site is restored."}</> },
       { question: "Will a DR test disrupt production?", answer: "No. ASR test failovers create replica VMs in an isolated virtual network while replication continues. We validate the applications, record recovery times and then clean up the test environment." },
       { question: "How does ASR help after a ransomware attack?", answer: "ASR keeps a range of crash-consistent and app-consistent recovery points, so you can fail over to a point before encryption began. We combine this with isolated recovery networks and security validation before reconnecting users, alongside immutable backups for longer-term restore." },
     ],
@@ -2604,7 +2605,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Most established enterprises operate hybrid environments, balancing on-premises data centre investments with public cloud agility. Managing separate tools for on-prem servers and cloud resources creates operational silos and fragmented security.",
-      "Devopstrio leverages Microsoft Azure Arc to project your on-premises Windows, Linux, and Kubernetes servers directly into the Azure Resource Manager. We unify patch management, enforce Azure Policy across all environments, and extend Microsoft Defender for Cloud to your physical data centres.",
+      <>{"Devopstrio leverages Microsoft "}<Link href="/azure-arc-managed-services" className="contextual-internal-link">{"Azure Arc"}</Link>{" to project your on-premises Windows, Linux, and "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" servers directly into the Azure Resource Manager. We unify patch management, enforce "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{" across all environments, and extend Microsoft Defender for Cloud to your physical data centres."}</>,
     ],
     challenges: [
       "Fragmented management tools between on-premises VMware/Hyper-V and public cloud.",
@@ -2614,7 +2615,7 @@ export const azureServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Unified Hybrid Control Plane",
     solutionDescription:
-      "We implement and manage Azure Arc to transform your heterogeneous infrastructure into a cohesive, policy-driven cloud operating model.",
+      <>{"We implement and manage "}<Link href="/azure-arc-managed-services" className="contextual-internal-link">{"Azure Arc"}</Link>{" to transform your heterogeneous infrastructure into a cohesive, policy-driven cloud operating model."}</>,
     differentiatorBullets: [
       "Azure Arc agent deployment and lifecycle management across all on-premises servers",
       "Unified Azure Policy and compliance auditing across on-prem and cloud nodes",
@@ -2623,11 +2624,11 @@ export const azureServices: CloudServiceItem[] = [
     ],
     capabilities: [
       { number: "01", title: "Azure Arc-Enabled Servers", description: "Connecting on-premises Windows and Linux servers to Azure for unified inventory, tagging, and monitoring.", deliverables: ["Automated Arc agent onboarding", "Centralized inventory tagging", "Azure Monitor agent configuration"] },
-      { number: "02", title: "Unified Patch Management", description: "Utilizing Azure Update Manager to orchestrate patch cycles across on-premises and Azure VMs simultaneously.", deliverables: ["Cross-environment patch schedules", "Unified compliance reporting", "Automated rollback verification"] },
-      { number: "03", title: "Azure Arc-Enabled Kubernetes", description: "Standardizing Kubernetes cluster configurations across edge, on-prem, and clouds using GitOps and Azure Policy.", deliverables: ["GitOps configuration management", "Cluster inventory and health tracking", "Container security policy enforcement"] },
+      { number: "02", title: "Unified Patch Management", description: <>{"Utilizing Azure Update Manager to orchestrate patch cycles across on-premises and "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{" simultaneously."}</>, deliverables: ["Cross-environment patch schedules", "Unified compliance reporting", "Automated rollback verification"] },
+      { number: "03", title: "Azure Arc-Enabled Kubernetes", description: <>{"Standardizing "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" cluster configurations across edge, on-prem, and clouds using GitOps and "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{"."}</>, deliverables: ["GitOps configuration management", "Cluster inventory and health tracking", "Container security policy enforcement"] },
       { number: "04", title: "Hybrid Connectivity and Identity", description: "Designing and operating ExpressRoute and VPN connectivity, hybrid DNS and Microsoft Entra hybrid identity between your data centres and Azure.", deliverables: ["ExpressRoute and VPN Gateway design and monitoring", "Hybrid DNS with Azure DNS Private Resolver", "Entra Connect Sync or Cloud Sync health management"] },
       { number: "05", title: "Azure Local and Azure VMware Solution Operations", description: "Operating hybrid platforms that run Azure services on-premises or VMware workloads in Azure, including cluster updates, capacity and integration with Azure management.", deliverables: ["Azure Local cluster update and health management", "Azure VMware Solution private cloud operations", "Capacity planning across on-premises and Azure"] },
-      { number: "06", title: "Hybrid Monitoring and Security Posture", description: "Bringing on-premises and Azure workloads into one monitoring and security view with Azure Monitor, Log Analytics and Microsoft Defender for Cloud.", deliverables: ["Unified alerting across sites and Azure", "Defender for Cloud recommendations for hybrid servers", "Monthly hybrid posture report"] },
+      { number: "06", title: "Hybrid Monitoring and Security Posture", description: <>{"Bringing on-premises and Azure workloads into one monitoring and security view with Azure Monitor, Log Analytics and "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Microsoft Defender for Cloud"}</Link>{"."}</>, deliverables: ["Unified alerting across sites and Azure", "Defender for Cloud recommendations for hybrid servers", "Monthly hybrid posture report"] },
     ],
     inclusions: [
       { title: "Hybrid Operational Coverage", description: "End-to-end management.", items: ["Arc agent lifecycle management", "Unified patch management", "Cross-environment Defender security", "Monthly hybrid health reporting"] },
@@ -2639,7 +2640,7 @@ export const azureServices: CloudServiceItem[] = [
       { step: "02", title: "Azure Arc Deployment", description: "Automated deployment of Arc agents and configuration of Azure Policy baselines.", outcome: "Single pane of glass management active." },
       { step: "03", title: "Continuous Hybrid Operations", description: "24/7 unified monitoring, patching, and compliance governance.", outcome: "Standardized hybrid enterprise operations." },
       { step: "04", title: "Hypercare and Baseline Tuning", description: "Tuning alerts, patch windows and connectivity thresholds after rollout, and resolving early issues with agents, links and synchronisation.", outcome: "Stable hybrid operations with low alert noise." },
-      { step: "05", title: "Quarterly Hybrid Review", description: "Reviewing connectivity performance, patch compliance, security posture and identity synchronisation health with your infrastructure team.", outcome: "Prioritised improvement plan for the hybrid estate." },
+      { step: "05", title: "Quarterly Hybrid Review", description: <>{"Reviewing connectivity performance, patch compliance, "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"security posture"}</Link>{" and identity synchronisation health with your infrastructure team."}</>, outcome: "Prioritised improvement plan for the hybrid estate." },
       { step: "06", title: "Workload Placement Roadmap", description: "Reassessing which workloads stay on-premises, move to Azure or run on Azure Local as hardware refreshes and contracts come up.", outcome: "Placement roadmap tied to refresh and renewal dates." },
     ],
     techGroups: [
@@ -2663,7 +2664,7 @@ export const azureServices: CloudServiceItem[] = [
       type: "representative",
       industry: "Manufacturing & Industrial",
       clientProfile: "Representative scenario: a UK manufacturer with three factory sites running production systems on-premises and business applications in Azure.",
-      challenge: "Factory servers were patched and monitored with separate tools from Azure VMs, leaving no single view of compliance. Site VPN links failed without warning, and nobody owned Entra Connect synchronisation when user accounts stopped updating.",
+      challenge: <>{"Factory servers were patched and monitored with separate tools from "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{", leaving no single view of compliance. Site VPN links failed without warning, and nobody owned Entra Connect synchronisation when user accounts stopped updating."}</>,
       solution: "Devopstrio onboarded factory servers to Azure Arc and brought them under Azure Update Manager, Azure Policy and Defender for Cloud alongside existing Azure VMs. ExpressRoute with VPN failover was designed for the main site, link health was monitored, and Entra Connect synchronisation was added to the 24/7 operations scope.",
       outcomes: [
         { stat: "Single view", label: "Patch and policy compliance across factories and Azure" },
@@ -2673,8 +2674,8 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Do we need an ExpressRoute connection to use Azure Arc?", answer: "No. Azure Arc communicates securely with Azure over outbound HTTPS (port 443). ExpressRoute or dedicated VPNs are supported but not required." },
-      { question: "Should we use ExpressRoute or a site-to-site VPN?", answer: "A site-to-site VPN over the internet is quicker and cheaper to set up and suits lower-bandwidth or less critical traffic. ExpressRoute provides private, predictable connectivity for production and latency-sensitive workloads. Many hybrid estates use ExpressRoute with a VPN as a backup path, and we design and monitor both." },
+      { question: "Do we need an ExpressRoute connection to use Azure Arc?", answer: <>{"No. Azure Arc communicates securely with Azure over outbound HTTPS (port 443). "}<Link href="/azure-network-operations-managed-services" className="contextual-internal-link">{"ExpressRoute"}</Link>{" or dedicated VPNs are supported but not required."}</> },
+      { question: "Should we use ExpressRoute or a site-to-site VPN?", answer: <>{"A site-to-site VPN over the internet is quicker and cheaper to set up and suits lower-bandwidth or less critical traffic. "}<Link href="/azure-network-operations-managed-services" className="contextual-internal-link">{"ExpressRoute"}</Link>{" provides private, predictable connectivity for production and latency-sensitive workloads. Many hybrid estates use ExpressRoute with a VPN as a backup path, and we design and monitor both."}</> },
       { question: "Can you help decide which workloads stay on-premises?", answer: "Yes. We review each workload against latency, data residency, licensing, hardware dependencies and cost, then recommend whether it stays on-premises, moves to Azure or runs on a hybrid platform such as Azure Local or Azure VMware Solution." },
       { question: "Do you manage hybrid identity?", answer: "Yes. We operate Microsoft Entra Connect Sync or Entra Cloud Sync, monitor synchronisation health, manage password hash synchronisation or pass-through authentication, and keep on-premises Active Directory and Microsoft Entra ID consistent." },
     ],
@@ -2717,12 +2718,12 @@ export const azureServices: CloudServiceItem[] = [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Onboarding scripts, policies and configuration remain in client-owned repositories.", approved: true },
     ],
     overviewParagraphs: [
-      "Azure Arc projects servers, Kubernetes clusters and SQL Server instances running outside Azure into Azure Resource Manager. Once connected, they can be tagged, governed with Azure Policy, protected by Microsoft Defender for Cloud, patched with Azure Update Manager and monitored with Azure Monitor, in the same way as native Azure resources.",
-      "Getting there at scale takes more than installing an agent. Devopstrio plans and runs Arc onboarding across your data centres and other clouds, manages the Connected Machine agent and extensions, assigns policy and security baselines, enables Arc-enabled SQL Server and Kubernetes, and handles Extended Security Updates for eligible legacy workloads. Wider hybrid networking and connectivity design is covered by our Azure Hybrid Cloud Management service.",
+      <>{"Azure Arc projects servers, "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" clusters and "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" instances running outside Azure into Azure Resource Manager. Once connected, they can be tagged, governed with "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{", protected by Microsoft Defender for Cloud, patched with Azure Update Manager and monitored with Azure Monitor, in the same way as native Azure resources."}</>,
+      <>{"Getting there at scale takes more than installing an agent. Devopstrio plans and runs Arc onboarding across your data centres and other clouds, manages the Connected Machine agent and extensions, assigns policy and security baselines, enables Arc-enabled "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"SQL Server"}</Link>{" and "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", and handles Extended Security Updates for eligible legacy workloads. Wider hybrid networking and connectivity design is covered by our "}<Link href="/azure-hybrid-cloud-managed-services" className="contextual-internal-link">{"Azure Hybrid Cloud"}</Link>{" Management service."}</>,
     ],
     challenges: [
       "Thousands of on-premises and AWS or GCP servers with no consistent way to onboard, tag and organise them in Azure.",
-      "Azure Policy, Defender for Cloud and Update Manager in place for Azure VMs but not extended to servers outside Azure.",
+      <>{"Azure Policy, Defender for Cloud and Update Manager in place for "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{" but not extended to servers outside Azure."}</>,
       "Arc agents installed in pilots but left unmanaged, with outdated agent versions, failed extensions and disconnected machines.",
       "Unsupported Windows Server and SQL Server versions that still need security updates while migration is planned.",
     ],
@@ -2745,13 +2746,13 @@ export const azureServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Arc-Enabled Servers & Extensions",
-        description: "Operating the Connected Machine agent and extensions across Windows and Linux servers in data centres, edge sites, AWS and Google Cloud.",
+        description: <>{"Operating the Connected Machine agent and extensions across Windows and Linux servers in data centres, edge sites, "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{"."}</>,
         deliverables: ["Agent version and connectivity management", "Extension deployment and failure remediation", "Disconnected and stale machine clean-up"],
       },
       {
         number: "03",
         title: "Policy, Security & Patching via Arc",
-        description: "Applying Azure Policy, Machine Configuration, Defender for Cloud, Azure Update Manager and Azure Monitor to Arc-enabled resources.",
+        description: <>{"Applying Azure Policy, Machine Configuration, "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Defender for Cloud"}</Link>{", Azure Update Manager and Azure Monitor to Arc-enabled resources."}</>,
         deliverables: ["Policy and Machine Configuration baselines", "Defender for Servers and vulnerability assessment", "Update Manager schedules for non-Azure servers"],
       },
       {
@@ -2797,7 +2798,7 @@ export const azureServices: CloudServiceItem[] = [
       type: "representative",
       industry: "Public Sector & Government",
       clientProfile: "Representative scenario: a UK local authority with several hundred on-premises Windows and Linux servers alongside a growing Azure estate.",
-      challenge: "Azure Policy, Defender for Cloud and Update Manager protected Azure VMs, but on-premises servers were patched and audited separately. A pilot had left Arc agents on some servers with outdated versions and failed extensions, and older Windows Server machines still needed security updates while migration was planned.",
+      challenge: <>{"Azure Policy, Defender for Cloud and Update Manager protected "}<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{"Azure VMs"}</Link>{", but on-premises servers were patched and audited separately. A pilot had left Arc agents on some servers with outdated versions and failed extensions, and older Windows Server machines still needed security updates while migration was planned."}</>,
       solution: "Devopstrio designed resource organisation and tagging, then onboarded servers in automated waves using Configuration Manager and service principals over Private Link. Policy and Machine Configuration baselines, Defender for Servers and Update Manager schedules were applied as managed extensions, and Extended Security Updates were enabled through Arc for eligible servers.",
       outcomes: [
         { stat: "100%", label: "In-scope servers onboarded and visible in Azure Resource Manager" },
@@ -2807,10 +2808,10 @@ export const azureServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "What does Azure Arc cost?", answer: "Connecting servers and Kubernetes clusters to Azure Arc and using core inventory, tagging and resource organisation has no Arc charge. Services you enable on top, such as Defender for Cloud, Azure Monitor data ingestion, Update Manager for Arc servers, Machine Configuration and ESUs, are billed under their own pricing. We model these costs before onboarding." },
+      { question: "What does Azure Arc cost?", answer: <>{"Connecting servers and Kubernetes clusters to Azure Arc and using core inventory, tagging and resource organisation has no Arc charge. Services you enable on top, such as "}<Link href="/azure-security-managed-services" className="contextual-internal-link">{"Defender for Cloud"}</Link>{", Azure Monitor data ingestion, Update Manager for Arc servers, Machine Configuration and ESUs, are billed under their own pricing. We model these costs before onboarding."}</> },
       { question: "Can Azure Arc deliver Extended Security Updates for older Windows Server and SQL Server?", answer: "Yes, for versions Microsoft makes eligible. ESUs can be enabled and billed monthly through Azure Arc rather than purchased as annual volume licences, and can be switched off per server as machines are migrated or retired." },
-      { question: "Can servers in AWS or Google Cloud be managed with Azure Arc?", answer: "Yes. Arc-enabled servers support Windows and Linux machines in any cloud or data centre, and multicloud connectors can discover AWS and GCP instances for onboarding. They then receive the same Azure Policy, Defender and Update Manager controls as other Arc servers." },
-      { question: "How is this different from your Azure Hybrid Cloud Management service?", answer: "Hybrid Cloud Management covers the wider hybrid architecture, including connectivity between on-premises and Azure. Arc Management focuses specifically on onboarding and operating Azure Arc-enabled resources and the Azure services applied to them." },
+      { question: "Can servers in AWS or Google Cloud be managed with Azure Arc?", answer: <>{"Yes. Arc-enabled servers support Windows and Linux machines in any cloud or data centre, and multicloud connectors can discover "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" instances for onboarding. They then receive the same "}<Link href="/azure-governance-managed-services" className="contextual-internal-link">{"Azure Policy"}</Link>{", Defender and Update Manager controls as other Arc servers."}</> },
+      { question: "How is this different from your Azure Hybrid Cloud Management service?", answer: <><Link href="/azure-hybrid-cloud-managed-services" className="contextual-internal-link">{"Hybrid Cloud"}</Link>{" Management covers the wider hybrid architecture, including connectivity between on-premises and Azure. Arc Management focuses specifically on onboarding and operating Azure Arc-enabled resources and the Azure services applied to them."}</> },
     ],
     businessChallenges: ["Unmanaged servers outside Azure", "Inconsistent policy and security coverage", "Unsupported legacy operating systems"],
     devopstrioSolution: "Managed Azure Arc onboarding and operations, extending Azure Policy, Defender for Cloud, Update Manager and Monitor to on-premises and multicloud resources.",

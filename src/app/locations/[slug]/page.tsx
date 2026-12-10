@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { getPlainText } from "@/components/seo/Schemas";
 import { locationsData } from "@/data/locationsData";
 import { allLocalPages, getLocalPage } from "@/data/localPages";
 import { LocalServicePage } from "@/components/locations/LocalServicePage";
@@ -9,6 +10,7 @@ import { LocalCityPage } from "@/components/locations/LocalCityPage";
 import { LondonAreaPage } from "@/components/locations/LondonAreaPage";
 import { CountryHubPage } from "@/components/locations/CountryHubPage";
 import { LOCAL_COUNTRIES, countryHubSlug, getLocalCountry } from "@/data/localCountries";
+import { LOCAL_SEO_OVERRIDES } from "@/data/localSeoOverrides";
 
 interface LocationPageProps {
   params: Promise<{
@@ -44,12 +46,13 @@ function localMetadata(slug: string): Metadata | null {
   }
   const page = getLocalPage(slug);
   if (!page) return null;
+  const override = LOCAL_SEO_OVERRIDES[slug];
   if (page.kind === "office") {
     const svc = page.service.name;
     const city = page.office.city;
     return buildMetadata({
-      title: `${svc} ${city} | Devopstrio`,
-      description: page.copy.intro[0],
+      title: override?.title ?? `${svc} ${city} | Devopstrio`,
+      description: override?.description ?? getPlainText(page.copy.intro[0]),
       path: `/locations/${slug}`,
       section: city,
       keywords: [`${svc} ${city}`, `${svc} services ${city}`, `${svc} near me`, `managed IT ${city}`, `IT support ${city}`],
@@ -57,8 +60,8 @@ function localMetadata(slug: string): Metadata | null {
   }
   const city = page.city.name;
   return buildMetadata({
-    title: `Managed IT Services ${city} | Devopstrio`,
-    description: page.city.intro,
+    title: override?.title ?? `Managed IT Services ${city} | Devopstrio`,
+    description: override?.description ?? getPlainText(page.city.intro),
     path: `/locations/${slug}`,
     section: city,
     keywords: [`managed IT services ${city}`, `IT support ${city}`, `IT company ${city}`, `cloud services ${city}`, `cybersecurity ${city}`],

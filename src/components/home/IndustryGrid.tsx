@@ -9,7 +9,7 @@ interface IndustryItem {
   id: string;
   name: string;
   heading: string;
-  description: string;
+  description: React.ReactNode;
   href: string;
   image: string;
 }
@@ -20,7 +20,7 @@ const industries: IndustryItem[] = [
     name: "Banking & Finance",
     heading: "Banking & Finance",
     description:
-      "Execute mission-critical transactions with sub-millisecond reliability and institutional-grade cyber resilience. Built for FCA scrutiny and PCI-DSS Level 1 compliance, our specialized FinTech engineers keep your core banking infrastructure perpetually available and impenetrable.",
+      <>{"Execute mission-critical transactions with sub-millisecond reliability and institutional-grade "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"cyber resilience"}</Link>{". Built for FCA scrutiny and "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"PCI-DSS Level 1 compliance"}</Link>{", our specialized FinTech engineers keep your core banking infrastructure perpetually available and impenetrable."}</>,
     href: "/industries/financial-services",
     image: "/webp/assets/Industry/banking-finance.webp",
   },
@@ -29,7 +29,7 @@ const industries: IndustryItem[] = [
     name: "Professional Services",
     heading: "Professional Services",
     description:
-      "Protect privileged client communications and billable partner uptime with zero-trust workplace architecture, automated data loss prevention, and ISO 27001-certified governance.",
+      <>{"Protect privileged client communications and billable partner uptime with "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"zero-trust workplace architecture"}</Link>{", automated data loss prevention, and "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"ISO 27001-certified governance"}</Link>{"."}</>,
     href: "/industries/professional-services",
     image: "/webp/assets/Industry/professional-services.webp",
   },
@@ -38,7 +38,7 @@ const industries: IndustryItem[] = [
     name: "Public Sector",
     heading: "Public Sector",
     description:
-      "Deliver resilient digital citizen services with sovereign cloud hosting, Cyber Essentials Plus alignment, and high-availability infrastructure engineered to withstand extreme public scrutiny.",
+      <>{"Deliver resilient digital citizen services with "}<Link href="/hosting-managed-services" className="contextual-internal-link">{"sovereign cloud hosting"}</Link>{", "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials Plus"}</Link>{" alignment, and "}<Link href="/infrastructure-managed-services" className="contextual-internal-link">{"high-availability infrastructure"}</Link>{" engineered to withstand extreme public scrutiny."}</>,
     href: "/industries/public-sector",
     image: "/webp/assets/Industry/public-sector.webp",
   },
@@ -47,7 +47,7 @@ const industries: IndustryItem[] = [
     name: "Healthcare",
     heading: "Healthcare & Life Sciences",
     description:
-      "Fast-track clinical research timelines and improve patient outcomes with future-ready digital platforms. Sovereign architectures engineered for total privacy, NHS DSPT readiness, and zero clinical disruption.",
+      <>{"Fast-track clinical research timelines and improve patient outcomes with future-ready digital platforms. Sovereign architectures engineered for total privacy, "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"NHS DSPT readiness"}</Link>{", and zero clinical disruption."}</>,
     href: "/industries/healthcare",
     image: "/webp/assets/Industry/Healthcare.webp",
   },
@@ -56,7 +56,7 @@ const industries: IndustryItem[] = [
     name: "Technology",
     heading: "Technology & Software",
     description:
-      "Supercharge engineering velocity with self-healing Kubernetes clusters, automated GitOps CI/CD pipelines, and 99.999% SLA availability. Devopstrio handles 24/7 SRE alerts so your developers can focus on shipping products users love.",
+      <>{"Supercharge engineering velocity with self-healing "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{", automated "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"GitOps CI/CD pipelines"}</Link>{", and 99.999% SLA availability. Devopstrio handles 24/7 "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE alerts"}</Link>{" so your developers can focus on shipping products users love."}</>,
     href: "/industries/technology-software",
     image: "/webp/assets/Industry/Technology.webp",
   },
@@ -65,7 +65,7 @@ const industries: IndustryItem[] = [
     name: "Retail & E-Commerce",
     heading: "Retail & E-Commerce",
     description:
-      "Handle record peak-season surges without a second of latency or inventory downtime. Intelligent cloud auto-scaling and global edge caching empower consumer brands to deliver flawless shopping journeys.",
+      <>{"Handle record peak-season surges without a second of latency or inventory downtime. Intelligent "}<Link href="/cloud-infrastructure-managed-services" className="contextual-internal-link">{"cloud auto-scaling"}</Link>{" and global edge caching empower consumer brands to deliver flawless shopping journeys."}</>,
     href: "/industries/retail-ecommerce",
     image: "/webp/assets/Industry/retail-ecommerce.webp",
   },
@@ -74,7 +74,7 @@ const industries: IndustryItem[] = [
     name: "Manufacturing",
     heading: "Manufacturing & Industrial",
     description:
-      "Bridge shop-floor operational technology with resilient cloud intelligence. We protect air-gapped industrial control systems and orchestrate predictive telemetry for uninterrupted supply chains.",
+      <>{"Bridge shop-floor operational technology with resilient cloud intelligence. We protect air-gapped industrial control systems and orchestrate "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"predictive telemetry"}</Link>{" for uninterrupted supply chains."}</>,
     href: "/industries/manufacturing",
     image: "/webp/assets/Industry/Manufacturing.webp",
   },
@@ -83,7 +83,7 @@ const industries: IndustryItem[] = [
     name: "Education",
     heading: "Education & Research",
     description:
-      "Empower digital learning, research computing clusters, and student data protection across multi-campus networks with 24/7 proactive security and scalable academic cloud operations.",
+      <>{"Empower digital learning, research computing clusters, and student data protection across "}<Link href="/network-managed-services" className="contextual-internal-link">{"multi-campus networks"}</Link>{" with 24/7 "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"proactive security"}</Link>{" and scalable "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"academic cloud operations"}</Link>{"."}</>,
     href: "/industries/education",
     image: "/webp/assets/Industry/Education.webp",
   },
@@ -92,7 +92,7 @@ const industries: IndustryItem[] = [
     name: "Media & Creative",
     heading: "Media & Creative",
     description:
-      "Stream high-definition experiences and scale massive concurrency at global volume. Our ultra-low latency edge architectures handle sudden audience spikes seamlessly.",
+      <>{"Stream high-definition experiences and scale massive concurrency at global volume. Our ultra-low latency "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"edge architectures"}</Link>{" handle sudden audience spikes seamlessly."}</>,
     href: "/industries/media-entertainment",
     image: "/webp/assets/Industry/media-creative.webp",
   },
@@ -206,7 +206,7 @@ export const IndustryGrid: React.FC = () => {
                   </div>
 
                   <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-                    {industry.description}
+                    {isCurrent || !React.isValidElement<{ children: React.ReactNode }>(industry.description) ? industry.description : React.Children.map(industry.description.props.children, (child) => React.isValidElement<{ children: React.ReactNode }>(child) ? child.props.children : child)}
                   </p>
 
                   {/* Reference-Style Dual Action Button */}

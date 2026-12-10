@@ -178,7 +178,7 @@ export function ManagedLifecycleWheel() {
                 UK SOC Active
               </span>
               <span className="text-xs font-bold text-white block">
-                ISO & Cyber Essentials
+                <Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">ISO & Cyber Essentials</Link>
               </span>
             </div>
           </div>
@@ -323,7 +323,7 @@ export function ManagedLifecycleWheel() {
               provided by Devopstrio®
             </h3>
             <p className="text-xs text-zinc-400 max-w-sm mx-auto">
-              Follow-the-sun UK NOC, accredited cloud architecture, and guaranteed 15-minute response times.
+              Follow-the-sun UK NOC, <Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">accredited cloud architecture</Link>, and <Link href="/service-level-agreements" className="contextual-internal-link">guaranteed 15-minute response times</Link>.
             </p>
           </div>
 

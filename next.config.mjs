@@ -1079,6 +1079,99 @@ const nextConfig = {
         destination: '/multi-cloud-observability-managed-services',
         permanent: true,
       },
+      // ─── Insights Legacy Slugs & Duplicate Copies -> Canonical Sitemap URLs (301) ───
+      ...[
+        // Old short-suffix slugs -> sitemap (6b03ec...) URLs
+        [
+          '/insights/client-transformations/from-backup-to-business-resilience-how-devopstrio-modernizes-cloud-recovery-strategies-u97m4j',
+          '/insights/client-transformations/from-backup-to-6b03ec0b23d2c7f892b5b8eb',
+        ],
+        [
+          '/insights/client-transformations/azure-under-control-how-devopstrio-turns-complex-cloud-estates-into-governed-platforms-k3u6is',
+          '/insights/client-transformations/azure-under-control-6b03ec0823d2c7f892b5b8d0',
+        ],
+        [
+          '/insights/client-transformations/beyond-tenant-to-tenant-migration-how-devopstrio-engineers-a-seamless-microsoft-365-transition-ptbvk4',
+          '/insights/client-transformations/beyond-tenant-to-6b03ec0823d2c7f892b5b8d2',
+        ],
+        [
+          '/insights/impact-metrics/from-migration-risk-to-business-continuity-quantifying-a-controlled-microsoft-365-transition-0vnme2',
+          '/insights/impact-metrics/from-migration-risk-to-6b03ec0423d2c7f892b5b8a8',
+        ],
+        [
+          '/insights/blogs/cybersecurity-services-in-uk-how-does-digital-protection-work-w0mzvo',
+          '/insights/blogs/cybersecurity-services-in-uk-how-does-6b03ec0223d2c7f892b5b89b',
+        ],
+        [
+          '/insights/blogs/how-can-businesses-make-their-cloud-infrastructure-more-reliable-7klzbr',
+          '/insights/blogs/how-can-businesses-make-their-cloud-6b03ec0323d2c7f892b5b8a5',
+        ],
+        [
+          '/insights/blogs/how-can-managed-services-help-growing-businesses-miadvq',
+          '/insights/blogs/how-can-managed-services-help-growing-6b03ec0e23d2c7f892b5b8fd',
+        ],
+        [
+          '/insights/blogs/why-does-cloud-architecture-matter-7unrl1',
+          '/insights/blogs/why-does-cloud-architecture-matter-6b03ec0923d2c7f892b5b8d8',
+        ],
+        [
+          '/insights/white-paper/aws-administration-services-cloud-management-support-n60k7g',
+          '/insights/white-paper/aws-administration-services-cloud-6b03ec0e23d2c7f892b5b8ff',
+        ],
+        [
+          '/insights/white-paper/microsoft-azure-administration-services-fpwyt6',
+          '/insights/white-paper/microsoft-azure-administration-6b03ec0f23d2c7f892b5b909',
+        ],
+        // Unlisted duplicate CMS copies (6b1791... / 6ae...) -> sitemap (6b03ec...) URLs
+        [
+          '/insights/client-transformations/from-backup-to-6b179150f59fd55cddef4e58',
+          '/insights/client-transformations/from-backup-to-6b03ec0b23d2c7f892b5b8eb',
+        ],
+        [
+          '/insights/client-transformations/azure-under-control-6b179150f59fd55cddef4e3d',
+          '/insights/client-transformations/azure-under-control-6b03ec0823d2c7f892b5b8d0',
+        ],
+        [
+          '/insights/client-transformations/beyond-tenant-to-6b179150f59fd55cddef4e3f',
+          '/insights/client-transformations/beyond-tenant-to-6b03ec0823d2c7f892b5b8d2',
+        ],
+        [
+          '/insights/impact-metrics/from-migration-risk-to-6b17914ff59fd55cddef4e22',
+          '/insights/impact-metrics/from-migration-risk-to-6b03ec0423d2c7f892b5b8a8',
+        ],
+        [
+          '/insights/blogs/cybersecurity-services-in-uk-how-does-6b17914ef59fd55cddef4e0d',
+          '/insights/blogs/cybersecurity-services-in-uk-how-does-6b03ec0223d2c7f892b5b89b',
+        ],
+        [
+          '/insights/blogs/how-can-businesses-make-their-cloud-6b17914ef59fd55cddef4e18',
+          '/insights/blogs/how-can-businesses-make-their-cloud-6b03ec0323d2c7f892b5b8a5',
+        ],
+        [
+          '/insights/blogs/how-can-managed-services-help-growing-6b179151f59fd55cddef4e67',
+          '/insights/blogs/how-can-managed-services-help-growing-6b03ec0e23d2c7f892b5b8fd',
+        ],
+        [
+          '/insights/blogs/why-does-cloud-architecture-matter-6b179150f59fd55cddef4e3c',
+          '/insights/blogs/why-does-cloud-architecture-matter-6b03ec0923d2c7f892b5b8d8',
+        ],
+        [
+          '/insights/blogs/why-does-cloud-architecture-matter-6ae0348b32e71524990bd355',
+          '/insights/blogs/why-does-cloud-architecture-matter-6b03ec0923d2c7f892b5b8d8',
+        ],
+        [
+          '/insights/white-paper/aws-administration-services-cloud-6b179150f59fd55cddef4e38',
+          '/insights/white-paper/aws-administration-services-cloud-6b03ec0e23d2c7f892b5b8ff',
+        ],
+        [
+          '/insights/white-paper/microsoft-azure-administration-6b179153f59fd55cddef4ea2',
+          '/insights/white-paper/microsoft-azure-administration-6b03ec0f23d2c7f892b5b909',
+        ],
+      ].map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
     ];
   },
   async rewrites() {

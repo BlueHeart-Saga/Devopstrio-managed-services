@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import OriginkitLabelInput from "@/components/originkit/ui/label-input";
 import { 
   CheckCircle2, 
@@ -382,7 +383,7 @@ export default function EnterpriseConsultationForm() {
             {/* Section 2: Services of Interest */}
             <div className="space-y-4 pt-2">
               <h3 className="text-lg sm:text-xl font-light text-white tracking-wide">
-                Services of Interest
+                <Link href="/managed-services" className="contextual-internal-link">Services of Interest</Link>
               </h3>
               
               {/* Services Grid (User-Friendly Short Names & Improved Viewable Thin Font) */}
@@ -491,7 +492,7 @@ export default function EnterpriseConsultationForm() {
             {/* Submit Action (Centered & Clean) */}
             <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <span className="text-xs sm:text-sm text-zinc-400 font-light">
-                15-min response • Confidential &amp; Zero obligation
+                15-min response • <Link href="/privacy-policy" className="contextual-internal-link">Confidential</Link> &amp; Zero obligation
               </span>
 
               <button
@@ -528,7 +529,7 @@ export default function EnterpriseConsultationForm() {
                 Thank You, {formData.firstName}!
               </h3>
               <p className="text-sm text-zinc-400 leading-relaxed font-light">
-                Our cloud operations lead will review your submission and connect with you within 15 minutes.
+                Our <Link href="/cloud-managed-services" className="contextual-internal-link">cloud operations</Link> lead will review your submission and connect with you within 15 minutes.
               </p>
             </div>
 

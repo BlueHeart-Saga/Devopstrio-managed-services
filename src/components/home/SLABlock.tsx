@@ -13,7 +13,7 @@ export const SLABlock: React.FC = () => {
               Transparent Service Level Agreements (SLAs)
             </h2>
             <p className="text-base sm:text-lg text-zinc-300 mt-2 max-w-xl font-semibold leading-relaxed">
-              Contractually backed response and resolution targets with financial penalty guarantees.
+              <Link href="/service-level-agreements" className="contextual-internal-link">Contractually backed response and resolution targets</Link> with financial penalty guarantees.
             </p>
           </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import FlowingMenu, { FlowingMenuItem } from "@/components/ui/FlowingMenu/FlowingMenu";
 
 export const ManagedITSection: React.FC = () => {
@@ -44,11 +45,11 @@ export const ManagedITSection: React.FC = () => {
           {/* Left Description (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-              &ldquo;Enterprise managed IT services without <span className="font-light text-rose-500">complexity&rdquo;</span>
+              &ldquo;Enterprise <Link href="/it-managed-services" className="contextual-internal-link">managed IT services</Link> without <span className="font-light text-rose-500">complexity&rdquo;</span>
             </h2>
 
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">
-              Eliminate daily technical headaches and empower your team. We standardize your hardware fleet, secure every endpoint, and provide an always-on helpdesk.
+              Eliminate daily technical headaches and empower your team. We standardize your <Link href="/device-lifecycle-managed-services" className="contextual-internal-link">hardware fleet</Link>, <Link href="/endpoint-security-managed-services" className="contextual-internal-link">secure every endpoint</Link>, and provide an <Link href="/it-support-managed-services" className="contextual-internal-link">always-on helpdesk</Link>.
             </p>
           </div>
 

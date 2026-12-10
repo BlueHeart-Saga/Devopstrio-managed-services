@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 export const TechEcosystem: React.FC = () => {
   const categories = [
@@ -51,7 +52,7 @@ export const TechEcosystem: React.FC = () => {
               className="p-6 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/70 transition-all"
             >
               <h3 className="text-base font-bold text-white mb-4">
-                {cat.category}
+                {cat.category === "Multi-Cloud Platforms" ? (<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "Containers & GitOps" ? (<Link href="/kubernetes-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "Infrastructure as Code" ? (<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "Workplace & Endpoints" ? (<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "Observability & Telemetry" ? (<Link href="/sre-observability-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "Cybersecurity & SOC" ? (<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category === "High-Availability Databases" ? (<Link href="/database-managed-services" className="contextual-internal-link">{cat.category}</Link>) : cat.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {cat.tools.map((tool) => (
@@ -59,7 +60,7 @@ export const TechEcosystem: React.FC = () => {
                     key={tool}
                     className="px-3 py-1.5 rounded-lg bg-zinc-800/60 text-sm font-semibold text-zinc-200 hover:text-white transition-colors"
                   >
-                    {tool}
+                    {tool === "Microsoft Azure" ? (<Link href="/azure" className="contextual-internal-link">{tool}</Link>) : tool === "Amazon Web Services (AWS)" ? (<Link href="/aws" className="contextual-internal-link">{tool}</Link>) : tool === "Google Cloud Platform" ? (<Link href="/gcp" className="contextual-internal-link">{tool}</Link>) : tool === "Kubernetes (AKS/EKS/GKE)" ? (<Link href="/kubernetes-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "GitHub Actions" ? (<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "GitLab CI" ? (<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "HashiCorp Terraform" ? (<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Azure Bicep" ? (<Link href="/azure-platform-engineering-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "AWS CloudFormation" ? (<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Microsoft 365" ? (<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Microsoft Intune MDM" ? (<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Azure Monitor" ? (<Link href="/azure-infrastructure-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "AWS CloudWatch" ? (<Link href="/aws-infrastructure-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Amazon Aurora" ? (<Link href="/aws-aurora-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Azure SQL" ? (<Link href="/azure-database-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "PostgreSQL" ? (<Link href="/database-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "MySQL" ? (<Link href="/database-managed-services" className="contextual-internal-link">{tool}</Link>) : tool === "Tenable Nessus" ? (<Link href="/vulnerability-managed-services" className="contextual-internal-link">{tool}</Link>) : tool}
                   </span>
                 ))}
               </div>

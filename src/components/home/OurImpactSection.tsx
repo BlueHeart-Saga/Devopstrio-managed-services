@@ -7,23 +7,23 @@ export const OurImpactSection: React.FC = () => {
   const stats = [
     {
       value: "99.99%",
-      label: "Uptime SLA Guarantee",
+      label: <><Link href="/service-level-agreements" className="contextual-internal-link">{"Uptime SLA Guarantee"}</Link></>,
     },
     {
       value: "150+",
-      label: "Global Deployments",
+      label: <><Link href="/locations" className="contextual-internal-link">{"Global Deployments"}</Link></>,
     },
     {
       value: "24/7",
-      label: "Active SOC & Helpdesk",
+      label: <>{"Active "}<Link href="/security-managed-services" className="contextual-internal-link">{"SOC"}</Link>{" & "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"Helpdesk"}</Link></>,
     },
     {
       value: "38%",
-      label: "Avg Cloud Cost Savings",
+      label: <>{"Avg "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"Cloud Cost Savings"}</Link></>,
     },
     {
       value: "15K+",
-      label: "Fleet Endpoints Managed",
+      label: <><Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Fleet Endpoints Managed"}</Link></>,
     },
   ];
 

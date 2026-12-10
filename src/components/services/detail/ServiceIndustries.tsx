@@ -31,7 +31,7 @@ export interface IndustryApplication {
   name: string;
   slug?: string;
   href?: string;
-  description: string;
+  description: React.ReactNode;
   complianceTags?: string[];
   iconType?: "finance" | "healthcare" | "legal" | "tech";
 }

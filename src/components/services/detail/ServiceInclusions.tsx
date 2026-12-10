@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { getPlainText } from "@/components/seo/Schemas";
 
 export interface InclusionCategory {
   title: string;
-  description: string;
-  items: string[];
+  description: React.ReactNode;
+  items: React.ReactNode[];
 }
 
 export interface ServiceInclusionsProps {
@@ -50,7 +51,7 @@ export const ServiceInclusions: React.FC<ServiceInclusionsProps> = ({
               </h3>
 
               <p
-                title={cat.description}
+                title={getPlainText(cat.description)}
                 className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed line-clamp-3 min-h-[3lh]"
               >
                 {cat.description}

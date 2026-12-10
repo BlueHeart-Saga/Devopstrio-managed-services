@@ -121,10 +121,10 @@ export function LondonAreaPage({ location }: { location: LocationDetail }) {
             </p>
           </div>
           <ul className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {location.localChallenges.map((c) => (
-              <li key={c} className="py-5 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200 leading-relaxed">
+            {location.localChallenges.map((c, idx) => (
+              <li key={idx} className="py-5 flex items-start gap-3 text-base sm:text-lg font-light text-zinc-200 leading-relaxed">
                 <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                {c}
+                <span>{c}</span>
               </li>
             ))}
           </ul>

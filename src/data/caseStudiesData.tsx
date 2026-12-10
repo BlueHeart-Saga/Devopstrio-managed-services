@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CaseStudy } from "@/types";
 
 export const caseStudiesData: CaseStudy[] = [
@@ -8,9 +9,9 @@ export const caseStudiesData: CaseStudy[] = [
     companySize: "Mid-Market (350+ Users)",
     image: "/assets/industries/Banking-and-Finance.webp",
     challenge:
-      "A fast-growing UK fintech was suffering from recurrent weekend deployment failures, unpredictable AWS cloud spend, and stringent FCA compliance audit pressures.",
+      <>{"A fast-growing UK fintech was suffering from recurrent weekend deployment failures, unpredictable "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">{"AWS cloud spend"}</Link>{", and stringent FCA "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"compliance audit"}</Link>{" pressures."}</>,
     solution:
-      "Devopstrio deployed a dedicated 24/7 SRE pod, refactored their workloads to automated Kubernetes (EKS) with Terraform IaC, implemented continuous FinOps waste elimination, and introduced automated Zero-Trust vulnerability scanning.",
+      <>{"Devopstrio deployed a dedicated 24/7 "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE pod"}</Link>{", refactored their workloads to automated "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes (EKS)"}</Link>{" with "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform IaC"}</Link>{", implemented continuous "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps waste elimination"}</Link>{", and introduced automated "}<Link href="/zero-trust-security-managed-services" className="contextual-internal-link">{"Zero-Trust"}</Link>{" "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability scanning"}</Link>{"."}</>,
     results: [
       { metric: "99.995%", label: "Production Uptime Maintained" },
       { metric: "38%", label: "Cloud Run-Rate Reduction" },
@@ -30,9 +31,9 @@ export const caseStudiesData: CaseStudy[] = [
     companySize: "Enterprise (1,200+ Devices)",
     image: "/assets/industries/Healthcare-and-Life-Sciences.webp",
     challenge:
-      "Managing dispersed clinical devices and remote laptops across 14 locations led to severe compliance risks, delayed patch cycles, and patient data confidentiality concerns.",
+      <>{"Managing dispersed clinical devices and remote laptops across 14 locations led to severe compliance risks, "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"delayed patch cycles"}</Link>{", and patient data confidentiality concerns."}</>,
     solution:
-      "Devopstrio implemented unified Microsoft Intune device lifecycle management, automated zero-day endpoint patching, 24/7 Managed Detection and Response (MDR), and spearheaded the Cyber Essentials Plus accreditation.",
+      <>{"Devopstrio implemented unified Microsoft Intune "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device lifecycle management"}</Link>{", automated zero-day "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint patching"}</Link>{", 24/7 "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed Detection and Response (MDR)"}</Link>{", and spearheaded the "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials Plus accreditation"}</Link>{"."}</>,
     results: [
       { metric: "1,200+", label: "Endpoints Protected & Standardized" },
       { metric: "100%", label: "Zero-Day Patching within 24h" },
@@ -52,9 +53,9 @@ export const caseStudiesData: CaseStudy[] = [
     companySize: "SME to Scaleup",
     image: "/assets/industries/Retail-and-E-Commerce.webp",
     challenge:
-      "Frequent database lockups and slow checkout pipelines caused revenue-threatening crashes during high-traffic promotional campaigns.",
+      <>{"Frequent "}<Link href="/database-managed-services" className="contextual-internal-link">{"database lockups"}</Link>{" and slow checkout pipelines caused revenue-threatening crashes during high-traffic promotional campaigns."}</>,
     solution:
-      "Devopstrio designed and executed an auto-scaling Azure Kubernetes Service (AKS) architecture, tuned PostgreSQL connection pooling, configured Datadog synthetic tracing, and placed SRE engineers on direct standby during peak windows.",
+      <>{"Devopstrio designed and executed an auto-scaling "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"Azure Kubernetes Service (AKS)"}</Link>{" architecture, tuned "}<Link href="/database-managed-services" className="contextual-internal-link">{"PostgreSQL connection pooling"}</Link>{", configured "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"Datadog synthetic tracing"}</Link>{", and placed "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE engineers"}</Link>{" on direct standby during peak windows."}</>,
     results: [
       { metric: "3.4x", label: "Peak Traffic Handled Without Latency" },
       { metric: "0", label: "Checkout Failures Recorded" },
@@ -74,9 +75,9 @@ export const caseStudiesData: CaseStudy[] = [
     companySize: "Scaleup (150+ Engineers)",
     image: "/assets/industries/Telecommunications.webp",
     challenge:
-      "Fragmented microservices across multiple clouds led to deployment drift, unpredictable rollout rollbacks, and team on-call burnout.",
+      <>{"Fragmented microservices across "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"multiple clouds"}</Link>{" led to deployment drift, unpredictable rollout rollbacks, and team on-call burnout."}</>,
     solution:
-      "Devopstrio unified multi-region Kubernetes clusters with ArgoCD GitOps, automated canary deployments, and established 24/7 follow-the-sun SRE pod coverage.",
+      <>{"Devopstrio unified multi-region "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{" with ArgoCD GitOps, automated canary deployments, and established 24/7 follow-the-sun "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE pod"}</Link>{" coverage."}</>,
     results: [
       { metric: "99.999%", label: "Production Uptime Guarantee" },
       { metric: "4x", label: "Faster Deployment Frequency" },
@@ -98,7 +99,7 @@ export const caseStudiesData: CaseStudy[] = [
     challenge:
       "Vulnerable legacy operational technology (OT) equipment connected to IT networks created critical cyber risks and unplanned factory downtime.",
     solution:
-      "Devopstrio deployed IEC 62443 air-gapped network segmentation, real-time edge telemetry monitoring, and automated failover for plant control servers.",
+      <>{"Devopstrio deployed IEC 62443 air-gapped "}<Link href="/network-managed-services" className="contextual-internal-link">{"network segmentation"}</Link>{", real-time "}<Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"edge telemetry monitoring"}</Link>{", and automated failover for "}<Link href="/server-managed-services" className="contextual-internal-link">{"plant control servers"}</Link>{"."}</>,
     results: [
       { metric: "99.98%", label: "Factory Network Availability" },
       { metric: "100%", label: "OT Threat Surface Isolation" },

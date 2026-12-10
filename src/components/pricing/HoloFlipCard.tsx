@@ -9,14 +9,14 @@ export interface FreeServiceItem {
   badge: string;
   price: string;
   unit: string;
-  description: string;
-  features: string[];
+  description: React.ReactNode;
+  features: React.ReactNode[];
   ctaText: string;
   ctaHref: string;
   backTurnaround?: string;
   backStaffing?: string;
   backDeliverable?: string;
-  backNote?: string;
+  backNote?: React.ReactNode;
   backCtaText?: string;
 }
 
@@ -55,7 +55,8 @@ export function HoloFlipCard({ service, index }: HoloFlipCardProps) {
     setCoords({ x: 50, y: 50 });
   };
 
-  const handleCardClick = () => {
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement)?.closest("a")) return;
     setIsFlipped((prev) => !prev);
   };
 

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
 // Copy for the /insights/[categorySlug] pages.
 // Category names, sections and posts come from the insights API; this file only
 // adds a short description per known category, with a generic fallback.
@@ -78,7 +80,7 @@ export function getCategoryDescription(slug: string, name: string): string {
 
 export interface CategoryFaq {
   question: string;
-  answer: string;
+  answer: ReactNode;
   link?: { label: string; href: string };
 }
 
@@ -102,13 +104,13 @@ export function getCategoryFaqs(slug: string, name: string): CategoryFaq[] {
     {
       question: "Can Devopstrio help us apply these ideas?",
       answer:
-        "Yes. Our engineers can review your current IT, cloud or security setup and recommend practical next steps. The initial IT and cloud assessment is free.",
+        <>{"Yes. Our engineers can review your current IT, cloud or security setup and recommend practical next steps. The "}<Link href="/request-it-assessment" className="contextual-internal-link">{"initial IT and cloud assessment"}</Link>{" is free."}</>,
       link: { label: "Request a free assessment", href: "/request-it-assessment" },
     },
     {
       question: "Which services does Devopstrio offer?",
       answer:
-        "We provide managed IT support, cloud management for Azure, AWS and Google Cloud, cybersecurity, DevOps and infrastructure services for UK businesses.",
+        <>{"We provide "}<Link href="/it-managed-services" className="contextual-internal-link">{"managed IT"}</Link>{" support, "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud management"}</Link>{" for "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{", "}<Link href="/cybersecurity-managed-services" className="contextual-internal-link">{"cybersecurity"}</Link>{", "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" and infrastructure services for UK businesses."}</>,
       link: { label: "Explore managed services", href: "/managed-services" },
     },
   ];

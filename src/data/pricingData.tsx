@@ -1,3 +1,5 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 export interface PricingPlan {
   name: string;
   badge?: string;
@@ -6,8 +8,8 @@ export interface PricingPlan {
   billingUnit: string;
   fromPrefix?: boolean;
   minimum?: string;
-  description: string;
-  features: string[];
+  description: ReactNode;
+  features: ReactNode[];
   leadFeature?: string;
   ctaText?: string;
   ctaHref?: string;
@@ -19,10 +21,10 @@ export interface PricingCategory {
   name: string;
   categoryTag: string;
   heading: string;
-  intro: string;
+  intro: ReactNode;
   plans: PricingPlan[];
   addOns?: { service: string; price: string }[];
-  note?: string;
+  note?: ReactNode;
 }
 
 export interface FreeServiceItem {
@@ -30,14 +32,14 @@ export interface FreeServiceItem {
   badge: string;
   price: string;
   unit: string;
-  description: string;
-  features: string[];
+  description: ReactNode;
+  features: ReactNode[];
   ctaText: string;
   ctaHref: string;
   backTurnaround?: string;
   backStaffing?: string;
   backDeliverable?: string;
-  backNote?: string;
+  backNote?: ReactNode;
   backCtaText?: string;
 }
 
@@ -50,8 +52,8 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
     description: "Senior architects review your estate and send an executive report with the risks, waste and fixes they find.",
     features: [
       "Vulnerability and risk audit (external perimeter scan)",
-      "FinOps cloud cost review, often finding 20–40% savings",
-      "Disaster recovery and ransomware readiness check",
+      <><Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"cloud cost review"}</Link>{", often finding 20–40% savings"}</>,
+      <><Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster recovery"}</Link>{" and ransomware readiness check"}</>,
       "Executive report and fixed quote"
     ],
     ctaText: "Explore Service →",
@@ -67,9 +69,9 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
     badge: "FREE",
     price: "£0",
     unit: "no obligation",
-    description: "A discovery session with certified cloud architects and SRE leads, not sales reps.",
+    description: <>{"A discovery session with certified cloud architects and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" leads, not sales reps."}</>,
     features: [
-      "Honest scoping of your cloud, DevOps or security needs",
+      <>{"Honest scoping of your cloud, "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" or security needs"}</>,
       "Bottlenecks, blind spots and waste identified up front",
       "Free 60-minute architecture clinic",
       "Reply within 2 hours in business hours",
@@ -80,7 +82,7 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
     backTurnaround: "Reply within 2 business hours",
     backStaffing: "Cloud Architect / SRE Lead",
     backDeliverable: "60-min Technical Architecture Clinic",
-    backNote: "Honest technical scoping with senior cloud architects and SRE leads, not sales reps. Mutual NDA as standard.",
+    backNote: <>{"Honest technical scoping with senior cloud architects and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" leads, not sales reps. Mutual NDA as standard."}</>,
     backCtaText: "Book Free Consultation"
   },
   {
@@ -90,9 +92,9 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
     unit: "no obligation",
     description: "Answer four quick questions online and get a recommended service package for your size and challenge.",
     features: [
-      "Helpdesk, cloud cost, security or DevOps challenges",
+      <><Link href="/it-support-managed-services" className="contextual-internal-link">{"Helpdesk"}</Link>{", cloud cost, security or "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" challenges"}</>,
       "Matched to your team size, from 1 to 500+ seats",
-      "Recommended plan and SLA in minutes",
+      <>{"Recommended plan and "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link>{" in minutes"}</>,
       "No sign-up needed"
     ],
     ctaText: "Start Service Finder →",
@@ -128,19 +130,19 @@ export const FREE_SERVICES_MSP: FreeServiceItem[] = [
     badge: "FREE",
     price: "£0",
     unit: "no obligation",
-    description: "Short, no-cost sessions to explore Dynamics 365 and Microsoft 365 with a certified consultant.",
+    description: <>{"Short, no-cost sessions to explore Dynamics 365 and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" with a certified consultant."}</>,
     features: [
       "Dynamics 365 Finance & Operations: 1-hour briefing",
       "Business Central discovery workshop",
       "Business Central: 2-hour demo on your processes",
-      "Microsoft 365 licence and security quick check"
+      <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" licence and security quick check"}</>
     ],
     ctaText: "Explore Service →",
     ctaHref: "/request-consultation",
     backTurnaround: "1–2 hour tailored sessions",
     backStaffing: "Certified Dynamics & M365 Consultant",
     backDeliverable: "Interactive Architecture & Licensing Review",
-    backNote: "1–2 hour sessions with a certified Dynamics/M365 consultant exploring Business Central, F&O, and security posture.",
+    backNote: <>{"1–2 hour sessions with a certified Dynamics/"}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"M365"}</Link>{" consultant exploring Business Central, F&O, and security posture."}</>,
     backCtaText: "Schedule Microsoft Briefing"
   }
 ];
@@ -215,7 +217,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Workplace IT",
     "categoryTag": "MODERN WORKPLACE & IT SUPPORT",
     "heading": "Workplace IT: Your complete IT department, priced per user",
-    "intro": "Helpdesk, devices, patching, onboarding and office networks, fully managed. Microsoft 365, Google Workspace, Windows and Mac.",
+    "intro": <><Link href="/it-support-managed-services" className="contextual-internal-link">{"Helpdesk"}</Link>{", devices, patching, onboarding and office networks, fully managed. "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{", Google Workspace, Windows and Mac."}</>,
     "plans": [
       {
         "name": "Essentials",
@@ -223,13 +225,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a325",
         "billingUnit": "per user / month",
         "fromPrefix": false,
-        "description": "Keep every device monitored, patched and protected, with a helpdesk when you need it.",
+        "description": <>{"Keep every device monitored, patched and protected, with a "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{" when you need it."}</>,
         "features": [
           "24/7 monitoring and alerting",
           "Silent overnight patch management",
           "Managed Microsoft Defender protection",
-          "Microsoft 365 / Google Workspace admin",
-          "Remote helpdesk, business hours"
+          <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" / Google Workspace admin"}</>,
+          <>{"Remote "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", business hours"}</>
         ]
       },
       {
@@ -243,7 +245,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Unlimited remote support",
           "Automated onboarding and offboarding",
           "Email security and anti-phishing",
-          "Microsoft 365 / Workspace backup",
+          <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" / Workspace backup"}</>,
           "Office network and Wi-Fi ops",
           "Named account manager"
         ],
@@ -256,13 +258,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a344",
         "billingUnit": "per user / month",
         "fromPrefix": false,
-        "description": "Your full IT department, with 24/7 helpdesk, device lifecycle and strategic advice.",
+        "description": <>{"Your full IT department, with 24/7 helpdesk, "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device lifecycle"}</Link>{" and strategic advice."}</>,
         "features": [
           "24/7 helpdesk with Tier 3 escalation",
-          "Zero-touch Intune / Jamf device lifecycle",
+          <>{"Zero-touch Intune / "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Jamf"}</Link>{" "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"device lifecycle"}</Link></>,
           "On-site support, 1 visit a month",
-          "Quarterly vCIO review",
-          "Cyber Essentials certification support"
+          <>{"Quarterly "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"vCIO"}</Link>{" review"}</>,
+          <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials certification"}</Link>{" support"}</>
         ],
         "leadFeature": "Everything in Business, plus:"
       },
@@ -274,10 +276,10 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "Everything in Complete, protected around the clock by our security operations centre.",
         "features": [
-          "24/7 SOC with managed detection and response",
+          <>{"24/7 SOC with "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"managed detection and response"}</Link></>,
           "CrowdStrike or Defender for Endpoint",
           "Security awareness training",
-          "Disaster recovery testing, twice a year"
+          <><Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster recovery"}</Link>{" testing, twice a year"}</>
         ],
         "leadFeature": "Everything in Complete, plus:"
       }
@@ -317,9 +319,9 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "Give your IT team our enterprise tool stack, fully maintained.",
         "features": [
-          "Remote monitoring and management (RMM)",
+          <><Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"Remote monitoring and management"}</Link>{" ("}<Link href="/remote-monitoring-managed-services" className="contextual-internal-link">{"RMM"}</Link>{")"}</>,
           "Automated patch management",
-          "Managed endpoint protection",
+          <>{"Managed "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint protection"}</Link></>,
           "Documentation and ticketing platform",
           "Tool training for your team"
         ]
@@ -332,7 +334,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "Our engineers work alongside yours for overflow, escalations and holidays.",
         "features": [
-          "Overflow helpdesk when your team is busy",
+          <>{"Overflow "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{" when your team is busy"}</>,
           "Tier 3 escalation to senior engineers",
           "Holiday and sickness cover",
           "24/7 out-of-hours cover",
@@ -377,7 +379,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Microsoft 365 & Devices",
     "categoryTag": "MODERN WORKPLACE & IT SUPPORT",
     "heading": "Microsoft 365 & Devices: Microsoft 365, Intune and Cloud PCs",
-    "intro": "Fixed-price Microsoft 365 migrations, Intune and Autopilot deployment, and Windows 365 pilots.",
+    "intro": <>{"Fixed-price "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" migrations, "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Intune"}</Link>{" and Autopilot deployment, and Windows 365 pilots."}</>,
     "plans": [
       {
         "name": "Windows 365 Cloud PC Pilot",
@@ -389,7 +391,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "features": [
           "Up to 10 pilot users",
           "Licensing and sizing advice",
-          "Intune policies and security baseline",
+          <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Intune"}</Link>{" policies and security baseline"}</>,
           "Pilot report and rollout plan"
         ]
       },
@@ -402,7 +404,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "Zero-touch Windows and Mac deployment with Intune and Autopilot.",
         "features": [
           "Intune assessment and design",
-          "Autopilot zero-touch provisioning",
+          <>{"Autopilot "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"zero-touch provisioning"}</Link></>,
           "Compliance and Conditional Access policies",
           "App packaging (up to 20 apps)",
           "Up to 100 devices enrolled"
@@ -502,7 +504,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Cybersecurity & SOC",
     "categoryTag": "SECURITY, SOC & COMPLIANCE",
     "heading": "Cybersecurity & SOC: 24/7 SOC and managed detection",
-    "intro": "Managed EDR, MDR with active containment, and SIEM for regulated organisations.",
+    "intro": <>{"Managed "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"EDR"}</Link>{", "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"MDR"}</Link>{" with active containment, and SIEM for regulated organisations."}</>,
     "plans": [
       {
         "name": "Protect",
@@ -510,11 +512,11 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a312",
         "billingUnit": "per user / month",
         "fromPrefix": false,
-        "description": "Managed endpoint protection with 24/7 SOC monitoring and triage.",
+        "description": <>{"Managed "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint protection"}</Link>{" with 24/7 SOC monitoring and triage."}</>,
         "features": [
-          "Managed CrowdStrike or Defender EDR",
+          <>{"Managed CrowdStrike or Defender "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"EDR"}</Link></>,
           "24/7 SOC monitoring and alert triage",
-          "Quarterly vulnerability scanning",
+          <>{"Quarterly "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability scanning"}</Link></>,
           "Monthly threat report"
         ]
       },
@@ -524,11 +526,11 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a322",
         "billingUnit": "per user / month",
         "fromPrefix": false,
-        "description": "Full MDR with active containment across endpoints, identity and email.",
+        "description": <>{"Full "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"MDR"}</Link>{" with active containment across endpoints, identity and email."}</>,
         "features": [
-          "24/7 MDR with active containment",
-          "Microsoft 365 and Entra ID threat detection",
-          "Monthly vulnerability scanning",
+          <>{"24/7 "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"MDR"}</Link>{" with active containment"}</>,
+          <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Entra ID"}</Link>{" threat detection"}</>,
+          <>{"Monthly "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability scanning"}</Link></>,
           "Phishing simulation and awareness training",
           "Sub-15-minute critical response"
         ],
@@ -543,9 +545,9 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "SIEM, privileged access and compliance evidence for regulated organisations.",
         "features": [
-          "Microsoft Sentinel SIEM / XDR",
+          <><Link href="/azure-sentinel-siem-managed-services" className="contextual-internal-link">{"Microsoft Sentinel"}</Link>{" SIEM / XDR"}</>,
           "CyberArk privileged access management",
-          "ISO 27001 and NHS DSPT evidence packs",
+          <><Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"ISO 27001"}</Link>{" and NHS DSPT evidence packs"}</>,
           "Incident response retainer",
           "Dedicated security lead"
         ],
@@ -638,7 +640,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Servers, Network & Data",
     "categoryTag": "CORE INFRASTRUCTURE & NETWORK",
     "heading": "Servers, Network & Data: Servers, networks and databases",
-    "intro": "Windows and Linux servers, Meraki, UniFi and Fortinet networks, and DBA cover.",
+    "intro": <>{"Windows and Linux servers, Meraki, UniFi and Fortinet networks, and "}<Link href="/database-managed-services" className="contextual-internal-link">{"DBA cover"}</Link>{"."}</>,
     "plans": [
       {
         "name": "Server Management",
@@ -677,13 +679,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a3295",
         "billingUnit": "per instance / month",
         "fromPrefix": true,
-        "description": "DBA cover for SQL Server, PostgreSQL, MySQL and cloud databases.",
+        "description": <><Link href="/database-managed-services" className="contextual-internal-link">{"DBA cover"}</Link>{" for SQL Server, PostgreSQL, MySQL and cloud databases."}</>,
         "features": [
           "Health, performance and query tuning",
           "Patching and version upgrades",
           "Backup and point-in-time restore tests",
           "High availability and replication",
-          "Monthly DBA report"
+          <>{"Monthly "}<Link href="/database-managed-services" className="contextual-internal-link">{"DBA"}</Link>{" report"}</>
         ]
       }
     ],
@@ -700,7 +702,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Architecture",
     "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
     "heading": "Architecture: Cloud architecture and landing zones",
-    "intro": "Well-Architected reviews, landing zones as code, and a principal architect on retainer.",
+    "intro": <><Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Well-Architected reviews"}</Link>{", landing zones as code, and a principal architect on retainer."}</>,
     "plans": [
       {
         "name": "Well-Architected Review",
@@ -711,7 +713,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "An independent review of one workload against the five Well-Architected pillars.",
         "features": [
           "Reliability, security, cost, performance and operations",
-          "Azure, AWS or Google Cloud",
+          <><Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link></>,
           "Tool-based scan plus architect interviews",
           "Prioritised findings report",
           "Fixed-price remediation quote"
@@ -723,13 +725,13 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a314950",
         "billingUnit": "fixed \u00b7 3\u20134 weeks",
         "fromPrefix": true,
-        "description": "A secure, governed cloud foundation, deployed with Terraform or Bicep.",
+        "description": <>{"A secure, governed cloud foundation, deployed with "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" or Bicep."}</>,
         "features": [
           "Identity, management groups and policy",
           "Hub-and-spoke networking and firewalls",
           "Central logging, monitoring and backup",
           "Cost guardrails and tagging",
-          "Infrastructure as Code you own"
+          <><Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" you own"}</>
         ],
         "badge": "MOST POPULAR",
         "leadFeature": "Everything in the Review, plus:"
@@ -825,10 +827,10 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "Discovery, sizing and a business case before you move anything.",
         "features": [
-          "Azure Migrate discovery and dependency mapping",
-          "Right-sized Azure costs and TCO",
+          <><Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Azure Migrate"}</Link>{" discovery and dependency mapping"}</>,
+          <>{"Right-sized "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" costs and TCO"}</>,
           "Migration waves and risks",
-          "Licensing savings (Azure Hybrid Benefit)",
+          <>{"Licensing savings ("}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" Hybrid Benefit)"}</>,
           "Fixed migration quote"
         ]
       },
@@ -840,7 +842,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": true,
         "description": "Lift-and-shift of Windows and Linux servers, tested and cut over for you.",
         "features": [
-          "Replication with Azure Migrate",
+          <>{"Replication with "}<Link href="/azure-cloud-migration-managed-services" className="contextual-internal-link">{"Azure Migrate"}</Link></>,
           "Test migration and user acceptance",
           "Planned cut-over and rollback plan",
           "Backup and monitoring switched on",
@@ -855,11 +857,11 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a314950",
         "billingUnit": "per application",
         "fromPrefix": true,
-        "description": "Re-platform .NET and Java apps and their databases onto Azure PaaS.",
+        "description": <>{"Re-platform .NET and Java apps and their databases onto "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" PaaS."}</>,
         "features": [
-          ".NET and Java to App Service, Container Apps or AKS",
-          "SQL Server to Azure SQL or Managed Instance",
-          "CI/CD pipelines and Infrastructure as Code",
+          <>{".NET and Java to App Service, Container Apps or "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link></>,
+          <>{"SQL Server to "}<Link href="/azure-database-managed-services" className="contextual-internal-link">{"Azure SQL"}</Link>{" or Managed Instance"}</>,
+          <><Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{" and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link></>,
           "Performance and security testing",
           "Cost comparison before and after"
         ]
@@ -924,9 +926,9 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": false,
         "description": "Monitoring, patching and backup for straightforward cloud estates.",
         "features": [
-          "Azure, AWS or Google Cloud",
+          <><Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" or "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Google Cloud"}</Link></>,
           "Monitoring and alerting, 24/7",
-          "OS patching and backup management",
+          <>{"OS patching and "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup management"}</Link></>,
           "Monthly cost and security posture report",
           "Engineer support, business hours"
         ],
@@ -938,14 +940,14 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "15%",
         "billingUnit": "of monthly cloud spend",
         "fromPrefix": false,
-        "description": "Follow-the-sun operations with financially backed SLAs.",
+        "description": <>{"Follow-the-sun operations with financially backed "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLAs"}</Link>{"."}</>,
         "features": [
           "24/7 follow-the-sun engineers",
-          "99.99% availability SLA (multi-zone)",
+          <>{"99.99% availability "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link>{" (multi-zone)"}</>,
           "Sub-15-minute critical response",
           "Terraform-managed infrastructure",
-          "SRE dashboards and observability",
-          "Quarterly Well-Architected review"
+          <><Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" dashboards and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link></>,
+          <>{"Quarterly "}<Link href="/cloud-architecture-review-managed-services" className="contextual-internal-link">{"Well-Architected review"}</Link></>
         ],
         "badge": "MOST POPULAR",
         "minimum": "Minimum \u00a31,950 / month",
@@ -957,10 +959,10 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a34950",
         "billingUnit": "per month",
         "fromPrefix": true,
-        "description": "Multi-cloud, hybrid and Kubernetes platforms for complex or regulated estates.",
+        "description": <><Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"Multi-cloud"}</Link>{", hybrid and "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" platforms for complex or regulated estates."}</>,
         "features": [
-          "Multi-cloud and hybrid (Red Hat, Nutanix, VMware)",
-          "Kubernetes platform ops with GitOps",
+          <><Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"Multi-cloud"}</Link>{" and hybrid (Red Hat, Nutanix, VMware)"}</>,
+          <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" platform ops with GitOps"}</>,
           "Sovereign and regulated architectures",
           "Dedicated principal architect and TAM"
         ],
@@ -984,7 +986,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Kubernetes & SRE",
     "categoryTag": "DEVOPS, SRE & AI PLATFORM",
     "heading": "Kubernetes & SRE: Kubernetes, pipelines and SRE",
-    "intro": "Production clusters, CI/CD and observability, with 24/7 on-call.",
+    "intro": <>{"Production clusters, "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{" and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link>{", with 24/7 on-call."}</>,
     "plans": [
       {
         "name": "CI/CD Pipeline Management",
@@ -995,7 +997,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "Keep builds and releases fast, secure and green.",
         "features": [
           "Up to 20 pipelines",
-          "GitHub Actions, GitLab CI or Azure DevOps",
+          <>{"GitHub Actions, GitLab CI or "}<Link href="/azure-devops-managed-services" className="contextual-internal-link">{"Azure DevOps"}</Link></>,
           "Runner and agent management",
           "Security and dependency scanning",
           "Release support in business hours"
@@ -1023,7 +1025,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a31250",
         "billingUnit": "per cluster / month",
         "fromPrefix": true,
-        "description": "Production clusters on AKS, EKS, GKE or OpenShift, run with GitOps.",
+        "description": <>{"Production clusters on "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{", "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{", "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" or OpenShift, run with GitOps."}</>,
         "features": [
           "Zero-downtime version upgrades",
           "GitOps with Argo CD or Flux",
@@ -1058,7 +1060,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "DevOps Engineering",
     "categoryTag": "DEVOPS, SRE & AI PLATFORM",
     "heading": "DevOps Engineering: A DevOps team on subscription",
-    "intro": "Engineer days each month for pipelines, IaC and platform operations.",
+    "intro": <>{"Engineer days each month for pipelines, "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" and platform operations."}</>,
     "plans": [
       {
         "name": "Launch",
@@ -1066,11 +1068,11 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a32950",
         "billingUnit": "per month",
         "fromPrefix": false,
-        "description": "For teams that need pipelines and IaC set up properly and kept healthy.",
+        "description": <>{"For teams that need pipelines and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"IaC"}</Link>{" set up properly and kept healthy."}</>,
         "features": [
           "5 engineer days a month",
-          "CI/CD pipeline build and upkeep",
-          "Terraform / Ansible Infrastructure as Code",
+          <><Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipeline"}</Link>{" build and upkeep"}</>,
+          <><Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" / Ansible Infrastructure as Code"}</>,
           "Pull request and security reviews",
           "Shared Slack or Teams channel"
         ]
@@ -1084,8 +1086,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "A platform team for growing products running in production.",
         "features": [
           "12 engineer days a month",
-          "Kubernetes platform ops with GitOps",
-          "SRE observability and alerting",
+          <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" platform ops with GitOps"}</>,
+          <><Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"observability"}</Link>{" and alerting"}</>,
           "On-call for production pipelines",
           "Monthly platform roadmap"
         ],
@@ -1100,7 +1102,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "fromPrefix": true,
         "description": "A dedicated senior engineer inside your team, with principal oversight.",
         "features": [
-          "Full-time senior DevOps engineer",
+          <>{"Full-time senior "}<Link href="/devops-managed-services" className="contextual-internal-link">{"DevOps"}</Link>{" engineer"}</>,
           "Principal architect oversight",
           "24/7 on-call rota",
           "Team coaching and handover"
@@ -1254,7 +1256,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "FinOps",
     "categoryTag": "CLOUD ARCHITECTURE & FINOPS",
     "heading": "FinOps: Cut cloud waste, typically 20–40%",
-    "intro": "One-off review, continuous FinOps, or gain share with no fixed fee. Based on Devopstrio FinOps assessments, 2025–2026. Savings vary by estate.",
+    "intro": <>{"One-off review, continuous "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{", or gain share with no fixed fee. Based on Devopstrio "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" assessments, 2025–2026. Savings vary by estate."}</>,
     "plans": [
       {
         "name": "FinOps Review",
@@ -1268,7 +1270,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Reservation and savings plan analysis",
           "Quick wins applied with your approval",
           "Savings report with \u00a3 estimates",
-          "Fee credited if you join FinOps Managed"
+          <>{"Fee credited if you join "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" Managed"}</>
         ]
       },
       {
@@ -1321,9 +1323,9 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "price": "\u00a33",
         "billingUnit": "per user / month",
         "fromPrefix": false,
-        "description": "Microsoft 365 or Google Workspace backup with unlimited retention.",
+        "description": <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" or Google Workspace backup with unlimited retention."}</>,
         "features": [
-          "Mail, OneDrive, SharePoint and Teams",
+          <>{"Mail, OneDrive, "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"SharePoint"}</Link>{" and Teams"}</>,
           "Unlimited retention",
           "Self-service and engineer restores",
           "Daily backup reports"
@@ -1442,7 +1444,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
     "name": "Consulting",
     "categoryTag": "BUSINESS APPLICATIONS & ADVISORY",
     "heading": "Consulting: Assessments, compliance and vCIO",
-    "intro": "Cyber Essentials, vCIO advisory and audits.",
+    "intro": <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{", "}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"vCIO"}</Link>{" advisory and audits."}</>,
     "plans": [
       {
         "name": "IT & Cloud Assessment",
@@ -1453,8 +1455,8 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "Senior architects review your IT, cloud, security and costs, and send an executive report.",
         "features": [
           "Vulnerability and risk audit",
-          "FinOps cloud cost review",
-          "Disaster recovery readiness check",
+          <><Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" "}<Link href="/cloud-cost-optimization-managed-services" className="contextual-internal-link">{"cloud cost review"}</Link></>,
+          <><Link href="/draas-managed-services" className="contextual-internal-link">{"Disaster recovery"}</Link>{" readiness check"}</>,
           "Executive report and fixed quote",
           "NDA covered"
         ]
@@ -1471,7 +1473,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
           "Remediation support",
           "Question set completed with you",
           "Certification body fee at cost",
-          "Cyber Essentials Plus from \u00a33,450"
+          <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials Plus"}</Link>{" from £3,450"}</>
         ],
         "badge": "MOST POPULAR"
       },
@@ -1484,7 +1486,7 @@ export const MSP_CATEGORIES: PricingCategory[] = [
         "description": "A part-time technology leader for strategy, budgets and board reporting.",
         "features": [
           "2 days a month with a senior advisor",
-          "IT strategy and budget planning",
+          <><Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"IT strategy"}</Link>{" and budget planning"}</>,
           "Vendor and contract reviews",
           "Board and audit reporting"
         ]
@@ -2363,7 +2365,7 @@ export const ENGAGEMENT_MODELS_DATA = [
 
 export interface PricingFaqItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
   tags?: string[];
 }
 
@@ -2375,12 +2377,12 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "We already have an IT team. Can you work alongside them?",
-    answer: "Yes. Co-managed plans give your team our tools, overflow helpdesk, Tier 3 escalation and 24/7 cover, from £12 per user per month.",
+    answer: <>{"Yes. Co-managed plans give your team our tools, overflow "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", Tier 3 escalation and 24/7 cover, from £12 per user per month."}</>,
     tags: ["Co-Managed Model", "Tier 3 Escalation Desk", "Team Augmentation"],
   },
   {
     question: "How is managed cloud priced?",
-    answer: "As a percentage of your monthly cloud bill, with published minimum monthly fees (£750/month on Essentials, £1,950/month on Pro). As your estate grows or shrinks, the fee follows it. FinOps work usually pays for the management fee.",
+    answer: <>{"As a percentage of your monthly cloud bill, with published minimum monthly fees (£750/month on Essentials, £1,950/month on Pro). As your estate grows or shrinks, the fee follows it. "}<Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" work usually pays for the management fee."}</>,
     tags: ["Elastic % of Spend", "FinOps Included", "Cloud Cost Optimization"],
   },
   {
@@ -2400,7 +2402,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "Do you work with regulated sectors?",
-    answer: "Yes, including banking, healthcare and the public sector. We are Cyber Essentials certified, ISO 27001 aligned, and support NHS DSPT readiness.",
+    answer: <>{"Yes, including banking, "}<Link href="/industries/healthcare" className="contextual-internal-link">{"healthcare"}</Link>{" and the "}<Link href="/industries/public-sector" className="contextual-internal-link">{"public sector"}</Link>{". We are "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" certified, ISO 27001 aligned, and support NHS DSPT readiness."}</>,
     tags: ["ISO 27001 Aligned", "Cyber Essentials Certified", "NHS DSPT Ready"],
   },
   {
@@ -2415,7 +2417,7 @@ export const PRICING_FAQS: PricingFaqItem[] = [
   },
   {
     question: "What contractual SLAs do you commit to for critical incidents?",
-    answer: "We commit to guaranteed response times for critical P1 production outages by plan: under 15 minutes on Complete and Complete + SOC, 30 minutes on Business, and 1 hour on Essentials (business hours). Supported by 24/7 follow-the-sun (UK, US, India) engineering pods backed by formal Service Level Agreement credits.",
+    answer: <>{"We commit to guaranteed response times for critical P1 production outages by plan: under 15 minutes on Complete and Complete + SOC, 30 minutes on Business, and 1 hour on Essentials (business hours). Supported by 24/7 follow-the-sun (UK, US, India) engineering pods backed by formal "}<Link href="/service-level-agreements" className="contextual-internal-link">{"Service Level Agreement"}</Link>{" credits."}</>,
     tags: ["Plan-Tiered P1 Response", "24/7/365 Escalation", "SLA Penalty Backed"],
   },
   {
@@ -2560,8 +2562,8 @@ export interface LondonPricingTier {
   badge: string;
   badgeColor: string;
   popular?: boolean;
-  description: string;
-  features: string[];
+  description: ReactNode;
+  features: ReactNode[];
   ctaText: string;
   ctaHref: string;
 }
@@ -2573,13 +2575,13 @@ export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
     unit: "per user / month",
     badge: "Core SME Baseline",
     badgeColor: "border-zinc-700 text-zinc-300 bg-zinc-900",
-    description: "Ideal for growing London businesses needing reliable day-to-day helpdesk, endpoint security, and M365 management.",
+    description: <>{"Ideal for growing London businesses needing reliable day-to-day "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{", "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"endpoint security"}</Link>{", and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"M365"}</Link>{" management."}</>,
     features: [
-      "Unlimited remote IT helpdesk (8am - 6pm)",
-      "Microsoft 365 / Google Workspace administration",
-      "Antivirus & EDR endpoint threat protection",
+      <>{"Unlimited remote IT "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{" (8am - 6pm)"}</>,
+      <><Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{" / Google Workspace administration"}</>,
+      <>{"Antivirus & "}<Link href="/endpoint-security-managed-services" className="contextual-internal-link">{"EDR"}</Link>{" endpoint threat protection"}</>,
       "Automated OS patch management & inventory",
-      "Guaranteed < 30-min emergency triage SLA",
+      <>{"Guaranteed < 30-min emergency triage "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link></>,
       "Monthly health & security scorecards"
     ],
     ctaText: "Choose Essential Tier",
@@ -2592,14 +2594,14 @@ export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
     badge: "Most Popular",
     badgeColor: "border-rose-500/50 text-rose-400 bg-rose-500/10",
     popular: true,
-    description: "Comprehensive end-to-end IT department replacement with 24/7 SOC surveillance, Cyber Essentials readiness, and rapid SLA.",
+    description: <>{"Comprehensive end-to-end IT department replacement with 24/7 SOC surveillance, "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" readiness, and rapid "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link>{"."}</>,
     features: [
-      "24/7/365 follow-the-sun helpdesk & emergency hotline",
-      "Zero-touch laptop provisioning (Intune / Jamf)",
-      "Cyber Essentials accreditation assistance",
-      "24/7 Managed Detection and Response (MDR / SOC)",
-      "Guaranteed < 15-min critical incident SLA",
-      "Quarterly Virtual CIO (vCIO) strategic roadmap",
+      <>{"24/7/365 follow-the-sun "}<Link href="/it-support-managed-services" className="contextual-internal-link">{"helpdesk"}</Link>{" & emergency hotline"}</>,
+      <><Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Zero-touch laptop provisioning"}</Link>{" ("}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Intune"}</Link>{" / "}<Link href="/device-lifecycle-managed-services" className="contextual-internal-link">{"Jamf"}</Link>{")"}</>,
+      <><Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{" accreditation assistance"}</>,
+      <>{"24/7 "}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"Managed Detection and Response"}</Link>{" ("}<Link href="/detection-response-managed-services" className="contextual-internal-link">{"MDR"}</Link>{" / SOC)"}</>,
+      <>{"Guaranteed < 15-min critical incident "}<Link href="/service-level-agreements" className="contextual-internal-link">{"SLA"}</Link></>,
+      <>{"Quarterly Virtual CIO ("}<Link href="/it-strategy-consulting-managed-services" className="contextual-internal-link">{"vCIO"}</Link>{") strategic roadmap"}</>,
       "On-site Central London engineer dispatch included"
     ],
     ctaText: "Choose Complete Managed",
@@ -2611,14 +2613,14 @@ export const LONDON_IT_SUPPORT_PRICING_TIERS: LondonPricingTier[] = [
     unit: "based on infrastructure scope",
     badge: "Enterprise / High-Growth",
     badgeColor: "border-cyan-500/50 text-cyan-400 bg-cyan-500/10",
-    description: "Dedicated principal SRE pods, multi-cloud Kubernetes governance, 99.99% uptime SLAs, and tailored compliance frameworks.",
+    description: <>{"Dedicated principal "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" pods, "}<Link href="/multi-cloud-managed-services" className="contextual-internal-link">{"multi-cloud"}</Link>{" "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" governance, 99.99% uptime SLAs, and tailored compliance frameworks."}</>,
     features: [
-      "Dedicated principal SRE pods",
-      "Production AWS / Azure / GCP multi-cloud management",
-      "Kubernetes, CI/CD, and Terraform IaC pipelines",
-      "FinOps cloud cost governance (typically 20–40% savings)",
+      <>{"Dedicated principal "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{" pods"}</>,
+      <>{"Production "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" / "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{" / "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"GCP"}</Link>{" multi-cloud management"}</>,
+      <><Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", "}<Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{", and "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" IaC pipelines"}</>,
+      <><Link href="/finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" cloud cost governance (typically 20–40% savings)"}</>,
       "Financial penalty-backed 99.99% availability on Cloud Pro (multi-zone)",
-      "FCA, UK GDPR, NHS DSPT, Cyber Essentials Plus, PCI-DSS, ISO 27001 audit support"
+      <>{"FCA, UK GDPR, NHS DSPT, "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials Plus"}</Link>{", PCI-DSS, "}<Link href="/compliance-and-audits-managed-services" className="contextual-internal-link">{"ISO 27001"}</Link>{" audit support"}</>
     ],
     ctaText: "Request Enterprise Scoping",
     ctaHref: "/request-consultation?tier=enterprise"
@@ -2637,7 +2639,7 @@ export const LONDON_COST_COMPARISON = [
 export const LONDON_IT_SUPPORT_FAQS = [
   {
     question: "Are there onboarding or setup fees?",
-    answer: "Onboarding is £15 per user on monthly agreements, and 100% waived on any 12-month contract. This includes complete network discovery, Microsoft Intune policy standardisation, asset tagging, and security audits."
+    answer: <>{"Onboarding is £15 per user on monthly agreements, and 100% waived on any 12-month contract. This includes complete network discovery, "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft Intune"}</Link>{" policy standardisation, asset tagging, and security audits."}</>
   },
   {
     question: "Are we locked into multi-year contracts?",
@@ -2649,6 +2651,6 @@ export const LONDON_IT_SUPPORT_FAQS = [
   },
   {
     question: "How do you handle software licenses?",
-    answer: "You retain root ownership of all Microsoft 365, Google Workspace, and third-party software. We can bill direct or consolidate licensing to unlock bulk partner discounts."
+    answer: <>{"You retain root ownership of all "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{", Google Workspace, and third-party software. We can bill direct or consolidate licensing to unlock bulk partner discounts."}</>
   }
 ];

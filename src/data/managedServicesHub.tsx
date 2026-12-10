@@ -1,3 +1,5 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 // Content model for the /managed-services hub page.
 // Cards resolve against servicesData and the cloud provider data, so titles,
 // descriptions and service counts stay in sync with the real service pages.
@@ -49,7 +51,7 @@ interface HubCategoryConfig {
   name: string;
   /** Compact label for filter tabs. */
   shortName: string;
-  description: string;
+  description: ReactNode;
   cards: CardRef[];
 }
 
@@ -67,7 +69,7 @@ export interface HubCategory {
   id: HubCategoryId;
   name: string;
   shortName: string;
-  description: string;
+  description: ReactNode;
   count: number;
   highlights: string[];
 }
@@ -77,7 +79,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "managed-it",
     name: "Managed IT & Workplace",
     shortName: "IT & Workplace",
-    description: "Helpdesk, outsourced and co-managed IT, proactive monitoring, devices, and Microsoft 365.",
+    description: <><Link href="/it-support-managed-services" className="contextual-internal-link">{"Helpdesk"}</Link>{", outsourced and "}<Link href="/co-managed-it-managed-services" className="contextual-internal-link">{"co-managed IT"}</Link>{", proactive monitoring, devices, and "}<Link href="/microsoft-365-managed-services" className="contextual-internal-link">{"Microsoft 365"}</Link>{"."}</>,
     cards: [
       { service: "managed-it-services" },
       { service: "it-support-services" },
@@ -92,7 +94,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "managed-cloud",
     name: "Managed Cloud",
     shortName: "Cloud",
-    description: "Day-to-day cloud operations across Azure, AWS and Google Cloud, plus hybrid, multi-cloud and FinOps.",
+    description: <>{"Day-to-day "}<Link href="/cloud-managed-services" className="contextual-internal-link">{"cloud operations"}</Link>{" across "}<Link href="/azure-managed-services" className="contextual-internal-link">{"Azure"}</Link>{", "}<Link href="/aws-managed-services" className="contextual-internal-link">{"AWS"}</Link>{" and Google Cloud, plus hybrid, multi-cloud and FinOps."}</>,
     cards: [
       { service: "cloud-managed-services" },
       { cloudHub: "azure" },
@@ -107,7 +109,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "cybersecurity",
     name: "Cybersecurity & Compliance",
     shortName: "Security",
-    description: "24/7 security monitoring, detection and response, vulnerability management, and Cyber Essentials.",
+    description: <>{"24/7 security monitoring, detection and response, "}<Link href="/vulnerability-managed-services" className="contextual-internal-link">{"vulnerability management"}</Link>{", and "}<Link href="/cyber-essentials-certification-managed-services" className="contextual-internal-link">{"Cyber Essentials"}</Link>{"."}</>,
     cards: [
       { service: "managed-cybersecurity" },
       { service: "managed-detection-response" },
@@ -119,7 +121,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "infrastructure",
     name: "Infrastructure & Hosting",
     shortName: "Infrastructure",
-    description: "Networks, servers, databases, and managed hosting in UK data centres.",
+    description: <>{"Networks, servers, databases, and "}<Link href="/hosting-managed-services" className="contextual-internal-link">{"managed hosting"}</Link>{" in UK data centres."}</>,
     cards: [
       { service: "network-management" },
       { service: "server-management" },
@@ -131,7 +133,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "devops",
     name: "DevOps & Platform Engineering",
     shortName: "DevOps",
-    description: "CI/CD pipelines, Kubernetes, infrastructure as code, and platform engineering.",
+    description: <><Link href="/ci-cd-pipeline-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", "}<Link href="/kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{", "}<Link href="/infrastructure-as-code-managed-services" className="contextual-internal-link">{"infrastructure as code"}</Link>{", and platform engineering."}</>,
     cards: [
       { service: "managed-devops" },
       { service: "kubernetes-management" },
@@ -143,7 +145,7 @@ const CATEGORY_CONFIG: HubCategoryConfig[] = [
     id: "reliability",
     name: "Reliability & Continuity",
     shortName: "Reliability",
-    description: "Observability and SRE, backup and disaster recovery, and AI operations.",
+    description: <><Link href="/sre-observability-managed-services" className="contextual-internal-link">{"Observability"}</Link>{" and "}<Link href="/sre-observability-managed-services" className="contextual-internal-link">{"SRE"}</Link>{", "}<Link href="/backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup and disaster recovery"}</Link>{", and AI operations."}</>,
     cards: [
       { service: "sre-observability" },
       { service: "backup-disaster-recovery" },

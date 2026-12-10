@@ -18,6 +18,7 @@ import { ServiceFaq } from "@/components/services/detail/ServiceFaq";
 import { ServiceRelated } from "@/components/services/detail/ServiceRelated";
 import { ServiceCta } from "@/components/services/detail/ServiceCta";
 import { AzureSubServicesShowcase } from "@/components/services/detail/AzureSubServicesShowcase";
+import { getPlainText } from "@/components/seo/Schemas";
 
 export const CATEGORY_NAMES: Record<string, string> = {
   "it-management": "Managed IT & Workplace",
@@ -60,7 +61,7 @@ export const ManagedServiceDetailView: React.FC<ManagedServiceDetailViewProps> =
             "itemOffered": {
               "@type": "Service",
               "name": scope.title,
-              "description": scope.description,
+              "description": getPlainText(scope.description),
             },
           })),
         },

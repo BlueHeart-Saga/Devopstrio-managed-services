@@ -82,7 +82,7 @@ export const CloudManagementSection: React.FC = () => {
         {/* Section Heading */}
         <div className="text-center max-w-4xl mx-auto mb-14">
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
-            &ldquo;Smarter cloud management across <span className="font-light text-rose-500">Azure, AWS &amp; Google Cloud&rdquo;</span>
+            &ldquo;Smarter <Link href="/cloud-managed-services" className="contextual-internal-link">cloud management</Link> across <span className="font-light text-rose-500"><Link href="/azure" className="contextual-internal-link">Azure</Link>, <Link href="/aws" className="contextual-internal-link">AWS</Link> &amp; <Link href="/gcp" className="contextual-internal-link">Google Cloud</Link>&rdquo;</span>
           </h2>
         </div>
 

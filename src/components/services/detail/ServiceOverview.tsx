@@ -3,28 +3,32 @@
 import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, Sparkles } from "lucide-react";
+import { getPlainText } from "@/components/seo/Schemas";
 
 export interface ServiceOverviewProps {
   serviceTitle: string;
-  overviewParagraphs: string[];
-  challenges: string[];
+  overviewParagraphs: React.ReactNode[];
+  challenges: React.ReactNode[];
   solutionHeading: string;
-  solutionDescription: string;
-  differentiatorBullets: string[];
+  solutionDescription: React.ReactNode;
+  differentiatorBullets: React.ReactNode[];
 }
 
 interface Topic {
   id: string;
   label: string; // pill + accordion title
   icon: React.ComponentType<{ className?: string }>;
-  paragraphs?: string[];
-  bullets?: string[];
+  paragraphs?: React.ReactNode[];
+  bullets?: React.ReactNode[];
   link?: { label: string; href: string };
   /** Short lines shown on the visual card on the right. */
   preview: string[];
 }
 
-const clip = (text: string, max = 70) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
+const clip = (node: React.ReactNode, max = 70) => {
+  const text = getPlainText(node);
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+};
 
 /** How long each topic stays open before the next one opens automatically. */
 const AUTO_ADVANCE_MS = 6000;
@@ -147,9 +151,8 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
                       aria-expanded={open}
                       aria-controls={`${baseId}-panel-${t.id}`}
                       onClick={() => toggle(t.id)}
-                      className={`w-full flex items-center justify-between gap-4 py-5 text-left text-lg sm:text-xl transition-colors ${
-                        open ? "text-white font-medium" : "text-zinc-300 hover:text-white"
-                      }`}
+                      className={`w-full flex items-center justify-between gap-4 py-5 text-left text-lg sm:text-xl transition-colors ${open ? "text-white font-medium" : "text-zinc-300 hover:text-white"
+                        }`}
                     >
                       <span>{t.label}</span>
                       <ChevronDown
@@ -168,9 +171,8 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
                     role="region"
                     aria-labelledby={`${baseId}-btn-${t.id}`}
                     inert={!open}
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <div className="relative pl-5 pb-7 -mt-1">
@@ -186,9 +188,9 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
                             style={
                               running
                                 ? {
-                                    animation: `overview-progress ${AUTO_ADVANCE_MS}ms linear forwards`,
-                                    animationPlayState: paused ? "paused" : "running",
-                                  }
+                                  animation: `overview-progress ${AUTO_ADVANCE_MS}ms linear forwards`,
+                                  animationPlayState: paused ? "paused" : "running",
+                                }
                                 : undefined
                             }
                           />

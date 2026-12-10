@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CloudServiceItem } from "./types";
 
 export const gcpServices: CloudServiceItem[] = [
@@ -41,8 +42,8 @@ export const gcpServices: CloudServiceItem[] = [
       { value: "100%", label: "Direct Client Ownership", classification: "operational", disclaimer: "Client retains direct GCP project ownership and enterprise discounts.", approved: true },
     ],
     overviewParagraphs: [
-      "Managing cloud infrastructure requires continuous monitoring, maintenance, security management and resource optimisation. Without ongoing management, businesses may face performance issues, unexpected costs and operational challenges across their cloud environments.",
-      "Devopstrio provides Google Cloud managed services UK businesses can use to manage their cloud infrastructure efficiently. We monitor cloud resources, manage configurations, review security settings and support ongoing cloud operations. Our approach helps businesses maintain cloud performance, improve resource utilisation and manage Google Cloud environments while focusing on their core business priorities.",
+      <>{"Managing "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" requires continuous monitoring, maintenance, "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"security management"}</Link>{" and resource optimisation. Without ongoing management, businesses may face performance issues, unexpected costs and operational challenges across their cloud environments."}</>,
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" managed services UK businesses can use to manage their "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" efficiently. We monitor cloud resources, manage configurations, review security settings and support ongoing cloud operations. Our approach helps businesses maintain cloud performance, improve resource utilisation and manage "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" environments while focusing on their core business priorities."}</>,
     ],
     challenges: [
       "Unplanned Compute Engine outages, disk quota limitations, and slow incident escalation.",
@@ -52,12 +53,12 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     solutionHeading: "Certified Google Cloud Stewardship",
     solutionDescription:
-      "We provide end-to-end administration of your Google Cloud environment using Infrastructure as Code, VM Manager, and enterprise observability tools.",
+      <>{"We provide end-to-end administration of your Google Cloud environment using "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{", VM Manager, and "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"enterprise observability"}</Link>{" tools."}</>,
     differentiatorBullets: [
       "Zero billing markups—you retain direct billing relationships and all enterprise discounts with Google Cloud",
       "Automated patch management using Google Cloud VM Manager with health-check rollbacks",
       "Contractual under 15-minute response time for critical production outages",
-      "Full alignment with Google Cloud Architecture Framework best practices",
+      <>{"Full alignment with Google Cloud "}<Link href="/gcp-architecture-advisory-managed-services" className="contextual-internal-link">{"Architecture Framework"}</Link>{" best practices"}</>,
     ],
     capabilities: [
       { number: "01", title: "Environment Onboarding & Assessment", description: "A review of your Google Cloud projects, resources, access controls and operating needs.", deliverables: ["Environment assessment report", "Resource and project inventory", "Onboarding plan"] },
@@ -93,7 +94,7 @@ export const gcpServices: CloudServiceItem[] = [
       { metric: "24/7/365", label: "Team Focus", description: "Allow internal teams to concentrate on products while routine operations follow documented processes.", classification: "operational" },
     ],
     industries: [
-      { name: "Technology & SaaS", description: "Scalable, high-throughput cloud-native architectures with automated CI/CD.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+      { name: "Technology & SaaS", description: <>{"Scalable, high-throughput cloud-native architectures with automated "}<Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{"."}</>, complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
       { name: "Financial Services & Fintech", description: "High-security Google Cloud environments compliant with FCA and PCI-DSS.", complianceTags: ["FCA", "PCI-DSS", "ISO 27001"], iconType: "finance" },
       { name: "Healthcare & Life Sciences", description: "24/7 operation of Google Cloud projects hosting patient and research data, with UK-region resource placement, CMEK encryption and retained audit logs.", complianceTags: ["NHS DSPT", "UK GDPR", "ISO 27001"], iconType: "healthcare" },
     ],
@@ -113,9 +114,9 @@ export const gcpServices: CloudServiceItem[] = [
     },
     faqs: [
       { question: "How does Devopstrio access our Google Cloud environment?", answer: "We access your organization via Google Cloud IAM service accounts and delegated identity with conditional access policies and MFA. You retain complete audit logs and root control." },
-      { question: "What does your Google Cloud managed service cover day to day?", answer: "We provide 24/7 monitoring and incident response through Cloud Monitoring and Cloud Logging, OS patching with VM Manager, Compute Engine and Cloud Run operations, VPC and Cloud Load Balancing administration, backup checks with Google Cloud Backup and DR, and monthly operational reporting." },
-      { question: "Will we keep our Google Cloud billing account and discounts?", answer: "Yes. You keep your own Cloud Billing account and any committed use discounts or enterprise agreement with Google. We do not resell or mark up Google Cloud consumption, and you can end the service without migrating projects." },
-      { question: "How is infrastructure change managed?", answer: "Changes are made through Terraform in a version-controlled repository with peer review and plan output attached to each change request. Emergency changes during a P1 incident are recorded and back-ported to code afterwards, so the codebase stays the source of truth." },
+      { question: "What does your Google Cloud managed service cover day to day?", answer: <>{"We provide 24/7 monitoring and incident response through Cloud Monitoring and Cloud Logging, OS patching with VM Manager, Compute Engine and Cloud Run operations, VPC and Cloud Load Balancing administration, backup checks with "}<Link href="/gcp-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Google Cloud Backup and DR"}</Link>{", and monthly operational reporting."}</> },
+      { question: "Will we keep our Google Cloud billing account and discounts?", answer: <>{"Yes. You keep your own Cloud Billing account and any "}<Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"committed use discounts"}</Link>{" or enterprise agreement with Google. We do not resell or mark up Google Cloud consumption, and you can end the service without migrating projects."}</> },
+      { question: "How is infrastructure change managed?", answer: <>{"Changes are made through "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" in a version-controlled repository with peer review and plan output attached to each change request. Emergency changes during a P1 incident are recorded and back-ported to code afterwards, so the codebase stays the source of truth."}</> },
     ],
     businessChallenges: ["Unpredictable downtime", "Google Cloud skill gaps", "Patch management delays"],
     devopstrioSolution: "24/7 certified Google Cloud operations offering proactive monitoring, automated patching, and contractual SLAs.",
@@ -167,28 +168,28 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Choosing the right cloud solutions requires careful planning, technical expertise and a clear understanding of business requirements. Without proper guidance, businesses may face infrastructure challenges, unnecessary costs and cloud adoption difficulties.",
-      "Devopstrio provides Google Cloud consulting services UK businesses can use to plan, improve and manage their cloud environments. We assess infrastructure requirements, recommend suitable Google Cloud solutions, develop cloud strategies and guide implementation decisions. Our approach helps businesses improve cloud efficiency, make informed technology decisions and align cloud infrastructure with their operational and business objectives.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" consulting services UK businesses can use to plan, improve and manage their cloud environments. We assess infrastructure requirements, recommend suitable Google Cloud solutions, develop "}<Link href="/cloud-strategy-managed-services" className="contextual-internal-link">{"cloud strategies"}</Link>{" and guide implementation decisions. Our approach helps businesses improve cloud efficiency, make informed technology decisions and align "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" with their operational and business objectives."}</>,
     ],
     challenges: [
-      "Uncertainty around optimal GCP service selection, leading to over-engineered architectures.",
+      <>{"Uncertainty around optimal "}<Link href="/gcp" className="contextual-internal-link">{"GCP"}</Link>{" service selection, leading to over-engineered architectures."}</>,
       "Lack of compliance documentation and security baselines required by enterprise stakeholders.",
-      "Difficulty structuring BigQuery datasets and slot allocations for cost-efficient scale.",
+      <>{"Difficulty structuring "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" datasets and slot allocations for cost-efficient scale."}</>,
       "No agreed business case or sequencing for moving legacy workloads, leaving migration budgets and timelines unclear.",
     ],
     solutionHeading: "Strategic Google Cloud Engineering",
     solutionDescription:
-      "We partner with your engineering leadership to create scalable, secure, and cost-efficient Google Cloud architectures backed by Infrastructure as Code deliverables.",
+      <>{"We partner with your engineering leadership to create scalable, secure, and cost-efficient Google Cloud architectures backed by "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" deliverables."}</>,
     differentiatorBullets: [
       "Principal Google Cloud architects lead every engagement—no junior consultants",
-      "Production-ready Terraform blueprints delivered alongside architecture diagrams",
-      "Rigorous evaluation against the Google Cloud Architecture Framework",
+      <>{"Production-ready "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform blueprints"}</Link>{" delivered alongside architecture diagrams"}</>,
+      <>{"Rigorous evaluation against the Google Cloud "}<Link href="/gcp-architecture-advisory-managed-services" className="contextual-internal-link">{"Architecture Framework"}</Link></>,
       "Knowledge transfer built into every engagement so your team can run what we design",
     ],
     capabilities: [
       { number: "01", title: "Google Cloud Readiness Assessment", description: "A review of your applications, infrastructure, team skills and business needs.", deliverables: ["Readiness report", "Application inventory", "Priority action plan"] },
       { number: "02", title: "Cloud Strategy & Adoption Planning", description: "Plan your Google Cloud adoption using Google Cloud Adoption Framework guidance.", deliverables: ["Adoption roadmap", "Operating model", "Business case"] },
       { number: "03", title: "Landing Zone Design", description: "Organise resource hierarchy, identity, networking and policies before workloads move to Google Cloud.", deliverables: ["Landing zone blueprint", "Access and IAM design", "Terraform modules"] },
-      { number: "04", title: "Well-Architected Review", description: "Review workloads against Google Cloud Well-Architected Framework guidance, including security, reliability, cost and performance.", deliverables: ["Review findings", "Priority action list", "Leadership briefing"] },
+      { number: "04", title: "Well-Architected Review", description: <>{"Review workloads against Google Cloud "}<Link href="/gcp-architecture-advisory-managed-services" className="contextual-internal-link">{"Well-Architected Framework"}</Link>{" guidance, including security, reliability, cost and performance."}</>, deliverables: ["Review findings", "Priority action list", "Leadership briefing"] },
       { number: "05", title: "Migration & Modernisation Planning", description: "Compare approaches for moving or updating applications, databases and infrastructure.", deliverables: ["Dependency map", "Migration wave plan", "Modernisation options"] },
       { number: "06", title: "Implementation Assurance", description: "Support engineers with design questions and review changes during delivery.", deliverables: ["Design review findings", "Architecture decision records", "Readiness checklist"] },
     ],
@@ -220,7 +221,7 @@ export const gcpServices: CloudServiceItem[] = [
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant Google Cloud architectures.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
       { name: "Healthcare & Life Sciences", description: "Google Cloud designs for patient and research data with UK data residency, CMEK encryption and documented controls for assurance reviews.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
-      { name: "Technology & SaaS", description: "Multi-tenant platform designs on Cloud Run, GKE and BigQuery that scale with customer growth without re-architecture.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+      { name: "Technology & SaaS", description: <>{"Multi-tenant platform designs on Cloud Run, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" and "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" that scale with customer growth without re-architecture."}</>, complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     caseStudy: {
       type: "representative",
@@ -292,7 +293,7 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "A well-planned cloud architecture helps businesses improve performance, security, scalability and resource efficiency. Poor architecture decisions can create operational challenges, increase costs and limit the ability to adapt to changing business requirements.",
-      "Devopstrio provides Google Cloud architecture advisory services UK businesses can use to plan and improve their cloud infrastructure. We assess existing architecture, review workload requirements, recommend suitable Google Cloud services and develop practical design strategies. Our approach helps businesses make informed infrastructure decisions, improve cloud efficiency and align architecture with their technical and business objectives.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" architecture advisory services UK businesses can use to plan and improve their "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{". We assess existing architecture, review workload requirements, recommend suitable "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" services and develop practical design strategies. Our approach helps businesses make informed infrastructure decisions, improve cloud efficiency and align architecture with their technical and business objectives."}</>,
     ],
     challenges: [
       "Production workloads that have never been formally reviewed for reliability, security or cost.",
@@ -304,7 +305,7 @@ export const gcpServices: CloudServiceItem[] = [
     solutionDescription:
       "We assess each workload pillar by pillar, compare it with proven Google Cloud reference patterns, and turn findings into a risk-ranked roadmap with clear owners, so architecture quality improves release by release.",
     differentiatorBullets: [
-      "Reviews mapped to the Well-Architected Framework pillars: operational excellence, security, reliability, cost optimisation, performance optimisation and sustainability",
+      <>{"Reviews mapped to the Well-Architected Framework pillars: operational excellence, security, reliability, "}<Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"cost optimisation"}</Link>{", performance optimisation and sustainability"}</>,
       "Pre-launch design reviews scheduled into your release process, not bolted on afterwards",
       "Architecture decision records kept in your repository alongside the code they describe",
       "Findings ranked by risk and effort, with remediation tracked to closure",
@@ -314,7 +315,7 @@ export const gcpServices: CloudServiceItem[] = [
       { number: "02", title: "Reference Architecture Design", description: "Create target designs for applications, data platforms and shared services.", deliverables: ["Reference architecture", "Design patterns library", "Service selection rationale"] },
       { number: "03", title: "Well-Architected Design Reviews", description: "Review workloads against Google Cloud Well-Architected Framework guidance.", deliverables: ["Review findings", "Risk and trade-off summary", "Improvement backlog"] },
       { number: "04", title: "Resilience & Scalability Advisory", description: "Plan how workloads handle growth, failures and changing demand.", deliverables: ["Resilience design options", "Scaling approach", "Recovery objectives summary"] },
-      { number: "05", title: "Data & Application Modernisation Guidance", description: "Compare options such as GKE, Cloud Run and BigQuery for new and existing workloads.", deliverables: ["Modernisation options paper", "Platform comparison", "Phased adoption plan"] },
+      { number: "05", title: "Data & Application Modernisation Guidance", description: <>{"Compare options such as "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{", Cloud Run and "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" for new and existing workloads."}</>, deliverables: ["Modernisation options paper", "Platform comparison", "Phased adoption plan"] },
       { number: "06", title: "Architecture Decision Support", description: "Help teams record and review key technical choices.", deliverables: ["Architecture decision records", "Design review sessions", "Architecture standards guide"] },
     ],
     inclusions: [
@@ -362,10 +363,10 @@ export const gcpServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is architecture advisory different from your Google Cloud consulting service?", answer: "Consulting covers broader engagements such as cloud strategy, landing zone design and migration planning. Architecture advisory focuses on reviewing designs and running workloads against the Well-Architected Framework, recording decisions and driving a remediation roadmap." },
-      { question: "What happened to the Google Cloud Architecture Framework?", answer: "Google renamed it the Google Cloud Well-Architected Framework. The guidance is organised into pillars covering operational excellence, security, reliability, cost optimisation, performance optimisation and sustainability, and our reviews follow that structure." },
+      { question: "How is architecture advisory different from your Google Cloud consulting service?", answer: <>{"Consulting covers broader engagements such as "}<Link href="/cloud-strategy-managed-services" className="contextual-internal-link">{"cloud strategy"}</Link>{", landing zone design and "}<Link href="/gcp-cloud-migration-managed-services" className="contextual-internal-link">{"migration planning"}</Link>{". Architecture advisory focuses on reviewing designs and running workloads against the Well-Architected Framework, recording decisions and driving a remediation roadmap."}</> },
+      { question: "What happened to the Google Cloud Architecture Framework?", answer: <>{"Google renamed it the Google Cloud Well-Architected Framework. The guidance is organised into pillars covering operational excellence, security, reliability, "}<Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"cost optimisation"}</Link>{", performance optimisation and sustainability, and our reviews follow that structure."}</> },
       { question: "When should we schedule a pre-launch design review?", answer: "Ideally once the target design is drafted but before build is complete, so findings can still change the design cheaply. We also recommend a short follow-up review shortly before go-live." },
-      { question: "Do you implement the remediation actions?", answer: "We can. Findings can be handed to your engineering teams, delivered through our managed services, or a mix of both. Either way we track progress against the roadmap and re-review closed items." },
+      { question: "Do you implement the remediation actions?", answer: <>{"We can. Findings can be handed to your engineering teams, delivered through our "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed services"}</Link>{", or a mix of both. Either way we track progress against the roadmap and re-review closed items."}</> },
     ],
     businessChallenges: ["Unreviewed production workloads", "Undocumented design decisions", "Launch risk"],
     devopstrioSolution: "Independent Google Cloud architecture advisory delivering Well-Architected reviews, pre-launch design reviews, decision records and remediation roadmaps.",
@@ -389,9 +390,9 @@ export const gcpServices: CloudServiceItem[] = [
     shortDescription:
       "Data-driven Google Cloud cost reduction, Committed Use Discounts (CUD), BigQuery slot optimization, Spot VM adoption, and automated idle waste elimination.",
     slaTier: "FinOps Optimization",
-    seoTitle: "Google Cloud Cost Optimization Services UK | Cloud Cost Management",
+    seoTitle: "GCP Cost Optimisation Services UK | Devopstrio",
     seoDescription:
-      "Google Cloud cost optimization services UK to reduce unnecessary cloud spending, improve resource utilisation and manage cloud budgets effectively.",
+      "Cut wasted Google Cloud spend with GCP cost optimisation: rightsizing, committed use discounts and clear cost reporting. Talk to Devopstrio.",
     sectionCopy: {
       capabilitiesHeading: "GCP Cost Optimization Services UK: Core Deliverables",
       capabilitiesSubheading: "Cost reviews, spend reporting and FinOps guidance for your Google Cloud environment.",
@@ -416,12 +417,12 @@ export const gcpServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Billing Ownership", classification: "operational", disclaimer: "Client retains its Cloud Billing account, commitments and all cost data.", approved: true },
     ],
     overviewParagraphs: [
-      "Unused resources, oversized workloads and poor cost monitoring can increase Google Cloud expenses and affect business budgets.",
-      "Devopstrio provides Google Cloud cost optimization services UK businesses can use to control cloud spending. We review resource usage, identify unnecessary expenses and recommend cost-effective solutions. Our approach helps businesses manage budgets, improve resource efficiency and reduce cloud costs without affecting performance.",
+      <>{"Unused resources, oversized workloads and poor cost monitoring can increase "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" expenses and affect business budgets."}</>,
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" cost optimization services UK businesses can use to control cloud spending. We review resource usage, identify unnecessary expenses and recommend cost-effective solutions. Our approach helps businesses manage budgets, improve resource efficiency and reduce cloud costs without affecting performance."}</>,
     ],
     challenges: [
       "Rapidly escalating monthly Google Cloud bills without clear business unit attribution.",
-      "Unmanaged BigQuery queries scanning terabytes of unnecessary data.",
+      <>{"Unmanaged "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" queries scanning terabytes of unnecessary data."}</>,
       "Underutilization of Committed Use Discounts (CUD) leading to high on-demand compute rates.",
       "Cloud Storage buckets and network egress charges growing unchecked because objects never move to cheaper storage classes.",
     ],
@@ -431,7 +432,7 @@ export const gcpServices: CloudServiceItem[] = [
     differentiatorBullets: [
       "Performance-guaranteed rightsizing based on 30-day P95/P99 CPU and memory telemetry",
       "Strategic Committed Use Discount (CUD) portfolio modeling securing up to 57% discounts",
-      "BigQuery query cost optimization via partitioning, clustering, and slot reservations",
+      <><Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" query cost optimization via partitioning, clustering, and slot reservations"}</>,
       "Spot VM adoption for fault-tolerant batch, CI and non-production workloads with graceful preemption handling",
     ],
     capabilities: [
@@ -468,7 +469,7 @@ export const gcpServices: CloudServiceItem[] = [
       { metric: "Monthly", label: "Leadership Reporting", description: "Present costs, risks and actions in plain language.", classification: "operational" },
     ],
     industries: [
-      { name: "Technology & SaaS", description: "Lowering cloud infrastructure COGS to maximize gross margins.", complianceTags: ["FinOps Foundation"], iconType: "tech" },
+      { name: "Technology & SaaS", description: <>{"Lowering "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" COGS to maximize gross margins."}</>, complianceTags: ["FinOps Foundation"], iconType: "tech" },
       { name: "Financial Services", description: "Rightsizing and commitment planning for analytics and trading platforms without weakening resilience or audit controls.", complianceTags: ["FCA", "ISO 27001"], iconType: "finance" },
       { name: "Healthcare & Life Sciences", description: "Reducing BigQuery and Cloud Storage costs for research and genomics data while keeping retention obligations intact.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
     ],
@@ -478,7 +479,7 @@ export const gcpServices: CloudServiceItem[] = [
       industry: "Media, Entertainment & Creative",
       clientProfile: "Illustrative scenario: A UK media company wants to understand its growing Google Cloud bill.",
       challenge: "Teams use several projects without consistent labels, budgets or cost ownership.",
-      solution: "Devopstrio's Google Cloud FinOps services review billing data and resource usage, define labelling standards and plan budget alerts. Teams receive a prioritised action plan with assigned responsibilities.",
+      solution: <>{"Devopstrio's Google Cloud "}<Link href="/gcp-finops-managed-services" className="contextual-internal-link">{"FinOps services"}</Link>{" review billing data and resource usage, define labelling standards and plan budget alerts. Teams receive a prioritised action plan with assigned responsibilities."}</>,
       outcomes: [
         { stat: "Zero", label: "Customer-facing performance regressions from optimisation changes" },
         { stat: "100%", label: "Steady compute baseline reviewed for Committed Use Discount coverage" },
@@ -493,7 +494,7 @@ export const gcpServices: CloudServiceItem[] = [
       { question: "How do you reduce BigQuery costs?", answer: "We review the most expensive queries, add partitioning and clustering, enforce partition filters, and compare on-demand pricing with BigQuery editions and slot reservations based on your actual usage." },
     ],
     businessChallenges: ["Runaway cloud spend", "BigQuery query costs", "Underutilized commitments"],
-    devopstrioSolution: "Managed GCP FinOps providing continuous rightsizing, BigQuery tuning, and CUD commitment management.",
+    devopstrioSolution: <>{"Managed GCP "}<Link href="/gcp-finops-managed-services" className="contextual-internal-link">{"FinOps"}</Link>{" providing continuous rightsizing, BigQuery tuning, and CUD commitment management."}</>,
     scopeOfServices: [{ title: "Cost Audits", description: "Telemetry-driven waste identification." }],
     keyCapabilities: ["Compute Rightsizing", "CUD Management", "BigQuery Optimization", "Storage Lifecycle"],
     technologies: ["Cloud Billing", "Active Assist Recommender", "BigQuery"],
@@ -542,11 +543,11 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Managing cloud spending requires clear cost visibility, regular budget reviews and efficient resource usage. Without proper tracking, businesses may struggle to control cloud expenses.",
-      "Devopstrio provides Google Cloud FinOps services UK businesses can use to manage cloud finances effectively. We monitor spending, analyse resource usage, identify cost-saving opportunities and support budget planning. Our approach helps businesses improve cost visibility and make informed cloud investment decisions.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" FinOps services UK businesses can use to manage cloud finances effectively. We monitor spending, analyse resource usage, identify cost-saving opportunities and support budget planning. Our approach helps businesses improve cost visibility and make informed cloud investment decisions."}</>,
     ],
     challenges: [
-      "Significant Google Cloud spend that cannot be traced to a team, product or cost centre.",
-      "Unlabelled projects and shared services such as networking and GKE clusters distorting reports.",
+      <>{"Significant "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" spend that cannot be traced to a team, product or cost centre."}</>,
+      <>{"Unlabelled projects and shared services such as networking and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{" distorting reports."}</>,
       "Forecasts that miss by wide margins and budgets nobody feels accountable for.",
       "No way to tell whether rising spend reflects business growth or inefficiency.",
     ],
@@ -555,14 +556,14 @@ export const gcpServices: CloudServiceItem[] = [
       "We put the data, process and governance in place for continuous cloud financial management, so cost accountability sits with the teams consuming Google Cloud and every decision draws on the same billing data.",
     differentiatorBullets: [
       "Practice structured on the FinOps Foundation framework: Inform, Optimise and Operate",
-      "Detailed billing export to BigQuery, with a FOCUS-aligned view for portable reporting",
+      <>{"Detailed billing export to "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{", with a FOCUS-aligned view for portable reporting"}</>,
       "Showback and chargeback models agreed with finance, not imposed by engineering",
       "Unit economics that relate Google Cloud spend to business measures such as cost per customer or transaction",
     ],
     capabilities: [
       { number: "01", title: "FinOps Maturity Assessment", description: "A review of your current processes, tools, ownership and reporting for Google Cloud spending.", deliverables: ["Maturity assessment report", "Process gap list", "Priority action plan"] },
       { number: "02", title: "Cost Allocation & Labelling", description: "Connect costs to projects, teams, applications and business units.", deliverables: ["Labelling standards", "Shared cost allocation rules", "Unallocated spend report"] },
-      { number: "03", title: "Billing Data & Dashboards", description: "Organise billing information using BigQuery export and Looker Studio.", deliverables: ["Billing export design", "Team dashboards", "Leadership summary"] },
+      { number: "03", title: "Billing Data & Dashboards", description: <>{"Organise billing information using "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" export and Looker Studio."}</>, deliverables: ["Billing export design", "Team dashboards", "Leadership summary"] },
       { number: "04", title: "Budgeting & Forecasting", description: "Plan budgets using past spending, expected demand and business priorities.", deliverables: ["Forecast model", "Budget ownership register", "Variance review process"] },
       { number: "05", title: "Unit Economics", description: "Link cloud spending to business measures, such as cost per customer or transaction.", deliverables: ["Unit cost definitions", "Measurement plan", "Trend report"] },
       { number: "06", title: "FinOps Team Enablement", description: "Help teams understand cost data and make decisions together.", deliverables: ["Practical workshops", "Roles and RACI", "Team playbook"] },
@@ -612,9 +613,9 @@ export const gcpServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How is FinOps different from your Google Cloud cost optimisation service?", answer: "Cost optimisation focuses on direct savings actions such as rightsizing, idle resource removal, BigQuery tuning and Committed Use Discount purchasing. FinOps is the ongoing practice around it: billing data, allocation, showback and chargeback, budgets, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend." },
+      { question: "How is FinOps different from your Google Cloud cost optimisation service?", answer: <><Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"Cost optimisation"}</Link>{" focuses on direct savings actions such as rightsizing, idle resource removal, BigQuery tuning and "}<Link href="/gcp-cost-optimization-managed-services" className="contextual-internal-link">{"Committed Use Discount"}</Link>{" purchasing. FinOps is the ongoing practice around it: billing data, allocation, showback and chargeback, budgets, forecasting, unit economics and the regular cadence that keeps cost decisions with the teams who drive spend."}</> },
       { question: "Why export Cloud Billing data to BigQuery?", answer: "The console reports are useful, but the detailed export to BigQuery gives resource-level cost data you can join with labels, business data and other clouds. It is the foundation for accurate allocation, custom dashboards and unit economics. Export only captures data from the point it is enabled, so we switch it on early." },
-      { question: "How do you allocate shared costs such as GKE clusters and networking?", answer: "For GKE we enable GKE cost allocation so namespace and label costs appear in the billing export. For other shared services, such as Shared VPC hosts, Interconnect or security tooling, we agree allocation keys with finance and apply them in BigQuery." },
+      { question: "How do you allocate shared costs such as GKE clusters and networking?", answer: <>{"For "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" we enable GKE cost allocation so namespace and label costs appear in the billing export. For other shared services, such as "}<Link href="/gcp-network-managed-services" className="contextual-internal-link">{"Shared VPC"}</Link>{" hosts, Interconnect or security tooling, we agree allocation keys with finance and apply them in BigQuery."}</> },
       { question: "Do we need a third-party FinOps platform?", answer: "Not usually. We build on Cloud Billing exports, BigQuery, the FinOps hub and Looker Studio. If you already use a third-party platform, we can work with it." },
     ],
     businessChallenges: ["Unallocated cloud spend", "Inaccurate forecasts", "No shared cost accountability"],
@@ -667,10 +668,10 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Managing cloud infrastructure requires regular monitoring, maintenance and resource management to keep workloads running efficiently.",
-      "Devopstrio provides Google Cloud infrastructure management services UK businesses can use to manage their cloud environments. We monitor infrastructure, manage cloud resources, review configurations and support ongoing maintenance. Our approach helps businesses improve performance, maintain infrastructure stability and manage changing cloud requirements.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" infrastructure management services UK businesses can use to manage their cloud environments. We monitor infrastructure, manage cloud resources, review configurations and support ongoing maintenance. Our approach helps businesses improve performance, maintain infrastructure stability and manage changing cloud requirements."}</>,
     ],
     challenges: [
-      "Complex network topologies causing routing bottlenecks across multiple Google Cloud projects.",
+      <>{"Complex network topologies causing routing bottlenecks across multiple "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" projects."}</>,
       "Firewall rule sprawl creating unintended exposure to internal services.",
       "Difficulty sizing and scaling storage accounts and compute instances for dynamic workloads.",
       "Configuration drift between environments because infrastructure is changed by hand in the console rather than through code.",
@@ -679,17 +680,17 @@ export const gcpServices: CloudServiceItem[] = [
     solutionDescription:
       "We provide 24/7 proactive monitoring, configuration management, and architectural refinement across your entire Google Cloud infrastructure stack.",
     differentiatorBullets: [
-      "Shared VPC hub-and-spoke architectures with centralized security inspection",
+      <><Link href="/gcp-network-managed-services" className="contextual-internal-link">{"Shared VPC"}</Link>{" hub-and-spoke architectures with centralized security inspection"}</>,
       "Automated Google-managed SSL/TLS certificate renewal across Cloud Load Balancers",
       "Proactive Persistent Disk capacity forecasting preventing disk exhaustion and I/O bottlenecks",
-      "Every infrastructure change delivered through peer-reviewed Terraform with drift detection",
+      <>{"Every infrastructure change delivered through peer-reviewed "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" with drift detection"}</>,
     ],
     capabilities: [
       { number: "01", title: "Infrastructure Assessment", description: "A review of your projects, resources, configurations and operational processes.", deliverables: ["Infrastructure inventory", "Assessment report", "Priority action plan"] },
       { number: "02", title: "Compute Management", description: "Manage agreed Compute Engine instances, images, capacity and maintenance settings.", deliverables: ["Configuration review", "Patch schedule", "Capacity recommendations"] },
       { number: "03", title: "Network Management", description: "Review Virtual Private Cloud (VPC) design, firewall rules, load balancing and connectivity.", deliverables: ["Network diagram", "Firewall rule review", "Connectivity plan"] },
-      { number: "04", title: "Kubernetes Platform Operations", description: "Support agreed Google Kubernetes Engine (GKE) clusters, configurations and upgrades.", deliverables: ["Cluster review", "Upgrade plan", "Operating standards"] },
-      { number: "05", title: "Infrastructure as Code", description: "Organise repeatable infrastructure changes using Terraform.", deliverables: ["Reusable modules", "Code repository structure", "Change review process"] },
+      { number: "04", title: "Kubernetes Platform Operations", description: <>{"Support agreed "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Google Kubernetes Engine (GKE)"}</Link>{" clusters, configurations and upgrades."}</>, deliverables: ["Cluster review", "Upgrade plan", "Operating standards"] },
+      { number: "05", title: "Infrastructure as Code", description: <>{"Organise repeatable infrastructure changes using "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{"."}</>, deliverables: ["Reusable modules", "Code repository structure", "Change review process"] },
       { number: "06", title: "Monitoring & Incident Management", description: "Track infrastructure activity using Cloud Monitoring and Cloud Logging.", deliverables: ["Monitoring dashboards", "Alert routing rules", "Incident runbooks"] },
     ],
     inclusions: [
@@ -737,13 +738,13 @@ export const gcpServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "Do you manage Google Cloud Interconnect and VPN connections?", answer: "Yes. We configure and manage Dedicated/Partner Cloud Interconnect circuits, Cloud Routers, and redundant HA VPN failovers." },
+      { question: "Do you manage Google Cloud Interconnect and VPN connections?", answer: <>{"Yes. We configure and manage Dedicated/Partner "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{" circuits, Cloud Routers, and redundant HA VPN failovers."}</> },
       { question: "How do you handle capacity and quota limits?", answer: "We monitor CPU, memory, disk and project quota usage in Cloud Monitoring, forecast growth, and raise quota increase requests with Google ahead of need so scaling events are not blocked." },
       { question: "Do you manage infrastructure through Terraform?", answer: "Yes. We manage infrastructure as Terraform code in your repository, review every change, and run drift detection so console changes are spotted and reconciled." },
       { question: "How are Persistent Disk backups handled?", answer: "We configure snapshot schedules with agreed retention for each disk class and run periodic restore tests to confirm snapshots can be recovered within your target recovery time." },
     ],
     businessChallenges: ["Network complexity", "Routing failures", "Security misconfigurations"],
-    devopstrioSolution: "24/7 Google Cloud Shared VPC, Cloud Interconnect, and Compute Engine operations engineered for 99.99% availability with Cloud Monitoring.",
+    devopstrioSolution: <>{"24/7 Google Cloud "}<Link href="/gcp-network-managed-services" className="contextual-internal-link">{"Shared VPC"}</Link>{", "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{", and Compute Engine operations engineered for 99.99% availability with Cloud Monitoring."}</>,
     scopeOfServices: [{ title: "Network Operations", description: "VPC, Interconnect, and routing management." }],
     keyCapabilities: ["Shared VPCs", "Cloud Interconnect", "Cloud Load Balancing", "Cloud Armor"],
     technologies: ["Google Cloud VPC", "Cloud Interconnect", "Cloud Armor", "Cloud DNS"],
@@ -792,11 +793,11 @@ export const gcpServices: CloudServiceItem[] = [
     ],
     overviewParagraphs: [
       "Cloud networking connects applications, services and infrastructure. Poor network configuration or monitoring can affect connectivity, performance and security across cloud environments.",
-      "Devopstrio provides Google Cloud network management services UK businesses can use to manage cloud connectivity. We configure networks, monitor traffic, manage connectivity and review network performance. Our approach helps businesses maintain reliable connections, improve network visibility and support secure communication across their Google Cloud infrastructure.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" network management services UK businesses can use to manage cloud connectivity. We configure networks, monitor traffic, manage connectivity and review network performance. Our approach helps businesses maintain reliable connections, improve network visibility and support secure communication across their Google "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Cloud infrastructure"}</Link>{"."}</>,
     ],
     challenges: [
       "Growing webs of VPC peering that hit limits and make routing hard to reason about.",
-      "Hybrid connectivity with single points of failure between data centres and Google Cloud.",
+      <>{"Hybrid connectivity with single points of failure between data centres and "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{"."}</>,
       "Firewall rule sprawl and unclear ownership exposing internal services.",
       "Network changes made directly in the console without review, testing or rollback plans.",
     ],
@@ -805,14 +806,14 @@ export const gcpServices: CloudServiceItem[] = [
       "We define your network as code, validate every change before it ships, and watch connectivity, latency and edge security continuously, so issues are caught early and resolved by engineers who know your topology.",
     differentiatorBullets: [
       "Shared VPC and Network Connectivity Center hub designs that replace sprawling peering meshes",
-      "Redundant Cloud Interconnect and HA VPN built to Google's 99.99% topologies",
-      "Every change delivered through Terraform, peer review and Connectivity Tests before and after",
+      <>{"Redundant "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{" and HA VPN built to Google's 99.99% topologies"}</>,
+      <>{"Every change delivered through "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{", peer review and Connectivity Tests before and after"}</>,
       "Hierarchical firewall policies and Cloud NGFW rules with clear ownership and regular review",
     ],
     capabilities: [
       { number: "01", title: "Network Assessment", description: "A review of your network design, connections, access rules and operational processes.", deliverables: ["Network inventory", "Assessment report", "Priority action plan"] },
       { number: "02", title: "VPC Management", description: "Manage agreed Virtual Private Cloud (VPC) networks, subnets, routes and shared networking.", deliverables: ["Network diagrams", "IP address plan", "Routing review"] },
-      { number: "03", title: "Hybrid Connectivity", description: "Plan connections between your sites and Google Cloud using Cloud VPN or Cloud Interconnect.", deliverables: ["Connectivity design", "Redundancy review", "Failover test plan"] },
+      { number: "03", title: "Hybrid Connectivity", description: <>{"Plan connections between your sites and Google Cloud using Cloud VPN or "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{"."}</>, deliverables: ["Connectivity design", "Redundancy review", "Failover test plan"] },
       { number: "04", title: "Firewall & Access Control", description: "Review traffic rules, private access and network security settings.", deliverables: ["Firewall rule review", "Access matrix", "Change recommendations"] },
       { number: "05", title: "Load Balancing & DNS", description: "Manage agreed Cloud Load Balancing and Cloud DNS configurations.", deliverables: ["Traffic flow diagram", "Health check review", "DNS records register"] },
       { number: "06", title: "Monitoring & Troubleshooting", description: "Investigate network activity using Network Intelligence Center, Cloud Monitoring and Cloud Logging.", deliverables: ["Monitoring dashboards", "Alert rules", "Troubleshooting runbooks"] },
@@ -845,7 +846,7 @@ export const gcpServices: CloudServiceItem[] = [
     industries: [
       { name: "Financial Services", description: "Segmented networks, private connectivity and change evidence that support operational resilience and PCI DSS network requirements.", complianceTags: ["FCA", "PCI DSS"], iconType: "finance" },
       { name: "Healthcare & Life Sciences", description: "Private connectivity between Google Cloud and HSCN or on-premises clinical systems, with controlled access to sensitive data services.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
-      { name: "Technology & SaaS", description: "Global load balancing, Cloud Armor protection and DNS management for customer-facing platforms serving users across regions.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+      { name: "Technology & SaaS", description: <>{"Global load balancing, "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"Cloud Armor"}</Link>{" protection and DNS management for customer-facing platforms serving users across regions."}</>, complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
     caseStudy: {
       type: "representative",
@@ -862,10 +863,10 @@ export const gcpServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How does this differ from your Google Cloud infrastructure management service?", answer: "Network management covers VPC design, hybrid connectivity, load balancing, Cloud Armor, DNS and network monitoring. Infrastructure management covers compute, storage and capacity operations such as Compute Engine fleets and Persistent Disk. Many clients take both." },
+      { question: "How does this differ from your Google Cloud infrastructure management service?", answer: <>{"Network management covers VPC design, hybrid connectivity, load balancing, "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"Cloud Armor"}</Link>{", DNS and network monitoring. "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Infrastructure management"}</Link>{" covers compute, storage and capacity operations such as Compute Engine fleets and Persistent Disk. Many clients take both."}</> },
       { question: "Should we use VPC peering or Network Connectivity Center?", answer: "Peering works for a small number of VPCs but is not transitive and has per-network limits. For larger estates we usually recommend Shared VPC combined with Network Connectivity Center VPC spokes, which give a hub model with centralised routing." },
       { question: "How do you make hybrid connectivity highly available?", answer: "We design Cloud Interconnect and HA VPN to Google's documented redundant topologies, with connections across separate edge availability domains and Cloud Routers, and test BGP failover as part of onboarding and periodically after." },
-      { question: "How are network changes controlled?", answer: "Changes are made through Terraform with peer review and an agreed change process. We run Connectivity Tests before and after each change and keep a rollback plan for every change record." },
+      { question: "How are network changes controlled?", answer: <>{"Changes are made through "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" with peer review and an agreed change process. We run Connectivity Tests before and after each change and keep a rollback plan for every change record."}</> },
     ],
     businessChallenges: ["Network complexity", "Single points of failure", "Uncontrolled network changes"],
     devopstrioSolution: "24/7 managed Google Cloud networking covering Shared VPC, Network Connectivity Center, Cloud Interconnect, HA VPN, load balancing, Cloud Armor and DNS under controlled change.",
@@ -916,8 +917,8 @@ export const gcpServices: CloudServiceItem[] = [
       { value: "100%", label: "Client Project Sovereignty", classification: "operational", disclaimer: "Migrated workloads land in Google Cloud projects owned by the client.", approved: true },
     ],
     overviewParagraphs: [
-      "Moving applications, data and infrastructure to Google Cloud can improve flexibility and resource management. However, migration without proper planning can lead to downtime and unexpected costs.",
-      "Devopstrio provides Google Cloud migration services UK businesses can use to move workloads to Google Cloud. We assess existing infrastructure, plan migration stages, move applications and validate workloads after migration. Our approach helps businesses minimise disruption, protect data and support a smooth cloud transition.",
+      <>{"Moving applications, data and infrastructure to "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" can improve flexibility and resource management. However, migration without proper planning can lead to downtime and unexpected costs."}</>,
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" migration services UK businesses can use to move workloads to Google Cloud. We assess existing infrastructure, plan migration stages, move applications and validate workloads after migration. Our approach helps businesses minimise disruption, protect data and support a smooth cloud transition."}</>,
     ],
     challenges: [
       "Hidden application dependencies risking service outages during cloud transition.",
@@ -929,7 +930,7 @@ export const gcpServices: CloudServiceItem[] = [
     solutionDescription:
       "We provide end-to-end migration management across discovery, landing zone preparation, continuous replication, and cutover execution.",
     differentiatorBullets: [
-      "Continuous data replication using Migrate for Compute Engine with zero impact on running source systems",
+      <>{"Continuous data replication using Migrate for "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" with zero impact on running source systems"}</>,
       "Automated test cutovers validating network connectivity, application performance, and data integrity",
       "Database migration with continuous replication using Google Cloud Database Migration Service (DMS)",
       "Wave plans built from Migration Center discovery data rather than spreadsheets and assumptions",
@@ -987,10 +988,10 @@ export const gcpServices: CloudServiceItem[] = [
       authorizationVerified: false,
     },
     faqs: [
-      { question: "How does Migrate for Compute Engine minimize downtime?", answer: "Migrate for Compute Engine performs continuous background data replication while your source servers remain live. The final cutover takes only minutes to shut down the source, sync final delta changes, and launch the GCP instances." },
-      { question: "Can you migrate from AWS or Azure to Google Cloud?", answer: "Yes. Migrate for Compute Engine supports AWS EC2 and Azure VMs as sources, and Database Migration Service and Storage Transfer Service handle databases and object storage from other clouds." },
+      { question: "How does Migrate for Compute Engine minimize downtime?", answer: <>{"Migrate for "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" performs continuous background data replication while your source servers remain live. The final cutover takes only minutes to shut down the source, sync final delta changes, and launch the GCP instances."}</> },
+      { question: "Can you migrate from AWS or Azure to Google Cloud?", answer: <>{"Yes. Migrate for Compute Engine supports "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{" EC2 and "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" VMs as sources, and Database Migration Service and Storage Transfer Service handle databases and object storage from other clouds."}</> },
       { question: "How do you migrate very large datasets?", answer: "Where network transfer would take too long, we use Transfer Appliance to ship data physically, then use Storage Transfer Service to sync changes made after the appliance was loaded." },
-      { question: "What happens after the migration?", answer: "Each wave includes 30 days of hypercare, after which workloads can move into our 24/7 Google Cloud managed service or be handed over to your internal team with full runbooks." },
+      { question: "What happens after the migration?", answer: <>{"Each wave includes 30 days of hypercare, after which workloads can move into our 24/7 Google "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"Cloud managed service"}</Link>{" or be handed over to your internal team with full runbooks."}</> },
     ],
     businessChallenges: ["Downtime risks", "Legacy hardware dependency", "Cloud skill gaps"],
     devopstrioSolution: "Structured Google Cloud migration framework ensuring zero data loss and minimal cutover windows.",
@@ -1031,12 +1032,12 @@ export const gcpServices: CloudServiceItem[] = [
       { value: "24/7/365", label: "Post-Release Operations", classification: "operational", disclaimer: "Modernised services can transfer into our 24/7 managed operations once in production.", approved: true },
     ],
     overviewParagraphs: [
-      "Moving virtual machines to Compute Engine reduces data-centre overhead, but the applications on them keep the same release friction, scaling limits and licensing costs they had on-premises. Real gains in delivery speed and running cost come from changing how the application is built: smaller deployable services, managed runtimes, asynchronous integration and databases that someone else patches.",
-      "Devopstrio modernises applications on Google Cloud in measured steps. We assess your portfolio, choose the right target per component (Cloud Run, GKE or Cloud Run functions), introduce Apigee or API Gateway as a stable front door, decouple services with Pub/Sub and Eventarc, and move data to Cloud SQL, AlloyDB, Firestore or Spanner. Data-centre exit and wave-based VM migration sit with our Google Cloud migration service.",
+      <>{"Moving virtual machines to "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" reduces data-centre overhead, but the applications on them keep the same release friction, scaling limits and licensing costs they had on-premises. Real gains in delivery speed and running cost come from changing how the application is built: smaller deployable services, managed runtimes, asynchronous integration and databases that someone else patches."}</>,
+      <>{"Devopstrio modernises applications on Google Cloud in measured steps. We assess your portfolio, choose the right target per component (Cloud Run, GKE or Cloud Run functions), introduce Apigee or API Gateway as a stable front door, decouple services with Pub/Sub and Eventarc, and move data to "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{", "}<Link href="/gcp-alloydb-managed-services" className="contextual-internal-link">{"AlloyDB"}</Link>{", Firestore or Spanner. Data-centre exit and wave-based VM migration sit with our Google "}<Link href="/gcp-cloud-migration-managed-services" className="contextual-internal-link">{"Cloud migration"}</Link>{" service."}</>,
     ],
     challenges: [
       "Monolithic applications where every change needs a full regression cycle and a weekend release window.",
-      "Lifted-and-shifted VMs that cost as much to run on Google Cloud as they did on-premises.",
+      <>{"Lifted-and-shifted VMs that cost as much to run on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" as they did on-premises."}</>,
       "Tightly coupled, synchronous integrations where one slow system takes down several others.",
       "Self-managed databases and middleware consuming engineering time on patching and upgrades.",
     ],
@@ -1044,10 +1045,10 @@ export const gcpServices: CloudServiceItem[] = [
     solutionDescription:
       "We decide a target architecture per component, not per application, and deliver it through the strangler-fig pattern so the existing system keeps serving users while new services take over its responsibilities.",
     differentiatorBullets: [
-      "Per-component runtime decisions between Cloud Run, GKE and Cloud Run functions based on workload profile, not preference",
+      <>{"Per-component runtime decisions between Cloud Run, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" and Cloud Run functions based on workload profile, not preference"}</>,
       "Strangler-fig migration behind Apigee, API Gateway or a load balancer, so traffic can shift back if a slice misbehaves",
       "Event-driven integration with Pub/Sub and Eventarc to remove brittle point-to-point dependencies",
-      "Managed data services chosen per access pattern: Cloud SQL, AlloyDB for PostgreSQL, Firestore, Spanner or Memorystore",
+      <>{"Managed data services chosen per access pattern: "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{", "}<Link href="/gcp-alloydb-managed-services" className="contextual-internal-link">{"AlloyDB for PostgreSQL"}</Link>{", Firestore, Spanner or Memorystore"}</>,
     ],
     capabilities: [
       {
@@ -1059,7 +1060,7 @@ export const gcpServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Containerisation & Serverless Runtimes",
-        description: "Packaging services as containers and running them on Cloud Run for request-driven workloads, GKE for complex or stateful platforms, and Cloud Run functions for lightweight event handlers.",
+        description: <>{"Packaging services as containers and running them on Cloud Run for request-driven workloads, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" for complex or stateful platforms, and Cloud Run functions for lightweight event handlers."}</>,
         deliverables: ["Container images and build definitions", "Cloud Run and GKE service configurations", "Autoscaling, concurrency and cold-start tuning"],
       },
       {
@@ -1071,10 +1072,10 @@ export const gcpServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Data Modernisation",
-        description: "Moving application data from self-managed databases to managed services, splitting shared schemas where services need independent ownership.",
+        description: <>{"Moving application data from self-managed databases to "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed services"}</Link>{", splitting shared schemas where services need independent ownership."}</>,
         deliverables: ["Database target selection per service", "Schema split and data synchronisation plan", "Cutover and rollback runbooks for each data move"],
       },
-          { number: "05", title: "Operational Readiness & Observability Instrumentation", description: "Instrumenting modernised applications with OpenTelemetry, Cloud Trace, and structured logging, defining Service Level Objectives (SLOs) and automated alerting.", deliverables: ["OpenTelemetry and Cloud Trace distributed tracing setup", "Cloud Monitoring SLO definitions and alert policies", "Standardised SRE operational runbooks and dashboards"] },
+          { number: "05", title: "Operational Readiness & Observability Instrumentation", description: <>{"Instrumenting modernised applications with "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">{"OpenTelemetry"}</Link>{", Cloud Trace, and structured logging, defining Service Level Objectives (SLOs) and automated alerting."}</>, deliverables: ["OpenTelemetry and Cloud Trace distributed tracing setup", "Cloud Monitoring SLO definitions and alert policies", "Standardised SRE operational runbooks and dashboards"] },
       { number: "06", title: "Phased Cutover & Traffic Migration", description: "Executing zero-downtime cutovers using Cloud Load Balancing weighted routing, Cloud Run revision splitting, and canary validation with automated rollback safeguards.", deliverables: ["Canary deployment and traffic-split configuration", "Automated rollback triggers based on error rates", "Post-cutover performance validation report"] },
     ],
     inclusions: [
@@ -1088,7 +1089,7 @@ export const gcpServices: CloudServiceItem[] = [
       { step: "03", title: "Strangle and Retire", description: "Moving further capabilities slice by slice, shifting traffic and decommissioning legacy components as they empty.", outcome: "Legacy application retired and services under managed operations." },
           { step: "04", title: "Iterative Modernisation Waves", description: "Refactoring and containerising application components in prioritised two-to-four-week delivery sprints.", outcome: "Production-ready containerised services running on Google Cloud." },
       { step: "05", title: "Operational Handover & SRE Enablement", description: "Training development and operations teams, embedding observability standards, and validating incident runbooks.", outcome: "Empowered internal teams and proven operational runbooks." },
-      { step: "06", title: "Continuous Architecture Evolution", description: "Conducting quarterly architecture reviews to adopt new Google Cloud runtime features, optimise cost, and refine performance.", outcome: "Continuous alignment with Google Cloud best practices and roadmaps." },
+      { step: "06", title: "Continuous Architecture Evolution", description: <>{"Conducting quarterly "}<Link href="/gcp-architecture-advisory-managed-services" className="contextual-internal-link">{"architecture reviews"}</Link>{" to adopt new "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" runtime features, optimise cost, and refine performance."}</>, outcome: "Continuous alignment with Google Cloud best practices and roadmaps." },
     ],
     techGroups: [
       { groupName: "Runtimes", technologies: ["Cloud Run", "Cloud Run functions", "Google Kubernetes Engine (GKE)", "Artifact Registry"] },
@@ -1112,7 +1113,7 @@ export const gcpServices: CloudServiceItem[] = [
       industry: "Financial Services & FinTech",
       clientProfile: "Representative scenario: a UK fintech payment provider modernising legacy monolithic Java services to Google Cloud.",
       challenge: "Deploying new payment features took weeks due to a tightly coupled on-premises monolithic application, and scaling limitations caused checkout latency spikes during peak promotional trading hours.",
-      solution: "Devopstrio designed an event-driven architecture using Cloud Run and Pub/Sub, decomposed core payment microservices, and implemented automated Cloud Build CI/CD pipelines with canary deployment stages.",
+      solution: <>{"Devopstrio designed an event-driven architecture using Cloud Run and Pub/Sub, decomposed core payment microservices, and implemented automated Cloud Build "}<Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{" with canary deployment stages."}</>,
       outcomes: [
         { stat: "75%", label: "Reduction in feature deployment cycle time from weeks to hours" },
         { stat: "99.99%", label: "Platform availability maintained through peak transaction volumes" },
@@ -1175,12 +1176,12 @@ faqs: [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Built on native Security Command Center and Google Cloud logging; findings and logs remain in client projects.", approved: true },
     ],
     overviewParagraphs: [
-      "Protecting cloud infrastructure requires access controls, security monitoring and regular configuration reviews. Security gaps can expose business data and affect cloud operations.",
-      "Devopstrio provides Google Cloud security management services UK businesses can use to strengthen cloud security. We review security configurations, manage access permissions, monitor cloud environments and implement security controls. Our approach helps businesses protect sensitive data, identify potential risks and improve security across their Google Cloud infrastructure.",
+      <>{"Protecting "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"cloud infrastructure"}</Link>{" requires access controls, security monitoring and regular configuration reviews. Security gaps can expose business data and affect cloud operations."}</>,
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" security management services UK businesses can use to strengthen cloud security. We review security configurations, manage access permissions, monitor cloud environments and implement security controls. Our approach helps businesses protect sensitive data, identify potential risks and improve security across their Google "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Cloud infrastructure"}</Link>{"."}</>,
     ],
     challenges: [
       "Inability to detect compromised service accounts or anomalous API activity in real time.",
-      "Risk of sensitive data exfiltration from Cloud Storage and BigQuery via misconfigured permissions.",
+      <>{"Risk of sensitive data exfiltration from Cloud Storage and "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" via misconfigured permissions."}</>,
       "Compliance audit failures due to non-standardized project configurations and missing audit logs.",
       "Large volumes of unprioritised SCC findings that internal teams lack the time to triage.",
     ],
@@ -1190,7 +1191,7 @@ faqs: [
     differentiatorBullets: [
       "Turnkey Security Command Center (SCC) Premium threat monitoring across all projects",
       "VPC Service Controls engineering creating cryptographic security perimeters around sensitive data",
-      "Continuous compliance mapping against CIS Google Cloud Foundations Benchmark and ISO 27001",
+      <>{"Continuous compliance mapping against CIS "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" Foundations Benchmark and ISO 27001"}</>,
       "Findings triaged by severity and attack exposure so remediation effort goes to the highest risks first",
     ],
     capabilities: [
@@ -1228,8 +1229,8 @@ faqs: [
     ],
     industries: [
       { name: "Financial Services", description: "FCA and PCI-DSS compliant cloud security monitoring.", complianceTags: ["FCA", "ISO 27001", "PCI-DSS"], iconType: "finance" },
-      { name: "Healthcare & Life Sciences", description: "Protecting patient and research data in Cloud Storage and BigQuery with VPC Service Controls, Sensitive Data Protection and audit-ready logging.", complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
-      { name: "Technology & SaaS", description: "24/7 threat detection across GKE and Cloud Run platforms, with evidence for customer security questionnaires.", complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
+      { name: "Healthcare & Life Sciences", description: <>{"Protecting patient and research data in Cloud Storage and "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" with VPC Service Controls, Sensitive Data Protection and audit-ready logging."}</>, complianceTags: ["NHS DSPT", "UK GDPR"], iconType: "healthcare" },
+      { name: "Technology & SaaS", description: <>{"24/7 threat detection across "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" and Cloud Run platforms, with evidence for customer security questionnaires."}</>, complianceTags: ["SOC 2 Type II", "ISO 27001"], iconType: "tech" },
     ],
         caseStudy: {
       type: "representative",
@@ -1249,7 +1250,7 @@ faqs: [
       { question: "How does VPC Service Controls prevent data exfiltration?", answer: "VPC Service Controls creates an isolated perimeter around Google-managed services (like Cloud Storage and BigQuery), preventing data from being copied to unauthorized external projects or accounts even if IAM credentials are stolen." },
       { question: "Which Security Command Center tier do we need?", answer: "The Standard tier covers basic misconfiguration findings. Premium adds Event Threat Detection, Container Threat Detection, vulnerability findings and compliance reporting, which most regulated organisations need. Enterprise adds SIEM and SOAR through Google Security Operations and multi-cloud coverage." },
       { question: "What happens when a critical threat is detected?", answer: "An analyst triages the finding within the contractual SLA, contains the threat using agreed actions such as disabling a service account key or isolating a VM, and notifies your named contacts, followed by a written incident report." },
-      { question: "Do you remediate misconfigurations or only report them?", answer: "Both. We report findings with severity and context, and with your approval remediate them through Terraform so fixes are recorded in code and do not drift back." },
+      { question: "Do you remediate misconfigurations or only report them?", answer: <>{"Both. We report findings with severity and context, and with your approval remediate them through "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" so fixes are recorded in code and do not drift back."}</> },
     ],
     businessChallenges: ["Cloud breaches", "IAM sprawl", "Data exfiltration risks"],
     devopstrioSolution: "24/7 Security Command Center and VPC Service Controls management providing continuous threat containment.",
@@ -1290,8 +1291,8 @@ faqs: [
       { value: "Zero", label: "Vendor Lock-in", classification: "operational", disclaimer: "Governance built on native Google Cloud controls and Terraform you keep.", approved: true },
     ],
     overviewParagraphs: [
-      "Google Cloud estates rarely start with a plan. Projects appear under individual users, service accounts collect broad roles, labels are inconsistent and nobody can say with confidence which resources hold personal data or which regions they run in. When an auditor asks for evidence, it is assembled by hand.",
-      "Devopstrio puts structure and control around your estate. We design the organisation, folder and project hierarchy, enforce guardrails with Organisation Policy constraints, define IAM standards using groups, IAM Conditions and deny policies, apply Assured Workloads where data residency matters, set tagging standards and keep audit evidence mapped to ISO 27001, the CIS Google Cloud Foundations Benchmark and NCSC Cloud Security Principles. 24/7 threat detection and SOC response sit with our Google Cloud security management service.",
+      <><Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" estates rarely start with a plan. Projects appear under individual users, service accounts collect broad roles, labels are inconsistent and nobody can say with confidence which resources hold personal data or which regions they run in. When an auditor asks for evidence, it is assembled by hand."}</>,
+      <>{"Devopstrio puts structure and control around your estate. We design the organisation, folder and project hierarchy, enforce guardrails with Organisation Policy constraints, define IAM standards using groups, IAM Conditions and deny policies, apply Assured Workloads where data residency matters, set tagging standards and keep audit evidence mapped to ISO 27001, the CIS "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" Foundations Benchmark and NCSC "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"Cloud Security"}</Link>{" Principles. 24/7 threat detection and SOC response sit with our Google "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"Cloud security"}</Link>{" management service."}</>,
     ],
     challenges: [
       "Projects created outside any folder structure, with no consistent owner, environment or cost centre.",
@@ -1333,8 +1334,8 @@ faqs: [
         description: "Configuring Security Command Center posture and compliance reporting, Assured Workloads where required, tags and labels standards, and centralised Cloud Audit Logs with locked retention.",
         deliverables: ["Control framework mapping and posture report", "Tag and label standard with enforcement", "Centralised audit log sinks and retention policy"],
       },
-          { number: "05", title: "Cost Governance & FinOps Policies", description: "Implementing project budget hierarchies, programmatic billing alerts, mandatory resource labelling policies, and automated BigQuery billing export analytics.", deliverables: ["Centralized Cloud Billing structure with budget alerts", "Mandatory resource label policy-as-code enforcement", "BigQuery billing dataset and Looker Studio dashboards"] },
-      { number: "06", title: "Automated Drift Detection & Remediation", description: "Continuous monitoring of infrastructure configurations against approved Terraform state, with automated alerts and corrective GitOps pipelines for unapproved changes.", deliverables: ["Terraform configuration drift detection pipelines", "Automated unapproved resource alerts and quarantine", "Audit log of all manual changes outside code"] },
+          { number: "05", title: "Cost Governance & FinOps Policies", description: <>{"Implementing project budget hierarchies, programmatic billing alerts, mandatory resource labelling policies, and automated "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{" billing export analytics."}</>, deliverables: ["Centralized Cloud Billing structure with budget alerts", "Mandatory resource label policy-as-code enforcement", "BigQuery billing dataset and Looker Studio dashboards"] },
+      { number: "06", title: "Automated Drift Detection & Remediation", description: <>{"Continuous monitoring of infrastructure configurations against approved "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" state, with automated alerts and corrective "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" pipelines for unapproved changes."}</>, deliverables: ["Terraform configuration drift detection pipelines", "Automated unapproved resource alerts and quarantine", "Audit log of all manual changes outside code"] },
     ],
     inclusions: [
       { title: "Structure", description: "A hierarchy that policy can rely on.", items: ["Organisation and folder design", "Project factory and ownership metadata", "Tags and labels standards", "Billing account structure"] },
@@ -1435,11 +1436,11 @@ faqs: [
     ],
     overviewParagraphs: [
       "Modern engineering organizations require automated, reliable deployment pipelines to deliver software at speed. Manual console edits, fragile build scripts, and unversioned infrastructure configs create bottlenecks and introduce production outages.",
-      "Devopstrio manages and modernizes your Google Cloud DevOps workflows. We build self-healing CI/CD pipelines, implement secure container registries (Artifact Registry), automate Infrastructure as Code with Terraform and Config Connector, and manage auto-scaling build runners.",
+      <>{"Devopstrio manages and modernizes your Google Cloud DevOps workflows. We build self-healing "}<Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{", implement secure container registries (Artifact Registry), automate "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Infrastructure as Code"}</Link>{" with Terraform and "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Config Connector"}</Link>{", and manage auto-scaling build runners."}</>,
     ],
     challenges: [
       "Slow, manual deployment processes delaying feature delivery to customers.",
-      "Configuration drift caused by developers making direct Google Cloud console edits.",
+      <>{"Configuration drift caused by developers making direct "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" console edits."}</>,
       "Lack of automated security scanning (SAST/DAST) in deployment pipelines.",
       "Developers losing time to inconsistent local environments and slow onboarding onto internal tooling.",
     ],
@@ -1448,15 +1449,15 @@ faqs: [
       "We establish secure, scalable developer platforms that empower your engineers to deploy safely with automated governance.",
     differentiatorBullets: [
       "Standardized multi-stage pipelines with automated approval gates and canary rollouts",
-      "GitOps-driven infrastructure management using Terraform and Config Connector",
+      <>{"GitOps-driven "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"infrastructure management"}</Link>{" using Terraform and Config Connector"}</>,
       "Integrated pipeline security scanning using Artifact Analysis and Binary Authorization",
-      "Developer portals and golden paths that give engineers a self-service route to approved Google Cloud patterns",
+      <>{"Developer portals and golden paths that give engineers a self-service route to approved "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" patterns"}</>,
     ],
     capabilities: [
       { number: "01", title: "DevOps Assessment", description: "A review of your development, release and operational processes across Google Cloud environments.", deliverables: ["Current process map", "Tooling assessment", "Priority action plan"] },
       { number: "02", title: "CI/CD Pipeline Management", description: "Manage build and release workflows using suitable tools, such as Cloud Build and Cloud Deploy.", deliverables: ["Pipeline design", "Release approval steps", "Rollback procedures"] },
-      { number: "03", title: "Infrastructure as Code", description: "Organise Google Cloud infrastructure using Terraform for repeatable changes.", deliverables: ["Code repository structure", "Reusable modules", "Change review process"] },
-      { number: "04", title: "Container Platform Management", description: "Support application containers running on Google Kubernetes Engine (GKE) or Cloud Run.", deliverables: ["Platform configuration review", "Deployment standards", "Upgrade and release plan"] },
+      { number: "03", title: "Infrastructure as Code", description: <>{"Organise Google "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Cloud infrastructure"}</Link>{" using Terraform for repeatable changes."}</>, deliverables: ["Code repository structure", "Reusable modules", "Change review process"] },
+      { number: "04", title: "Container Platform Management", description: <>{"Support application containers running on "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Google Kubernetes Engine (GKE)"}</Link>{" or Cloud Run."}</>, deliverables: ["Platform configuration review", "Deployment standards", "Upgrade and release plan"] },
       { number: "05", title: "Monitoring & Observability", description: "Review application and infrastructure activity using Cloud Monitoring, Cloud Logging and Cloud Trace.", deliverables: ["Monitoring dashboards", "Alert rules", "Escalation process"] },
       { number: "06", title: "DevSecOps Integration", description: "Add security checks to development and release workflows using Artifact Registry and related tools.", deliverables: ["Code and image scanning", "Secret Manager design", "Security findings process"] },
     ],
@@ -1506,13 +1507,13 @@ faqs: [
     },
 faqs: [
       { question: "Do you support GitHub Actions as well as native Google Cloud Build?", answer: "Yes. We support both Google native tools (Cloud Build, Cloud Deploy) and modern Git-native platforms like GitHub Actions and GitLab CI." },
-      { question: "What is a golden path?", answer: "A golden path is a documented, supported route for building and running a common type of workload, such as a containerised API on Cloud Run or GKE. It gives engineers sensible defaults for security, observability and access so they can start quickly without reinventing platform decisions." },
+      { question: "What is a golden path?", answer: <>{"A golden path is a documented, supported route for building and running a common type of workload, such as a containerised API on Cloud Run or "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{". It gives engineers sensible defaults for security, observability and access so they can start quickly without reinventing platform decisions."}</> },
       { question: "How do you secure the software supply chain on Google Cloud?", answer: "We store build artefacts in Artifact Registry, scan them with Artifact Analysis, manage secrets in Secret Manager and use Binary Authorization so that only signed, attested images can be deployed to GKE or Cloud Run. Our approach aligns with the SLSA framework." },
       { question: "Do you replace our existing engineering tooling?", answer: "No. We work with the tools your teams already use where they meet your needs and introduce Google Cloud native services where they add value. Everything we build stays in your Google Cloud organisation and your repositories." },
     ],
     businessChallenges: ["Manual releases", "Deployment failures", "Inconsistent infrastructure"],
-    devopstrioSolution: "Managed platform engineering delivering automated Google Cloud Build, Cloud Deploy, and production-ready Terraform and Config Connector IaC.",
-    scopeOfServices: [{ title: "Pipeline Management", description: "CI/CD build and release automation." }],
+    devopstrioSolution: <>{"Managed "}<Link href="/platform-engineering-managed-services" className="contextual-internal-link">{"platform engineering"}</Link>{" delivering automated Google Cloud Build, Cloud Deploy, and production-ready Terraform and Config Connector IaC."}</>,
+    scopeOfServices: [{ title: "Pipeline Management", description: <><Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD"}</Link>{" build and release automation."}</> }],
     keyCapabilities: ["Cloud Build", "GitHub Actions", "Terraform / Config Connector", "DevSecOps"],
     technologies: ["Cloud Build", "Terraform", "Artifact Registry", "GitHub Actions"],
     businessBenefits: [{ metric: "10x", label: "Release Speed", description: "Automated delivery pipelines." }],
@@ -1549,8 +1550,8 @@ faqs: [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client owns all repositories, registries, pipelines and projects.", approved: true },
     ],
     overviewParagraphs: [
-      "Many teams on Google Cloud still release by hand, or through pipelines that grew one script at a time. Service account keys sit in CI secrets, images are built on developer laptops, nobody can prove what is running in production, and a bad release goes to every user at once.",
-      "Devopstrio designs and manages CI/CD pipelines for Google Cloud. We build with Cloud Build or your existing GitHub Actions and GitLab CI, authenticate through Workload Identity Federation, store and scan artefacts in Artifact Registry, enforce Binary Authorization at deploy time and release through Cloud Deploy with canary and approval stages. Infrastructure and operations automation, such as Terraform estates and runbooks, sits with our Google Cloud automation service.",
+      <>{"Many teams on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" still release by hand, or through pipelines that grew one script at a time. Service account keys sit in CI secrets, images are built on developer laptops, nobody can prove what is running in production, and a bad release goes to every user at once."}</>,
+      <>{"Devopstrio designs and manages CI/CD pipelines for "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{". We build with Cloud Build or your existing GitHub Actions and GitLab CI, authenticate through Workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Identity Federation"}</Link>{", store and scan artefacts in Artifact Registry, enforce Binary Authorization at deploy time and release through Cloud Deploy with canary and approval stages. Infrastructure and operations automation, such as "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{" estates and runbooks, sits with our Google Cloud automation service."}</>,
     ],
     challenges: [
       "Manual or inconsistent releases that depend on one engineer and happen out of hours.",
@@ -1563,7 +1564,7 @@ faqs: [
       "We treat your delivery pipelines as a product with standards, templates and support, so every team gets secure builds, traceable artefacts and safe rollouts without designing them from scratch.",
     differentiatorBullets: [
       "Reusable pipeline templates for Cloud Build, GitHub Actions and GitLab CI, versioned in your repositories",
-      "Keyless authentication with Workload Identity Federation and least-privilege deployer service accounts",
+      <>{"Keyless authentication with Workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Identity Federation"}</Link>{" and least-privilege deployer service accounts"}</>,
       "Supply chain controls: vulnerability scanning in Artifact Registry, build provenance and Binary Authorization",
       "Progressive delivery with Cloud Deploy canary releases, approvals, verification and one-step rollback",
     ],
@@ -1577,7 +1578,7 @@ faqs: [
       {
         number: "02",
         title: "Progressive Delivery with Cloud Deploy",
-        description: "Defining delivery pipelines and targets for Cloud Run and GKE, with canary or staged rollouts, approval gates, deploy verification and automated promotion between environments.",
+        description: <>{"Defining delivery pipelines and targets for Cloud Run and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{", with canary or staged rollouts, approval gates, deploy verification and automated promotion between environments."}</>,
         deliverables: ["Cloud Deploy delivery pipelines and target definitions", "Canary and approval strategy per service", "Rollback runbooks and verification jobs"],
       },
       {
@@ -1605,7 +1606,7 @@ faqs: [
       { step: "02", title: "Pipeline Rollout", description: "Implementing templates, keyless authentication, Artifact Registry, Binary Authorization and Cloud Deploy, starting with one service and expanding.", outcome: "Secure, repeatable pipelines adopted by product teams." },
       { step: "03", title: "Managed Pipeline Operations", description: "Supporting pipeline failures, maintaining templates, tracking DORA metrics and refining rollout strategies.", outcome: "Frequent, low-risk releases with measurable delivery performance." },
           { step: "04", title: "Automated Security Scanning Integration", description: "Embedding static analysis, dependency scanning, and container vulnerability checks directly into the build pipeline.", outcome: "Zero critical vulnerabilities promoted to downstream environments." },
-      { step: "05", title: "Runtime Target Standardisation", description: "Standardising deployment targets across Cloud Run, GKE, and Compute Engine with identical release semantics.", outcome: "Consistent, auditable deployment mechanisms across all workloads." },
+      { step: "05", title: "Runtime Target Standardisation", description: <>{"Standardising deployment targets across Cloud Run, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{", and "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" with identical release semantics."}</>, outcome: "Consistent, auditable deployment mechanisms across all workloads." },
       { step: "06", title: "Pipeline Health & Speed Maintenance", description: "Ongoing review of pipeline efficiency, caching hit rates, and runner concurrency to maintain rapid build feedback.", outcome: "Fast, resilient delivery pipelines that scale with team size." },
     ],
     techGroups: [
@@ -1642,7 +1643,7 @@ faqs: [
       { question: "Do we have to move from GitHub Actions or GitLab to Cloud Build?", answer: "No. We can keep your existing CI platform and connect it to Google Cloud through Workload Identity Federation, then use Cloud Deploy and Artifact Registry for release and artefact management. Cloud Build is a good fit when you want builds to run inside your Google Cloud projects or private network." },
       { question: "How does a canary release work with Cloud Deploy?", answer: "Cloud Deploy shifts a percentage of traffic, or a portion of pods on GKE, to the new version, runs verification checks and waits for approval or automated promotion before moving to the next stage. If problems appear, the release is rolled back to the previous version." },
       { question: "What does Binary Authorization add?", answer: "Binary Authorization checks at deploy time that a container image carries the required attestations, for example that it was built by your trusted pipeline and passed vulnerability scanning. Images without them are blocked from running on GKE or Cloud Run." },
-      { question: "How is this different from your Google Cloud DevOps service?", answer: "Our DevOps service covers the wider platform engineering practice and operating model. This service focuses specifically on application build and release pipelines: CI, artefacts, supply chain security and progressive delivery." },
+      { question: "How is this different from your Google Cloud DevOps service?", answer: <>{"Our "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"DevOps service"}</Link>{" covers the wider "}<Link href="/platform-engineering-managed-services" className="contextual-internal-link">{"platform engineering"}</Link>{" practice and operating model. This service focuses specifically on application build and release pipelines: CI, artefacts, supply chain security and progressive delivery."}</> },
     ],
     businessChallenges: ["Manual, risky releases", "Long-lived CI credentials", "Untraceable production artefacts"],
     devopstrioSolution: "Managed Google Cloud CI/CD pipelines using Cloud Build, Cloud Deploy, Artifact Registry and Binary Authorization, with keyless external CI and DORA metrics.",
@@ -1683,8 +1684,8 @@ faqs: [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Client owns all code, state, projects and automation accounts.", approved: true },
     ],
     overviewParagraphs: [
-      "Google Cloud estates built by hand become hard to reproduce and harder to audit. Environments drift apart, console changes go unrecorded, and engineers spend hours on repeat tasks such as starting and stopping non-production resources, rotating secrets, patching VMs or responding to the same alerts.",
-      "Devopstrio automates your infrastructure and operations on Google Cloud. We bring resources under Terraform or Config Connector, run plans and applies through Infrastructure Manager or a reviewed pipeline, detect and correct drift, encode policy as code, and replace manual operational tasks with Workflows, Cloud Scheduler and event-driven runbooks. Application build and release pipelines sit with our Google Cloud CI/CD pipelines service.",
+      <><Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" estates built by hand become hard to reproduce and harder to audit. Environments drift apart, console changes go unrecorded, and engineers spend hours on repeat tasks such as starting and stopping non-production resources, rotating secrets, patching VMs or responding to the same alerts."}</>,
+      <>{"Devopstrio automates your infrastructure and operations on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{". We bring resources under Terraform or Config Connector, run plans and applies through Infrastructure Manager or a reviewed pipeline, detect and correct drift, encode "}<Link href="/gcp-governance-managed-services" className="contextual-internal-link">{"policy as code"}</Link>{", and replace manual operational tasks with Workflows, Cloud Scheduler and event-driven runbooks. Application build and release pipelines sit with our Google Cloud "}<Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{" service."}</>,
     ],
     challenges: [
       "Infrastructure created through the console with no reliable record of how it was configured.",
@@ -1698,7 +1699,7 @@ faqs: [
     differentiatorBullets: [
       "Terraform module libraries and Config Connector resources aligned to Google Cloud Foundation Toolkit patterns",
       "Managed Terraform runs through Infrastructure Manager or pipelines with state stored securely in your projects",
-      "Policy-as-code checks on every plan, alongside Organisation Policy and GKE Policy Controller",
+      <>{"Policy-as-code checks on every plan, alongside "}<Link href="/gcp-governance-managed-services" className="contextual-internal-link">{"Organisation Policy"}</Link>{" and "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" Policy Controller"}</>,
       "Scheduled drift detection with reports and agreed remediation, not silent overwrites",
     ],
     capabilities: [
@@ -1773,10 +1774,10 @@ faqs: [
       authorizationVerified: false,
     },
 faqs: [
-      { question: "Should we use Terraform or Config Connector?", answer: "Terraform suits most estates and teams that work across several clouds. Config Connector manages Google Cloud resources as Kubernetes objects and fits teams already running GKE and GitOps with Config Sync. We often use Terraform for foundations and Config Connector for application-adjacent resources." },
-      { question: "What is Infrastructure Manager?", answer: "Infrastructure Manager is Google Cloud's managed service for running Terraform. It stores state, runs plans and applies with a service account you control, and keeps a history of deployments, removing the need to host your own Terraform runners." },
+      { question: "Should we use Terraform or Config Connector?", answer: <>{"Terraform suits most estates and teams that work across several clouds. Config Connector manages Google Cloud resources as "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" objects and fits teams already running GKE and "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" with Config Sync. We often use Terraform for foundations and Config Connector for application-adjacent resources."}</> },
+      { question: "What is Infrastructure Manager?", answer: <>{"Infrastructure Manager is Google Cloud's "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed service"}</Link>{" for running Terraform. It stores state, runs plans and applies with a service account you control, and keeps a history of deployments, removing the need to host your own Terraform runners."}</> },
       { question: "How do you handle drift?", answer: "We run scheduled plans against the declared state and report any differences. Each drift item is reviewed: either the code is updated to reflect an intended change, or the resource is returned to its declared configuration. We do not overwrite changes silently." },
-      { question: "How is this different from your CI/CD pipelines service?", answer: "CI/CD pipelines covers building, testing and releasing application code. Automation covers the infrastructure underneath and the operational tasks around it: infrastructure as code, drift detection, policy-as-code and runbook automation." },
+      { question: "How is this different from your CI/CD pipelines service?", answer: <><Link href="/gcp-ci-cd-pipelines-managed-services" className="contextual-internal-link">{"CI/CD pipelines"}</Link>{" covers building, testing and releasing application code. Automation covers the infrastructure underneath and the operational tasks around it: infrastructure as code, drift detection, policy-as-code and runbook automation."}</> },
     ],
     businessChallenges: ["Manual, unrecorded changes", "Environment drift", "Repetitive operational toil"],
     devopstrioSolution: "Managed Google Cloud automation with Terraform, Config Connector, Infrastructure Manager, Workflows and event-driven runbooks, plus policy-as-code and drift detection.",
@@ -1817,8 +1818,8 @@ faqs: [
       { value: "24/7/365", label: "Container SRE Coverage", classification: "operational", disclaimer: "Continuous monitoring and on-call response for managed production clusters.", approved: true },
     ],
     overviewParagraphs: [
-      "As the birthplace of Kubernetes, Google Cloud provides the industry's most advanced managed container platform with Google Kubernetes Engine (GKE). However, running production workloads still requires rigorous cluster networking, security policies, and continuous lifecycle maintenance.",
-      "Devopstrio manages mission-critical GKE clusters. We handle zero-downtime control plane and node pool upgrades using GKE Release Channels, optimize cluster costs with GKE Autopilot, enforce network policies (Datapath V2 / Cilium), and secure container workloads with Security Command Center.",
+      <>{"As the birthplace of Kubernetes, "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" provides the industry's most advanced managed container platform with Google Kubernetes Engine (GKE). However, running production workloads still requires rigorous cluster networking, security policies, and continuous lifecycle maintenance."}</>,
+      <>{"Devopstrio manages mission-critical GKE clusters. We handle zero-downtime control plane and node pool upgrades using GKE Release Channels, optimize cluster costs with GKE Autopilot, enforce network policies (Datapath V2 / Cilium), and secure container workloads with "}<Link href="/gcp-security-managed-services" className="contextual-internal-link">{"Security Command Center"}</Link>{"."}</>,
     ],
     challenges: [
       "Fear of breaking production workloads during mandatory quarterly GKE version upgrades.",
@@ -1832,16 +1833,16 @@ faqs: [
     differentiatorBullets: [
       "Automated release channel management eliminating manual upgrade overhead and downtime",
       "GKE Autopilot optimization charging only for pod requests with automated node provisioning",
-      "Integration of GitOps workflows using ArgoCD or Flux for automated application delivery",
-      "Workload Identity Federation for GKE removing long-lived service account keys from clusters",
+      <>{"Integration of "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" workflows using ArgoCD or Flux for automated application delivery"}</>,
+      <>{"Workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Identity Federation"}</Link>{" for GKE removing long-lived service account keys from clusters"}</>,
     ],
     capabilities: [
       { number: "01", title: "Cluster Lifecycle & Version Upgrades", description: "Configuring GKE Release Channels and maintenance windows for zero-downtime Kubernetes upgrades.", deliverables: ["Release channel configuration", "Node auto-upgrade monitoring", "Automated cluster rollback capabilities"] },
       { number: "02", title: "GKE Autopilot & Cost Optimization", description: "Configuring Autopilot clusters or optimizing Standard cluster node pools with Spot VMs for maximum cost efficiency.", deliverables: ["Workload rightsizing reports", "Spot instance node configurations", "Autoscaling latency tuning"] },
-      { number: "03", title: "Multi-Cluster Ingress & Service Mesh", description: "Configuring Multi-Cluster Ingress (MCI), Cloud Load Balancing, and Anthos Service Mesh for global traffic steering.", deliverables: ["Automated Google-managed SSL certs", "Cloud Armor ingress protection", "Traffic routing rules"] },
-      { number: "04", title: "GKE Security Posture and Workload Hardening", description: "Hardening clusters and workloads with private control planes, Workload Identity Federation for GKE, Shielded GKE Nodes and GKE security posture scanning.", deliverables: ["Workload Identity Federation for GKE rollout", "Security posture and vulnerability findings triage", "Network policy and Pod Security Standards baseline"] },
+      { number: "03", title: "Multi-Cluster Ingress & Service Mesh", description: <>{"Configuring Multi-Cluster Ingress (MCI), Cloud Load Balancing, and "}<Link href="/gcp-gke-enterprise-hybrid-managed-services" className="contextual-internal-link">{"Anthos"}</Link>{" Service Mesh for global traffic steering."}</>, deliverables: ["Automated Google-managed SSL certs", "Cloud Armor ingress protection", "Traffic routing rules"] },
+      { number: "04", title: "GKE Security Posture and Workload Hardening", description: <>{"Hardening clusters and workloads with private control planes, Workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Identity Federation"}</Link>{" for GKE, Shielded GKE Nodes and GKE security posture scanning."}</>, deliverables: ["Workload Identity Federation for GKE rollout", "Security posture and vulnerability findings triage", "Network policy and Pod Security Standards baseline"] },
           { number: "05", title: "Backup for GKE & Disaster Recovery", description: "Configuring automated cluster state and persistent volume backups using Backup for GKE, with tested multi-region restore procedures and documented RTO/RPO metrics.", deliverables: ["Backup for GKE plan definitions and retention schedules", "Persistent disk snapshot and restore automation", "Documented cluster recovery runbook and drill report"] },
-      { number: "06", title: "GitOps Continuous Delivery & Config Sync", description: "Managing declarative cluster configuration, namespace quotas, and security policies across fleets using Config Sync and Anthos Policy Controller.", deliverables: ["GitOps repository structure for cluster configuration", "Config Sync root and namespace repository deployments", "Automated cluster policy enforcement and drift correction"] },
+      { number: "06", title: "GitOps Continuous Delivery & Config Sync", description: <>{"Managing declarative cluster configuration, namespace quotas, and security policies across fleets using Config Sync and "}<Link href="/gcp-gke-enterprise-hybrid-managed-services" className="contextual-internal-link">{"Anthos"}</Link>{" Policy Controller."}</>, deliverables: ["GitOps repository structure for cluster configuration", "Config Sync root and namespace repository deployments", "Automated cluster policy enforcement and drift correction"] },
     ],
     inclusions: [
       { title: "Managed GKE Deliverables", description: "End-to-end container cluster support.", items: ["24/7 cluster monitoring & alerting", "Node OS security patch management", "Backup & restore via Backup for GKE", "Monthly capacity & cost optimization"] },
@@ -1889,7 +1890,7 @@ faqs: [
 faqs: [
       { question: "What is the primary benefit of GKE Autopilot over GKE Standard?", answer: "GKE Autopilot eliminates node pool management entirely. Google manages the underlying compute nodes, health, and security hardening, and you are billed only for the specific vCPU, memory, and storage requested by your running pods." },
       { question: "How do you manage GKE version upgrades without downtime?", answer: "We enrol clusters in a suitable release channel, set maintenance windows and exclusions, check for deprecated Kubernetes APIs before each upgrade and use surge or blue-green node pool upgrades with Pod Disruption Budgets so workloads keep running throughout." },
-      { question: "What is Workload Identity Federation for GKE?", answer: "It lets Kubernetes service accounts act as IAM principals so pods can call Google Cloud APIs without exported service account keys. This removes a common source of credential leaks and makes access easier to audit." },
+      { question: "What is Workload Identity Federation for GKE?", answer: <>{"It lets Kubernetes service accounts act as IAM principals so pods can call "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" APIs without exported service account keys. This removes a common source of credential leaks and makes access easier to audit."}</> },
       { question: "Can you take over clusters we already run?", answer: "Yes. We start with a cluster health audit covering versions, deprecated APIs, resource requests, networking and security posture, then agree a remediation plan before moving the clusters into our 24/7 operations." },
     ],
     businessChallenges: ["Kubernetes complexity", "Version deprecations", "Runaway cluster costs"],
@@ -1932,7 +1933,7 @@ faqs: [
     ],
     overviewParagraphs: [
       "Enterprise applications require fast, reliable database performance. Slow queries, unindexed tables, and locking bottlenecks degrade user experience and inflate cloud compute costs.",
-      "Devopstrio provides dedicated 24/7 Google Cloud database administration. We manage Cloud SQL (PostgreSQL, MySQL, SQL Server), AlloyDB for PostgreSQL, and BigQuery, handling index maintenance, read replica tuning, automated backups, and security hardening.",
+      <>{"Devopstrio provides dedicated 24/7 "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" database administration. We manage Cloud SQL (PostgreSQL, MySQL, SQL Server), "}<Link href="/gcp-alloydb-managed-services" className="contextual-internal-link">{"AlloyDB for PostgreSQL"}</Link>{", and "}<Link href="/gcp-bigquery-managed-services" className="contextual-internal-link">{"BigQuery"}</Link>{", handling index maintenance, read replica tuning, automated backups, and security hardening."}</>,
     ],
     challenges: [
       "Frequent query timeouts and database deadlocks during peak business transactions.",
@@ -1946,12 +1947,12 @@ faqs: [
     differentiatorBullets: [
       "Continuous query execution plan analysis via Cloud SQL Query Insights",
       "Automated point-in-time recovery (PITR) testing validating recovery capabilities",
-      "AlloyDB high-throughput acceleration for demanding transactional and analytical workloads",
+      <><Link href="/gcp-alloydb-managed-services" className="contextual-internal-link">{"AlloyDB"}</Link>{" high-throughput acceleration for demanding transactional and analytical workloads"}</>,
       "Planned, tested major version upgrades for Cloud SQL for PostgreSQL, MySQL and SQL Server",
     ],
     capabilities: [
       { number: "01", title: "Query Performance Tuning & Optimization", description: "Analyzing Query Insights telemetry, eliminating blocking queries, and tuning indexing strategies.", deliverables: ["Query Insights bottleneck analysis", "Index maintenance automation", "Execution plan optimization"] },
-      { number: "02", title: "High Availability & Multi-Zone Failover", description: "Configuring multi-zone high availability, read replicas, and cross-region disaster recovery replication.", deliverables: ["Multi-zone failover configuration", "Quarterly disaster recovery testing", "Cross-region replication latency monitoring"] },
+      { number: "02", title: "High Availability & Multi-Zone Failover", description: <>{"Configuring multi-zone high availability, read replicas, and cross-region "}<Link href="/gcp-disaster-recovery-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" replication."}</>, deliverables: ["Multi-zone failover configuration", "Quarterly disaster recovery testing", "Cross-region replication latency monitoring"] },
       { number: "03", title: "Database Security & Customer-Managed Keys (CMEK)", description: "Implementing Cloud KMS encryption at rest, IAM database authentication, and Private Service Connect.", deliverables: ["Cloud KMS customer-managed keys", "IAM database authentication setup", "Audit logging and compliance export"] },
       { number: "04", title: "Version Upgrades and Edition Planning", description: "Planning and running Cloud SQL major version upgrades and advising on the right edition, Enterprise or Enterprise Plus, for each workload.", deliverables: ["Engine version and end-of-life register", "Tested major version upgrade runbooks", "Edition and machine type recommendations"] },
           { number: "05", title: "Automated Backup & Point-in-Time Recovery", description: "Configuring automated daily backups, continuous write-ahead logging (WAL), multi-region snapshot retention, and documented point-in-time recovery testing.", deliverables: ["Automated Cloud SQL backup and snapshot policies", "Documented point-in-time recovery (PITR) procedures", "Quarterly non-disruptive disaster recovery drill report"] },
@@ -2007,7 +2008,7 @@ faqs: [
       { question: "How do you handle major version upgrades?", answer: "We keep a register of engine versions and end-of-life dates, test upgrades on a clone, check extension and application compatibility, then run the in-place major version upgrade in an agreed window with a tested rollback path." },
     ],
     businessChallenges: ["Slow queries", "Unverified backups", "High database licensing"],
-    devopstrioSolution: "24/7 Google Cloud DBA management providing performance tuning and high-availability operations.",
+    devopstrioSolution: <>{"24/7 "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" DBA management providing performance tuning and high-availability operations."}</>,
     scopeOfServices: [{ title: "Query Optimization", description: "Performance tuning and index maintenance." }],
     keyCapabilities: ["Cloud SQL", "AlloyDB", "BigQuery", "Automated PITR Backups"],
     technologies: ["Cloud SQL", "AlloyDB", "BigQuery", "Cloud KMS"],
@@ -2046,7 +2047,7 @@ faqs: [
     ],
     overviewParagraphs: [
       "AlloyDB for PostgreSQL gives teams a PostgreSQL-compatible database built for heavier workloads than standard managed PostgreSQL, with separate read pools, a columnar engine for analytical queries and regional high availability. Getting that value depends on sizing clusters correctly, deciding what belongs in the columnar engine and planning replicas and failover before they are needed.",
-      "Devopstrio runs AlloyDB as a dedicated managed service. We assess workloads, migrate them from self-managed PostgreSQL, Cloud SQL or Oracle using Database Migration Service, and then operate primary instances, read pools and cross-region secondary clusters day to day. Cloud SQL administration sits with our Cloud SQL management service, and analytics warehousing with BigQuery management.",
+      <>{"Devopstrio runs AlloyDB as a dedicated "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed service"}</Link>{". We assess workloads, migrate them from self-managed PostgreSQL, "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{" or Oracle using Database "}<Link href="/gcp-cloud-migration-managed-services" className="contextual-internal-link">{"Migration Service"}</Link>{", and then operate primary instances, read pools and cross-region secondary clusters day to day. Cloud SQL administration sits with our Cloud SQL management service, and analytics warehousing with BigQuery management."}</>,
     ],
     challenges: [
       "Reporting queries compete with transactions on the same PostgreSQL primary, slowing both.",
@@ -2061,7 +2062,7 @@ faqs: [
       "Read pool sizing and connection routing that keep reporting traffic off the primary instance",
       "Columnar engine configuration based on observed query patterns, not guesswork",
       "Cross-region secondary clusters with documented, rehearsed promotion procedures",
-      "Migration paths from PostgreSQL and Oracle using Database Migration Service and conversion workspaces",
+      <>{"Migration paths from PostgreSQL and Oracle using Database "}<Link href="/gcp-cloud-migration-managed-services" className="contextual-internal-link">{"Migration Service"}</Link>{" and conversion workspaces"}</>,
     ],
     capabilities: [
       {
@@ -2099,8 +2100,8 @@ faqs: [
     lifecycleSteps: [
       { step: "01", title: "Workload Assessment", description: "Profiling current PostgreSQL or Oracle workloads, query mix, data volumes and recovery objectives.", outcome: "AlloyDB target design and migration plan." },
       { step: "02", title: "Build and Migrate", description: "Deploying clusters, read pools and secondary clusters, then migrating data with Database Migration Service and validated cutovers.", outcome: "Production workloads running on AlloyDB." },
-      { step: "03", title: "Continuous Operations", description: "Monitoring, tuning, upgrades and rehearsed failover under a managed service agreement.", outcome: "Stable, measured AlloyDB performance over time." },
-          { step: "04", title: "Secondary Cluster & DR Deployment", description: "Deploying cross-region read pools and secondary clusters for rapid disaster recovery failover.", outcome: "Resilient cross-region disaster recovery architecture." },
+      { step: "03", title: "Continuous Operations", description: <>{"Monitoring, tuning, upgrades and rehearsed failover under a "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed service"}</Link>{" agreement."}</>, outcome: "Stable, measured AlloyDB performance over time." },
+          { step: "04", title: "Secondary Cluster & DR Deployment", description: <>{"Deploying cross-region read pools and secondary clusters for rapid "}<Link href="/gcp-disaster-recovery-managed-services" className="contextual-internal-link">{"disaster recovery"}</Link>{" failover."}</>, outcome: "Resilient cross-region disaster recovery architecture." },
       { step: "05", title: "Columnar Engine Query Optimization", description: "Configuring AlloyDB columnar engine memory allocations and accelerating analytical aggregation queries.", outcome: "Hybrid transactional and analytical query acceleration." },
       { step: "06", title: "Continuous Performance Benchmarking", description: "Quarterly review of query execution plans, cache hit rates, and instance sizing to optimize throughput and cost.", outcome: "Consistently high transactional throughput and predictable database costs." },
     ],
@@ -2126,7 +2127,7 @@ faqs: [
       industry: "Financial Services & FinTech",
       clientProfile: "Representative scenario: a high-growth UK fintech company processing millions of real-time transactions daily.",
       challenge: "Standard open-source PostgreSQL was hitting IOPS bottlenecks, and complex analytical reporting queries were locking transactional tables and degrading app performance.",
-      solution: "Devopstrio migrated the database to Google Cloud AlloyDB for PostgreSQL, enabled the embedded columnar engine for real-time analytics, and configured cross-region read replicas.",
+      solution: <>{"Devopstrio migrated the database to "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" AlloyDB for PostgreSQL, enabled the embedded columnar engine for real-time analytics, and configured cross-region read replicas."}</>,
       outcomes: [
         { stat: "4x", label: "Higher transactional throughput compared to standard PostgreSQL" },
         { stat: "10x", label: "Faster analytical reporting query performance via columnar engine" },
@@ -2135,7 +2136,7 @@ faqs: [
       authorizationVerified: false,
     },
 faqs: [
-      { question: "When should we choose AlloyDB instead of Cloud SQL for PostgreSQL?", answer: "AlloyDB suits workloads that need more throughput, mixed transactional and analytical queries, or scalable read pools. Cloud SQL remains a good fit for smaller or less demanding databases. We compare both against your workload during assessment and recommend the simpler option where it is enough." },
+      { question: "When should we choose AlloyDB instead of Cloud SQL for PostgreSQL?", answer: <>{"AlloyDB suits workloads that need more throughput, mixed transactional and analytical queries, or scalable read pools. "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{" remains a good fit for smaller or less demanding databases. We compare both against your workload during assessment and recommend the simpler option where it is enough."}</> },
       { question: "What does the columnar engine actually do?", answer: "The columnar engine keeps selected tables and columns in an in-memory columnar format, which speeds up analytical queries such as aggregations and scans. We decide what to load into it based on observed queries and review that choice as usage changes." },
       { question: "Can you migrate an Oracle database to AlloyDB?", answer: "Yes. We use Database Migration Service with conversion workspaces to convert schemas and code, then review the converted objects, test application behaviour and validate data before cutover. Complex PL/SQL usually needs some manual rework, which we scope during assessment." },
       { question: "How do cross-region secondary clusters work?", answer: "A secondary cluster in another region receives asynchronous replication from the primary cluster. If the primary region is unavailable, the secondary can be promoted. We document and rehearse that promotion so it is a known procedure, not an improvisation." },
@@ -2180,7 +2181,7 @@ faqs: [
     ],
     overviewParagraphs: [
       "BigQuery makes it easy to start analysing data and just as easy to lose track of cost and quality. Unpartitioned tables, unbounded queries, mismatched editions and pipelines nobody owns turn a fast warehouse into an unpredictable bill and a source of conflicting numbers.",
-      "Devopstrio manages BigQuery as an operated platform. We choose the right editions and slot reservations, design partitioning and clustering, put guardrails on query cost, accelerate dashboards with BI Engine, run transformation pipelines in Dataform and govern data with Dataplex. Transactional databases sit with our Cloud SQL and AlloyDB management services.",
+      <>{"Devopstrio manages BigQuery as an operated platform. We choose the right editions and slot reservations, design partitioning and clustering, put guardrails on query cost, accelerate dashboards with BI Engine, run transformation pipelines in Dataform and govern data with Dataplex. Transactional databases sit with our "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{" and "}<Link href="/gcp-alloydb-managed-services" className="contextual-internal-link">{"AlloyDB"}</Link>{" management services."}</>,
     ],
     challenges: [
       "On-demand query charges vary sharply month to month with no clear owner.",
@@ -2314,17 +2315,17 @@ faqs: [
     ],
     overviewParagraphs: [
       "In an era of rising ransomware threats and hardware outages, unverified backups are an existential risk. Many enterprises only discover that their backup snapshots are corrupted or unrecoverable during an actual disaster.",
-      "Devopstrio designs, manages, and regularly tests comprehensive Google Cloud Backup and Disaster Recovery solutions. Utilizing Google Cloud Backup and DR service, bucket retention locks, and automated test failovers, we ensure your business can recover rapidly with zero data loss.",
+      <>{"Devopstrio designs, manages, and regularly tests comprehensive "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" Backup and "}<Link href="/gcp-disaster-recovery-managed-services" className="contextual-internal-link">{"Disaster Recovery"}</Link>{" solutions. Utilizing "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" Backup and DR service, bucket retention locks, and automated test failovers, we ensure your business can recover rapidly with zero data loss."}</>,
     ],
     challenges: [
       "Uncertainty whether existing snapshots can be restored within acceptable business timeframes.",
       "Vulnerability to ransomware deleting or encrypting backup snapshots stored in the same project.",
       "Lack of automated failover runbooks requiring frantic manual configuration during outages.",
-      "Inconsistent backup coverage, with new projects, GKE clusters and databases going live without any protection.",
+      <>{"Inconsistent backup coverage, with new projects, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE clusters"}</Link>{" and databases going live without any protection."}</>,
     ],
     solutionHeading: "Guaranteed Business Continuity",
     solutionDescription:
-      "We provide immutable, air-gapped backup storage and automated cross-region recovery orchestration, backed by regular scheduled disaster recovery drills.",
+      <>{"We provide immutable, air-gapped backup storage and automated cross-region "}<Link href="/gcp-disaster-recovery-managed-services" className="contextual-internal-link">{"recovery orchestration"}</Link>{", backed by regular scheduled disaster recovery drills."}</>,
     differentiatorBullets: [
       "Cloud Storage Bucket Lock enforcing WORM compliance preventing snapshot deletion",
       "Cross-project backup replication isolating recovery copies from production compromise",
@@ -2335,7 +2336,7 @@ faqs: [
       { number: "01", title: "Cross-Region Replication & Management", description: "Configuring continuous replication between Google Cloud regions and into isolated security projects.", deliverables: ["Cross-region replication policies", "Isolated backup project topology", "Replication health monitoring"] },
       { number: "02", title: "Immutable Retention Lock (WORM)", description: "Deploying retention locks on Cloud Storage buckets preventing anyone from deleting backups before expiration.", deliverables: ["Retention lock configuration", "Soft delete guardrails", "Daily backup job verification"] },
       { number: "03", title: "Quarterly Disaster Recovery Drills", description: "Conducting end-to-end simulated disaster recovery tests to validate application integrity and RTO/RPO compliance.", deliverables: ["Isolated test VPC failover", "Executive DR audit report", "Recovery playbook refinement"] },
-      { number: "04", title: "Backup Coverage and Policy Management", description: "Defining backup plans per workload type and making sure every Compute Engine VM, Cloud SQL instance, GKE cluster and file share is protected.", deliverables: ["Backup plan and retention policy catalogue", "Monthly backup coverage report", "Backup for GKE and Cloud SQL backup configuration"] },
+      { number: "04", title: "Backup Coverage and Policy Management", description: <>{"Defining backup plans per workload type and making sure every "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" VM, "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{" instance, "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" cluster and file share is protected."}</>, deliverables: ["Backup plan and retention policy catalogue", "Monthly backup coverage report", "Backup for GKE and Cloud SQL backup configuration"] },
           { number: "05", title: "Immutable Storage & Ransomware Protection", description: "Enforcing Cloud Storage Bucket Lock with compliance retention policies, dual-region vaulting, and object versioning to protect against ransomware tampering.", deliverables: ["Bucket Lock retention policy design and deployment", "Dual-region immutable vault configuration", "WORM compliance documentation for audit verification"] },
       { number: "06", title: "Documented DR Runbooks & Recovery Auditing", description: "Maintaining step-by-step technical failover procedures, conducting periodic recovery drills, and providing documented compliance packs proving RTO/RPO metrics.", deliverables: ["Comprehensive disaster recovery operational runbook", "Bi-annual recovery drill execution report with timestamps", "Auditor-ready disaster recovery certification pack"] },
     ],
@@ -2374,7 +2375,7 @@ faqs: [
       industry: "Professional Services",
       clientProfile: "Representative scenario: a national legal firm running critical practice management and document archives on Google Cloud.",
       challenge: "Backups were managed by ad-hoc shell scripts writing to single-region storage buckets, with no encryption key segregation and zero documented recovery testing.",
-      solution: "Devopstrio implemented Google Cloud Backup and DR Service across all Compute Engine and Cloud SQL workloads, configured immutable Cloud Storage Bucket Lock, and led bi-annual DR drills.",
+      solution: <>{"Devopstrio implemented Google Cloud Backup and DR Service across all "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Compute Engine"}</Link>{" and "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{" workloads, configured immutable Cloud Storage Bucket Lock, and led bi-annual DR drills."}</>,
       outcomes: [
         { stat: "< 30 min", label: "Proven recovery time objective (RTO) achieved during scheduled drills" },
         { stat: "100%", label: "Ransomware protection via immutable WORM storage retention locks" },
@@ -2438,7 +2439,7 @@ faqs: [
     ],
     overviewParagraphs: [
       "Unexpected outages, system failures and data loss can disrupt business operations. A disaster recovery plan helps businesses restore critical workloads and protect important data.",
-      "Devopstrio provides Google Cloud disaster recovery services UK businesses can use to prepare for unexpected disruptions. We configure backup solutions, plan recovery strategies, test restoration processes and define recovery objectives. Our approach helps businesses protect critical data, minimise downtime and restore cloud operations when disruptions occur.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" disaster recovery services UK businesses can use to prepare for unexpected disruptions. We configure backup solutions, plan recovery strategies, test restoration processes and define recovery objectives. Our approach helps businesses protect critical data, minimise downtime and restore cloud operations when disruptions occur."}</>,
     ],
     challenges: [
       "Recovery objectives have never been agreed with the business, so nobody knows what good looks like.",
@@ -2448,7 +2449,7 @@ faqs: [
     ],
     solutionHeading: "Recovery Designed, Documented and Proven",
     solutionDescription:
-      "We tie every recovery design to an agreed RPO and RTO, choose the right Google Cloud pattern for each workload tier and test the result regularly so recovery is a known procedure.",
+      <>{"We tie every recovery design to an agreed RPO and RTO, choose the right "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" pattern for each workload tier and test the result regularly so recovery is a known procedure."}</>,
     differentiatorBullets: [
       "RPO and RTO agreed per application through a business impact analysis, not assumed",
       "Recovery patterns matched to workload tier, from backup and restore to warm standby and active-active",
@@ -2458,9 +2459,9 @@ faqs: [
     capabilities: [
       { number: "01", title: "Business Impact Assessment", description: "A review of critical applications, dependencies and the effects of service interruptions.", deliverables: ["Application inventory", "Business impact report", "Recovery priority list"] },
       { number: "02", title: "Recovery Strategy Design", description: "Compare cold, warm and hot recovery approaches against business needs.", deliverables: ["Recovery objectives register", "Strategy comparison", "Cost estimate"] },
-      { number: "03", title: "Backup Design", description: "Plan backup schedules, retention and access using suitable tools, such as Google Cloud Backup and DR Service.", deliverables: ["Backup policy design", "Retention schedule", "Restore procedures"] },
+      { number: "03", title: "Backup Design", description: <>{"Plan backup schedules, retention and access using suitable tools, such as "}<Link href="/gcp-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"Google Cloud Backup and DR"}</Link>{" Service."}</>, deliverables: ["Backup policy design", "Retention schedule", "Restore procedures"] },
       { number: "04", title: "Infrastructure Recovery Planning", description: "Prepare recovery steps for virtual machines, networks and application dependencies.", deliverables: ["Recovery architecture", "Terraform modules", "Dependency sequence"] },
-      { number: "05", title: "Database & Storage Recovery", description: "Plan suitable replication and restore methods for Cloud SQL, Spanner and Cloud Storage.", deliverables: ["Data replication design", "Recovery procedures", "Validation checklist"] },
+      { number: "05", title: "Database & Storage Recovery", description: <>{"Plan suitable replication and restore methods for "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Cloud SQL"}</Link>{", "}<Link href="/gcp-database-managed-services" className="contextual-internal-link">{"Spanner"}</Link>{" and Cloud Storage."}</>, deliverables: ["Data replication design", "Recovery procedures", "Validation checklist"] },
       { number: "06", title: "Recovery Testing", description: "Run planned exercises to check systems, procedures and team responsibilities.", deliverables: ["Test plan", "Exercise findings", "Improvement action list"] },
     ],
     inclusions: [
@@ -2563,30 +2564,30 @@ faqs: [
     ],
     overviewParagraphs: [
       "Managing cloud and on-premises infrastructure together requires consistent monitoring, connectivity and resource management. Without proper coordination, businesses may face operational complexity and visibility issues.",
-      "Devopstrio provides Google Cloud hybrid cloud management services UK businesses can use to manage connected infrastructure. We monitor cloud and on-premises resources, manage connectivity, review configurations and support workload integration. Our approach helps businesses improve infrastructure visibility, maintain operational consistency and manage hybrid cloud environments efficiently.",
+      <>{"Devopstrio provides "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" hybrid cloud management services UK businesses can use to manage connected infrastructure. We monitor cloud and on-premises resources, manage connectivity, review configurations and support workload integration. Our approach helps businesses improve infrastructure visibility, maintain operational consistency and manage hybrid cloud environments efficiently."}</>,
     ],
     challenges: [
       "Operational friction between on-premises legacy hardware and public cloud APIs.",
-      "Inconsistent security policy enforcement across distributed Kubernetes clusters.",
+      <>{"Inconsistent security policy enforcement across distributed "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes clusters"}</Link>{"."}</>,
       "Regulatory requirements demanding that sensitive data never leave specific physical facilities.",
       "Limited in-house skills to operate cloud-managed hardware and software inside the data centre or at edge sites.",
     ],
     solutionHeading: "Unified Google Cloud Hybrid Operations",
     solutionDescription:
-      "We implement and operate Google Distributed Cloud and hybrid connectivity to provide a seamless Google Cloud experience across physical and cloud locations.",
+      <>{"We implement and operate "}<Link href="/gcp-gke-enterprise-hybrid-managed-services" className="contextual-internal-link">{"Google Distributed Cloud"}</Link>{" and hybrid connectivity to provide a seamless "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{" experience across physical and cloud locations."}</>,
     differentiatorBullets: [
-      "Turnkey Google Distributed Cloud deployment on VMware or bare-metal infrastructure",
+      <>{"Turnkey "}<Link href="/gcp-gke-enterprise-hybrid-managed-services" className="contextual-internal-link">{"Google Distributed Cloud"}</Link>{" deployment on VMware or bare-metal infrastructure"}</>,
       "GitOps-driven multi-cluster configuration management using Anthos Config Management",
-      "Single pane of glass Google Cloud Monitoring across on-prem GKE and cloud regions",
+      <>{"Single pane of glass Google Cloud Monitoring across on-prem "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" and cloud regions"}</>,
       "Coordinated hardware and software maintenance with Google for Distributed Cloud connected and air-gapped deployments",
     ],
     capabilities: [
       { number: "01", title: "Hybrid Environment Assessment", description: "A review of your applications, infrastructure, connections and operational processes.", deliverables: ["Infrastructure inventory", "Application dependency map", "Priority action plan"] },
-      { number: "02", title: "Hybrid Connectivity Management", description: "Manage agreed connections using Cloud VPN or Cloud Interconnect.", deliverables: ["Network diagrams", "Routing review", "Failover test plan"] },
+      { number: "02", title: "Hybrid Connectivity Management", description: <>{"Manage agreed connections using Cloud VPN or "}<Link href="/hybrid-cloud-interconnect-managed-services" className="contextual-internal-link">{"Cloud Interconnect"}</Link>{"."}</>, deliverables: ["Network diagrams", "Routing review", "Failover test plan"] },
       { number: "03", title: "Container Platform Management", description: "Support suitable container workloads using Google Kubernetes Engine (GKE) and Google Distributed Cloud.", deliverables: ["Cluster configuration review", "Upgrade plan", "Operating standards"] },
-      { number: "04", title: "Configuration & Policy Management", description: "Organise consistent settings using Config Sync, Policy Controller and Terraform.", deliverables: ["Configuration repository", "Policy catalogue", "Change review process"] },
+      { number: "04", title: "Configuration & Policy Management", description: <>{"Organise consistent settings using Config Sync, Policy Controller and "}<Link href="/gcp-automation-managed-services" className="contextual-internal-link">{"Terraform"}</Link>{"."}</>, deliverables: ["Configuration repository", "Policy catalogue", "Change review process"] },
       { number: "05", title: "Monitoring & Incident Management", description: "Review connected systems using Cloud Monitoring and Cloud Logging.", deliverables: ["Monitoring dashboards", "Alert rules", "Incident runbooks"] },
-      { number: "06", title: "Backup & Recovery Planning", description: "Plan backup and recovery activities across agreed on-premises and cloud workloads.", deliverables: ["Backup design", "Recovery runbooks", "Test schedule"] },
+      { number: "06", title: "Backup & Recovery Planning", description: <>{"Plan "}<Link href="/gcp-backup-disaster-recovery-managed-services" className="contextual-internal-link">{"backup and recovery"}</Link>{" activities across agreed on-premises and cloud workloads."}</>, deliverables: ["Backup design", "Recovery runbooks", "Test schedule"] },
     ],
     inclusions: [
       { title: "Strategy & Planning", description: "Set priorities around business and technical needs.", items: ["Hybrid cloud roadmap", "Workload placement plan", "Capacity and cost estimates", "Risk and dependency register"] },
@@ -2677,8 +2678,8 @@ faqs: [
       { value: "100%", label: "Client Account Sovereignty", classification: "operational", disclaimer: "Fleet host projects, clusters and repositories remain in your own accounts.", approved: true },
     ],
     overviewParagraphs: [
-      "Most organisations running Kubernetes at scale have clusters in more than one place: GKE on Google Cloud, EKS or AKS from other teams or acquisitions, and clusters in their own data centres. Each is configured differently, policies drift and nobody has a single view of what is running where.",
-      "Devopstrio operates GKE Enterprise (formerly Anthos) to bring those clusters under one fleet. We register GKE clusters, attach EKS and AKS clusters, manage GKE clusters on VMware and bare metal through the fleet, and use Config Sync, Policy Controller and Cloud Service Mesh to keep configuration, security and traffic consistent. The underlying Google Distributed Cloud infrastructure and hybrid networking sit with our Google Distributed Cloud operations service.",
+      <>{"Most organisations running "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"Kubernetes"}</Link>{" at scale have clusters in more than one place: GKE on Google Cloud, "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" or "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{" from other teams or acquisitions, and clusters in their own data centres. Each is configured differently, policies drift and nobody has a single view of what is running where."}</>,
+      <>{"Devopstrio operates GKE Enterprise (formerly Anthos) to bring those clusters under one fleet. We register GKE clusters, attach "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">{"EKS"}</Link>{" and "}<Link href="/azure-kubernetes-managed-services" className="contextual-internal-link">{"AKS"}</Link>{" clusters, manage GKE clusters on VMware and bare metal through the fleet, and use Config Sync, Policy Controller and Cloud Service Mesh to keep configuration, security and traffic consistent. The underlying Google Distributed "}<Link href="/gcp-infrastructure-managed-services" className="contextual-internal-link">{"Cloud infrastructure"}</Link>{" and hybrid networking sit with our Google Distributed Cloud operations service."}</>,
     ],
     challenges: [
       "Clusters on different clouds and on-premises are configured and secured in different ways.",
@@ -2688,24 +2689,24 @@ faqs: [
     ],
     solutionHeading: "Consistent Kubernetes Operations Wherever Clusters Run",
     solutionDescription:
-      "We use GKE Enterprise fleet features to apply the same configuration, policy, identity and mesh across every cluster, managed from Git and observed from one place.",
+      <>{"We use "}<Link href="/gcp-kubernetes-managed-services" className="contextual-internal-link">{"GKE"}</Link>{" Enterprise fleet features to apply the same configuration, policy, identity and mesh across every cluster, managed from Git and observed from one place."}</>,
     differentiatorBullets: [
       "Fleet design with team scopes and namespaces that reflect how your organisation actually works",
       "Attached clusters bring existing EKS and AKS clusters under fleet management without rebuilding them",
-      "GitOps with Config Sync and policy guardrails with Policy Controller across every cluster",
+      <><Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{" with Config Sync and policy guardrails with Policy Controller across every cluster"}</>,
       "Cloud Service Mesh for mutual TLS, traffic management and service-level observability between clusters",
     ],
     capabilities: [
       {
         number: "01",
         title: "Fleet Design and Management",
-        description: "Designing fleet host projects, team scopes, fleet namespaces and Workload Identity Federation, and managing cluster upgrades and versions across the fleet.",
+        description: <>{"Designing fleet host projects, team scopes, fleet namespaces and Workload "}<Link href="/hybrid-cloud-identity-managed-services" className="contextual-internal-link">{"Identity Federation"}</Link>{", and managing cluster upgrades and versions across the fleet."}</>,
         deliverables: ["Fleet architecture and team scope design", "Cluster registration and onboarding", "Fleet-wide upgrade and version plan"],
       },
       {
         number: "02",
         title: "Attached and On-Premises Clusters",
-        description: "Attaching Amazon EKS and Azure AKS clusters to the fleet and operating GKE clusters on VMware and bare metal (Google Distributed Cloud software only) alongside GKE on Google Cloud.",
+        description: <>{"Attaching Amazon EKS and "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" AKS clusters to the fleet and operating GKE clusters on VMware and bare metal (Google Distributed Cloud software only) alongside GKE on "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{"."}</>,
         deliverables: ["Attached cluster onboarding for EKS and AKS", "On-premises GKE cluster lifecycle runbooks", "Unified fleet inventory and dashboards"],
       },
       {
@@ -2725,13 +2726,13 @@ faqs: [
     ],
     inclusions: [
       { title: "Fleet Operations", description: "Running the fleet day to day.", items: ["Cluster registration and attachment", "Fleet-wide upgrade planning", "24/7 cluster health monitoring", "Fleet inventory reporting"] },
-      { title: "Configuration and Policy", description: "Consistency through GitOps.", items: ["Config Sync repository management", "Policy Controller constraint management", "Drift detection and remediation", "Compliance reporting"] },
+      { title: "Configuration and Policy", description: <>{"Consistency through "}<Link href="/gcp-devops-managed-services" className="contextual-internal-link">{"GitOps"}</Link>{"."}</>, items: ["Config Sync repository management", "Policy Controller constraint management", "Drift detection and remediation", "Compliance reporting"] },
       { title: "Service Mesh", description: "Secure, observable traffic.", items: ["Cloud Service Mesh lifecycle", "mTLS and authorisation policy management", "Traffic management for releases", "Service-level monitoring"] },
     ],
     lifecycleSteps: [
-      { step: "01", title: "Estate Discovery", description: "Inventorying clusters across Google Cloud, other clouds and on-premises, with versions, configuration and policy gaps.", outcome: "Fleet design and onboarding plan." },
+      { step: "01", title: "Estate Discovery", description: <>{"Inventorying clusters across "}<Link href="/gcp" className="contextual-internal-link">{"Google Cloud"}</Link>{", other clouds and on-premises, with versions, configuration and policy gaps."}</>, outcome: "Fleet design and onboarding plan." },
       { step: "02", title: "Fleet Onboarding", description: "Registering and attaching clusters, setting up Config Sync and Policy Controller and rolling out Cloud Service Mesh in waves.", outcome: "All clusters managed as one fleet." },
-      { step: "03", title: "Managed Fleet Operations", description: "Monitoring, upgrades, policy updates and mesh management under a managed service agreement.", outcome: "Consistent, compliant Kubernetes across the estate." },
+      { step: "03", title: "Managed Fleet Operations", description: <>{"Monitoring, upgrades, policy updates and mesh management under a "}<Link href="/gcp-managed-services" className="contextual-internal-link">{"managed service"}</Link>{" agreement."}</>, outcome: "Consistent, compliant Kubernetes across the estate." },
           { step: "04", title: "Config Sync & Policy Controller Deployment", description: "Deploying GitOps repositories to automatically synchronize configurations and security guardrails across all fleet clusters.", outcome: "Continuous, declarative configuration consistency across on-premises and cloud." },
       { step: "05", title: "Cloud Service Mesh & mTLS Enforcement", description: "Configuring Cloud Service Mesh to enforce mutual TLS encryption and fine-grained traffic policies between services.", outcome: "Zero-trust communication and end-to-end telemetry across all clusters." },
       { step: "06", title: "Fleet Lifecycle & Version Management", description: "Managing proactive release channel upgrades and compatibility testing across all attached and cloud clusters.", outcome: "All fleet clusters maintained on supported, secure GKE Enterprise versions." },
@@ -2768,12 +2769,12 @@ faqs: [
     },
 faqs: [
       { question: "What is the relationship between GKE Enterprise and Anthos?", answer: "GKE Enterprise is the current name for the capabilities previously sold as Anthos. Fleet management, Config Sync, Policy Controller and Cloud Service Mesh were formerly known as parts of Anthos, including Anthos Config Management and Anthos Service Mesh." },
-      { question: "Can we manage our existing EKS and AKS clusters without migrating them?", answer: "Yes. GKE attached clusters let you register existing Amazon EKS and Azure AKS clusters to your fleet. They keep running on their own cloud while you apply fleet configuration, policy and observability from Google Cloud." },
+      { question: "Can we manage our existing EKS and AKS clusters without migrating them?", answer: <>{"Yes. GKE attached clusters let you register existing Amazon EKS and "}<Link href="/azure" className="contextual-internal-link">{"Azure"}</Link>{" AKS clusters to your fleet. They keep running on their own cloud while you apply fleet configuration, policy and observability from Google Cloud."}</> },
       { question: "How does this differ from your Google Distributed Cloud operations service?", answer: "Google Distributed Cloud operations covers the on-premises and edge infrastructure itself, including hardware, sovereign deployments and hybrid connectivity. This service covers the fleet layer on top: how clusters on every platform are configured, secured and connected." },
       { question: "Do we need Cloud Service Mesh on every cluster?", answer: "No. We usually start with the services that need mutual TLS, cross-cluster traffic or fine-grained traffic control, then extend the mesh where it adds clear value. Config Sync and Policy Controller can be rolled out to the whole fleet independently of the mesh." },
     ],
     businessChallenges: ["Inconsistent cluster configuration", "Policy drift across clouds", "No unified Kubernetes view"],
-    devopstrioSolution: "Managed GKE Enterprise fleet operations across Google Cloud, AWS, Azure and on-premises, with Config Sync, Policy Controller and Cloud Service Mesh.",
+    devopstrioSolution: <>{"Managed GKE Enterprise fleet operations across Google Cloud, "}<Link href="/aws" className="contextual-internal-link">{"AWS"}</Link>{", Azure and on-premises, with Config Sync, Policy Controller and Cloud Service Mesh."}</>,
     scopeOfServices: [{ title: "Fleet Operations", description: "Cluster registration, attachment, upgrades and monitoring." }, { title: "Configuration, Policy and Mesh", description: "Config Sync, Policy Controller and Cloud Service Mesh management." }],
     keyCapabilities: ["Fleet Management", "Attached Clusters", "Config Sync and Policy Controller", "Cloud Service Mesh"],
     technologies: ["GKE Enterprise", "GKE Attached Clusters", "Config Sync", "Policy Controller", "Cloud Service Mesh"],
