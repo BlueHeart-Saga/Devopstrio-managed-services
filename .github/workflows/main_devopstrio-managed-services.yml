@@ -43,6 +43,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Full history: scripts/generate-lastmod.mjs reads git dates for sitemap <lastmod>
+          fetch-depth: 0
 
       - name: Resolve deploy target from publish profile
         id: target

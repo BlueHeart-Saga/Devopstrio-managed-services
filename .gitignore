@@ -41,3 +41,6 @@ scratch/
 .claude/
 __pycache__/
 *.py[cod]
+
+# generated at build time by scripts/generate-lastmod.mjs
+/src/data/generated/

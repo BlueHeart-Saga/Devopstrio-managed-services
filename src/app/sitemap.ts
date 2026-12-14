@@ -10,13 +10,23 @@ import { cloudServiceHref, serviceHref } from "@/lib/serviceUrls";
 import { insightsApi } from "@/lib/insightsApi";
 import { buildInsightsNav } from "@/lib/insightsNav";
 import { SITE_URL } from "@/lib/seo";
+// Written by scripts/generate-lastmod.mjs (npm prebuild/predev) from git history
+import lastmodDates from "@/data/generated/lastmod.json";
+
+const LASTMOD = lastmodDates as Record<string, string>;
+
+/** Last real content change for a page group, or nothing (Google then treats it as unknown). */
+function lastmod(key: string): { lastModified?: Date } {
+  const iso = LASTMOD[key];
+  const d = iso ? new Date(iso) : null;
+  return d && !Number.isNaN(d.getTime()) ? { lastModified: d } : {};
+}
 
 // Rebuilt hourly so new Insights posts appear without a redeploy.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
-  const now = new Date();
 
   const staticPages = [
     "",
@@ -37,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sitemap",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
+    ...lastmod(`page:${route || "/"}`),
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : route === "/pricing" ? 0.95 : 0.8,
   }));
@@ -50,30 +60,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/gdpr",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
+    ...lastmod(`page:${route}`),
     changeFrequency: "yearly" as const,
     priority: 0.3,
   }));
 
   // Insights: category pages + every published post (skipped if the CMS is unreachable)
   let insightPages: MetadataRoute.Sitemap = [];
+  let insightIndexDate: Date | null = null;
   try {
     const posts = await insightsApi.getAllPosts();
     const categories = buildInsightsNav(posts).flatMap((s) => s.categories);
+    const postDate = (p: (typeof posts)[number]) => {
+      const d = new Date(p.date);
+      return Number.isNaN(d.getTime()) ? null : d;
+    };
+    // A listing page last changed when its newest post was published
+    const newest = (list: typeof posts) =>
+      list.reduce<Date | null>((max, p) => {
+        const d = postDate(p);
+        return d && (!max || d > max) ? d : max;
+      }, null);
+    const withDate = (d: Date | null) => (d ? { lastModified: d } : {});
+    insightIndexDate = newest(posts);
     insightPages = [
       ...categories.map((c) => ({
         url: `${baseUrl}/insights/${c.slug}`,
-        lastModified: now,
+        ...withDate(newest(posts.filter((p) => p.category?.slug === c.slug))),
         changeFrequency: "weekly" as const,
         priority: 0.6,
       })),
       ...posts
         .filter((p) => p.slug && p.category?.slug)
         .map((p) => {
-          const d = new Date(p.date);
           return {
             url: `${baseUrl}/insights/${p.category.slug}/${p.slug}`,
-            lastModified: Number.isNaN(d.getTime()) ? now : d,
+            ...withDate(postDate(p)),
             changeFrequency: "monthly" as const,
             priority: 0.6,
             ...(p.image ? { images: [p.image] } : {}),
@@ -86,14 +108,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const cloudProviderPages = supportedCloudProviders.map((provider) => ({
     url: `${baseUrl}/${provider}`,
-    lastModified: now,
+    ...lastmod(`provider:${provider}`),
     changeFrequency: "weekly" as const,
     priority: 0.95,
   }));
 
   const cloudServicePages = getAllCloudServices().map((service) => ({
     url: `${baseUrl}${cloudServiceHref(service.providerSlug, service.slug)}`,
-    lastModified: now,
+    ...lastmod(`cloud:${service.providerSlug}`),
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
@@ -102,21 +124,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((service) => !REDIRECTING_SERVICE_SLUGS.has(service.slug))
     .map((service) => ({
       url: `${baseUrl}${serviceHref(service.slug)}`,
-      lastModified: now,
+      ...lastmod("services"),
       changeFrequency: "weekly" as const,
       priority: 0.9,
     }));
 
   const industryPages = industriesData.map((ind) => ({
     url: `${baseUrl}/industries/${ind.slug}`,
-    lastModified: now,
+    ...lastmod("industry"),
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
 
   const locationPages = locationsData.map((loc) => ({
     url: `${baseUrl}/locations/${loc.slug}`,
-    lastModified: now,
+    ...lastmod("location"),
     changeFrequency: "weekly" as const,
     priority: loc.slug === "it-support-london" ? 0.95 : 0.85,
   }));
@@ -124,7 +146,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // City hubs and office service pages (local SEO)
   const localPages = allLocalPages().map((p) => ({
     url: `${baseUrl}/locations/${p.slug}`,
-    lastModified: now,
+    ...lastmod("local"),
     changeFrequency: "monthly" as const,
     priority: p.kind === "office" ? 0.8 : 0.7,
   }));
@@ -132,10 +154,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Country hubs (UK, India, USA)
   const countryPages = LOCAL_COUNTRIES.map((c) => ({
     url: `${baseUrl}/locations/${countryHubSlug(c.key)}`,
-    lastModified: now,
+    ...lastmod("country"),
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
+
+  // The Insights hub lists the latest posts, so it changes when a post is published
+  if (insightIndexDate) {
+    const hub = staticPages.find((p) => p.url === `${baseUrl}/insights`);
+    if (hub) Object.assign(hub, { lastModified: insightIndexDate });
+  }
 
   return [
     ...staticPages,
