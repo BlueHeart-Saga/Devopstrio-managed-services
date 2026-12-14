@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { notFound, redirect } from "next/navigation";
 import { insightsApi, TransformedPost, isPublishedPost } from "@/lib/insightsApi";
 import { PostDetailView } from "@/components/insights/PostDetailView";
@@ -38,6 +38,44 @@ async function loadPostData(id: string) {
     if ((err as { status?: number })?.status === 404) return null;
     throw err;
   }
+}
+
+/** Authors the CMS gives as a team or the default byline are credited to the organisation. */
+function isOrganisationByline(name: string): boolean {
+  return !name || /\b(team|engineering|devopstrio|msp)\b/i.test(name);
+}
+
+/** schema.org BlogPosting for an article, built only from what the page itself shows. */
+function blogPostingSchema(post: TransformedPost, url: string) {
+  const organisation = { "@id": "https://devopstrio.co.uk/#organization" };
+  const words = post.content
+    ? post.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length
+    : 0;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline: post.title,
+    ...(post.excerpt ? { description: post.excerpt } : {}),
+    ...(post.image ? { image: [post.image] } : {}),
+    ...(post.date ? { datePublished: post.date } : {}),
+    author: isOrganisationByline(post.author)
+      ? { "@type": "Organization", ...organisation, name: "Devopstrio" }
+      : { "@type": "Person", name: post.author },
+    publisher: {
+      "@type": "Organization",
+      ...organisation,
+      name: "Devopstrio",
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png` },
+    },
+    ...(post.category?.name ? { articleSection: post.category.name } : {}),
+    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+    ...(words ? { wordCount: words } : {}),
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+  };
 }
 
 export const revalidate = 60;
@@ -104,5 +142,14 @@ export default async function PostPage({ params }: PostPageProps) {
     redirect(`/insights/${canonicalCategory}/${post.slug}`);
   }
 
-  return <PostDetailView post={post} relatedPosts={relatedPosts} />;
+  const articleUrl = `${SITE_URL}/insights/${canonicalCategory}/${post.slug}`;
+  // Escape "<" so CMS text can never close the script tag
+  const schemaJson = JSON.stringify(blogPostingSchema(post, articleUrl)).replace(/</g, "\\u003c");
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson }} />
+      <PostDetailView post={post} relatedPosts={relatedPosts} />
+    </>
+  );
 }
