@@ -100,7 +100,7 @@ jobs:
           package: .
           publish-profile: ${{ env.PROFILE }}
 
-      - name: Restart and warm up
+      - name: Wait until the new build is live
         run: python3 /tmp/azure_kudu.py restart
 
       - name: Show latest container logs

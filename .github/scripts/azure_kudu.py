@@ -8,7 +8,7 @@ works for the QA and production web apps.
 Usage:
   azure_kudu.py target    # write app_name / site_url to $GITHUB_OUTPUT
   azure_kudu.py purge     # remove stale .next build output before deploy
-  azure_kudu.py restart   # restart the app and warm it up
+  azure_kudu.py restart   # wait until the live site serves the new build
   azure_kudu.py logs      # print the tail of the latest Docker log
 """
 import base64
@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import time
+import re
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -205,24 +206,57 @@ def purge(p):
                 pass
 
 
-def restart(p):
+BUILD_ID_RE = re.compile(r'\\?"b\\?":\\?"([A-Za-z0-9_-]{10,})')
+VERIFY_PAGES = ["/", "/pricing", "/contact", "/about", "/cloud-managed-services"]
+
+
+def served_build_id(site, path):
+    """Return (HTTP status, Next.js build id embedded in the page) for one live page."""
+    url = f"{site}{path}{'&' if '?' in path else '?'}deploycheck={int(time.time())}"
+    req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "deploy-verify"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        m = BUILD_ID_RE.search(r.read().decode("utf-8", "ignore"))
+        return r.status, (m.group(1) if m else None)
+
+
+def restart(p, timeout_s=600, interval_s=15):
+    """Wait until the new build is what the live site actually serves.
+
+    The deploy itself (azure/webapps-deploy@v3, OneDeploy) restarts the app container.
+    Kudu's /api/command runs in the separate SCM container, so it cannot restart or kill
+    the app's Node process, and the ARM restart API needs Azure credentials the publish
+    profile does not have. Until the container has restarted, the old process can keep
+    serving the previous build (or a mix of old and new pages), so instead of sleeping a
+    fixed time we poll several pages until every one serves the BUILD_ID we just built.
+    """
     run_command(p, "rm -rf /home/site/wwwroot/.next/cache")
     try:
-        status, _ = kudu(p, "/api/restart", "POST")
-        print("Kudu restart:", status)
-    except Exception as e:  # noqa: BLE001
-        print("Kudu restart note:", e)
-        run_command(p, "killall node")
+        expected = open(".next/BUILD_ID", encoding="utf-8").read().strip()
+    except OSError:
+        sys.exit("ERROR: .next/BUILD_ID not found; cannot verify which build is live.")
+    print(f"Waiting for {p['site']} to serve build {expected} on {len(VERIFY_PAGES)} pages...")
 
-    print("Waiting 25 seconds for the app to restart...")
-    time.sleep(25)
-    for path in ["/", "/cloud-managed-services"]:
-        url = f'{p["site"]}{path}?warmup={int(time.time())}'
-        try:
-            with urllib.request.urlopen(url, timeout=60) as r:
-                print(f"Warm-up {path}: {r.status} ({len(r.read())} bytes)")
-        except Exception as e:  # noqa: BLE001
-            print(f"Warm-up {path} note: {e}")
+    pending = list(VERIFY_PAGES)
+    deadline = time.time() + timeout_s
+    while pending:
+        for path in list(pending):
+            try:
+                status, build = served_build_id(p["site"], path)
+            except Exception as e:  # noqa: BLE001
+                status, build = getattr(e, "code", "error"), None
+            if status == 200 and build == expected:
+                print(f"  {path}: new build live")
+                pending.remove(path)
+            else:
+                print(f"  {path}: HTTP {status}, serving {build or 'unknown build'}")
+        if not pending:
+            break
+        if time.time() >= deadline:
+            print(f"::error::After {timeout_s}s these pages still do not serve build {expected}: "
+                  f"{', '.join(pending)}. Restart the web app in the Azure portal.")
+            sys.exit(1)
+        time.sleep(interval_s)
+    print(f"All checked pages serve build {expected}.")
 
 
 def deployment_log(p):
