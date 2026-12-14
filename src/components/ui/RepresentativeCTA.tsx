@@ -14,9 +14,13 @@ export interface RepresentativeCTAProps {
   primaryBtnHref?: string;
   primaryButtonText?: string;
   primaryButtonLink?: string;
+  /** @deprecated The CTA card shows a single button; secondary props are ignored. */
   secondaryBtnText?: string;
+  /** @deprecated */
   secondaryBtnHref?: string;
+  /** @deprecated */
   secondaryButtonText?: string;
+  /** @deprecated */
   secondaryButtonLink?: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -32,24 +36,17 @@ export function RepresentativeCTA({
   primaryBtnHref,
   primaryButtonText,
   primaryButtonLink,
-  secondaryBtnText,
-  secondaryBtnHref,
-  secondaryButtonText,
-  secondaryButtonLink,
   imageSrc = "/webp/assets/components/cta-img-001.webp",
   imageAlt = "Devopstrio Representative",
   theme = "rose",
   hideImageOnMobile = false,
 }: RepresentativeCTAProps) {
   const isEmerald = theme === "emerald";
-  const highlightColor = isEmerald
-    ? "text-emerald-400 font-bold"
-    : "text-rose-400 font-semibold";
+  // Highlight uses the theme accent colour in the same thin weight as the heading
+  const highlightColor = isEmerald ? "text-emerald-400" : "text-rose-500";
 
   const resolvedPrimaryText = primaryBtnText || primaryButtonText || "CONTACT TRUST TEAM";
   const resolvedPrimaryHref = primaryBtnHref || primaryButtonLink || "/contact";
-  const resolvedSecondaryText = secondaryBtnText || secondaryButtonText;
-  const resolvedSecondaryHref = secondaryBtnHref || secondaryButtonLink || "/privacy-policy";
 
   return (
     <section className="w-full pt-14 sm:pt-20 pb-4 bg-black relative font-sans overflow-x-clip">
@@ -62,7 +59,7 @@ export function RepresentativeCTA({
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white leading-[1.2] font-sans mb-4">
                   {title}{" "}
                   {highlightText && (
-                    <span className={`${highlightColor} block sm:inline mt-1 sm:mt-0 font-medium`}>
+                    <span className={`${highlightColor} block sm:inline mt-1 sm:mt-0 font-light`}>
                       {highlightText}
                     </span>
                   )}
@@ -74,24 +71,14 @@ export function RepresentativeCTA({
                 )}
               </div>
 
-              {/* CTA Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* Single CTA button */}
+              <div className="mt-8 flex items-center">
                 {resolvedPrimaryText && (
                   <Link
                     href={resolvedPrimaryHref}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-white text-black hover:bg-zinc-200 transition-all duration-300 shadow-md group"
                   >
                     <span>{resolvedPrimaryText}</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                )}
-
-                {resolvedSecondaryText && (
-                  <Link
-                    href={resolvedSecondaryHref}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase border border-zinc-700 hover:border-zinc-500 bg-transparent text-zinc-300 hover:text-white transition-all duration-300 group"
-                  >
-                    <span>{resolvedSecondaryText}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 )}

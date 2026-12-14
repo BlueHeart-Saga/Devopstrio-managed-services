@@ -159,9 +159,11 @@ export const AccordionFaqSection: React.FC<AccordionFaqSectionProps> = ({
               className="group"
             >
               <summary className="w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden focus:outline-none focus-visible:ring-1 focus-visible:ring-rose-400/60 rounded-sm">
-                <h3 className="text-base sm:text-lg md:text-xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
+                {/* Plain span, not a heading: a <summary> behaves as a button, so a heading
+                    inside it adds nothing for assistive tech or search. */}
+                <span className="text-base sm:text-lg md:text-xl font-light text-white tracking-wide group-hover:text-rose-400 transition-colors">
                   {item.question}
-                </h3>
+                </span>
                 <span
                   aria-hidden="true"
                   className="w-6 h-6 flex items-center justify-center text-zinc-400 group-hover:text-white shrink-0 transition-colors"
