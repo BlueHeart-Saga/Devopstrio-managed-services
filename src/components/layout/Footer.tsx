@@ -1,18 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import CategoryPopup from "@/components/CategoryPopup";
 
 export function Footer() {
-  const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,8 +15,6 @@ export function Footer() {
       setIsPopupOpen(true);
     }
   };
-
-  if (!mounted) return null;
 
   return (
     <footer
@@ -361,7 +354,7 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="text-center">
-          <span className="text-xs text-zinc-500 font-medium tracking-wide">
+          <span className="text-xs text-zinc-500 font-medium tracking-wide" suppressHydrationWarning>
             Copyright © {new Date().getFullYear()} Devopstrio Limited. All rights reserved.
           </span>
         </div>

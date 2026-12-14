@@ -30,7 +30,6 @@ import { companyData } from "@/data/companyData";
 import { useInsightsNav } from "@/components/insights/useInsightsNav";
 
 export default function Header() {
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const [activeMenu, setActiveMenu] = useState<"services" | "industries" | "insights" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,19 +40,17 @@ export default function Header() {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
 
+  // Track scroll state for subtle shadow enhancement.
+  // The header itself renders on the server so crawlers see the navigation links;
+  // only browser-dependent behaviour lives in effects.
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Track scroll state for subtle shadow enhancement
-  useEffect(() => {
-    if (!mounted) return;
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [mounted]);
+  }, []);
 
   // Close menus on route change
   useEffect(() => {
@@ -105,12 +102,6 @@ export default function Header() {
   const toggleMobileAccordion = (key: string) => {
     setMobileExpanded((prev) => (prev === key ? null : key));
   };
-
-  if (!mounted) {
-    return (
-      <header className="sticky top-0 z-50 w-full h-[88px] sm:h-[92px] lg:h-[96px] bg-black/50 backdrop-blur-xl border-b border-white/[0.08]" />
-    );
-  }
 
   return (
     <>
