@@ -166,7 +166,9 @@ class InsightsApiService {
       .then(async (response) => {
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.detail || `API error: ${response.status}`);
+          const error: Error & { status?: number } = new Error(errorData.detail || `API error: ${response.status}`);
+          error.status = response.status;
+          throw error;
         }
 
         const data = await response.json();
@@ -210,8 +212,13 @@ class InsightsApiService {
     return this.fetchApi(`/public/${this.companyId}/content?${queryParams}`);
   }
 
-  async getContentById(contentId: string) {
-    return this.fetchApi(`/public/content/${contentId}`);
+  /**
+   * With `throwError`, a failed request (timeout, 5xx, network) throws instead of
+   * returning null, so callers can tell "backend down" apart from "no such post"
+   * (a 404, which throws an error with `status === 404`).
+   */
+  async getContentById(contentId: string, opts: { throwError?: boolean } = {}) {
+    return this.fetchApi(`/public/content/${contentId}`, opts.throwError ? { throwError: true } : {});
   }
 
   async registerLike(postId: string): Promise<{ success: boolean; liked?: boolean; likes?: number }> {

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // Load pricing data JSON or TS file representation
-const pricingDataPath = path.join(process.cwd(), 'src/data/pricingData.ts');
+const pricingDataPath = path.join(process.cwd(), 'src/data/pricingData.tsx');
 const pricingDataContent = fs.readFileSync(pricingDataPath, 'utf8');
 
 test('Schema builder logic: percentage plans never output percentage in price', () => {
@@ -59,7 +59,7 @@ test('HIPAA scoped strictly to industriesData.ts healthcare on-request, absent f
       } else if (f.name.endsWith('.ts') || f.name.endsWith('.tsx')) {
         const text = fs.readFileSync(full, 'utf8');
         const rel = path.relative(process.cwd(), full).replace(/\\/g, '/');
-        if (rel === 'src/data/industriesData.ts') {
+        if (rel === 'src/data/industriesData.tsx') {
           // Must only contain 'HIPAA on request (US clients)'
           const matches = text.match(/hipaa/gi) || [];
           assert.equal(matches.length, 2, 'Expected HIPAA only in healthcare highlights and compliance');

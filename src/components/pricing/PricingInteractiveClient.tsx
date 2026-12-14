@@ -332,30 +332,34 @@ export function PricingInteractiveClient() {
           ))}
         </div>
 
-        {/* Selected Category Content */}
-        {activeCategoryData && (
-          <div className="space-y-10 animate-fadeIn">
+        {/* Every category is rendered so all published prices are in the server HTML (and match the
+            JSON-LD offers); only the selected one is shown. */}
+        {visibleCategories.map((cat) => (
+          <div
+            key={cat.id}
+            className={cat.id === activeCategoryData.id ? "space-y-10 animate-fadeIn" : "hidden"}
+          >
             <div className="text-center max-w-3xl mx-auto">
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-wide mb-3">
-                {activeCategoryData.heading}
+                {cat.heading}
               </h3>
               <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed">
-                {activeCategoryData.intro}
+                {cat.intro}
               </p>
             </div>
 
             {/* Plans Grid */}
             <div
-              id="pricing-plan-cards"
+              id={cat.id === activeCategoryData.id ? "pricing-plan-cards" : undefined}
               className={`scroll-mt-32 grid grid-cols-1 md:grid-cols-2 ${
-                activeCategoryData.plans.length === 3
+                cat.plans.length === 3
                   ? "lg:grid-cols-3"
-                  : activeCategoryData.plans.length >= 4
+                  : cat.plans.length >= 4
                   ? "lg:grid-cols-4"
                   : "lg:grid-cols-2"
               } gap-6 pt-4`}
             >
-              {activeCategoryData.plans.map((plan) => (
+              {cat.plans.map((plan) => (
                 <div
                   key={plan.name}
                   className={`group relative overflow-visible rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
@@ -396,7 +400,7 @@ export function PricingInteractiveClient() {
                           <span className="text-base sm:text-lg font-light text-zinc-300">{plan.billingUnit}</span>
                         )}
                       </div>
-                      {activeCategoryData.id === "msp-workplace" && (
+                      {cat.id === "msp-workplace" && (
                         <div className="text-xs sm:text-sm font-light text-zinc-400 mt-1">
                           Covers up to 2 devices per user
                         </div>
@@ -439,13 +443,13 @@ export function PricingInteractiveClient() {
             </div>
 
             {/* Add-ons table */}
-            {activeCategoryData.addOns && activeCategoryData.addOns.length > 0 && (
+            {cat.addOns && cat.addOns.length > 0 && (
               <div className="rounded-2xl bg-zinc-950/60 border border-zinc-800/80 p-7 sm:p-8">
                 <h5 className="text-base sm:text-lg font-light text-white mb-4 uppercase tracking-wider">
                   Available Add-Ons &amp; Modular Extras
                 </h5>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base font-light">
-                  {activeCategoryData.addOns.map((add) => (
+                  {cat.addOns.map((add) => (
                     <div
                       key={add.service}
                       className="flex items-center justify-between p-4 rounded-xl bg-zinc-900/40 border border-zinc-800/60"
@@ -458,11 +462,11 @@ export function PricingInteractiveClient() {
               </div>
             )}
 
-            {activeCategoryData.note && (
-              <p className="text-center text-base font-light text-zinc-300">{activeCategoryData.note}</p>
+            {cat.note && (
+              <p className="text-center text-base font-light text-zinc-300">{cat.note}</p>
             )}
           </div>
-        )}
+        ))}
       </section>
 
       {/* =========================================================================
