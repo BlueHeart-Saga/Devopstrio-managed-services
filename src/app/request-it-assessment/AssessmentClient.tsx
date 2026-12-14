@@ -13,6 +13,9 @@ import {
 
 export default function AssessmentClient() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [formData, setFormData] = useState({
     fullName: "",
     workEmail: "",
@@ -31,9 +34,27 @@ export default function AssessmentClient() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "assessment", website_url: honeypot, ...formData }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || "We could not send your request. Please try again.");
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not send your request. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -246,12 +267,34 @@ export default function AssessmentClient() {
                 />
               </div>
 
+              {/* Honeypot: hidden from people, filled in only by bots */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    name="website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              {error && (
+                <p role="alert" className="text-sm text-rose-400 text-center">
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all flex items-center justify-center gap-2 active:scale-98"
+                disabled={sending}
+                className="w-full py-3.5 px-6 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all flex items-center justify-center gap-2 active:scale-98"
               >
                 <Send className="w-4 h-4" />
-                Request Free Assessment
+                {sending ? "Sending…" : "Request Free Assessment"}
               </button>
 
               <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-400 pt-2 font-normal">

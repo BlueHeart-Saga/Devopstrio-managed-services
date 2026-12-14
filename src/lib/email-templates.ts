@@ -282,7 +282,7 @@ export function generateConsultationEmailHtml(data: {
 // 3. Thank You / Auto-reply Confirmation Template (Sent to Submitter)
 export interface ThankYouEmailProps {
   name: string;
-  formType: 'Contact Inquiry' | 'Consultation Request' | 'General Inquiry';
+  formType: 'Contact Inquiry' | 'Consultation Request' | 'Assessment Request' | 'General Inquiry';
   referenceDetails?: Array<{ label: string; value: string }>;
 }
 
@@ -290,6 +290,7 @@ export function generateThankYouEmailHtml({ name, formType, referenceDetails }: 
   const customMessage = {
     'Contact Inquiry': 'Thank you for reaching out to Devopstrio Managed Services. Our cloud architecture and operations team has received your message and will review your inquiry shortly.',
     'Consultation Request': 'Thank you for scheduling an architecture discovery consultation with Devopstrio Managed Services. Our Senior Solutions Architects have logged your environment details and will review your requirements prior to our call.',
+    'Assessment Request': 'Thank you for requesting a free IT &amp; Cloud Assessment from Devopstrio Managed Services. A senior solutions architect will review your details and contact you to arrange the discovery phase.',
     'General Inquiry': 'Thank you for contacting Devopstrio Managed Services. We have received your submission and will get back to you as soon as possible.',
   }[formType] || 'Thank you for contacting Devopstrio Managed Services.';
 
