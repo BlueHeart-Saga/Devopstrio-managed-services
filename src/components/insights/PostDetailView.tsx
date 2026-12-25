@@ -12,7 +12,8 @@ import {
   ArrowLeft,
   BookOpen,
   User,
-  ShieldCheck,
+  ShieldCheck,
+
   ExternalLink,
   Download,
   Maximize2,
@@ -21,6 +22,7 @@ import {
 import { TransformedPost, insightsApi } from "@/lib/insightsApi";
 import { InsightsCard } from "./InsightsCard";
 import { PdfReaderModal } from "./PdfReaderModal";
+import { RichText, parseSafeUrl } from "./RichText";
 import { NewsletterSubscription } from "@/components/NewsletterSubscription";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RepresentativeCTA } from "@/components/ui/RepresentativeCTA";
@@ -113,7 +115,7 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
 
           {post.excerpt && (
             <p className="text-base sm:text-lg text-zinc-300 font-normal leading-relaxed border-l-2 border-rose-500/60 pl-4 py-1 italic">
-              {post.excerpt}
+              <RichText text={post.excerpt} />
             </p>
           )}
 
@@ -193,7 +195,7 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                       key={idx}
                       className="text-2xl sm:text-3xl font-light text-white tracking-wide pt-6 pb-2 border-b border-white/[0.08]"
                     >
-                      {block.data.value}
+                      <RichText text={block.data.value} />
                     </h2>
                   );
                 case "subheading":
@@ -202,7 +204,7 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                       key={idx}
                       className="text-xl sm:text-2xl font-light text-rose-400 tracking-wide pt-4"
                     >
-                      {block.data.value}
+                      <RichText text={block.data.value} />
                     </h3>
                   );
                 case "quote":
@@ -211,16 +213,85 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                       key={idx}
                       className="p-6 rounded-2xl bg-zinc-950/80 border-l-4 border-rose-500 border-y border-r border-white/[0.06] text-zinc-200 text-lg italic leading-relaxed my-6"
                     >
-                      &ldquo;{block.data.value}&rdquo;
+                      &ldquo;<RichText text={block.data.value} />&rdquo;
+                      {block.data.author && (
+                        <footer className="mt-2 text-sm not-italic text-zinc-400 font-mono">
+                          — {block.data.author}
+                        </footer>
+                      )}
                     </blockquote>
                   );
+                case "pull-quote":
+                  return (
+                    <aside
+                      key={idx}
+                      className="my-8 py-6 px-6 border-y border-rose-500/30 text-center text-xl sm:text-2xl font-light text-white italic leading-relaxed"
+                    >
+                      &ldquo;<RichText text={block.data.value} />&rdquo;
+                    </aside>
+                  );
+                case "callout": {
+                  const tone = (block.data.tone || block.data.variant || "info").toLowerCase();
+                  const toneStyles =
+                    tone === "warning"
+                      ? "bg-amber-500/10 border-amber-500/30 text-amber-100"
+                      : tone === "tip" || tone === "success"
+                        ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-100"
+                        : "bg-zinc-900/90 border-rose-500/30 text-zinc-200";
+                  return (
+                    <div
+                      key={idx}
+                      className={`my-6 p-5 rounded-2xl border ${toneStyles} text-base leading-relaxed`}
+                    >
+                      <RichText text={block.data.value} />
+                    </div>
+                  );
+                }
+                case "code":
+                  return (
+                    <pre
+                      key={idx}
+                      className="my-6 p-5 rounded-2xl bg-zinc-950 border border-white/[0.08] overflow-x-auto text-sm font-mono text-zinc-200 leading-relaxed"
+                    >
+                      <code>{block.data.value}</code>
+                    </pre>
+                  );
+                case "cta": {
+                  const safeCta = parseSafeUrl(block.data.url || "");
+                  const label = block.data.value || block.data.label || "Learn More";
+                  if (!safeCta) return null;
+                  return (
+                    <div key={idx} className="my-6">
+                      {safeCta.isInternalRoute ? (
+                        <Link
+                          href={safeCta.href}
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition-colors"
+                        >
+                          {label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={safeCta.href}
+                          target={safeCta.isSameSite ? undefined : "_blank"}
+                          rel={safeCta.isSameSite ? undefined : "noopener noreferrer"}
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition-colors"
+                        >
+                          {label}
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  );
+                }
+                case "divider":
+                  return <hr key={idx} className="my-8 border-white/[0.08]" />;
                 case "bullet-list":
                 case "list":
                   return (
                     <ul key={idx} className="space-y-2.5 my-4 pl-4 list-disc marker:text-rose-500">
                       {block.data.items?.map((item, itemIdx) => (
                         <li key={itemIdx} className="text-zinc-300 leading-relaxed text-base">
-                          {item}
+                          <RichText text={item} />
                         </li>
                       ))}
                     </ul>
@@ -233,11 +304,43 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                     >
                       {block.data.items?.map((item, itemIdx) => (
                         <li key={itemIdx} className="text-zinc-300 leading-relaxed text-base">
-                          {item}
+                          <RichText text={item} />
                         </li>
                       ))}
                     </ol>
                   );
+                case "video":
+                case "embed": {
+                  const rawUrl = (block.data.url || block.data.value || "").trim();
+                  if (!rawUrl) return null;
+                  const ytMatch = rawUrl.match(
+                    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/
+                  );
+                  const vimeoMatch = rawUrl.match(/vimeo\.com\/(\d+)/);
+                  const embedSrc = ytMatch
+                    ? `https://www.youtube.com/embed/${ytMatch[1]}`
+                    : vimeoMatch
+                      ? `https://player.vimeo.com/video/${vimeoMatch[1]}`
+                      : null;
+                  if (embedSrc) {
+                    return (
+                      <div key={idx} className="my-8 aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-white/[0.08]">
+                        <iframe
+                          src={embedSrc}
+                          title="Embedded Video"
+                          className="w-full h-full border-0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    );
+                  }
+                  return (
+                    <p key={idx} className="text-zinc-300 text-base sm:text-lg leading-relaxed">
+                      <RichText text={`[Watch media](${rawUrl})`} />
+                    </p>
+                  );
+                }
                 case "image":
                   const imgUrl = block.data.file_id
                     ? insightsApi.getImageUrl(block.data.file_id)
@@ -320,18 +423,24 @@ export function PostDetailView({ post, relatedPosts }: PostDetailViewProps) {
                     </div>
                   );
                 case "text":
+                case "paragraph":
                 default:
+                  if (!block.data?.value) return null;
                   return (
                     <p key={idx} className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-                      {block.data.value}
+                      <RichText text={block.data.value} />
                     </p>
                   );
               }
             })}
           </div>
         ) : (
-          <div className="prose prose-invert max-w-none text-zinc-300 text-base sm:text-lg leading-relaxed whitespace-pre-line space-y-6">
-            {post.content}
+          <div className="prose prose-invert max-w-none space-y-6">
+            {post.content.split(/\n{2,}/).map((para, i) => (
+              <p key={i} className="text-zinc-300 text-base sm:text-lg leading-relaxed">
+                <RichText text={para.trim()} />
+              </p>
+            ))}
           </div>
         )}
 
