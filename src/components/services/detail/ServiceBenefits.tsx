@@ -51,12 +51,6 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
                   } font-light text-rose-500 tracking-tight leading-none mb-3 break-words`}
                 >
                   {benefit.metric}
-                  {/* Typical client results are marked; see the footnote under the cards */}
-                  {benefit.classification === "representative" && (
-                    <sup className="ml-0.5 text-lg text-rose-300/80 align-super" aria-label="typical result, see note below">
-                      *
-                    </sup>
-                  )}
                 </p>
                 <h3 className="text-lg sm:text-xl font-normal text-white tracking-wide mb-2">
                   {benefit.label}
@@ -69,12 +63,6 @@ export const ServiceBenefits: React.FC<ServiceBenefitsProps> = ({
             </div>
           ))}
         </div>
-
-        {benefits.some((b) => b.classification === "representative") && (
-          <p className="text-center text-sm text-zinc-500 -mt-8">
-            * Typical results from client engagements. Your results depend on your starting environment.
-          </p>
-        )}
       </div>
     </section>
   );
