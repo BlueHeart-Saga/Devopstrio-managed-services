@@ -201,21 +201,16 @@ const CategoryPopup: React.FC<CategoryPopupProps> = ({ email, closePopup }) => {
       Swal.fire({
         icon: "success",
         title: "Subscription Successful!",
-        text: "Your topic preferences have been saved.",
+        text: `Thank you. ${email} is now subscribed to the Devopstrio newsletter.`,
+        confirmButtonText: "Done",
         confirmButtonColor: "#ce2453",
         background: "#0a0a0a",
         color: "#fff",
-        timer: 2000,
-        showConfirmButton: false,
         didOpen: () => {
           const container = Swal.getContainer();
           if (container) container.style.zIndex = "100000";
         },
-      });
-
-      setTimeout(() => {
-        closePopup();
-      }, 2000);
+      }).then(() => closePopup()); // stays until the visitor dismisses it
     } catch (err: any) {
       const errorMsg = err.message || "Subscription failed. Please try again.";
       showAlert(errorMsg, "error");

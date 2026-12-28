@@ -67,7 +67,7 @@ export const CloudManagementSection: React.FC = () => {
       badge: "Hybrid & Multi-Cloud",
       title: "Hybrid Cloud & Red Hat",
       logo: "/assets/tech-logos/red_hat.svg",
-      href: "/multi-cloud",
+      href: "/hybrid-cloud",
       glow: "group-hover:border-red-500/40",
       glowColor: "from-red-600/15 via-rose-500/10 to-transparent",
     },

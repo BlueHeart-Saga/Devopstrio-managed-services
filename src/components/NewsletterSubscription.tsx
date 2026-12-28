@@ -12,7 +12,11 @@ export function NewsletterSubscription({ className = "" }: { className?: string 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !EMAIL_REGEX.test(email.trim())) {
+    if (!email.trim()) {
+      setEmailError("Please enter your email address to subscribe.");
+      return;
+    }
+    if (!EMAIL_REGEX.test(email.trim())) {
       setEmailError("Please enter a valid corporate email address (e.g. name@domain.com)");
       return;
     }
@@ -68,11 +72,13 @@ export function NewsletterSubscription({ className = "" }: { className?: string 
           and engineering white papers.
         </h3>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2 w-full">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-2 w-full">
           <div className="flex flex-col sm:flex-row gap-3 w-full">
             <input
               type="email"
               required
+              aria-label="Email address"
+              aria-invalid={Boolean(emailError)}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -85,14 +91,13 @@ export function NewsletterSubscription({ className = "" }: { className?: string 
             />
             <button
               type="submit"
-              disabled={!email.trim()}
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-[13px] font-bold tracking-wider bg-white text-black hover:bg-zinc-200 transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-[13px] font-bold tracking-wider bg-white text-black hover:bg-zinc-200 transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Subscribe Now &rarr;
             </button>
           </div>
           {emailError && (
-            <p className="text-xs text-rose-400 font-medium px-4">
+            <p role="alert" className="text-xs text-rose-300 font-medium px-4">
               ⚠ {emailError}
             </p>
           )}

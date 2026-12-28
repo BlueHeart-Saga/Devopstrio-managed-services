@@ -172,7 +172,6 @@ export default function IndustriesIndexPage() {
       {/* 3. INDUSTRY CARDS (13 industries + 3 action tiles = full rows) */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-sm font-light uppercase tracking-widest text-rose-500">Industries</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight">
             Choose Your <span className="font-normal text-rose-500">Industry</span>
           </h2>

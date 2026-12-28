@@ -69,7 +69,7 @@ export function HoloFlipCard({ service, index }: HoloFlipCardProps) {
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="group relative h-[560px] sm:h-[580px] w-full [perspective:1000px] select-none cursor-pointer"
+      className="group relative h-[600px] sm:h-[620px] lg:h-[580px] w-full [perspective:1000px] select-none cursor-pointer"
       title={isFlipped ? "Click card to flip back" : "Click card to view SLA details"}
     >
       {/* 3D Rotating Container */}
@@ -174,19 +174,19 @@ export function HoloFlipCard({ service, index }: HoloFlipCardProps) {
 
             {/* Engineering Metrics / Guarantees (Iconless, Borderless Tiles) */}
             <div className="space-y-3 mb-6 text-base text-zinc-200 font-light">
-              <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
-                <span className="text-white font-normal">Turnaround:</span>
-                <span className="text-zinc-300 font-light">{service.backTurnaround || "Fast 48-hour delivery"}</span>
+              <div className="px-3.5 py-2 rounded-xl bg-white/[0.04] leading-snug">
+                <span className="block text-sm text-white font-normal">Turnaround:</span>
+                <span className="block text-zinc-300 font-light">{service.backTurnaround || "Fast 48-hour delivery"}</span>
               </div>
 
-              <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
-                <span className="text-white font-normal">Staffing:</span>
-                <span className="text-zinc-300 font-light">{service.backStaffing || "Senior Principal / SRE Lead"}</span>
+              <div className="px-3.5 py-2 rounded-xl bg-white/[0.04] leading-snug">
+                <span className="block text-sm text-white font-normal">Staffing:</span>
+                <span className="block text-zinc-300 font-light">{service.backStaffing || "Senior Principal / SRE Lead"}</span>
               </div>
 
-              <div className="flex justify-between items-center p-3.5 rounded-xl bg-white/[0.04]">
-                <span className="text-white font-normal">Deliverable:</span>
-                <span className="text-zinc-300 font-light">{service.backDeliverable || "Executive Report & Fixed Quote"}</span>
+              <div className="px-3.5 py-2 rounded-xl bg-white/[0.04] leading-snug">
+                <span className="block text-sm text-white font-normal">Deliverable:</span>
+                <span className="block text-zinc-300 font-light">{service.backDeliverable || "Executive Report & Fixed Quote"}</span>
               </div>
             </div>
 

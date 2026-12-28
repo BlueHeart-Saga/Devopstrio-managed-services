@@ -32,7 +32,7 @@ const pillars = [
       { name: "Cyber Essentials & Gap Audits", href: "/cyber-essentials-certification-managed-services" },
       { name: "Infrastructure as Code (IaC)", href: "/infrastructure-as-code-managed-services" },
       { name: "Managed AI Operations & Strategy", href: "/ai-operations-managed-services" },
-      { name: "Virtual CIO (vCIO) Advisory", href: "/request-consultation" },
+      { name: "Virtual CIO (vCIO) Advisory", href: "/it-strategy-consulting-managed-services" },
     ],
     ctaHref: "/request-consultation",
     ctaText: "Request Consultation",

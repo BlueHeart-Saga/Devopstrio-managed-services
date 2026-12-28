@@ -33,9 +33,9 @@ export const GlobalOperationsSection: React.FC = () => {
   return (
     <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto !mt-4 sm:!mt-6 md:!mt-8 space-y-0 bg-black text-white relative">
       {/* Heading only - Tightened spacing */}
-      <div className="relative z-10 text-center max-w-4xl mx-auto pb-2 mb-0">
+      <div className="relative z-10 text-center max-w-4xl mx-auto pb-4 mb-0">
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-snug">
-          &ldquo;Follow-the-sun operations centers across the <span className="font-light text-rose-500">globe&rdquo;</span>
+          24/7 support from our teams in the <span className="font-light text-rose-500">UK, US and India</span>
         </h2>
       </div>
 

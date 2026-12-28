@@ -39,45 +39,56 @@ export interface AccordionFaqSectionProps {
   className?: string;
 }
 
+/** A standard question, skipped when `covers` matches a question the page already has. */
+type SupplementaryFaq = FaqItemWithTags & { covers: RegExp };
+
 /** Standard questions used to top up pages that have fewer than FAQ_COUNT items. */
-export function getSupplementaryFaqs(topic: string): FaqItemWithTags[] {
+export function getSupplementaryFaqs(topic: string): SupplementaryFaq[] {
   return [
     {
+      covers: /different|why (choose|devopstrio)/i,
       question: `What makes Devopstrio different from other providers for ${topic}?`,
       answer: `We reject junior triage scripts and slow ticketing queues. Every ${topic} engagement is steered directly by certified principal architects and senior SRE engineers with 24/7 follow-the-sun coverage across the UK, US and India.`,
       tags: ["Principal-Led", "Zero Tier-1 Scripts", "Follow-the-Sun SRE"],
     },
     {
+      covers: /pric(e|ing)|how much/i,
       question: `How do you price and structure agreements for ${topic}?`,
       answer: `We provide flat, transparent monthly pricing with no surprise invoices. Our global delivery model typically delivers 15–50% direct savings compared to in-house hiring or legacy consultancy retainers.`,
       tags: ["15–50% Direct Savings", "Fixed-Scope Available", "Transparent Billing"],
     },
     {
+      covers: /\bSLAs?\b|response time/i,
       question: `What contractual SLAs do you commit to for ${topic}?`,
       answer: `We commit to under 15-minute response times for critical production outages with 99.99% availability targets, backed by contractual service credits in the Master Services Agreement.`,
       tags: ["< 15-Min Critical SLA", "99.99% Availability", "Contractual Credits"],
     },
     {
+      covers: /\b(own|ownership|lock-in)\b/i,
       question: `Do we retain full ownership of our code, infrastructure and accounts?`,
       answer: `Yes. You retain 100% root ownership of all cloud subscriptions, repositories and configurations. We operate with open-source and standard tooling, so there is no proprietary lock-in.`,
       tags: ["100% Client Ownership", "Zero Vendor Lock-in", "Root Ownership"],
     },
     {
+      covers: /onboard|how (quickly|long)/i,
       question: `How quickly can Devopstrio onboard our environment?`,
       answer: `Standard onboarding takes 7 to 14 business days. We start with a non-intrusive discovery audit under mutual NDA, configure continuous observability and integrate without disrupting your workflows.`,
       tags: ["7–14 Day Fast Track", "Non-Intrusive Intake", "Mutual NDA"],
     },
     {
+      covers: /complian|data (security|privacy|protection)/i,
       question: `How do you ensure data security, privacy and compliance?`,
       answer: `We are ISO 27001 aligned and Cyber Essentials accredited. Every access credential, architecture diagram and pipeline is secured under strict zero-trust access controls.`,
       tags: ["ISO 27001 Aligned", "Zero-Trust Security", "Cyber Essentials"],
     },
     {
+      covers: /co-?manag|(alongside|existing|in-house|internal) .*team/i,
       question: `Can you co-manage our existing setup alongside our internal team?`,
       answer: `Yes. Our co-managed model lets our engineers augment your internal team, taking on 24/7 shifts, deep infrastructure work and incident escalations.`,
       tags: ["Co-Managed Model", "Team Augmentation", "24/7 Escalation Desk"],
     },
     {
+      covers: /finops|cost (optimi|reduc|sav)|(reduce|lower|cut|control) .*(cost|spend|bill)/i,
       question: `How do you handle cloud cost optimisation and FinOps?`,
       answer: `Every engagement includes ongoing FinOps governance to eliminate idle compute, automate rightsizing and use reservation discounts, regularly cutting operating costs by 25–40%.`,
       tags: ["25–40% OPEX Reduction", "Continuous Rightsizing", "FinOps Governance"],
@@ -89,7 +100,9 @@ export function getSupplementaryFaqs(topic: string): FaqItemWithTags[] {
 export function normalizeFaqs(items: FaqItemWithTags[], topic: string, fill = true): FaqItemWithTags[] {
   const seen = new Set<string>();
   const out: FaqItemWithTags[] = [];
-  const pool = fill ? [...items, ...getSupplementaryFaqs(topic)] : items;
+  // Skip standard questions on a subject the page already covers, so no page asks the same thing twice.
+  const extras = getSupplementaryFaqs(topic).filter((s) => !items.some((i) => s.covers.test(i.question)));
+  const pool = fill ? [...items, ...extras] : items;
   for (const item of pool) {
     const key = item.question.trim().toLowerCase();
     if (seen.has(key)) continue;

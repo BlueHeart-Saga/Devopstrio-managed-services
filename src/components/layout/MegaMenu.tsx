@@ -349,10 +349,10 @@ export const solutionsTabsData: SolutionTabItem[] = [
     hasSubmenu: true,
     col3Title: "Stage & Growth Tier",
     col3Links: [
-      { name: "Startups & Scaleups", href: "/service-finder" },
-      { name: "Small & Mid-Sized Businesses", href: "/service-finder" },
-      { name: "Mid-Market Enterprises", href: "/service-finder" },
-      { name: "Global Enterprise Operations", href: "/service-finder" },
+      { name: "Startups & Scaleups", href: "/service-finder?size=startup" },
+      { name: "Small & Mid-Sized Businesses", href: "/service-finder?size=sme" },
+      { name: "Mid-Market Enterprises", href: "/service-finder?size=mid-market" },
+      { name: "Global Enterprise Operations", href: "/service-finder?size=enterprise" },
     ],
     col4Title: "Operational Delivery Model",
     col4Links: [
@@ -1660,7 +1660,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ type, onClose }) => {
           <div className="flex items-center gap-3 text-xs font-semibold text-zinc-400">
             <span>Direct NOC Helpdesk:</span>
             <a
-              href={`tel:${companyData.phone}`}
+              href={`tel:${companyData.phone.replace(/\s/g, "")}`}
               className="text-white font-bold hover:text-red-400 transition-colors"
             >
               {companyData.phone}

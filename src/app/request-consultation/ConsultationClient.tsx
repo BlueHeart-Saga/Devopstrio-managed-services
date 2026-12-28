@@ -533,7 +533,7 @@ export default function ConsultationClient() {
                   INDIA DELIVERY CENTER
                 </p>
                 <a
-                  href="tel:04612940062"
+                  href="tel:+914612940062"
                   className="text-xl sm:text-2xl font-mono text-white font-medium hover:text-rose-400 transition-colors block"
                 >
                   0461 2940062

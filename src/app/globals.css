@@ -232,3 +232,13 @@ body {
 .contextual-internal-link:focus-visible {
   text-decoration: underline;
 }
+/* Browser autofill paints fields white; keep the dark form styling and white text. */
+main input:-webkit-autofill,
+main input:-webkit-autofill:hover,
+main input:-webkit-autofill:focus,
+main select:-webkit-autofill,
+main textarea:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}

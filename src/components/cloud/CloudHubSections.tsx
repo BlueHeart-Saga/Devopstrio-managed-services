@@ -156,7 +156,10 @@ export const CloudHubSections: React.FC = () => {
                           {row.label}
                         </th>
                         <td className="py-3 px-4 align-top">
-                          {general ? (
+                          {row.general === "cloud-managed-services" ? (
+                            // This table is on that page, so a link would go nowhere.
+                            <span className="text-sm font-light text-zinc-300" aria-current="page">{general} (this page)</span>
+                          ) : general ? (
                             <Link href={serviceHref(row.general!)} className={linkClass}>
                               {general}
                             </Link>

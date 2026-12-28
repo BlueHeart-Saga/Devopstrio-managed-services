@@ -652,7 +652,7 @@ export default function Header() {
               <p className="flex items-center gap-1.5">
                 <Phone size={13} className="text-red-500" />
                 <span>NOC Helpdesk: </span>
-                <a href={`tel:${companyData.phone}`} className="font-semibold text-white hover:text-red-400">
+                <a href={`tel:${companyData.phone.replace(/\s/g, "")}`} className="font-semibold text-white hover:text-red-400">
                   {companyData.phone}
                 </a>
               </p>

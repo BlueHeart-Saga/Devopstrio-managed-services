@@ -10,9 +10,6 @@ import { siteConfig } from "@/lib/site";
 export const SITE_URL = siteConfig.url; // https://msp.devopstrio.co.uk
 export const SITE_NAME = "Devopstrio Managed Services";
 
-/** Brand terms appended to every page's keyword list. */
-const BRAND_KEYWORDS = ["Devopstrio", "managed services provider", "MSP UK"];
-
 export interface PageSeo {
   /** Full <title>; keep under ~60 characters including "| Devopstrio". */
   title: string;
@@ -20,7 +17,7 @@ export interface PageSeo {
   description: string;
   /** Path starting with "/", e.g. "/pricing". Used for canonical and og:url. */
   path: string;
-  /** Page-specific keywords (brand terms are added automatically). */
+  /** Topic notes only: search engines ignore meta keywords, so no tag is output. */
   keywords?: string[];
   /** Short label shown above the title on the generated social image. */
   section?: string;
@@ -63,12 +60,10 @@ export function buildMetadata(seo: PageSeo): Metadata {
   const url = absoluteUrl(seo.path);
   seo = { ...seo, description: clampDescription(seo.description) };
   const image = seo.image ?? ogImageUrl(seo.title, seo.section);
-  const keywords = Array.from(new Set([...(seo.keywords ?? []), ...BRAND_KEYWORDS]));
 
   return {
     title: seo.title,
     description: seo.description,
-    keywords,
     alternates: {
       canonical: seo.path,
       types: { "application/rss+xml": [{ url: "/feed.xml", title: "Devopstrio Insights" }] },

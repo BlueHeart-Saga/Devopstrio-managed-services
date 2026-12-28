@@ -241,7 +241,7 @@ export default function ContactClient() {
                     India Delivery Center
                   </span>
                   <a
-                    href="tel:04612940062"
+                    href="tel:+914612940062"
                     className="text-lg sm:text-xl font-mono text-white group-hover:text-rose-400 transition-colors block font-medium"
                   >
                     0461 2940062

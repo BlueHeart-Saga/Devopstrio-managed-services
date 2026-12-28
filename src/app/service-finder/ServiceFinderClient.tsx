@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { 
   ArrowRight, 
   ArrowLeft, 
@@ -19,6 +20,9 @@ export default function ServiceFinderClient() {
   const [size, setSize] = useState<string>("");
   const [tech, setTech] = useState<string>("");
   const [engagement, setEngagement] = useState<string>("");
+  // True when the visitor arrived from a size card (?size=…): the size question is already answered.
+  const [sizePreset, setSizePreset] = useState(false);
+  const router = useRouter();
 
   const challenges = [
     { 
@@ -53,6 +57,19 @@ export default function ServiceFinderClient() {
     { id: "mid-market", title: "Mid-Market", desc: "100 - 499 team members. Need co-managed IT augmenting internal staff." },
     { id: "enterprise", title: "Enterprise", desc: "500+ global workforce. Need dedicated multi-cloud SRE pods & 24/7 SOC." },
   ];
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("size");
+    if (wanted && ["startup", "sme", "mid-market", "enterprise"].includes(wanted)) {
+      setSize(wanted);
+      setSizePreset(true);
+    }
+  }, []);
+
+  const leave = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/");
+  };
 
   const technologies = [
     { id: "azure", title: "Microsoft Azure & M365", desc: "Enterprise cloud workloads, Intune MDM, Entra ID, and Windows virtual desktops." },
@@ -131,6 +148,7 @@ export default function ServiceFinderClient() {
     setStep(1);
     setChallenge("");
     setSize("");
+    setSizePreset(false);
     setTech("");
     setEngagement("");
   };
@@ -171,6 +189,24 @@ export default function ServiceFinderClient() {
               What is your primary operational challenge?
             </h2>
 
+            {sizePreset && (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-300">
+                <span>
+                  Company size: <span className="text-white font-medium">{sizes.find((s) => s.id === size)?.title}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSizePreset(false);
+                    setStep(2);
+                  }}
+                  className="text-rose-400 hover:text-rose-300 underline underline-offset-4"
+                >
+                  Change
+                </button>
+              </p>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {challenges.map((c) => (
                 <button
@@ -190,14 +226,21 @@ export default function ServiceFinderClient() {
               ))}
             </div>
 
-            <div className="flex justify-end pt-4">
+            <div className="flex flex-wrap justify-between gap-3 pt-4">
+              <button
+                type="button"
+                onClick={leave}
+                className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium flex items-center gap-2"
+              >
+                <ArrowLeft className="w-4 h-4" /> Back
+              </button>
               <button
                 type="button"
                 disabled={!challenge}
-                onClick={() => setStep(2)}
+                onClick={() => setStep(sizePreset ? 3 : 2)}
                 className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all"
               >
-                Continue to Company Size <ArrowRight className="w-4 h-4" />
+                {sizePreset ? "Continue to Technology" : "Continue to Company Size"} <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -276,7 +319,7 @@ export default function ServiceFinderClient() {
             <div className="flex justify-between pt-4">
               <button
                 type="button"
-                onClick={() => setStep(2)}
+                onClick={() => setStep(sizePreset ? 1 : 2)}
                 className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium flex items-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" /> Back

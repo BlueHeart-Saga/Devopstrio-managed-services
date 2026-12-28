@@ -87,9 +87,7 @@ export const OurImpactSection: React.FC = () => {
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
             &ldquo;Made with expertise. Made for the <span className="font-light text-rose-500">world.&rdquo;</span>
           </h2>
-          
-          {/* Signature Accent Red Pill */}
-          <div className="w-12 h-1 bg-rose-500 rounded-full mx-auto mt-4 sm:mt-5 shadow-[0_0_12px_rgba(244,63,94,0.5)]" />
+
         </div>
 
         {/* 5 Stats Row with Vertical Dividers on Pure Black Canvas */}

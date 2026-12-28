@@ -106,9 +106,10 @@ export default function LocationsPage() {
           Find your country, office or city to see the services we run near you, the regulations we align with and how we support organisations in your area.
         </p>
         <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
-          <Link href="#service-map" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black text-base font-medium hover:bg-zinc-200 transition-colors">
+          {/* Plain anchor: the browser scrolls here natively, on every click */}
+          <a href="#service-map" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black text-base font-medium hover:bg-zinc-200 transition-colors">
             Find a Service Near You
-          </Link>
+          </a>
           <Link href="/request-consultation" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-base font-medium hover:bg-white/[0.14] transition-colors">
             Talk to an Expert
           </Link>

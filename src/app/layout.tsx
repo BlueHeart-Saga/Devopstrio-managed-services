@@ -25,17 +25,6 @@ export const metadata: Metadata = {
   creator: "Devopstrio",
   publisher: "Devopstrio Ltd",
   category: "technology",
-  keywords: [
-    "managed IT services",
-    "managed services provider",
-    "MSP UK",
-    "cloud managed services",
-    "AWS Azure GCP",
-    "DevOps services",
-    "cybersecurity SOC",
-    "IT support",
-    "Devopstrio",
-  ],
   formatDetection: { telephone: false, email: false, address: false },
   robots: {
     index: true,

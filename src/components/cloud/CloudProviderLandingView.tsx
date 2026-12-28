@@ -39,6 +39,9 @@ const STAT_TILES = [
   "h-44 md:h-56 bg-zinc-800/70",
 ];
 
+/** "/x/Microsoft-Azure.svg" → "Microsoft Azure" */
+const logoName = (src: string) => src.split("/").pop()!.replace(/\.\w+$/, "").replace(/[-_]/g, " ");
+
 interface CloudProviderLandingViewProps {
   providerSlug: string;
 }
@@ -144,7 +147,7 @@ export const CloudProviderLandingView: React.FC<CloudProviderLandingViewProps> =
               <div key={pillar.title} className={`${GLASS_CARD} p-6 sm:p-7 space-y-4`}>
                 <div className="flex items-center gap-3">
                   {pillar.logos.map((src) => (
-                    <Image key={src} src={src} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+                    <Image key={src} src={src} alt={`${logoName(src)} logo`} width={36} height={36} className="h-9 w-9 object-contain" />
                   ))}
                 </div>
                 <div className="space-y-2">

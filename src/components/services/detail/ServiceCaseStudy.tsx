@@ -77,8 +77,8 @@ export const ServiceCaseStudy: React.FC<ServiceCaseStudyProps> = ({ caseStudy })
 
               {isRepresentative && (
                 <p className="mt-auto pt-4 border-t border-white/[0.06] text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
-                  * Anonymised reference architecture based on multi-region enterprise workstation deployments. Outcomes
-                  reflect audited delivery baselines under signed enterprise SLAs.
+                  * Representative scenario for this service, not a named client. Actual results depend on your environment
+                  and agreed scope.
                 </p>
               )}
             </div>
