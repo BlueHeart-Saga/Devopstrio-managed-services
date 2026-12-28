@@ -54,7 +54,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "01",
         title: "24/7 AWS CloudWatch Monitoring & Rapid Triage",
-        description: "Continuous telemetry tracking across Amazon CloudWatch, CloudTrail, and OpenTelemetry with immediate senior engineer response.",
+        description: <>{"Continuous telemetry tracking across "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">Amazon CloudWatch</Link>{", CloudTrail, and OpenTelemetry with immediate senior engineer response."}</>,
         deliverables: ["Custom CloudWatch metric alarms", "Automated EventBridge remediation", "24/7 critical incident response"],
       },
       {
@@ -66,16 +66,16 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "VPC Networking & Traffic Routing",
-        description: "Management of Amazon VPCs, Transit Gateways, Route 53, Application Load Balancers, and AWS Direct Connect links.",
+        description: <>{"Management of Amazon "}<Link href="/aws-network-managed-services" className="contextual-internal-link">VPCs, Transit Gateways</Link>{", Route 53, Application Load Balancers, and AWS Direct Connect links."}</>,
         deliverables: ["Multi-AZ transit gateway peering", "Security group & NACL rule optimization", "Direct Connect and VPN tunnel management"],
       },
       {
         number: "04",
         title: "AWS Organizations & Control Tower Governance",
-        description: "Establishing multi-account governance, Service Control Policies (SCPs), and automated account vending machines.",
+        description: <>{"Establishing "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">multi-account governance</Link>{", Service Control Policies (SCPs), and automated account vending machines."}</>,
         deliverables: ["AWS Control Tower guardrails", "Organizational SCP enforcement", "Centralized CloudTrail log consolidation"],
       },
-      { number: "05", title: "Operational Runbooks and Automated Remediation", description: "Codifying common operational tasks and incident responses as AWS Systems Manager Automation runbooks, triggered from CloudWatch alarms and EventBridge rules so routine faults are resolved consistently.", deliverables: ["Systems Manager Automation runbook library", "Alarm-to-runbook mapping", "Runbook execution audit trail"] },
+      { number: "05", title: "Operational Runbooks and Automated Remediation", description: <>{"Codifying common operational tasks and incident responses as AWS Systems Manager "}<Link href="/aws-devops-managed-services" className="contextual-internal-link">Automation runbooks</Link>{", triggered from CloudWatch alarms and EventBridge rules so routine faults are resolved consistently."}</>, deliverables: ["Systems Manager Automation runbook library", "Alarm-to-runbook mapping", "Runbook execution audit trail"] },
       { number: "06", title: "Service Management and AWS Support Liaison", description: "Running incident, problem and change management for your AWS estate, tracking AWS Health events and Service Quotas, and managing support cases with AWS on your behalf.", deliverables: ["Problem records with root-cause analysis", "AWS Health and Service Quotas monitoring", "Monthly service report and review"] },
     ],
     inclusions: [
@@ -196,9 +196,9 @@ export const awsServices: CloudServiceItem[] = [
       "Knowledge transfer built into every engagement so internal teams can own and extend the designs",
     ],
     capabilities: [
-      { number: "01", title: "AWS Well-Architected Reviews", description: "Detailed workload checks covering security, reliability, performance, cost and operational excellence.", deliverables: ["Detailed WAF scorecard", "Priority remediation matrix", "Executive briefing"] },
+      { number: "01", title: "AWS Well-Architected Reviews", description: <>{"Detailed workload checks covering security, reliability, "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">performance, cost</Link>{" and operational excellence."}</>, deliverables: ["Detailed WAF scorecard", "Priority remediation matrix", "Executive briefing"] },
       { number: "02", title: "Control Tower & Multi-Account Design", description: "Secure landing zones using AWS Control Tower, Organizations and automated account setup.", deliverables: ["Account topology blueprint", "Service Control Policy (SCP) catalogue", "Terraform landing zone repository"] },
-      { number: "03", title: "Cloud Migration & TCO Modelling", description: "Discovery, dependency mapping and a clear business case for AWS migration.", deliverables: ["Application dependency map", "AWS Total Cost of Ownership (TCO) model", "Migration wave playbook"] },
+      { number: "03", title: "Cloud Migration & TCO Modelling", description: <>{"Discovery, dependency mapping and a clear business case for "}<Link href="/aws-cloud-migration-managed-services" className="contextual-internal-link">AWS migration</Link>{"."}</>, deliverables: ["Application dependency map", "AWS Total Cost of Ownership (TCO) model", "Migration wave playbook"] },
       {
         number: "04",
         title: "Operating Model & Team Enablement",
@@ -329,7 +329,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "01",
         title: "Well-Architected Framework Review",
-        description: "A review of workloads against operational excellence, security, reliability, performance, cost and sustainability.",
+        description: <>{"A review of workloads against operational excellence, security, reliability, "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">performance, cost</Link>{" and sustainability."}</>,
         deliverables: ["Review report", "Priority action list", "Leadership briefing"],
       },
       {
@@ -341,16 +341,16 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "Multi-Account Architecture",
-        description: "Organise AWS accounts, identity, networking and policies using AWS Organizations and Control Tower.",
+        description: <>{"Organise AWS accounts, identity, networking and policies using "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">AWS Organizations and Control Tower</Link>{"."}</>,
         deliverables: ["Account structure blueprint", "Access design", "Policy catalogue"],
       },
       {
         number: "04",
         title: "Application Modernisation",
-        description: "Assess existing applications and compare container, serverless and managed service options.",
+        description: <>{"Assess existing applications and compare "}<Link href="/aws-container-managed-services" className="contextual-internal-link">container, serverless</Link>{" and managed service options."}</>,
         deliverables: ["Application assessment", "Modernisation options", "Phased roadmap"],
       },
-      { number: "05", title: "Resilience & Performance Review", description: "Examine capacity, dependencies, failure points and recovery requirements across your workloads.", deliverables: ["Resilience findings", "Capacity recommendations", "Testing plan"] },
+      { number: "05", title: "Resilience & Performance Review", description: <>{"Examine capacity, dependencies, failure points and "}<Link href="/aws-disaster-recovery-managed-services" className="contextual-internal-link">recovery requirements</Link>{" across your workloads."}</>, deliverables: ["Resilience findings", "Capacity recommendations", "Testing plan"] },
       { number: "06", title: "Design Assurance", description: "Support engineers with architecture questions and review proposed changes during implementation.", deliverables: ["Design review findings", "Architecture decision records", "Readiness checklist"] },
     ],
     inclusions: [
@@ -472,7 +472,7 @@ export const awsServices: CloudServiceItem[] = [
     ],
     capabilities: [
       { number: "01", title: "AWS Cost & Usage Review", description: "A review of your bills, usage patterns and main cost drivers across accounts.", deliverables: ["AWS spend report", "Priority action list", "Leadership briefing"] },
-      { number: "02", title: "Resource Rightsizing", description: "Compare compute, database and storage resources with actual demand and performance needs.", deliverables: ["Resource usage analysis", "Rightsizing recommendations", "Change implementation plan"] },
+      { number: "02", title: "Resource Rightsizing", description: <>{"Compare "}<Link href="/aws-database-managed-services" className="contextual-internal-link">compute, database and storage resources</Link>{" with actual demand and performance needs."}</>, deliverables: ["Resource usage analysis", "Rightsizing recommendations", "Change implementation plan"] },
       { number: "03", title: "Savings Plans & Reservations", description: "Review commitment options against your current usage and expected business needs.", deliverables: ["Coverage and utilisation report", "Savings Plans assessment", "Reserved Instance assessment"] },
       {
         number: "04",
@@ -738,14 +738,14 @@ export const awsServices: CloudServiceItem[] = [
     capabilities: [
       { number: "01", title: "Amazon VPC & Transit Gateway Administration", description: "Design, deployment, and operation of multi-VPC networks, transit gateways, and route tables.", deliverables: ["VPC network topology documentation", "Transit Gateway routing optimization", "VPC endpoint (PrivateLink) setup"] },
       { number: "02", title: "Load Balancing & Traffic Distribution", description: "Managing Application Load Balancers (ALB), Network Load Balancers (NLB), and Route 53 DNS.", deliverables: ["Health check configuration", "SSL offloading and cert renewal", "Latency and failover routing policies"] },
-      { number: "03", title: "Security Group & WAF Protection", description: "Microsegmenting instance traffic with strict Security Groups and shielding web apps with AWS WAF.", deliverables: ["Security group auditing", "AWS WAF managed rule deployment", "DDoS mitigation via AWS Shield"] },
+      { number: "03", title: "Security Group & WAF Protection", description: <>{"Microsegmenting instance traffic with strict Security Groups and shielding web apps with "}<Link href="/aws-security-managed-services" className="contextual-internal-link">AWS WAF</Link>{"."}</>, deliverables: ["Security group auditing", "AWS WAF managed rule deployment", "DDoS mitigation via AWS Shield"] },
       {
         number: "04",
         title: "EC2 Fleet and Storage Operations",
         description: "Running EC2 Auto Scaling groups, golden AMI pipelines and EBS, EFS and FSx storage with proactive capacity planning.",
         deliverables: ["EC2 Image Builder AMI pipelines", "Auto Scaling policy tuning", "EBS and EFS capacity forecasting"],
       },
-      { number: "05", title: "Configuration Compliance and Drift Management", description: "Detecting and correcting configuration drift with AWS Config rules, Systems Manager State Manager associations and Terraform or CloudFormation drift detection.", deliverables: ["AWS Config rule set and conformance reporting", "State Manager baseline associations", "Drift detection and remediation log"] },
+      { number: "05", title: "Configuration Compliance and Drift Management", description: <>{"Detecting and correcting configuration drift with "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">AWS Config rules</Link>{", Systems Manager State Manager associations and Terraform or CloudFormation drift detection."}</>, deliverables: ["AWS Config rule set and conformance reporting", "State Manager baseline associations", "Drift detection and remediation log"] },
       { number: "06", title: "Platform Lifecycle and End-of-Support Management", description: "Tracking operating system end-of-support dates, older instance generations and deprecated AMIs, and planning upgrades before they become security or support risks.", deliverables: ["Lifecycle and end-of-support register", "Instance generation upgrade plan", "AMI deprecation schedule"] },
     ],
     inclusions: [
@@ -864,7 +864,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Hybrid Connectivity",
-        description: "Provisioning and operating Direct Connect connections and gateways, Site-to-Site VPN with BGP, and resilient failover between on-premises sites and AWS.",
+        description: <>{"Provisioning and operating Direct Connect connections and gateways, Site-to-Site VPN with BGP, and resilient failover between "}<Link href="/aws-hybrid-cloud-managed-services" className="contextual-internal-link">on-premises sites and AWS</Link>{"."}</>,
         deliverables: ["Direct Connect resiliency design", "Site-to-Site VPN with BGP failover", "Failover test plan and results"],
       },
       {
@@ -876,7 +876,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Network Inspection and Monitoring",
-        description: "Deploying AWS Network Firewall in centralised inspection VPCs, analysing VPC Flow Logs and running 24/7 monitoring with CloudWatch Network Monitor and Reachability Analyzer.",
+        description: <>{"Deploying AWS Network Firewall in centralised inspection VPCs, analysing VPC Flow Logs and running 24/7 monitoring with "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch</Link>{" Network Monitor and Reachability Analyzer."}</>,
         deliverables: ["Network Firewall policy and rule groups", "VPC Flow Logs analysis and alerting", "24/7 network health dashboards"],
       },
       { number: "05", title: "IPv6 and Dual-Stack Networking", description: "Planning and introducing IPv6 alongside IPv4 with VPC IPAM, dual-stack subnets and egress-only internet gateways, reducing reliance on public IPv4 addresses.", deliverables: ["IPv6 addressing plan", "Dual-stack VPC and subnet design", "Public IPv4 usage review"] },
@@ -1001,14 +1001,14 @@ export const awsServices: CloudServiceItem[] = [
     capabilities: [
       { number: "01", title: "Discovery & Readiness Assessment", description: "A review of your applications, servers, databases and dependencies before migration.", deliverables: ["Application inventory", "Dependency map", "Readiness report"] },
       { number: "02", title: "Migration Strategy & TCO", description: "Choose a suitable approach for each workload, such as rehosting, replatforming or refactoring.", deliverables: ["Workload migration strategy", "AWS cost model", "Migration wave plan"] },
-      { number: "03", title: "Landing Zone Design", description: "Prepare your AWS accounts, networking, identity and security controls before workloads move.", deliverables: ["Account structure blueprint", "Network and access design", "Terraform modules"] },
+      { number: "03", title: "Landing Zone Design", description: <>{"Prepare your AWS accounts, networking, identity and "}<Link href="/aws-security-managed-services" className="contextual-internal-link">security controls</Link>{" before workloads move."}</>, deliverables: ["Account structure blueprint", "Network and access design", "Terraform modules"] },
       {
         number: "04",
         title: "Server & Application Migration",
         description: "Move agreed applications in planned stages using suitable tools, such as AWS Application Migration Service.",
         deliverables: ["Migration runbooks", "Test plan", "Cutover checklist"],
       },
-      { number: "05", title: "Database Migration", description: "Plan and move database workloads with checks for compatibility and data accuracy.", deliverables: ["Database assessment", "Data validation plan", "Rollback plan"] },
+      { number: "05", title: "Database Migration", description: <>{"Plan and move "}<Link href="/aws-database-managed-services" className="contextual-internal-link">database workloads</Link>{" with checks for compatibility and data accuracy."}</>, deliverables: ["Database assessment", "Data validation plan", "Rollback plan"] },
       { number: "06", title: "Post-Migration Support", description: "Help your teams review performance, resolve issues and manage the new environment.", deliverables: ["Issue log", "Performance review", "Handover documents"] },
     ],
     inclusions: [
@@ -1128,7 +1128,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Containerisation on ECS and EKS",
-        description: "Packaging services as containers and running them on Amazon ECS or Amazon EKS, with AWS Fargate for serverless capacity, Amazon ECR for images and CI/CD pipelines for automated release.",
+        description: <>{"Packaging services as containers and running them on Amazon ECS or Amazon EKS, with AWS Fargate for serverless capacity, Amazon ECR for images and "}<Link href="/aws-ci-cd-pipelines-managed-services" className="contextual-internal-link">CI/CD pipelines</Link>{" for automated release."}</>,
         deliverables: ["Container images and task or pod definitions", "ECS or EKS service configuration as code", "Automated build and deployment pipeline"],
       },
       {
@@ -1140,11 +1140,11 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Managed Database Modernisation",
-        description: "Moving data from self-managed or commercial databases to Amazon Aurora, Amazon RDS or Amazon DynamoDB, using AWS DMS and DMS Schema Conversion for migration and schema change.",
+        description: <>{"Moving data from self-managed or commercial databases to "}<Link href="/aws-aurora-managed-services" className="contextual-internal-link">Amazon Aurora</Link>{", Amazon RDS or Amazon DynamoDB, using AWS DMS and DMS Schema Conversion for migration and schema change."}</>,
         deliverables: ["Target data model and engine selection", "Schema conversion and migration runbook", "Data validation and cutover plan"],
       },
       { number: "05", title: "Legacy Runtime and Framework Upgrades", description: "Moving applications off unsupported runtimes, such as .NET Framework on Windows Server or older Java versions, to modern .NET and current Java LTS releases that run in Linux containers or Lambda, using AWS Transform and Amazon Q Developer transformation to accelerate code changes.", deliverables: ["Runtime and framework upgrade assessment", "Upgraded, tested application code in your repositories", "Linux container or Lambda packaging for upgraded services"] },
-      { number: "06", title: "Observability and Resilience for Modernised Services", description: "Instrumenting new services with CloudWatch Application Signals and AWS X-Ray, defining service level objectives, and validating resilience with AWS Resilience Hub assessments and AWS Fault Injection Service experiments before services carry full traffic.", deliverables: ["Tracing, metrics and logging baseline per service", "Service level objectives and alarms", "Resilience assessment and fault injection test results"] },
+      { number: "06", title: "Observability and Resilience for Modernised Services", description: <>{"Instrumenting new services with "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch</Link>{" Application Signals and AWS X-Ray, defining service level objectives, and validating resilience with AWS Resilience Hub assessments and AWS Fault Injection Service experiments before services carry full traffic."}</>, deliverables: ["Tracing, metrics and logging baseline per service", "Service level objectives and alarms", "Resilience assessment and fault injection test results"] },
     ],
     inclusions: [
       { title: "Assess", description: "Choosing what to modernise and how.", items: ["Application and dependency analysis", "Domain-driven service boundaries", "Target compute and data selection", "Business case and sequencing"] },
@@ -1269,11 +1269,11 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Network & Application Protection",
-        description: "Assess network access and application defences using suitable AWS security tools.",
+        description: <>{"Assess "}<Link href="/aws-network-managed-services" className="contextual-internal-link">network access</Link>{" and application defences using suitable AWS security tools."}</>,
         deliverables: ["Security group review", "AWS WAF configuration plan", "Network control recommendations"],
       },
       { number: "05", title: "Data Protection", description: "Review how sensitive information is stored, accessed and encrypted.", deliverables: ["Data access review", "AWS KMS design", "Secrets management plan"] },
-      { number: "06", title: "Incident Response Planning", description: "Prepare teams to investigate, contain and recover from security incidents.", deliverables: ["Response runbooks", "Roles and contacts", "Practice exercise plan"] },
+      { number: "06", title: "Incident Response Planning", description: <>{"Prepare teams to investigate, "}contain and recover from security incidents{"."}</>, deliverables: ["Response runbooks", "Roles and contacts", "Practice exercise plan"] },
     ],
     inclusions: [
       { title: "Security Strategy", description: "Set priorities around business and technical needs.", items: ["Security roadmap", "Risk register", "Baseline design", "Team responsibilities"] },
@@ -1543,7 +1543,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "Identity and Access Governance",
-        description: "Centralising workforce access in IAM Identity Center with your identity provider, defining permission sets, and running access reviews with IAM Access Analyzer.",
+        description: <>{"Centralising "}<Link href="/aws-security-managed-services" className="contextual-internal-link">workforce access in IAM Identity Center</Link>{" with your identity provider, defining permission sets, and running access reviews with IAM Access Analyzer."}</>,
         deliverables: ["Permission set catalogue mapped to job roles", "Identity provider federation and SCIM provisioning", "Quarterly access review report"],
       },
       {
@@ -1552,7 +1552,7 @@ export const awsServices: CloudServiceItem[] = [
         description: "Running AWS Config rules and conformance packs across the organisation, aggregating results, and using Audit Manager to collect evidence against your chosen frameworks.",
         deliverables: ["Organisation-wide Config aggregator", "Conformance packs mapped to ISO 27001, CIS and NCSC", "Audit Manager assessment reports"],
       },
-      { number: "05", title: "Proactive Controls for Infrastructure Deployments", description: "Checking resources before they are created using Control Tower proactive controls, CloudFormation Hooks and CloudFormation Guard rules, so non-compliant configurations are blocked at deployment rather than found later.", deliverables: ["Proactive control selection per OU", "CloudFormation Guard rule library", "Deployment-time compliance check reporting"] },
+      { number: "05", title: "Proactive Controls for Infrastructure Deployments", description: <>{"Checking resources before they are created using Control Tower proactive controls, "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">CloudFormation Hooks</Link>{" and CloudFormation Guard rules, so non-compliant configurations are blocked at deployment rather than found later."}</>, deliverables: ["Proactive control selection per OU", "CloudFormation Guard rule library", "Deployment-time compliance check reporting"] },
       { number: "06", title: "Root and Privileged Access Management", description: "Using centralised root access management in AWS Organizations to remove root credentials from member accounts, and defining break-glass procedures, privileged permission sets and monitoring for high-risk access.", deliverables: ["Root credential removal across member accounts", "Break-glass access procedure and test record", "Privileged access alerting and review"] },
     ],
     inclusions: [
@@ -1675,9 +1675,9 @@ export const awsServices: CloudServiceItem[] = [
       { number: "01", title: "DevOps Assessment", description: "A review of your development, release and operational processes across AWS environments.", deliverables: ["Current process map", "Tooling assessment", "Priority action plan"] },
       { number: "02", title: "CI/CD Pipeline Management", description: "Design and manage build, test and release workflows using suitable tools, such as AWS CodePipeline.", deliverables: ["Pipeline design", "Release approval steps", "Rollback procedures"] },
       { number: "03", title: "Infrastructure as Code", description: "Organise AWS infrastructure using Terraform or AWS CloudFormation for repeatable changes.", deliverables: ["Code repository structure", "Reusable modules", "Change review process"] },
-      { number: "04", title: "Container Platform Management", description: "Support application containers running on Amazon ECS or Amazon EKS.", deliverables: ["Platform configuration review", "Deployment standards", "Upgrade plan"] },
-      { number: "05", title: "Monitoring & Observability", description: "Use Amazon CloudWatch and related tools to review application and infrastructure activity.", deliverables: ["Monitoring dashboards", "Alert rules", "Escalation process"] },
-      { number: "06", title: "DevSecOps Integration", description: "Add security checks to development and release workflows.", deliverables: ["Code and dependency scanning", "Secrets management design", "Security findings process"] },
+      { number: "04", title: "Container Platform Management", description: <>{"Support application containers running on Amazon ECS or "}<Link href="/aws-kubernetes-managed-services" className="contextual-internal-link">Amazon EKS</Link>{"."}</>, deliverables: ["Platform configuration review", "Deployment standards", "Upgrade plan"] },
+      { number: "05", title: "Monitoring & Observability", description: <>{"Use "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">Amazon CloudWatch</Link>{" and related tools to review application and infrastructure activity."}</>, deliverables: ["Monitoring dashboards", "Alert rules", "Escalation process"] },
+      { number: "06", title: "DevSecOps Integration", description: <>{"Add "}<Link href="/aws-security-managed-services" className="contextual-internal-link">security checks</Link>{" to development and release workflows."}</>, deliverables: ["Code and dependency scanning", "Secrets management design", "Security findings process"] },
     ],
     inclusions: [
       { title: "Strategy & Planning", description: "Set priorities around business and development needs.", items: ["DevOps roadmap", "Service requirements", "Environment strategy", "Risk and dependency register"] },
@@ -1946,7 +1946,7 @@ export const awsServices: CloudServiceItem[] = [
         deliverables: ["Pull request plan and apply workflow", "Scheduled drift detection jobs", "Monthly drift and remediation report"],
       },
       { number: "05", title: "Infrastructure Code Testing", description: "Testing modules before release with Terraform test, Terratest and AWS CDK assertions, running them in a sandbox account so module changes are proven before teams upgrade.", deliverables: ["Automated test suites for shared modules", "Sandbox account for module testing", "Module release checklist"] },
-      { number: "06", title: "Secrets and Sensitive Values in Code", description: "Keeping credentials out of code and state by referencing AWS Secrets Manager and SSM Parameter Store, using Terraform ephemeral values where supported, and restricting who can read state files.", deliverables: ["Secrets handling standard for infrastructure code", "State access controls and audit logging", "Scanning for secrets in repositories and plans"] },
+      { number: "06", title: "Secrets and Sensitive Values in Code", description: <>{"Keeping credentials out of code and state by referencing "}<Link href="/aws-security-managed-services" className="contextual-internal-link">AWS Secrets Manager</Link>{" and SSM Parameter Store, using Terraform ephemeral values where supported, and restricting who can read state files."}</>, deliverables: ["Secrets handling standard for infrastructure code", "State access controls and audit logging", "Scanning for secrets in repositories and plans"] },
     ],
     inclusions: [
       { title: "Code", description: "Reusable, versioned infrastructure code.", items: ["Terraform and OpenTofu modules", "AWS CDK constructs and CloudFormation templates", "Private module registry", "Module upgrades and provider version management"] },
@@ -2056,10 +2056,10 @@ export const awsServices: CloudServiceItem[] = [
     ],
     capabilities: [
       { number: "01", title: "Cluster Lifecycle & Version Upgrades", description: "Automated testing and execution of quarterly Kubernetes minor version upgrades with zero downtime.", deliverables: ["Pre-upgrade API deprecation audits", "Node cordon and drain validation", "Automated cluster rollback capabilities"] },
-      { number: "02", title: "Karpenter Autoscaling & Spot Optimization", description: "Configuring Karpenter to provision right-sized compute nodes and leverage Spot instances for up to 70% cost savings.", deliverables: ["Workload rightsizing reports", "Spot instance node configurations", "Autoscaling latency tuning"] },
+      { number: "02", title: "Karpenter Autoscaling & Spot Optimization", description: <>{"Configuring Karpenter to provision right-sized compute nodes and leverage "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">Spot instances</Link>{" for up to 70% cost savings."}</>, deliverables: ["Workload rightsizing reports", "Spot instance node configurations", "Autoscaling latency tuning"] },
       { number: "03", title: "AWS Load Balancer Controller & Ingress", description: "Managing AWS Load Balancer Controller for automated ALB/NLB provisioning, cert-manager SSL automation, and external DNS.", deliverables: ["Automated ACM / cert-manager SSL certs", "WAF ingress protection", "Traffic routing rules"] },
       { number: "04", title: "Cluster Security and Policy Enforcement", description: "Hardening EKS clusters with EKS Pod Identity for workload IAM access, access entries for cluster authentication, Kyverno admission policies and GuardDuty EKS Runtime Monitoring.", deliverables: ["Pod Identity and access entry configuration", "Kyverno policy library aligned to Pod Security Standards", "CIS EKS Benchmark assessment and remediation"] },
-      { number: "05", title: "Cluster Observability and SLO Management", description: "Collecting metrics, logs and traces with Amazon Managed Service for Prometheus, Amazon Managed Grafana, CloudWatch Container Insights and AWS Distro for OpenTelemetry, with service level objectives and alerting for platform components.", deliverables: ["Cluster and workload dashboards", "Platform service level objectives and alert rules", "Alert routing to the 24/7 SRE team"] },
+      { number: "05", title: "Cluster Observability and SLO Management", description: <>{"Collecting metrics, logs and traces with Amazon Managed Service for Prometheus, Amazon Managed Grafana, "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch Container Insights</Link>{" and AWS Distro for OpenTelemetry, with service level objectives and alerting for platform components."}</>, deliverables: ["Cluster and workload dashboards", "Platform service level objectives and alert rules", "Alert routing to the 24/7 SRE team"] },
       { number: "06", title: "Multi-Tenancy and Namespace Governance", description: "Isolating teams and tenants on shared clusters with namespaces, resource quotas, limit ranges, network policies and Argo CD projects, so one workload cannot starve or reach another.", deliverables: ["Namespace and tenancy model", "Resource quota and limit range standards", "Per-tenant network and GitOps access policies"] },
     ],
     inclusions: [
@@ -2178,7 +2178,7 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "02",
         title: "Capacity Providers and Service Auto Scaling",
-        description: "Designing capacity provider strategies and target tracking or step scaling policies so services meet demand without idle capacity.",
+        description: <>{"Designing capacity provider strategies and target tracking or step scaling policies so services meet demand without "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">idle capacity</Link>{"."}</>,
         deliverables: ["Fargate, Fargate Spot and EC2 capacity provider strategy", "Service auto scaling policies and thresholds", "Monthly utilisation and rightsizing report"],
       },
       {
@@ -2190,11 +2190,11 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Container Observability and App Runner Services",
-        description: "Instrumenting services with CloudWatch Container Insights, FireLens log routing and AWS X-Ray, and operating App Runner services where they fit.",
+        description: <>{"Instrumenting services with "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch Container Insights</Link>{", FireLens log routing and AWS X-Ray, and operating App Runner services where they fit."}</>,
         deliverables: ["Container Insights dashboards and alarms", "FireLens log routing configuration", "App Runner service configuration and review"],
       },
-      { number: "05", title: "Task Security and Runtime Hardening", description: "Applying least-privilege task and execution roles, injecting secrets from AWS Secrets Manager or Parameter Store, and enabling GuardDuty Runtime Monitoring for ECS on Fargate and EC2.", deliverables: ["Task and execution role review per service", "Secrets injection standards for task definitions", "GuardDuty Runtime Monitoring findings triage"] },
-      { number: "06", title: "Service Networking and Traffic Management", description: "Designing awsvpc networking, security groups per task, Application Load Balancer rules and ECS deployment circuit breakers so releases roll back safely when health checks fail.", deliverables: ["Security group and subnet design per service", "Deployment circuit breaker and rollback configuration", "Load balancer health check and listener rule standards"] },
+      { number: "05", title: "Task Security and Runtime Hardening", description: <>{"Applying least-privilege task and execution roles, injecting secrets from AWS Secrets Manager or Parameter Store, and enabling "}<Link href="/aws-threat-detection-managed-services" className="contextual-internal-link">GuardDuty Runtime Monitoring</Link>{" for ECS on Fargate and EC2."}</>, deliverables: ["Task and execution role review per service", "Secrets injection standards for task definitions", "GuardDuty Runtime Monitoring findings triage"] },
+      { number: "06", title: "Service Networking and Traffic Management", description: <>{"Designing "}<Link href="/aws-network-managed-services" className="contextual-internal-link">awsvpc networking</Link>{", security groups per task, Application Load Balancer rules and ECS deployment circuit breakers so releases roll back safely when health checks fail."}</>, deliverables: ["Security group and subnet design per service", "Deployment circuit breaker and rollback configuration", "Load balancer health check and listener rule standards"] },
     ],
     inclusions: [
       { title: "Platform Operations", description: "Day-to-day running of the container estate.", items: ["ECS cluster and service management", "EC2 container instance patching", "Task definition and IAM task role review", "App Runner service operations"] },
@@ -2316,9 +2316,9 @@ export const awsServices: CloudServiceItem[] = [
       { number: "01", title: "Database Assessment", description: "A review of your database engines, configurations, workloads and operational processes.", deliverables: ["Database inventory", "Assessment report", "Priority action plan"] },
       { number: "02", title: "Amazon RDS & Aurora Management", description: "Manage agreed database settings, capacity, maintenance and upgrades.", deliverables: ["Configuration review", "Maintenance schedule", "Upgrade plan"] },
       { number: "03", title: "NoSQL Database Support", description: "Review Amazon DynamoDB table design, access patterns and capacity settings.", deliverables: ["Data model review", "Capacity recommendations", "Monitoring configuration"] },
-      { number: "04", title: "Performance Monitoring & Tuning", description: "Examine queries, resource usage and database activity using Amazon CloudWatch and related tools.", deliverables: ["Performance dashboards", "Query review findings", "Tuning recommendations"] },
-      { number: "05", title: "Backup & Recovery Planning", description: "Plan backups, retention and restore tests around agreed recovery targets.", deliverables: ["Backup configuration", "Recovery runbooks", "Test schedule"] },
-      { number: "06", title: "Database Migration Support", description: "Plan database moves using suitable tools, such as AWS Database Migration Service.", deliverables: ["Compatibility assessment", "Data validation plan", "Cutover and rollback checklist"] },
+      { number: "04", title: "Performance Monitoring & Tuning", description: <>{"Examine queries, resource usage and database activity using "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">Amazon CloudWatch</Link>{" and related tools."}</>, deliverables: ["Performance dashboards", "Query review findings", "Tuning recommendations"] },
+      { number: "05", title: "Backup & Recovery Planning", description: <><Link href="/aws-backup-disaster-recovery-managed-services" className="contextual-internal-link">Plan backups, retention and restore tests</Link>{" around agreed recovery targets."}</>, deliverables: ["Backup configuration", "Recovery runbooks", "Test schedule"] },
+      { number: "06", title: "Database Migration Support", description: <>{"Plan "}<Link href="/aws-cloud-migration-managed-services" className="contextual-internal-link">database moves</Link>{" using suitable tools, such as AWS Database Migration Service."}</>, deliverables: ["Compatibility assessment", "Data validation plan", "Cutover and rollback checklist"] },
     ],
     inclusions: [
       { title: "Strategy & Planning", description: "Set priorities around application and business needs.", items: ["Database roadmap", "Capacity planning", "Cost estimates", "Risk and dependency register"] },
@@ -2443,17 +2443,17 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "03",
         title: "Performance Tuning and Parameter Management",
-        description: "Analysing wait events and top SQL in CloudWatch Database Insights, tuning cluster and instance parameter groups and indexing.",
+        description: <>{"Analysing wait events and top SQL in "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch</Link>{" Database Insights, tuning cluster and instance parameter groups and indexing."}</>,
         deliverables: ["Top SQL and wait event analysis", "Parameter group baselines per engine", "Index and query recommendations"],
       },
       {
         number: "04",
         title: "Cost Configuration and Blue/Green Upgrades",
-        description: "Choosing Standard or I/O-Optimized storage, right-sizing instances and Reserved Instances, and upgrading engines with blue/green deployments.",
+        description: <>{"Choosing Standard or I/O-Optimized storage, "}<Link href="/aws-cost-optimization-managed-services" className="contextual-internal-link">right-sizing instances</Link>{" and Reserved Instances, and upgrading engines with blue/green deployments."}</>,
         deliverables: ["Storage configuration cost analysis", "Instance and commitment recommendations", "Blue/green upgrade plan and switchover"],
       },
-      { number: "05", title: "Aurora Security and Access Control", description: "Enforcing KMS encryption, TLS connections, IAM database authentication and Secrets Manager rotation, and streaming database activity to auditors through Database Activity Streams.", deliverables: ["Encryption and TLS enforcement baseline", "Secrets Manager rotation for database users", "Database Activity Streams configuration"] },
-      { number: "06", title: "Backtrack, Cloning and Recovery Points", description: "Using Aurora backtrack for MySQL, fast database cloning for test environments and point-in-time restore so teams can recover from bad changes quickly.", deliverables: ["Backtrack window configuration where supported", "Fast clone process for test and analytics copies", "Point-in-time restore runbooks"] },
+      { number: "05", title: "Aurora Security and Access Control", description: <>{"Enforcing "}<Link href="/aws-security-managed-services" className="contextual-internal-link">KMS encryption</Link>{", TLS connections, IAM database authentication and Secrets Manager rotation, and streaming database activity to auditors through Database Activity Streams."}</>, deliverables: ["Encryption and TLS enforcement baseline", "Secrets Manager rotation for database users", "Database Activity Streams configuration"] },
+      { number: "06", title: "Backtrack, Cloning and Recovery Points", description: <>{"Using Aurora backtrack for MySQL, fast database cloning for test environments and "}<Link href="/aws-backup-disaster-recovery-managed-services" className="contextual-internal-link">point-in-time restore</Link>{" so teams can recover from bad changes quickly."}</>, deliverables: ["Backtrack window configuration where supported", "Fast clone process for test and analytics copies", "Point-in-time restore runbooks"] },
     ],
     inclusions: [
       { title: "Cluster Operations", description: "Running Aurora day to day.", items: ["24/7 cluster health monitoring", "Replica and failover management", "Parameter group change control", "Snapshot and backtrack or PITR checks"] },
@@ -2565,8 +2565,8 @@ export const awsServices: CloudServiceItem[] = [
       { number: "01", title: "Cross-Region & Cross-Account Replication", description: "Configuring continuous replication between AWS regions and into isolated security accounts.", deliverables: ["Cross-region replication policies", "Isolated backup account topology", "Replication health monitoring"] },
       { number: "02", title: "AWS Backup Vault Lock (WORM)", description: "Deploying compliance-mode Vault Lock preventing anyone—even root users—from deleting backups before expiration.", deliverables: ["Vault Lock policy configuration", "Soft delete guardrails", "Daily backup job verification"] },
       { number: "03", title: "Quarterly Disaster Recovery Drills", description: "Conducting end-to-end simulated disaster recovery tests to validate application integrity and RTO/RPO compliance.", deliverables: ["Isolated test VPC failover", "Executive DR audit report", "Recovery playbook refinement"] },
-      { number: "04", title: "Backup Policy, Restore Testing and Audit", description: "Defining backup plans centrally with AWS Organizations backup policies, running scheduled AWS Backup restore testing jobs and reporting compliance with AWS Backup Audit Manager.", deliverables: ["Organisation backup policies with tag-based assignment", "Scheduled restore testing plans with validation", "Backup Audit Manager frameworks and coverage reports"] },
-      { number: "05", title: "Ransomware-Resilient Backup Isolation", description: "Copying recovery points to a logically air-gapped vault in a separate backup account, with Vault Lock, restricted access and monitoring for suspicious deletion attempts.", deliverables: ["Dedicated backup account and vault design", "Logically air-gapped vault copy rules", "Alerts on backup deletion and policy changes"] },
+      { number: "04", title: "Backup Policy, Restore Testing and Audit", description: <>{"Defining backup plans centrally with "}<Link href="/aws-governance-managed-services" className="contextual-internal-link">AWS Organizations</Link>{" backup policies, running scheduled AWS Backup restore testing jobs and reporting compliance with AWS Backup Audit Manager."}</>, deliverables: ["Organisation backup policies with tag-based assignment", "Scheduled restore testing plans with validation", "Backup Audit Manager frameworks and coverage reports"] },
+      { number: "05", title: "Ransomware-Resilient Backup Isolation", description: <>{"Copying recovery points to a logically air-gapped vault in a separate backup account, with Vault Lock, "}<Link href="/aws-security-managed-services" className="contextual-internal-link">restricted access</Link>{" and monitoring for suspicious deletion attempts."}</>, deliverables: ["Dedicated backup account and vault design", "Logically air-gapped vault copy rules", "Alerts on backup deletion and policy changes"] },
       { number: "06", title: "Retention, Tiering and Legal Hold", description: "Setting retention per data classification, moving long-term recovery points to cold storage and managing legal holds for regulatory or litigation needs.", deliverables: ["Retention schedule per data class", "Cold storage transition rules", "Legal hold procedure and register"] },
     ],
     inclusions: [
@@ -2707,10 +2707,10 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Elastic Disaster Recovery Setup",
-        description: "Configure AWS Elastic Disaster Recovery for suitable on-premises or cloud-based servers.",
+        description: <>{"Configure AWS Elastic Disaster Recovery for suitable "}<Link href="/aws-hybrid-cloud-managed-services" className="contextual-internal-link">on-premises or cloud-based servers</Link>{"."}</>,
         deliverables: ["Replication configuration", "Launch settings", "Failover runbook"],
       },
-      { number: "05", title: "Recovery Automation", description: "Use Terraform and AWS tools to organise repeatable infrastructure and recovery tasks.", deliverables: ["Terraform modules", "Automation workflows", "Dependency sequence"] },
+      { number: "05", title: "Recovery Automation", description: <>{"Use "}<Link href="/aws-infrastructure-as-code-managed-services" className="contextual-internal-link">Terraform and AWS tools</Link>{" to organise repeatable infrastructure and recovery tasks."}</>, deliverables: ["Terraform modules", "Automation workflows", "Dependency sequence"] },
       { number: "06", title: "Testing & Readiness Review", description: "Run planned exercises to check recovery steps, application behaviour and team responsibilities.", deliverables: ["Test plan", "Exercise findings", "Improvement action list"] },
     ],
     inclusions: [
@@ -2833,10 +2833,10 @@ export const awsServices: CloudServiceItem[] = [
     capabilities: [
       { number: "01", title: "Hybrid Cloud Assessment", description: "A review of your applications, infrastructure, data and connections across both environments.", deliverables: ["Infrastructure inventory", "Application dependency map", "Readiness report"] },
       { number: "02", title: "Hybrid Architecture Design", description: "Decide where each workload should run based on performance, security and business needs.", deliverables: ["Architecture blueprint", "Workload placement plan", "Design decision record"] },
-      { number: "03", title: "Secure Network Connectivity", description: "Plan connections between your sites and AWS using AWS Direct Connect or Site-to-Site VPN.", deliverables: ["Network design", "Routing plan", "Failover test plan"] },
+      { number: "03", title: "Secure Network Connectivity", description: <>{"Plan connections between your sites and AWS using "}<Link href="/aws-network-managed-services" className="contextual-internal-link">AWS Direct Connect or Site-to-Site VPN</Link>{"."}</>, deliverables: ["Network design", "Routing plan", "Failover test plan"] },
       { number: "04", title: "AWS Outposts & Edge Planning", description: "Assess workloads that need local processing, low delay or data kept at specific locations.", deliverables: ["Suitability assessment", "Site requirements checklist", "Deployment plan"] },
-      { number: "05", title: "Identity & Security Design", description: "Plan consistent access controls and monitoring across your on-premises and AWS environments.", deliverables: ["Identity integration design", "Access control matrix", "Security monitoring plan"] },
-      { number: "06", title: "Backup & Disaster Recovery", description: "Design backup and recovery processes around your agreed time and data recovery targets.", deliverables: ["Backup design", "Recovery runbooks", "Test schedule"] },
+      { number: "05", title: "Identity & Security Design", description: <>{"Plan consistent "}<Link href="/aws-security-managed-services" className="contextual-internal-link">access controls and monitoring</Link>{" across your on-premises and AWS environments."}</>, deliverables: ["Identity integration design", "Access control matrix", "Security monitoring plan"] },
+      { number: "06", title: "Backup & Disaster Recovery", description: <>{"Design "}<Link href="/aws-backup-disaster-recovery-managed-services" className="contextual-internal-link">backup and recovery processes</Link>{" around your agreed time and data recovery targets."}</>, deliverables: ["Backup design", "Recovery runbooks", "Test schedule"] },
     ],
     inclusions: [
       { title: "Strategy & Planning", description: "Set direction before connecting systems.", items: ["Hybrid cloud roadmap", "Business and technical requirements", "Cost estimates", "Risk and dependency register"] },
@@ -2967,11 +2967,11 @@ export const awsServices: CloudServiceItem[] = [
       {
         number: "04",
         title: "Monitoring, Maintenance and Lifecycle",
-        description: "Monitoring Outposts and Local Zone resources in CloudWatch, coordinating AWS hardware maintenance and planning renewals or capacity additions.",
+        description: <>{"Monitoring Outposts and Local Zone resources in "}<Link href="/cloud-observability-managed-services" className="contextual-internal-link">CloudWatch</Link>{", coordinating AWS hardware maintenance and planning renewals or capacity additions."}</>,
         deliverables: ["CloudWatch capacity and ConnectedStatus alarms", "AWS maintenance and hardware replacement coordination", "Term renewal and expansion planning"],
       },
-      { number: "05", title: "Service Link Resilience and Disconnected Operations", description: "Designing redundant service link connectivity and planning how local workloads behave if the link to the parent Region is lost.", deliverables: ["Redundant service link uplink design", "Disconnected operation runbook per workload", "Service link health alarms"] },
-      { number: "06", title: "Local Data Protection on Outposts", description: "Protecting EBS volumes and S3 on Outposts data with local snapshots, DataSync copies and backups to the Region where residency rules allow.", deliverables: ["EBS local snapshot policy", "S3 on Outposts replication and copy rules", "Data residency register for local data"] },
+      { number: "05", title: "Service Link Resilience and Disconnected Operations", description: <>{"Designing redundant "}<Link href="/aws-network-managed-services" className="contextual-internal-link">service link connectivity</Link>{" and planning how local workloads behave if the link to the parent Region is lost."}</>, deliverables: ["Redundant service link uplink design", "Disconnected operation runbook per workload", "Service link health alarms"] },
+      { number: "06", title: "Local Data Protection on Outposts", description: <>{"Protecting EBS volumes and S3 on Outposts data with "}<Link href="/aws-backup-disaster-recovery-managed-services" className="contextual-internal-link">local snapshots</Link>{", DataSync copies and backups to the Region where residency rules allow."}</>, deliverables: ["EBS local snapshot policy", "S3 on Outposts replication and copy rules", "Data residency register for local data"] },
     ],
     inclusions: [
       { title: "Outposts Operations", description: "Running on-site AWS infrastructure.", items: ["Outposts rack and server management", "EC2, EBS and S3 on Outposts capacity", "Local workload deployment via Infrastructure as Code", "AWS hardware maintenance coordination"] },

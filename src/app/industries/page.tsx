@@ -23,7 +23,7 @@ const INDUSTRIES_FAQS: FaqItemWithTags[] = [
     question: "What makes Devopstrio different from other industry consultancies?",
     answer: (
       <>
-        We don&apos;t deliver generic templates or hand your architecture over to junior offshore desks. Every industry practice at Devopstrio is led by senior domain architects who understand sector-specific regulatory mandates—from FCA/PRA in banking to NHS DSPT in healthcare and PCI-DSS 4.0 in retail. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates.
+        We don&apos;t deliver generic templates or hand your architecture over to junior offshore desks. Every industry practice at Devopstrio is led by senior domain architects who understand sector-specific regulatory mandates—from FCA/PRA in banking to NHS DSPT in healthcare and PCI-DSS 4.0 in retail. What we can tell you: our <Link href="/locations" className="contextual-internal-link">global delivery model</Link> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates.
       </>
     ),
     tags: ["15–50% Direct Savings", "Senior Sector Leads", "Zero Offshore Handoffs"],
@@ -50,7 +50,7 @@ const INDUSTRIES_FAQS: FaqItemWithTags[] = [
     question: "How quickly can your specialized industry pods be deployed?",
     answer: (
       <>
-        Standard onboarding takes <span className="font-light text-rose-500">7 to 14 business days</span>. We begin under a mutual non-disclosure agreement (NDA) with an architecture and security gap assessment, integrate non-disruptively into your CI/CD pipelines, and assume monitoring duties without system downtime.
+        Standard onboarding takes <Link href="/how-we-work" className="contextual-internal-link">7 to 14 business days</Link>. We begin under a mutual non-disclosure agreement (NDA) with an architecture and security gap assessment, integrate non-disruptively into your CI/CD pipelines, and assume monitoring duties without system downtime.
       </>
     ),
     tags: ["7–14 Day Fast Track", "Non-Disruptive Intake", "Mutual NDA First"],
@@ -59,7 +59,7 @@ const INDUSTRIES_FAQS: FaqItemWithTags[] = [
     question: "What contractual SLAs do you commit to for regulated sector workloads?",
     answer: (
       <>
-        We contractually guarantee an <span className="font-light text-rose-500">under 15-minute response time</span> for Priority 1 critical incidents, backed by 99.99% availability targets and legally binding service credits in our Master Services Agreement.
+        We contractually guarantee an <Link href="/service-level-agreements" className="contextual-internal-link">under 15-minute response time</Link> for Priority 1 critical incidents, backed by 99.99% availability targets and legally binding service credits in our Master Services Agreement.
       </>
     ),
     tags: ["< 15-Min Critical SLA", "99.99% Availability", "Service Credits"],

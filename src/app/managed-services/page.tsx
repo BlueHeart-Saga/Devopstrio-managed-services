@@ -115,7 +115,7 @@ const FAQ_ITEMS: FaqItemWithTags[] = HUB_FAQS.map((f) => ({
       {f.link && (
         <>
           {" "}
-          <Link href={f.link.href} className="font-light text-rose-500 hover:text-rose-400 whitespace-nowrap">
+          <Link href={f.link.href} className="font-light text-rose-500 hover:text-rose-400 underline-offset-4 hover:underline focus-visible:underline whitespace-nowrap">
             {f.link.label} →
           </Link>
         </>

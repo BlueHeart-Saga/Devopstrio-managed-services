@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { getPlainText } from "@/components/seo/Schemas";
 
 export interface CapabilityItem {
   number: string;
@@ -39,23 +38,20 @@ export const ServiceCapabilities: React.FC<ServiceCapabilitiesProps> = ({
         </div>
 
         {/*
-          Uniform cards: every block has a fixed height (title 2 lines, description 3 lines,
-          up to 3 one-line deliverables), so all cards line up whatever the text length.
-          Full text stays in the DOM for SEO; the title attribute shows it on hover.
+          Titles and descriptions have a minimum height so cards line up, but text is never
+          cut off: longer copy wraps and the grid stretches the row to match.
         */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {capabilities.map((cap, idx) => (
             <div key={idx} className="h-full p-7 sm:p-8 rounded-3xl glass-card glass-card-hover flex flex-col group">
               <h3
-                title={cap.title}
-                className="text-xl sm:text-2xl font-normal text-white tracking-wide leading-snug line-clamp-2 min-h-[2lh] group-hover:text-rose-400 transition-colors"
+                className="text-xl sm:text-2xl font-normal text-white tracking-wide leading-snug min-h-[2lh] group-hover:text-rose-400 transition-colors"
               >
                 {cap.title}
               </h3>
 
               <p
-                title={getPlainText(cap.description)}
-                className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed line-clamp-3 min-h-[3lh]"
+                className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed min-h-[3lh]"
               >
                 {cap.description}
               </p>
@@ -66,9 +62,9 @@ export const ServiceCapabilities: React.FC<ServiceCapabilitiesProps> = ({
                 <p className="text-sm font-medium text-rose-400 mb-3">Key deliverables</p>
                 <ul className="space-y-2.5 min-h-[calc(3*1.5rem+2*0.625rem)]">
                   {cap.deliverables.slice(0, 3).map((item, dIdx) => (
-                    <li key={dIdx} title={getPlainText(item)} className="text-sm sm:text-[15px] leading-6 text-zinc-300 flex items-center gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
-                      <span className="truncate">{item}</span>
+                    <li key={dIdx} className="text-sm sm:text-[15px] leading-6 text-zinc-300 flex items-start gap-2.5">
+                      <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>

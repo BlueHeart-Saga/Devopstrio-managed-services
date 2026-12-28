@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { getPlainText } from "@/components/seo/Schemas";
 
 export interface InclusionCategory {
   title: string;
@@ -36,23 +35,21 @@ export const ServiceInclusions: React.FC<ServiceInclusionsProps> = ({
 
         {/* 3 Inclusion Categories */}
         {/*
-          Uniform cards: title (2 lines) and description (3 lines) have fixed heights, so every
-          "included" list starts at the same point; the grid stretches cards to equal height.
+          Uniform cards: title and description have minimum heights so the "included" lists
+          line up, and longer text wraps in full; the grid stretches cards to equal height.
           Included items are never truncated: they describe contractual scope.
         */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {categories.map((cat, idx) => (
             <div key={idx} className="h-full p-7 sm:p-8 rounded-3xl glass-card flex flex-col">
               <h3
-                title={cat.title}
-                className="text-xl sm:text-2xl font-normal text-white tracking-wide leading-snug line-clamp-2 min-h-[2lh]"
+                className="text-xl sm:text-2xl font-normal text-white tracking-wide leading-snug min-h-[2lh]"
               >
                 {cat.title}
               </h3>
 
               <p
-                title={getPlainText(cat.description)}
-                className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed line-clamp-3 min-h-[3lh]"
+                className="mt-4 text-[15px] sm:text-base text-zinc-300 font-normal leading-relaxed min-h-[3lh]"
               >
                 {cat.description}
               </p>

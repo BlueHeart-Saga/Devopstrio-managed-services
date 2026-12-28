@@ -25,9 +25,10 @@ interface Topic {
   preview: string[];
 }
 
-const clip = (node: React.ReactNode, max = 70) => {
-  const text = getPlainText(node);
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+/** First full sentence, so the visual card never shows a cut-off line. */
+const firstSentence = (node: React.ReactNode) => {
+  const text = getPlainText(node).trim();
+  return text.match(/^.+?[.!?](?=\s+[A-Z]|$)/)?.[0] ?? text;
 };
 
 /** How long each topic stays open before the next one opens automatically. */
@@ -52,17 +53,18 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
   const topics: Topic[] = [
     {
       id: "what",
-      label: `What is ${serviceTitle}?`,
+      // The section H2 already asks "What is …?", so this row must not repeat it.
+      label: "What it covers",
       icon: Info,
       paragraphs: overviewParagraphs,
-      preview: overviewParagraphs.slice(0, 1).map((p) => clip(p, 110)),
+      preview: overviewParagraphs.slice(0, 1).map(firstSentence),
     },
     {
       id: "challenges",
       label: "Common challenges",
       icon: AlertTriangle,
       bullets: challenges,
-      preview: challenges.slice(0, 3).map((c) => clip(c)),
+      preview: challenges.slice(0, 3).map(firstSentence),
     },
     {
       id: "solution",
@@ -70,7 +72,7 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
       icon: Sparkles,
       paragraphs: [solutionDescription],
       link: { label: "Talk to an engineer", href: "/request-consultation" },
-      preview: [clip(solutionDescription, 110)],
+      preview: [firstSentence(solutionDescription)],
     },
     {
       id: "benefits",
@@ -78,7 +80,7 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
       icon: CheckCircle2,
       bullets: differentiatorBullets,
       link: { label: "See pricing", href: "/pricing" },
-      preview: differentiatorBullets.slice(0, 3).map((b) => clip(b)),
+      preview: differentiatorBullets.slice(0, 3).map(firstSentence),
     },
   ].filter((t) => (t.paragraphs?.some(Boolean) ?? false) || (t.bullets?.length ?? 0) > 0);
 
@@ -250,7 +252,8 @@ export const ServiceOverview: React.FC<ServiceOverviewProps> = ({
                   </div>
                 </div>
 
-                <ul className="space-y-2">
+                {/* Repeats the accordion text, so phones skip it: the card would outgrow its box */}
+                <ul className="hidden sm:block space-y-2">
                   {active.preview.map((line, i) => (
                     <li key={i} className="text-[13px] text-zinc-400 leading-relaxed text-center">
                       {line}

@@ -67,7 +67,7 @@ function getIndustryFaqs(industryName: string, compliance: string[]): FaqItemWit
       question: `What makes Devopstrio different from other consultancies for ${industryName}?`,
       answer: (
         <>
-          We don&apos;t assign junior support queues or generic playbooks. Every {industryName} environment is governed directly by senior sector architects with proven expertise in regulated environments. What we can tell you: our <span className="font-light text-rose-500">global delivery model</span> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates. Every proposal includes a transparent cost-benefit analysis.
+          We don&apos;t assign junior support queues or generic playbooks. Every {industryName} environment is governed directly by senior sector architects with proven expertise in regulated environments. What we can tell you: our <Link href="/locations" className="contextual-internal-link">global delivery model</Link> typically saves clients 15–50% compared to in-house hiring or traditional consultancy rates. Every proposal includes a transparent cost-benefit analysis.
         </>
       ),
       tags: ["15–50% Direct Savings", "Senior Sector Leads", "Zero Junior Scripts"],
@@ -94,7 +94,7 @@ function getIndustryFaqs(industryName: string, compliance: string[]): FaqItemWit
       question: `What contractual SLAs do you commit to for mission-critical ${industryName} systems?`,
       answer: (
         <>
-          We contractually guarantee an <span className="font-light text-rose-500">under 15-minute response time</span> for Priority 1 critical incidents, supported by 99.99% availability commitments and legally backed financial credits under our Master Services Agreement.
+          We contractually guarantee an <Link href="/service-level-agreements" className="contextual-internal-link">under 15-minute response time</Link> for Priority 1 critical incidents, supported by 99.99% availability commitments and legally backed financial credits under our Master Services Agreement.
         </>
       ),
       tags: ["< 15-Min Critical SLA", "99.99% Availability", "Financial Credits"],
@@ -103,7 +103,7 @@ function getIndustryFaqs(industryName: string, compliance: string[]): FaqItemWit
       question: `How quickly can Devopstrio onboard our ${industryName} environment?`,
       answer: (
         <>
-          Standard onboarding takes <span className="font-light text-rose-500">7 to 14 business days</span>. We begin under mutual NDA with a comprehensive architectural and security audit, establish zero-trust monitoring agents, and complete knowledge transfer without any interruption to active business operations.
+          Standard onboarding takes <Link href="/how-we-work" className="contextual-internal-link">7 to 14 business days</Link>. We begin under mutual NDA with a comprehensive architectural and security audit, establish zero-trust monitoring agents, and complete knowledge transfer without any interruption to active business operations.
         </>
       ),
       tags: ["7–14 Day Fast Track", "Zero Downtime Intake", "Mutual NDA First"],
@@ -203,15 +203,11 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
       {/* 2. HERO */}
       <IndustryDetailHero industry={industry} />
 
-      {/* 3. OVERVIEW + OUTCOMES: label, intro statement, 3 equal stat cards */}
+      {/* 3. INTRO + OUTCOMES: intro statement, 3 equal stat cards */}
       <section className="pt-6 sm:pt-10 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10">
-          <p className="lg:col-span-3 flex items-center gap-3 text-sm text-zinc-400 font-light h-fit pt-2">
-            Overview
-            <span aria-hidden className="h-4 w-px bg-white/20" />
-          </p>
-          <p className="lg:col-span-9 text-2xl sm:text-3xl lg:text-4xl font-light leading-snug tracking-tight text-zinc-500 text-balance">
-            <span className="text-white">At Devopstrio, we run IT for {industry.name.toLowerCase()}.</span>{" "}
+        <div>
+          <p className="max-w-5xl text-2xl sm:text-3xl lg:text-4xl font-light leading-snug tracking-tight text-zinc-500 text-balance">
+            <span className="bg-gradient-to-r from-rose-400 via-rose-500 to-red-600 bg-clip-text text-transparent">At Devopstrio, we run IT for {industry.name.toLowerCase()}.</span>{" "}
             {industry.tagline}
           </p>
         </div>
