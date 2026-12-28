@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ClipboardCheck, LayoutGrid, MessagesSquare } from "lucide-react";
 import { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { industriesData } from "@/data/industriesData";
@@ -121,9 +122,9 @@ const HUB_STATS = [
 
 /** Extra tiles so the industry grid fills every row (13 + 3 = 16 = 4 × 4). */
 const ACTION_TILES = [
-  { title: "Not listed?", text: "Tell us about your sector and we will map our service to it.", href: "/request-consultation", cta: "Talk to an expert" },
-  { title: "Free IT assessment", text: "A review of your IT, cloud and security against your sector's rules.", href: "/request-it-assessment", cta: "Request assessment" },
-  { title: "All managed services", text: "Browse every service we run, from IT support to cloud and security.", href: "/managed-services", cta: "View services" },
+  { title: "Not listed?", text: "Tell us about your sector and we will map our service to it.", href: "/request-consultation", cta: "Talk to an expert", icon: MessagesSquare },
+  { title: "Free IT assessment", text: "A review of your IT, cloud and security against your sector's rules.", href: "/request-it-assessment", cta: "Request assessment", icon: ClipboardCheck },
+  { title: "All managed services", text: "Browse every service we run, from IT support to cloud and security.", href: "/managed-services", cta: "View services", icon: LayoutGrid },
 ];
 
 const SECTOR_CHALLENGES = [
@@ -209,13 +210,19 @@ export default function IndustriesIndexPage() {
             <Link
               key={t.title}
               href={t.href}
-              className="group flex flex-col justify-between rounded-3xl border border-dashed border-white/15 hover:border-rose-500/50 bg-white/[0.02] p-6 transition-colors min-h-[16rem]"
+              className={`${GLASS} group flex flex-col overflow-hidden`}
             >
-              <div className="space-y-2">
-                <h3 className="text-lg sm:text-xl font-normal text-white">{t.title}</h3>
-                <p className="text-sm sm:text-base font-light text-zinc-400 leading-relaxed">{t.text}</p>
+              {/* Same height as the industry photos, so no card in the grid looks empty */}
+              <div aria-hidden className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-rose-600/40 via-rose-900/30 to-zinc-900">
+                <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/10">
+                  <t.icon className="h-8 w-8 text-white" />
+                </span>
               </div>
-              <span className="text-sm font-normal text-rose-400 group-hover:text-rose-300 transition-colors">{t.cta}</span>
+              <div className="flex flex-1 flex-col p-5 sm:p-6 gap-2">
+                <h3 className="text-lg sm:text-xl font-normal text-white leading-snug">{t.title}</h3>
+                <p className="text-sm sm:text-base font-light text-zinc-400 leading-relaxed">{t.text}</p>
+                <span className="mt-auto pt-3 text-sm font-normal text-rose-400 group-hover:text-rose-300 transition-colors">{t.cta}</span>
+              </div>
             </Link>
           ))}
         </div>

@@ -53,8 +53,8 @@ export const cloudProviders: Record<string, CloudProviderInfo> = {
       },
       {
         title: "Continuous Azure FinOps Optimization",
-        description: <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Rightsizing"}</Link>{", reservations and Hybrid Benefit savings."}</>,
-        logos: ["/assets/tech-logos/Microsoft-Azure.svg"],
+        description: <><Link href="/azure-cost-optimization-managed-services" className="contextual-internal-link">{"Rightsizing"}</Link>{", reservations and Hybrid Benefit savings, reported in Power BI."}</>,
+        logos: ["/assets/tech-logos/powerbi.svg"],
       },
     ],
     faqs: [

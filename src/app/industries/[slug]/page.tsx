@@ -251,18 +251,19 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           {/* Feature card: image inset inside a glass frame */}
           <div className="lg:col-span-5 rounded-3xl border border-white/15 bg-white/[0.06] p-3 sm:p-4 backdrop-blur-xl shadow-[0_8px_40px_rgba(0,0,0,0.45)]">
-            <div className="relative h-full min-h-[22rem] overflow-hidden rounded-2xl">
+            <div className="flex h-full flex-col gap-3 sm:gap-4">
+              {/* Photo and caption are stacked, so the caption never covers the subject */}
+              <div className="relative min-h-[15rem] flex-1 overflow-hidden rounded-2xl">
               <Image
                 src={industry.image}
                 alt={industry.name}
                 fill
                 unoptimized
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className={`object-cover ${industry.slug === "public-sector" ? "object-[25%_50%]" : ""}`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              {/* Blurred caption panel */}
-              <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 rounded-2xl border border-white/15 bg-black/30 p-5 sm:p-6 backdrop-blur-md space-y-2">
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-black/30 p-5 sm:p-6 space-y-2">
                 <p className="text-xl sm:text-2xl font-light leading-snug text-white text-balance">
                   Your sector&apos;s rules, built into every system we run.
                 </p>

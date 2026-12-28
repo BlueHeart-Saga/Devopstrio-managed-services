@@ -246,6 +246,13 @@ export const servicesCol3: {
       href: "/zero-trust-security-managed-services",
       icon: ShieldCheck,
     },
+    {
+      number: "15",
+      title: "Cyber Essentials",
+      description: "Certification readiness and gap support.",
+      href: "/cyber-essentials-certification-managed-services",
+      icon: ShieldCheck,
+    },
   ],
 };
 
@@ -258,8 +265,8 @@ export const servicesCol4: {
   items: [
     {
       number: "09",
-      title: "DevOps & CI/CD",
-      description: "CI/CD, automation and release management.",
+      title: "DevOps",
+      description: "Automation, delivery and release management.",
       href: "/devops-managed-services",
       icon: Terminal,
     },
@@ -286,9 +293,9 @@ export const servicesCol4: {
     },
     {
       number: "13",
-      title: "Device Lifecycle",
-      description: "Hardware lifecycle and asset management.",
-      href: "/device-lifecycle-managed-services",
+      title: "CI/CD Pipelines",
+      description: "Build, test and deployment pipelines.",
+      href: "/ci-cd-pipeline-managed-services",
       icon: Cpu,
     },
     {

@@ -15,10 +15,14 @@ export interface ServiceFaqProps {
   subheading?: string;
 }
 
+/** Below this many of its own questions, a page is topped up with standard ones. */
+const MIN_OWN_FAQS = 4;
+
 /** Service/cloud detail FAQ — thin wrapper over the site-wide AccordionFaqSection. */
 export const ServiceFaq: React.FC<ServiceFaqProps> = ({ serviceTitle, faqs, heading, subheading }) => (
   <AccordionFaqSection
     topic={serviceTitle}
+    fill={(faqs || []).length < MIN_OWN_FAQS}
     {...(heading ? { title: heading } : {})}
     {...(subheading ? { subtitle: subheading } : {})}
     items={(faqs || []).map((f) => ({

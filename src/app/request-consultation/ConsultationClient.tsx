@@ -573,7 +573,7 @@ export default function ConsultationClient() {
                 <div className="flex items-center justify-between group">
                   <a
                     href="mailto:info@devopstrioglobal.com"
-                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors break-all pr-3"
                   >
                     info@devopstrioglobal.com
                   </a>
@@ -601,7 +601,7 @@ export default function ConsultationClient() {
                 <div className="flex items-center justify-between group">
                   <a
                     href="mailto:hr@devopstrioglobal.com"
-                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors break-all pr-3"
                   >
                     hr@devopstrioglobal.com
                   </a>
@@ -629,7 +629,7 @@ export default function ConsultationClient() {
                 <div className="flex items-center justify-between group">
                   <a
                     href="mailto:career@devopstrioglobal.com"
-                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors truncate pr-3"
+                    className="text-lg sm:text-xl font-mono text-white font-medium hover:text-rose-400 transition-colors break-all pr-3"
                   >
                     career@devopstrioglobal.com
                   </a>
